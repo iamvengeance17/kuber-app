@@ -11,10 +11,14 @@ const Login = () => {
             <SafeAreaView
             >
                 <Image
-                    source={require('../Images/login_image.png')}
+                    source={require('../Images/logo.png')}
                     style={styles.imageView}
                 />
+
                 <View
+                style={styles.otherLogo}
+                >
+                    <View
                     style={styles.MarginView}
                 >
                     <Text
@@ -50,6 +54,9 @@ const Login = () => {
                         >LOGIN</Text>
                     </TouchableOpacity>
                 </View>
+
+                </View>
+                
             </SafeAreaView>
         </KeyboardAwareScrollView>
 
@@ -64,27 +71,30 @@ const styles = StyleSheet.create({
         padding: 10
     },
     imageView: {
-        height: 300,
-        width: 300,
-        margin: 20
+        height: 75,
+        width: 150,
+        alignSelf:'center',
+        top:100,
+        left:10,
+        right:10,
     },
     emailId: {
         padding: 5,
         borderWidth: 1,
         borderRadius: 5,
         backgroundColor: '#ffffff',
-        borderColor: '#51a58d'
+        borderColor: '#58B99D'
     },
     passWord: {
         borderWidth: 1,
         padding: 5,
         borderRadius: 5,
         backgroundColor: '#ffffff',
-        borderColor: '#51a58d'
+        borderColor: '#58B99D'
     },
     forgotText: {
         fontStyle: 'italic',
-        color: 'red',
+        color: '#C11828',
         margin: 2,
         alignSelf: 'flex-end'
     },
@@ -92,9 +102,9 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         padding: 10,
         width: '100%',
-        backgroundColor: '#51a58d',
+        backgroundColor: '#58B99D',
         borderRadius: 5,
-        borderColor: '#51a58d'
+        borderColor: '#58B99D'
     },
     textButton: {
         textAlign: 'center',
@@ -110,6 +120,9 @@ const styles = StyleSheet.create({
     textHead: {
         marginBottom: 8,
         fontWeight: 'bold'
+    },
+    otherLogo:{
+        paddingTop:200
     }
 })
 

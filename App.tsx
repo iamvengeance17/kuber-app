@@ -6,12 +6,14 @@ import {
   Text
 } from 'react-native';
 import Login from './screens/Login';
+import DashBoard from './screens/DashBoard';
+import Attendance from './screens/Attendance';
 
 const App=()=>{
   
   return (
     <SafeAreaView>
-      <Login/>
+      <Attendance/>
     </SafeAreaView>
   );
 }
