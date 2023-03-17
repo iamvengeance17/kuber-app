@@ -1,5 +1,5 @@
 import React from "react";
-import { Image, ImageBackground, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Image, ImageBackground, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 const DashBoard = () => {
     return (
@@ -48,7 +48,6 @@ const DashBoard = () => {
                         </View>
                     </View>
                 </View>
-
                 <View
                     style={styles.viewText}
                 >
@@ -78,7 +77,6 @@ const DashBoard = () => {
                         </View>
                     </View>
                 </View>
-
                 <View
                     style={styles.viewText}
                 >
@@ -108,7 +106,6 @@ const DashBoard = () => {
                         </View>
                     </View>
                 </View>
-
             </ScrollView>
         </SafeAreaView>
     )

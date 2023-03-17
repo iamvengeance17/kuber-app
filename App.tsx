@@ -1,5 +1,5 @@
+import 'react-native-gesture-handler';
 import React from 'react';
-import type {PropsWithChildren} from 'react';
 import {
   SafeAreaView,
   StyleSheet,
@@ -8,33 +8,26 @@ import {
 import Login from './screens/Login';
 import DashBoard from './screens/DashBoard';
 import Attendance from './screens/Attendance';
+import History from './screens/History';
+import PlaceOrder from './screens/PlaceOrder';
+import Food from './screens/Food';
+import Navigation from './Routes/Navigation';
 
-const App=()=>{
-  
+const App = () => {
+
   return (
-    <SafeAreaView>
-      <Attendance/>
+    <SafeAreaView
+      style={styles.mainView}
+    >
+      <Navigation/>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
-  },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
-  },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
-  },
-  highlight: {
-    fontWeight: '700',
-  },
+  mainView: {
+    flex: 1
+  }
 });
 
 export default App;

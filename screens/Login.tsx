@@ -1,8 +1,11 @@
 import React from "react";
 import { Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { navigationRef } from "../Routes/Navigation";
 
-const Login = () => {
+const Login = (props: any) => {
+
+    const {navigation} = props
 
     return (
         <KeyboardAwareScrollView
@@ -11,7 +14,7 @@ const Login = () => {
             <SafeAreaView
             >
                 <Image
-                    source={require('../Images/logo.png')}
+                    source={require('../Images/Kuber.jpg')}
                     style={styles.imageView}
                 />
 
@@ -48,6 +51,7 @@ const Login = () => {
                 >
                     <TouchableOpacity
                         style={styles.Button}
+                        onPress={()=>navigation.navigate('DashBoard')}
                     >
                         <Text
                             style={styles.textButton}
@@ -72,11 +76,12 @@ const styles = StyleSheet.create({
     },
     imageView: {
         height: 75,
-        width: 150,
+        width: 170,
         alignSelf:'center',
         top:100,
         left:10,
         right:10,
+        borderRadius:5
     },
     emailId: {
         padding: 5,
