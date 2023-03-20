@@ -3,20 +3,23 @@ import { NavigationContainer, createNavigationContainerRef } from '@react-naviga
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator, DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
 import Login from '../screens/Login';
+import Logout from '../screens/Logout';
 import DashBoard from '../screens/DashBoard';
 import Attendance from '../screens/Attendance';
 import Food from '../screens/Food';
 import History from '../screens/History';
 import PlaceOrder from '../screens/PlaceOrder';
+import { initialSplashScreen } from '../screens/initialSplashScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
-export const navigationRef = createNavigationContainerRef();
+const navigationRef = createNavigationContainerRef()
 
-const Root = () =>{
+const NavigationDrawer = () =>{
     return(
-        <Drawer.Navigator initialRouteName='Attendance'
+        <Drawer.Navigator initialRouteName='DashBoard'
             screenOptions={{
+
                 headerShown:true,
                 swipeEnabled:true,
                 headerStyle:{
@@ -25,11 +28,16 @@ const Root = () =>{
                 drawerStyle:{
                     width:280
                 },
-                headerTitle:'Home Screen',
+                headerTitle:'Kuber',
+                
             }}       
         >
+            <Drawer.Screen
+                name='DashBoard' component={DashBoard}
+                />
             <Drawer.Screen name='Attendance' component={Attendance} />
             <Drawer.Screen name="Food" component={Food}  />
+            <Drawer.Screen name='Logout' component={Logout} />
 
         </Drawer.Navigator>
     )
@@ -37,7 +45,8 @@ const Root = () =>{
 
 const Navigation =()=>{
     return(
-        <NavigationContainer ref={navigationRef} independent={true}>
+        <NavigationContainer independent={true} ref={navigationRef}>
+
             <Stack.Navigator
             initialRouteName='Login'
             >
@@ -45,11 +54,11 @@ const Navigation =()=>{
                 name='Login' component={Login}
                 />
                 <Stack.Screen
-                name='Root' component={Root}
+                name='NavigationDrawer' component={NavigationDrawer} options={{headerShown:false}}
                 />
-                <Stack.Screen
+                {/* <Stack.Screen
                 name='DashBoard' component={DashBoard}
-                />
+                /> */}
             </Stack.Navigator>
         </NavigationContainer>
     )

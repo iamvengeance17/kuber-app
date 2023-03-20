@@ -24,7 +24,7 @@ const DashBoard = () => {
                 >
                     <Text
                         style={styles.styleText}
-                    >Today</Text>
+                    >Happy Birthday Tudipians!</Text>
                     <View
                         style={styles.viewSeperate}
                     >
@@ -39,6 +39,10 @@ const DashBoard = () => {
                         <View
                             style={styles.textBack}
                         >
+                            <Image
+                            source={require('../Images/profile.png')}
+                            style={styles.ImgPro}
+                            />
                             <Text
                                 style={styles.cakeText}
                             >Name Surname</Text>
@@ -53,7 +57,7 @@ const DashBoard = () => {
                 >
                     <Text
                         style={styles.styleText}
-                    >Yesterday</Text>
+                    >Happy Tudipversary!</Text>
                     <View
                         style={styles.viewSeperate}
                     >
@@ -68,35 +72,10 @@ const DashBoard = () => {
                         <View
                             style={styles.textBack}
                         >
-                            <Text
-                                style={styles.cakeText}
-                            >Name Surname</Text>
-                            <Text
-                                style={styles.cakeNameText}
-                            >Happy Birthday!</Text>
-                        </View>
-                    </View>
-                </View>
-                <View
-                    style={styles.viewText}
-                >
-                    <Text
-                        style={styles.styleText}
-                    >Earlier this month</Text>
-                    <View
-                        style={styles.viewSeperate}
-                    >
-                        <View
-                            style={styles.cakeImgBack}
-                        >
                             <Image
-                                source={require('../Images/cakelogo.png')}
-                                style={styles.cakeImage}
+                            source={require('../Images/profile.png')}
+                            style={styles.ImgPro}
                             />
-                        </View>
-                        <View
-                            style={styles.textBack}
-                        >
                             <Text
                                 style={styles.cakeText}
                             >Name Surname</Text>
@@ -106,6 +85,7 @@ const DashBoard = () => {
                         </View>
                     </View>
                 </View>
+                
             </ScrollView>
         </SafeAreaView>
     )
@@ -175,7 +155,19 @@ const styles = StyleSheet.create({
         margin: 10
     },
     styleText: {
-        left: 10
+        left: 10,
+        fontSize:20,
+        color:'#193C6C',
+        fontWeight:'bold',
+        paddingBottom:20,
+        paddingTop:20
+    },
+    ImgPro:{
+        height:80,
+        width:80,
+        borderWidth:1,
+        borderRadius:100,
+        alignSelf:'center'
     }
 })
 

@@ -1,11 +1,70 @@
-import React from "react";
-import { Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import React, { useEffect, useState } from "react";
+import { Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View, ActivityIndicator, Alert } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import { navigationRef } from "../Routes/Navigation";
-
+import { StackActions } from '@react-navigation/native';
+import { httpGet, httpPost } from "../utils/http";
 const Login = (props: any) => {
 
-    const {navigation} = props
+    const { navigation } = props
+    const [userName, setUserName] = useState<string>("")
+    const [password, setPassword] = useState<string>("")
+
+
+    const stayLogin = async () => {
+        const usertoken = await AsyncStorage.getItem('AuthToken')
+        if (usertoken !== null) {
+            navigation.dispatch(
+                StackActions.replace('NavigationDrawer')
+            )
+            console.log('userToken', usertoken)
+        } else {
+            
+        }
+    }
+
+    useEffect(() => {
+        stayLogin()
+    }, [])
+
+    const loggedIn = () => {
+        const payload =
+        {
+            "username": userName,
+            "password": password
+        }
+        httpPost('/api/login', payload)
+            .then(async (response: any) => {
+                const AuthToken = await JSON.parse(response).data.token
+                if (AuthToken) {
+                    AsyncStorage.setItem("AuthToken", AuthToken)
+                        .then(() => {
+                            navigation.dispatch(
+                                StackActions.replace('NavigationDrawer')
+                            )
+                        })
+                        .catch((err) => {
+                            console.log(err)
+                        })
+                }
+
+            })
+            .catch((err) => {
+                Alert.alert(err.response.data.message)
+            })
+
+    }
+    const getUserName = (text: string) => {
+        setUserName(text)
+    }
+    // console.log("userName=>>",userName);
+
+    const getPassWord = (passWord: string) => {
+        // console.log("PAss+====>>>", passWord);
+
+        setPassword(passWord)
+    }
+
 
     return (
         <KeyboardAwareScrollView
@@ -19,52 +78,62 @@ const Login = (props: any) => {
                 />
 
                 <View
-                style={styles.otherLogo}
+                    style={styles.otherLogo}
                 >
                     <View
-                    style={styles.MarginView}
-                >
-                    <Text
-                        style={styles.textHead}
-                    >Email</Text>
-                    <TextInput
-                        style={styles.emailId}
-                    />
-                </View>
-                <View
-                    style={styles.MarginView}
-                >
-                    <Text
-                        style={styles.textHead}
-                    >Password</Text>
-                    <TextInput
-                        style={styles.passWord}
-                    />
-                    <TouchableOpacity>
-                        <Text
-                            style={styles.forgotText}
-                        >Forgot password?</Text>
-                    </TouchableOpacity>
-                </View>
-                <View
-                    style={styles.logButton}
-                >
-                    <TouchableOpacity
-                        style={styles.Button}
-                        onPress={()=>navigation.navigate('DashBoard')}
+                        style={styles.MarginView}
                     >
                         <Text
-                            style={styles.textButton}
-                        >LOGIN</Text>
-                    </TouchableOpacity>
-                </View>
+                            style={styles.textHead}
+                        >Email</Text>
+                        <TextInput
+                            style={styles.emailId}
+                            returnKeyType='done'
+                            keyboardType='email-address'
+                            onChangeText={(text: string) => getUserName(text)}
+                        />
+                    </View>
+                    <View
+                        style={styles.MarginView}
+                    >
+                        <Text
+                            style={styles.textHead}
+                        >Password</Text>
+                        <TextInput
+                            style={styles.passWord}
+                            onChangeText={(passWord: string) => getPassWord(passWord)}
+                            autoCapitalize='none'
+                            autoCorrect={false}
+                            secureTextEntry={true}
+                            returnKeyType='go'
+                        />
+                        <TouchableOpacity>
+                            <Text
+                                style={styles.forgotText}
+                            >Forgot password?</Text>
+                        </TouchableOpacity>
+                    </View>
+                    <View
+                        style={styles.logButton}
+                    >
+                        <TouchableOpacity
+                            style={styles.Button}
+                            onPress={() => loggedIn()}
+                        >
+                            <Text
+                                style={styles.textButton}
+                            >LOGIN</Text>
+                        </TouchableOpacity>
+                    </View>
 
                 </View>
-                
+
             </SafeAreaView>
         </KeyboardAwareScrollView>
 
     )
+
+
 }
 
 const styles = StyleSheet.create({
@@ -77,11 +146,11 @@ const styles = StyleSheet.create({
     imageView: {
         height: 75,
         width: 170,
-        alignSelf:'center',
-        top:100,
-        left:10,
-        right:10,
-        borderRadius:5
+        alignSelf: 'center',
+        top: 100,
+        left: 10,
+        right: 10,
+        borderRadius: 5
     },
     emailId: {
         padding: 5,
@@ -126,8 +195,8 @@ const styles = StyleSheet.create({
         marginBottom: 8,
         fontWeight: 'bold'
     },
-    otherLogo:{
-        paddingTop:200
+    otherLogo: {
+        paddingTop: 200
     }
 })
 

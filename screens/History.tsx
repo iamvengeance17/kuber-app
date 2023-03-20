@@ -90,7 +90,6 @@ const History = () => {
                 onConfirm={(date) => {
                     setOpen(false)
                     setDate(date)
-                    console.log(moment.utc(date).format('DD/MM/YYYY'));
                 }}
                 onCancel={() => {
                     setOpen(false)
@@ -123,13 +122,6 @@ const History = () => {
                     </DataTable.Row>
                 </DataTable>
             </View>
-            <TouchableOpacity
-                style={styles.ButtonView}
-            >
-                <Text
-                    style={styles.ButtonText}
-                >Click to order</Text>
-            </TouchableOpacity>
         </SafeAreaView>
     )
 }
@@ -177,21 +169,6 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 5,
         backgroundColor: 'white'
-    },
-    ButtonView: {
-        borderWidth: 2,
-        width: 100,
-        height: 30,
-        borderRadius: 5,
-        alignSelf: 'center',
-        padding: 4,
-        borderColor: '#58B99D',
-        backgroundColor: '#58B99D'
-    },
-    ButtonText: {
-        textAlignVertical: 'center',
-        textAlign: 'center',
-        color: '#ffffff'
     }
 })
 

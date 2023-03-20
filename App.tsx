@@ -19,7 +19,7 @@ const App = () => {
     <SafeAreaView
       style={styles.mainView}
     >
-      <Navigation/>
+      <Navigation />
     </SafeAreaView>
   );
 }
