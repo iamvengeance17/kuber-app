@@ -1,67 +1,241 @@
 import * as React from 'react';
 import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createDrawerNavigator, DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
+import { createDrawerNavigator, DrawerContentScrollView, DrawerItem, DrawerItemList } from '@react-navigation/drawer';
 import Login from '../screens/Login';
-import Logout from '../screens/Logout';
 import DashBoard from '../screens/DashBoard';
 import Attendance from '../screens/Attendance';
 import Food from '../screens/Food';
 import History from '../screens/History';
 import PlaceOrder from '../screens/PlaceOrder';
 import { initialSplashScreen } from '../screens/initialSplashScreen';
+import {Image, StyleSheet, TouchableOpacity, View, Text } from 'react-native';
+import RNDrawer from '../component/RNDrawer';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
 const navigationRef = createNavigationContainerRef()
 
-const NavigationDrawer = () =>{
-    return(
+const NavigationDrawer = () => {
+
+    function CustomDrawerContent(props: any) {
+
+        const { navigation } = props
+
+        const removeData = async () => {
+            try {
+                await AsyncStorage.removeItem('AuthToken');
+                navigation.reset({
+                    index: 0,
+                    routes: [{ name: 'Login' }]
+                })
+            } catch (error) {
+                return false;
+            }
+        }
+
+        return (
+            <View
+                style={styles.mainView}
+            >
+                <View style={styles.viewImg}>
+                    <View>
+                        <Image source={require('../Images/profile.png')} style={styles.Img} />
+                    </View>
+                    <View style={styles.TextView}>
+                        <Text style={styles.textname}>Name Surname</Text>
+                        <Text style={styles.textname}>Emp ID: 1234</Text>
+                    </View>
+
+                </View>
+                <DrawerContentScrollView {...props}
+                    contentContainerStyle={{
+                        backgroundColor: 'white'
+                    }}
+                >   
+                    <DrawerItemList {...props} />
+                </DrawerContentScrollView>
+
+                <View
+                        style={{ width: '100%',
+                        borderRadius: 0,
+                        borderWidth: 0.5,
+                        borderColor: '#D9D9D9',
+                        position: 'absolute',
+                        right: 0,
+                        left: 0,
+                        bottom: 85 }}
+                    ></View>
+                <View
+                style={styles.viewLogOut}
+                >
+                    <Image source={require('../Images/logOut.png')} style={styles.ImglogOut} />
+                    <TouchableOpacity
+                        style={styles.logOut}
+                        onPress={removeData}
+                    >
+                        <Text
+                            style={styles.logOutText}
+                        >Logout</Text>
+                    </TouchableOpacity>
+
+                </View>
+
+            </View>
+        );
+    }
+
+    return (
         <Drawer.Navigator initialRouteName='DashBoard'
             screenOptions={{
-
-                headerShown:true,
-                swipeEnabled:true,
-                headerStyle:{
-                    backgroundColor:'#FFFFFF',
+                headerShown: true,
+                swipeEnabled: true,
+                headerStyle: {
+                    backgroundColor: '#FFFFFF',
                 },
-                drawerStyle:{
-                    width:280
+                drawerStyle: {
+                    width: 280
                 },
-                headerTitle:'Kuber',
-                
-            }}       
+                headerTitle: 'Kuber', 
+            }}
+            drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
             <Drawer.Screen
                 name='DashBoard' component={DashBoard}
-                />
-            <Drawer.Screen name='Attendance' component={Attendance} />
-            <Drawer.Screen name="Food" component={Food}  />
-            <Drawer.Screen name='Logout' component={Logout} />
-
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer source={require('../Images/id.png')} />
+                    )
+                }}
+            />
+            <Drawer.Screen name='Attendance' component={Attendance}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer source={require('../Images/id.png')} />
+                    )
+                }}
+            />
+            <Drawer.Screen name='Food' component={FoodNavigation}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer source={require('../Images/fork.png')} />
+                    ),
+                    headerShown:false
+                }} />
         </Drawer.Navigator>
     )
 }
 
-const Navigation =()=>{
-    return(
-        <NavigationContainer independent={true} ref={navigationRef}>
+const Navigation = (navigation: any) => {
 
+    return (
+        <NavigationContainer independent={true} ref={navigationRef}>
             <Stack.Navigator
-            initialRouteName='Login'
+                initialRouteName='Login'
             >
                 <Stack.Screen
-                name='Login' component={Login}
+                    name='Login' component={Login}
+                    options={{
+                        headerShown:false
+                    }}
                 />
                 <Stack.Screen
-                name='NavigationDrawer' component={NavigationDrawer} options={{headerShown:false}}
+                    name='NavigationDrawer' component={NavigationDrawer} options={{ headerShown: false }}
                 />
-                {/* <Stack.Screen
-                name='DashBoard' component={DashBoard}
-                /> */}
             </Stack.Navigator>
         </NavigationContainer>
     )
 }
 
+const FoodNavigation = (props: any) => {
+    const { navigation } = props
+
+    return (
+
+        <Stack.Navigator>
+            <Stack.Screen name='Food Navigation' component={Food}
+                options={{
+                    headerRight: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate('History')}
+                        >
+                            <Image
+                                source={require('../Images/History.png')}
+                                style={{
+                                    height: 20,
+                                    width: 20
+                                }}
+                            />
+
+                        </TouchableOpacity>
+                    )
+                }}
+            />
+            <Stack.Screen name='History' component={History} />
+            <Stack.Screen name='PlaceOrder' component={PlaceOrder}
+            />
+        </Stack.Navigator>
+
+    )
+}
+
+const styles = StyleSheet.create({
+    mainView: {
+        flex: 1,
+        height: '100%',
+        borderBottomWidth: 1,
+        borderBottomColor: '#F8F8F8',
+
+
+    },
+    Img: {
+        height: 100,
+        width: 100,
+        borderWidth: 2,
+        borderRadius: 100
+    },
+    viewImg: {
+        flexDirection: 'row',
+        backgroundColor: 'white'
+    },
+    TextView: {
+        textAlign: 'center',
+        marginTop: 30,
+        marginLeft: 20
+    },
+    drawerImg: {
+        marginHorizontal: -15
+    },
+    logOut: {
+        position: 'absolute',
+        right: 0,
+        left: 60,
+        bottom: 45
+    },
+    logOutText: {
+        color: '#222222',
+        fontSize: 16,
+        fontWeight: '600'
+
+    },
+    viewLogOut:{
+        justifyContent:'flex-start',
+        flexDirection:'row'
+    },
+    ImglogOut: {
+        position: 'absolute',
+        right: 0,
+        left: 30,
+        bottom: 45
+    },
+    textname:{
+        color:'black'
+    }
+    
+    
+
+})
+
 export default Navigation;
+

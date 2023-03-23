@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
     SafeAreaView,
     ScrollView,
@@ -9,19 +9,19 @@ import {
     ImageBackground
 } from 'react-native';
 import { DataTable } from 'react-native-paper';
-import DatePicker from 'react-native-date-picker';
 
-const Food = () => {
+const Food = (props: any) => {
+    const { navigation } = props
 
-    const [date, setDate] = useState(new Date())
-    const [open, setOpen] = useState(false)
-
+    const GoToOrder = () => {
+        navigation.navigate('PlaceOrder')
+    }
 
     return (
         <SafeAreaView>
-            
+            <View>
+            </View>
             <ScrollView>
-    
                 <View
                     style={styles.tableView}
                 >
@@ -58,11 +58,9 @@ const Food = () => {
 
                 </View>
 
-
                 <View
                     style={styles.tableView}
                 >
-
                     <DataTable>
                         <DataTable.Header
                             style={styles.headerDinnerView}
@@ -93,20 +91,19 @@ const Food = () => {
                             <DataTable.Cell>Item 7</DataTable.Cell>
                         </DataTable.Row>
                     </DataTable>
-
                 </View>
             </ScrollView>
             <TouchableOpacity
                 style={styles.ButtonView}
+                onPress={() => GoToOrder()}
             >
                 <ImageBackground
                     source={require('../Images/plusButton.png')}
                     style={styles.ImgButton}
-
                 >
                     <Text
                         style={styles.TextButton}
-                    >+</Text>
+                    >Tap to order</Text>
                 </ImageBackground>
             </TouchableOpacity>
         </SafeAreaView>
@@ -145,11 +142,18 @@ const styles = StyleSheet.create({
     },
     TextButton: {
         color: 'white',
-        fontSize: 45,
+        fontSize: 15,
         textAlign: 'center',
         fontWeight: '400',
         height: 60,
         width: 60,
+        marginTop: 10
+    },
+    imgHistory: {
+        height: 20,
+        width: 20,
+        borderWidth: 1,
+        borderColor: 'red',
     }
 })
 

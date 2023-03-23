@@ -14,6 +14,7 @@ import Food from './screens/Food';
 import Navigation from './Routes/Navigation';
 
 const App = () => {
+  
 
   return (
     <SafeAreaView

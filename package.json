@@ -24,6 +24,7 @@
     "react-native-calendars": "^1.1294.0",
     "react-native-date-picker": "^4.2.9",
     "react-native-gesture-handler": "^2.9.0",
+    "react-native-ionicons": "^4.6.5",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",
     "react-native-paper": "^5.4.1",
     "react-native-radio-buttons-group": "^2.3.2",

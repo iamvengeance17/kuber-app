@@ -1,7 +1,105 @@
-import React from "react";
-import { Image, ImageBackground, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from "react";
+import { Alert, FlatList, Image, ImageBackground, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { httpGet } from "../utils/http";
 
 const DashBoard = () => {
+
+    const [data, setData] = useState();
+    const [data1, setData1] = useState();
+    let ListviewRef;
+
+    useEffect(() => {
+        httpGet('/api/birthday_anniversary?fetch_type=anniversary&from_date=2018-03-01&to_date=2023-03-20&orderby=name&is_active=1&happy=0')
+            .then((response: any) => {
+                setData(JSON.parse(response).data)
+            }).catch(() => {
+                Alert.alert("Something went wron")
+            })
+    }, [])
+
+    useEffect(() => {
+        httpGet('/api/birthday_anniversary?fetch_type=birthday&from_date=2023-03-01&to_date=2023-03-20&orderby=name&is_active=1&happy=1')
+            .then((response: any) => {
+                setData1(JSON.parse(response).data)
+            }).catch(() => {
+                Alert.alert("Something went wron")
+            })
+    }, [])
+
+    const renderItemData = (itemData: any) => {
+
+        return (
+            <View
+                style={styles.viewText}
+            >
+                <View
+                    style={styles.viewSeperate}
+                >
+                    <View
+                        style={styles.cakeImgBack1}
+                    >
+                        <Image
+                            source={require('../Images/work.png')}
+                            style={styles.cakeImage}
+                        />
+                    </View>
+                    <View
+                        style={styles.textBack}
+                    >
+                        <Image
+                            source={{ uri: itemData.item.profile_image }}
+                            style={styles.ImgPro}
+                        />
+                        <Text
+                            style={styles.cakeText}
+                        >{itemData.item.first_name} {itemData.item.last_name}</Text>
+                        <Text
+                            style={styles.cakeNameText}
+                        >{itemData.item.message}, {itemData.item.date}</Text>
+                    </View>
+                </View>
+            </View>
+        )
+
+    }
+
+    const renderItemData1 = (itemData: any) => {
+
+        return (
+            <View
+                style={styles.viewText}
+            >
+                <View
+                    style={styles.viewSeperate}
+                >
+                    <View
+                        style={styles.cakeImgBack}
+                    >
+                        <Image
+                            source={require('../Images/cakelogo.png')}
+                            style={styles.cakeImage}
+                        />
+                    </View>
+                    <View
+                        style={styles.textBack}
+                    >
+                        <Image
+                            source={{ uri: itemData.item.profile_image }}
+                            style={styles.ImgPro}
+                        />
+                        <Text
+                            style={styles.cakeText}
+                        >{itemData.item.first_name} {itemData.item.last_name}</Text>
+                        <Text
+                            style={styles.cakeNameText}
+                        >{itemData.item.message}, {itemData.item.date}</Text>
+                    </View>
+                </View>
+            </View>
+        )
+
+    }
+
     return (
         <SafeAreaView
         >
@@ -19,73 +117,30 @@ const DashBoard = () => {
                         >Anniversaries</Text>
                     </ImageBackground>
                 </View>
-                <View
-                    style={styles.viewText}
-                >
-                    <Text
-                        style={styles.styleText}
-                    >Happy Birthday Tudipians!</Text>
-                    <View
-                        style={styles.viewSeperate}
-                    >
-                        <View
-                            style={styles.cakeImgBack}
-                        >
-                            <Image
-                                source={require('../Images/cakelogo.png')}
-                                style={styles.cakeImage}
-                            />
-                        </View>
-                        <View
-                            style={styles.textBack}
-                        >
-                            <Image
-                            source={require('../Images/profile.png')}
-                            style={styles.ImgPro}
-                            />
-                            <Text
-                                style={styles.cakeText}
-                            >Name Surname</Text>
-                            <Text
-                                style={styles.cakeNameText}
-                            >Happy Birthday!</Text>
-                        </View>
-                    </View>
-                </View>
-                <View
-                    style={styles.viewText}
-                >
-                    <Text
-                        style={styles.styleText}
-                    >Happy Tudipversary!</Text>
-                    <View
-                        style={styles.viewSeperate}
-                    >
-                        <View
-                            style={styles.cakeImgBack}
-                        >
-                            <Image
-                                source={require('../Images/cakelogo.png')}
-                                style={styles.cakeImage}
-                            />
-                        </View>
-                        <View
-                            style={styles.textBack}
-                        >
-                            <Image
-                            source={require('../Images/profile.png')}
-                            style={styles.ImgPro}
-                            />
-                            <Text
-                                style={styles.cakeText}
-                            >Name Surname</Text>
-                            <Text
-                                style={styles.cakeNameText}
-                            >Happy Birthday!</Text>
-                        </View>
-                    </View>
-                </View>
-                
+
+                <Text
+                    style={styles.styleText}
+                >Happy Tudipversary!</Text>
+                <FlatList
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    renderItem={renderItemData}
+                    data={data}
+                    ref={(ref) => { ListviewRef = ref; }}
+                    keyExtractor={(item: any) => item.id}
+                />
+                <Text
+                    style={styles.styleText}
+                >Happy Birthday Tudipians!</Text>
+
+                <FlatList
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    renderItem={renderItemData1}
+                    data={data1}
+                    ref={(ref) => { ListviewRef = ref; }}
+                    keyExtractor={(item: any) => item.id}
+                />
             </ScrollView>
         </SafeAreaView>
     )
@@ -118,16 +173,19 @@ const styles = StyleSheet.create({
     },
     cakeText: {
         textAlign: 'center',
-        fontSize: 20
+        fontSize: 20,
+        color: 'black'
     },
     cakeNameText: {
         textAlign: 'center',
-        fontSize: 15
+        fontSize: 15,
+        color: '#9D9D9D'
     },
     cakeImage: {
         alignSelf: 'center',
         justifyContent: 'center',
         alignItems: 'center',
+        marginTop: 15
     },
     viewSeperate: {
         justifyContent: 'flex-start',
@@ -144,6 +202,11 @@ const styles = StyleSheet.create({
         height: 150,
         width: 50
     },
+    cakeImgBack1: {
+        backgroundColor: '#BFDAFF',
+        height: 150,
+        width: 50
+    },
     textBack: {
         backgroundColor: '#FFFFFF',
         height: 150,
@@ -156,18 +219,18 @@ const styles = StyleSheet.create({
     },
     styleText: {
         left: 10,
-        fontSize:20,
-        color:'#193C6C',
-        fontWeight:'bold',
-        paddingBottom:20,
-        paddingTop:20
+        fontSize: 20,
+        color: '#193C6C',
+        fontWeight: 'bold',
+        paddingBottom: 20,
+        paddingTop: 20
     },
-    ImgPro:{
-        height:80,
-        width:80,
-        borderWidth:1,
-        borderRadius:100,
-        alignSelf:'center'
+    ImgPro: {
+        height: 80,
+        width: 80,
+        borderWidth: 1,
+        borderRadius: 100,
+        alignSelf: 'center'
     }
 })
 

@@ -3,13 +3,15 @@ import React, { useEffect, useState } from "react";
 import { Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View, ActivityIndicator, Alert } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { StackActions } from '@react-navigation/native';
-import { httpGet, httpPost } from "../utils/http";
+import { httpPost } from "../utils/http";
+
 const Login = (props: any) => {
 
     const { navigation } = props
     const [userName, setUserName] = useState<string>("")
     const [password, setPassword] = useState<string>("")
-
+    const [incorrectPass, setIncorrectPass] = useState<Boolean>(false)
+    const [errorMessage, setErrorMessage] = useState<String>("")
 
     const stayLogin = async () => {
         const usertoken = await AsyncStorage.getItem('AuthToken')
@@ -17,9 +19,7 @@ const Login = (props: any) => {
             navigation.dispatch(
                 StackActions.replace('NavigationDrawer')
             )
-            console.log('userToken', usertoken)
         } else {
-            
         }
     }
 
@@ -35,6 +35,7 @@ const Login = (props: any) => {
         }
         httpPost('/api/login', payload)
             .then(async (response: any) => {
+                setIncorrectPass(false)
                 const AuthToken = await JSON.parse(response).data.token
                 if (AuthToken) {
                     AsyncStorage.setItem("AuthToken", AuthToken)
@@ -44,27 +45,26 @@ const Login = (props: any) => {
                             )
                         })
                         .catch((err) => {
-                            console.log(err)
                         })
                 }
 
             })
             .catch((err) => {
-                Alert.alert(err.response.data.message)
+                if (err.response.data.message === "Incorrect username or password") {
+                    setIncorrectPass(true)
+                    setErrorMessage(err.response.data.message)
+                } else {
+                    setIncorrectPass(false)
+                }
             })
-
     }
     const getUserName = (text: string) => {
         setUserName(text)
     }
-    // console.log("userName=>>",userName);
 
     const getPassWord = (passWord: string) => {
-        // console.log("PAss+====>>>", passWord);
-
         setPassword(passWord)
     }
-
 
     return (
         <KeyboardAwareScrollView
@@ -73,10 +73,9 @@ const Login = (props: any) => {
             <SafeAreaView
             >
                 <Image
-                    source={require('../Images/Kuber.jpg')}
+                    source={require('../Images/logokuber.png')}
                     style={styles.imageView}
                 />
-
                 <View
                     style={styles.otherLogo}
                 >
@@ -106,12 +105,16 @@ const Login = (props: any) => {
                             autoCorrect={false}
                             secureTextEntry={true}
                             returnKeyType='go'
+                            placeholderTextColor={'black'}
                         />
-                        <TouchableOpacity>
-                            <Text
-                                style={styles.forgotText}
-                            >Forgot password?</Text>
-                        </TouchableOpacity>
+                        <View>
+                            <View>
+                                {incorrectPass &&
+                                    <Text style={styles.textPass}>{errorMessage && errorMessage}</Text>
+                                }
+
+                            </View>
+                        </View>
                     </View>
                     <View
                         style={styles.logButton}
@@ -122,18 +125,20 @@ const Login = (props: any) => {
                         >
                             <Text
                                 style={styles.textButton}
-                            >LOGIN</Text>
+                            >Login</Text>
                         </TouchableOpacity>
+
+                        <TouchableOpacity>
+                                <Text
+                                    style={styles.forgotText}
+                                >Forgot password ?</Text>
+                            </TouchableOpacity>
                     </View>
-
                 </View>
-
             </SafeAreaView>
         </KeyboardAwareScrollView>
 
     )
-
-
 }
 
 const styles = StyleSheet.create({
@@ -144,12 +149,10 @@ const styles = StyleSheet.create({
         padding: 10
     },
     imageView: {
-        height: 75,
-        width: 170,
+        height: 100,
+        width: 230,
         alignSelf: 'center',
         top: 100,
-        left: 10,
-        right: 10,
         borderRadius: 5
     },
     emailId: {
@@ -157,17 +160,18 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 5,
         backgroundColor: '#ffffff',
-        borderColor: '#58B99D'
+        borderColor: '#58B99D',
+        color: 'black'
     },
     passWord: {
         borderWidth: 1,
         padding: 5,
         borderRadius: 5,
         backgroundColor: '#ffffff',
-        borderColor: '#58B99D'
+        borderColor: '#58B99D',
+        color: 'black'
     },
     forgotText: {
-        fontStyle: 'italic',
         color: '#C11828',
         margin: 2,
         alignSelf: 'flex-end'
@@ -189,14 +193,19 @@ const styles = StyleSheet.create({
     },
     logButton: {
         margin: 15,
-        marginTop: 50
+        marginBottom:153 
     },
     textHead: {
         marginBottom: 8,
-        fontWeight: 'bold'
+        fontWeight: 'bold',
+        color: 'black'
     },
     otherLogo: {
         paddingTop: 200
+    },
+    textPass: {
+        color: "#9D9D9D",
+        padding: 5
     }
 })
 

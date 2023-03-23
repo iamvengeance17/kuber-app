@@ -7,15 +7,20 @@ import moment from "moment";
 
 const History = () => {
 
-    const [date, setDate] = useState(new Date())
-    const [open, setOpen] = useState(false)
+    const [datesearch, setDateSearch] = useState(new Date())
+    const [datelast, setDateLast] = useState(new Date())
+    const [opensearch, setOpenSearch] = useState(false)
+    const [openlast, setOpenlast] = useState(false)
 
     const [radiobutton, setRadioButton] = useState<RadioButtonProps[]>([
 
         {
             id: '1',
             label: 'Dinner',
-            value: 'Dinner'
+            value: 'Dinner',
+            color: '#58B99D',
+            labelStyle: { color: '#000' },
+            selected: true
         }
     ]);
 
@@ -30,17 +35,20 @@ const History = () => {
             <View
                 style={styles.textOrder}
             >
-                <Text>Order Type</Text>
+                <Text
+                    style={styles.textK}
+                >Order Type</Text>
             </View>
             <RadioGroup
                 radioButtons={radiobutton}
                 onPress={onPressRadioButton}
                 containerStyle={styles.containerView}
+
             />
             <View
                 style={styles.textOrder}
             >
-                <Text>Order date</Text>
+                <Text style={styles.textK}>Order date:</Text>
             </View>
 
             <View
@@ -50,13 +58,15 @@ const History = () => {
                     style={styles.TextImg}
                 >
                     <TextInput
-                        placeholder="Searchdate"
+                        value={`${moment(datesearch).format('DD/MM/YYYY')}`}
+                        placeholder="Search date"
                         textAlign="center"
                         style={styles.inputText}
-                        onPressIn={() => setOpen(true)}
+                        onPressIn={() => setOpenSearch(true)}
                     />
                     <TouchableOpacity
-                        onPress={() => setOpen(true)}
+                        onPress={() => setOpenSearch(true)}
+                        style={styles.ImgView}
                     >
                         <Image
                             source={require('../Images/calender.png')}
@@ -68,13 +78,15 @@ const History = () => {
                     style={styles.TextImg1}
                 >
                     <TextInput
-                        placeholder="Searchdate"
+                        value={`${moment(datelast).format('DD/MM/YYYY')}`}
+                        placeholder="Last Date"
                         textAlign="center"
                         style={styles.inputText}
-                        onPressIn={() => setOpen(true)}
+                        onPressIn={() => setOpenlast(true)}
                     />
                     <TouchableOpacity
-                        onPress={() => setOpen(true)}
+                        onPress={() => setOpenlast(true)}
+                        style={styles.ImgView}
                     >
                         <Image
                             source={require('../Images/calender.png')}
@@ -85,16 +97,31 @@ const History = () => {
             </View>
             <DatePicker
                 modal
-                open={open}
-                date={date}
+                open={opensearch}
+                date={datesearch}
                 onConfirm={(date) => {
-                    setOpen(false)
-                    setDate(date)
+                    setOpenSearch(false)
+                    setDateSearch(date)
                 }}
                 onCancel={() => {
-                    setOpen(false)
+                    setOpenSearch(false)
                 }}
                 mode='date'
+
+            />
+            <DatePicker
+                modal
+                open={openlast}
+                date={datelast}
+                onConfirm={(date) => {
+                    setOpenlast(false)
+                    setDateLast(date)
+                }}
+                onCancel={() => {
+                    setOpenlast(false)
+                }}
+                mode='date'
+
             />
             <View
                 style={styles.tableView}
@@ -135,10 +162,13 @@ const styles = StyleSheet.create({
         flexDirection: 'row'
     },
     calenderView: {
+        flex: 1,
+        alignSelf: 'center',
+        justifyContent: 'center',
         padding: 10,
-        height: 50,
-        width: 50,
-        marginLeft: 5
+        height: 20,
+        width: 18,
+        resizeMode: 'contain'
     },
     inputText: {
         borderWidth: 1,
@@ -146,11 +176,12 @@ const styles = StyleSheet.create({
         width: 120,
         height: 50,
         borderRadius: 5,
-        backgroundColor: '#ffffff'
+        backgroundColor: '#ffffff',
+        color: 'black'
     },
     TextImg: {
         flexDirection: 'row',
-        justifyContent: 'flex-start'
+        justifyContent: 'space-around'
     },
     ButtonImg: {
         flexDirection: 'row',
@@ -159,7 +190,7 @@ const styles = StyleSheet.create({
     },
     TextImg1: {
         flexDirection: 'row',
-        justifyContent: 'flex-end'
+        justifyContent: 'space-around'
     },
     textOrder: {
         margin: 16
@@ -169,6 +200,18 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 5,
         backgroundColor: 'white'
+    },
+    ImgView: {
+        padding: 10,
+        borderWidth: 1,
+        borderColor: '#58B99D',
+        marginLeft: 5,
+        height: 50,
+        width: 49,
+        borderRadius: 5
+    },
+    textK: {
+        color: 'black'
     }
 })
 
