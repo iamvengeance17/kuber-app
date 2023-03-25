@@ -8,16 +8,21 @@ import Attendance from '../screens/Attendance';
 import Food from '../screens/Food';
 import History from '../screens/History';
 import PlaceOrder from '../screens/PlaceOrder';
-import { initialSplashScreen } from '../screens/initialSplashScreen';
+import { InitialSplashScreen } from '../screens/initialSplashScreen';
 import {Image, StyleSheet, TouchableOpacity, View, Text } from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import FontAwesome from "react-native-vector-icons/FontAwesome";
+import Entypo from "react-native-vector-icons/Entypo";
+import { color } from 'react-native-reanimated';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
 const navigationRef = createNavigationContainerRef()
 
-const NavigationDrawer = () => {
+const NavigationDrawer = (props: any) => {
+
+    const { navigation } = props
 
     function CustomDrawerContent(props: any) {
 
@@ -97,9 +102,12 @@ const NavigationDrawer = () => {
                 drawerStyle: {
                     width: 280
                 },
-                headerTitle: 'Kuber', 
+                headerTitle: 'Dashboard', 
+                headerTitleAlign:'left',
+                headerBackgroundContainerStyle:{}
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
+            
         >
             <Drawer.Screen
                 name='DashBoard' component={DashBoard}
@@ -116,7 +124,7 @@ const NavigationDrawer = () => {
                     )
                 }}
             />
-            <Drawer.Screen name='Food' component={FoodNavigation}
+            <Drawer.Screen name='Food ' component={FoodNavigation}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer source={require('../Images/fork.png')} />
@@ -140,6 +148,7 @@ const Navigation = (navigation: any) => {
                         headerShown:false
                     }}
                 />
+                
                 <Stack.Screen
                     name='NavigationDrawer' component={NavigationDrawer} options={{ headerShown: false }}
                 />
@@ -154,23 +163,28 @@ const FoodNavigation = (props: any) => {
     return (
 
         <Stack.Navigator>
-            <Stack.Screen name='Food Navigation' component={Food}
+            <Stack.Screen name='Food Menu' component={Food}
                 options={{
                     headerRight: () => (
                         <TouchableOpacity
                             onPress={() => navigation.navigate('History')}
                         >
-                            <Image
-                                source={require('../Images/History.png')}
-                                style={{
-                                    height: 20,
-                                    width: 20
-                                }}
-                            />
+                            <FontAwesome name="history" color={'#58B99D'} size={20} />
 
                         </TouchableOpacity>
+                    ),
+                    headerTitleAlign:'center',
+                    headerShadowVisible:true,
+                    headerLeft: ()=>(
+                        <TouchableOpacity
+                            onPress={() => navigation.openDrawer()}
+                        >
+                            <Entypo name="menu" color={'#58B99D'} size={24} />
+                        </TouchableOpacity>
+
                     )
                 }}
+
             />
             <Stack.Screen name='History' component={History} />
             <Stack.Screen name='PlaceOrder' component={PlaceOrder}

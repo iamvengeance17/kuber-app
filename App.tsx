@@ -14,7 +14,8 @@ import Food from './screens/Food';
 import Navigation from './Routes/Navigation';
 
 const App = () => {
-  
+  // console.disableYellowBox() = true;
+
 
   return (
     <SafeAreaView

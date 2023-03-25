@@ -40,7 +40,7 @@ const responseHandler = (response: any) => {
 }
 
 export function httpGet(url: string) {
-    return instance.get(url);
+    return  instance.get(url);
 }
 
 export function httpPost(url: string, payload: any) {

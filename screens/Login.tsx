@@ -4,6 +4,8 @@ import { Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, Vie
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { StackActions } from '@react-navigation/native';
 import { httpPost } from "../utils/http";
+import Spinner from '../component/Loader';
+import RNKeyboardScrollView from "../component/KeyboardScroolView";
 
 const Login = (props: any) => {
 
@@ -12,14 +14,18 @@ const Login = (props: any) => {
     const [password, setPassword] = useState<string>("")
     const [incorrectPass, setIncorrectPass] = useState<Boolean>(false)
     const [errorMessage, setErrorMessage] = useState<String>("")
+    const [loader, setLoader] = useState(false);
 
     const stayLogin = async () => {
+        setLoader(true)
         const usertoken = await AsyncStorage.getItem('AuthToken')
         if (usertoken !== null) {
+            setLoader(false)
             navigation.dispatch(
                 StackActions.replace('NavigationDrawer')
             )
         } else {
+            setLoader(false)
         }
     }
 
@@ -28,28 +34,37 @@ const Login = (props: any) => {
     }, [])
 
     const loggedIn = () => {
+        setLoader(true)
         const payload =
         {
             "username": userName,
             "password": password
         }
+        
         httpPost('/api/login', payload)
             .then(async (response: any) => {
                 setIncorrectPass(false)
+                
                 const AuthToken = await JSON.parse(response).data.token
+                
                 if (AuthToken) {
                     AsyncStorage.setItem("AuthToken", AuthToken)
                         .then(() => {
+                            setLoader(false)
+                            
                             navigation.dispatch(
                                 StackActions.replace('NavigationDrawer')
                             )
                         })
                         .catch((err) => {
+                            setLoader(false)
+
                         })
                 }
-
+                
             })
             .catch((err) => {
+                setLoader(false)
                 if (err.response.data.message === "Incorrect username or password") {
                     setIncorrectPass(true)
                     setErrorMessage(err.response.data.message)
@@ -67,7 +82,9 @@ const Login = (props: any) => {
     }
 
     return (
-        <KeyboardAwareScrollView
+        <>
+        <KeyboardAwareScrollView style={styles.mainView}>
+        <View
             style={styles.mainView}
         >
             <SafeAreaView
@@ -136,7 +153,11 @@ const Login = (props: any) => {
                     </View>
                 </View>
             </SafeAreaView>
+        </View>
         </KeyboardAwareScrollView>
+        <Spinner animating={loader}/>
+
+        </>
 
     )
 }

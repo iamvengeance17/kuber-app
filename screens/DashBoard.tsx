@@ -1,28 +1,39 @@
 import React, { useEffect, useState } from "react";
 import { Alert, FlatList, Image, ImageBackground, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { httpGet } from "../utils/http";
+import Spinner from "../component/Loader";
 
 const DashBoard = () => {
 
     const [data, setData] = useState();
     const [data1, setData1] = useState();
+    const [fetching, setFetching] = useState(false)
     let ListviewRef;
 
     useEffect(() => {
+        setFetching(true)
         httpGet('/api/birthday_anniversary?fetch_type=anniversary&from_date=2018-03-01&to_date=2023-03-20&orderby=name&is_active=1&happy=0')
             .then((response: any) => {
                 setData(JSON.parse(response).data)
+                // console.log("response====>",JSON.parse(response).data);
+                
+                setFetching(false)
+                
             }).catch(() => {
-                Alert.alert("Something went wron")
+                setFetching(false)
+                Alert.alert("Something went wrong")
             })
     }, [])
 
     useEffect(() => {
+        setFetching(true)
         httpGet('/api/birthday_anniversary?fetch_type=birthday&from_date=2023-03-01&to_date=2023-03-20&orderby=name&is_active=1&happy=1')
             .then((response: any) => {
                 setData1(JSON.parse(response).data)
+                setFetching(false)
             }).catch(() => {
                 Alert.alert("Something went wron")
+                setFetching(false)
             })
     }, [])
 
@@ -101,8 +112,8 @@ const DashBoard = () => {
     }
 
     return (
-        <SafeAreaView
-        >
+        <>
+        <SafeAreaView>
             <ScrollView>
                 <View>
                     <ImageBackground
@@ -142,7 +153,11 @@ const DashBoard = () => {
                     keyExtractor={(item: any) => item.id}
                 />
             </ScrollView>
+            
         </SafeAreaView>
+        <Spinner animating={fetching}/>
+       
+        </>
     )
 }
 

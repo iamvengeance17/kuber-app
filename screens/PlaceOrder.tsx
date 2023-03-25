@@ -3,6 +3,7 @@ import { Image, SafeAreaView, StyleSheet, Text, View, TextInput, TouchableOpacit
 import { RadioButtonProps, RadioGroup } from "react-native-radio-buttons-group";
 import DatePicker from 'react-native-date-picker';
 import { httpPost } from "../utils/http";
+import Spinner from '../component/Loader';
 
 type Props={
     navigation:any,
@@ -14,6 +15,7 @@ const PlaceOrder = (props:Props) => {
     const [date, setDate] = useState(new Date())
     const [open, setOpen] = useState(false)
     const [food, setFood] = useState();
+    const [loader, setLoader] = useState(false);
     
     const [radiobutton, setRadioButton] = useState<RadioButtonProps[]>([
 
@@ -32,6 +34,7 @@ const PlaceOrder = (props:Props) => {
     }
 
     useEffect(()=>{
+        setLoader(true)
         GoToOrder()
     },[])
     
@@ -47,57 +50,37 @@ const PlaceOrder = (props:Props) => {
         httpPost('/api/generate_food_qr', payload)
             .then(async(response: any) => {
                 setFood(JSON.parse(response).data.file_name )
-                console.log(response);
-                
-
+                setLoader(false)
             }).catch((err) => {
-                console.log(err)
+                // console.log(err)
                 Alert.alert("Something went wrong")
             })
     }
 
     return (
+        <>
         <SafeAreaView
             style={styles.mainView}
         >
             <View
             >
+                
                 <Text
-                    style={styles.textOrder}
-                >Order Type</Text>
+                    style={styles.textOrder}>Please scan this code to place dinner order</Text>
             </View>
-            <RadioGroup
-                radioButtons={radiobutton}
-                onPress={onPressRadioButton}
-                containerStyle={styles.containerView}
-            />
-            <DatePicker
-                modal
-                open={open}
-                date={date}
-                onConfirm={(date) => {
-                    setOpen(false)
-                    setDate(date)
-                }}
-                onCancel={() => {
-                    setOpen(false)
-                }}
-                mode='date'
-            />
-            <View
-            >
-                <Text
-                    style={styles.textOrder}>Get QR code here</Text>
-            </View>
+            
             <View
                 style={styles.Img}
             >
+                <Spinner animating={loader}/>
                 <Image
                     source={{uri:food}}
                     style={styles.ImgView}
                 />
             </View>
         </SafeAreaView>
+        
+        </>
     )
 }
 
@@ -151,6 +134,9 @@ const styles = StyleSheet.create({
         marginLeft: 16,
         fontSize: 16,
         color: '#2F2F2F'
+    },
+    spinnerView:{
+        
     }
 })
 

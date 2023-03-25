@@ -3,7 +3,7 @@ import { CommonActions, StackActions } from '@react-navigation/native';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { navigationRef } from "../Routes/Navigation";
 
- export const initialSplashScreen =(navigation:any)=>{
+ export const InitialSplashScreen =(navigation:any)=>{
     const stayLogin = async () => {
         const usertoken = await AsyncStorage.getItem('AuthToken')
         if (usertoken !== null) {

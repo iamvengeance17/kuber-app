@@ -1,5 +1,5 @@
 {
-  "name": "KuberProject",
+  "name": "kuber",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -29,8 +29,11 @@
     "react-native-paper": "^5.4.1",
     "react-native-radio-buttons-group": "^2.3.2",
     "react-native-reanimated": "^2.14.4",
+    "react-native-rename": "^3.2.12",
     "react-native-safe-area-context": "^4.5.0",
-    "react-native-screens": "^3.20.0"
+    "react-native-screens": "^3.20.0",
+    "react-native-shadow": "^1.2.2",
+    "react-native-vector-icons": "^9.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

@@ -1,9 +1,11 @@
 import React, { useState } from "react";
-import { Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { RadioButtonProps, RadioGroup } from "react-native-radio-buttons-group";
+import { Alert, FlatList, Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { DataTable } from 'react-native-paper';
 import DatePicker from 'react-native-date-picker';
 import moment from "moment";
+import { httpGet } from "../utils/http";
+import Spinner from "../component/Loader";
+
 
 const History = () => {
 
@@ -11,40 +13,64 @@ const History = () => {
     const [datelast, setDateLast] = useState(new Date())
     const [opensearch, setOpenSearch] = useState(false)
     const [openlast, setOpenlast] = useState(false)
+    const [history, setHistory] = useState();
+    const [fetching, setFetching] = useState(false)
 
-    const [radiobutton, setRadioButton] = useState<RadioButtonProps[]>([
+    let ListviewRef;
 
-        {
-            id: '1',
-            label: 'Dinner',
-            value: 'Dinner',
-            color: '#58B99D',
-            labelStyle: { color: '#000' },
-            selected: true
-        }
-    ]);
+    const LoadHistory = () => {
+        setFetching(true)
+        httpGet('/api/food_order_history?order_type=2&from_date=2023-03-01&to_date=2023-03-27')
+            .then((response: any) => {
+                setHistory(JSON.parse(response).data)
+                setFetching(false)
+                console.log(JSON.parse(response).data);
 
-    function onPressRadioButton(radioButtonsArray: RadioButtonProps[]) {
-        setRadioButton(radioButtonsArray);
+            }).catch((err) => {
+                setFetching(false)
+                Alert.alert("Something went wrong")
+            })
     }
+
+    const renderTable = (itemData: any, index: number) => {
+
+        return (
+            <View
+                style={styles.tableView}
+            >
+                <DataTable
+                >
+                    <DataTable.Header
+                        style={styles.rowStyle}
+                    >
+                        <DataTable.Title
+                            textStyle={styles.textHead}
+                        >Date</DataTable.Title>
+                        <DataTable.Title
+                            textStyle={styles.textHead}
+                        >Order ID</DataTable.Title>
+                    </DataTable.Header>
+                    <DataTable.Row
+                        style={styles.rowStyle}
+                    >
+                        <DataTable.Cell>{itemData.order_date}</DataTable.Cell>
+                        <DataTable.Cell>{itemData.id}</DataTable.Cell>
+                    </DataTable.Row>
+
+                </DataTable>
+
+            </View>
+
+        )
+    }
+
 
     return (
         <SafeAreaView
             style={styles.mainView}
         >
-            <View
-                style={styles.textOrder}
-            >
-                <Text
-                    style={styles.textK}
-                >Order Type</Text>
-            </View>
-            <RadioGroup
-                radioButtons={radiobutton}
-                onPress={onPressRadioButton}
-                containerStyle={styles.containerView}
 
-            />
+            <Text style={styles.textOrder}>Dinner Order History:</Text>
             <View
                 style={styles.textOrder}
             >
@@ -121,35 +147,22 @@ const History = () => {
                     setOpenlast(false)
                 }}
                 mode='date'
-
             />
-            <View
-                style={styles.tableView}
-            >
-                <DataTable>
-                    <DataTable.Header>
-                        <DataTable.Title>Date</DataTable.Title>
-                        <DataTable.Title>Order ID</DataTable.Title>
-                    </DataTable.Header>
-                    <DataTable.Row>
-                        <DataTable.Cell>19/3/2023</DataTable.Cell>
-                        <DataTable.Cell>12345678</DataTable.Cell>
-                    </DataTable.Row>
-                    <DataTable.Row>
-                        <DataTable.Cell>19/3/2023</DataTable.Cell>
-                        <DataTable.Cell>12345678</DataTable.Cell>
-                    </DataTable.Row>
-                    <DataTable.Row>
-                        <DataTable.Cell>19/3/2023</DataTable.Cell>
-                        <DataTable.Cell>12345678</DataTable.Cell>
-                    </DataTable.Row>
-                    <DataTable.Row>
-                        <DataTable.Cell>19/3/2023</DataTable.Cell>
-                        <DataTable.Cell>12345678</DataTable.Cell>
-                    </DataTable.Row>
-                </DataTable>
+            <View style={styles.searchButton}>
+                <TouchableOpacity onPress={() => LoadHistory()}>
+                    <Text style={styles.searchText}>Search</Text>
+                </TouchableOpacity>
             </View>
+
+            <FlatList
+                renderItem={({ item, index }) => renderTable(item, index)}
+                data={history}
+
+                keyExtractor={(history: any) => history.id}
+            />
+            <Spinner animating={fetching} />
         </SafeAreaView>
+
     )
 }
 
@@ -193,13 +206,16 @@ const styles = StyleSheet.create({
         justifyContent: 'space-around'
     },
     textOrder: {
-        margin: 16
+        margin: 16,
+        color: 'black',
+        fontSize: 20
     },
     tableView: {
         margin: 20,
         borderWidth: 1,
         borderRadius: 5,
-        backgroundColor: 'white'
+        backgroundColor: 'white',
+        borderColor: 'black'
     },
     ImgView: {
         padding: 10,
@@ -211,7 +227,33 @@ const styles = StyleSheet.create({
         borderRadius: 5
     },
     textK: {
+        color: 'black',
+        fontSize: 17
+    },
+    textHead: {
+        fontSize: 17,
         color: 'black'
+    },
+    rowStyle: {
+        borderBottomWidth: 1,
+        borderColor: 'black'
+    },
+    searchButton: {
+        display: 'flex',
+        marginBottom: 10,
+        borderWidth: 2,
+        width: 200,
+        height: 50,
+        backgroundColor: '#58B99D',
+        alignSelf: 'center',
+        borderColor: 'white',
+        borderRadius: 15,
+        justifyContent: 'center'
+    },
+    searchText: {
+        color: 'white',
+        alignContent: 'center',
+        alignSelf: 'center'
     }
 })
 

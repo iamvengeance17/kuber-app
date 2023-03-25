@@ -1,4 +1,4 @@
 export default {
-    BASE_URL: 'https://1d83-49-248-202-174.in.ngrok.io',
+    BASE_URL: 'http://172.105.49.184/kuber-app-backend',
     API_KEY: '',
 };
