@@ -39,19 +39,18 @@ const Login = (props: any) => {
         {
             "username": userName,
             "password": password
-        }
-        
+        } 
         httpPost('/api/login', payload)
             .then(async (response: any) => {
                 setIncorrectPass(false)
-                
                 const AuthToken = await JSON.parse(response).data.token
+                // const NameData = await JSON.parse(response).data.name
                 
                 if (AuthToken) {
                     AsyncStorage.setItem("AuthToken", AuthToken)
+                    // AsyncStorage.setItem("NameData", NameData)
                         .then(() => {
                             setLoader(false)
-                            
                             navigation.dispatch(
                                 StackActions.replace('NavigationDrawer')
                             )
@@ -61,10 +60,10 @@ const Login = (props: any) => {
 
                         })
                 }
-                
+
             })
             .catch((err) => {
-                setLoader(false)
+                setLoader(false)                
                 if (err.response.data.message === "Incorrect username or password") {
                     setIncorrectPass(true)
                     setErrorMessage(err.response.data.message)
@@ -83,79 +82,73 @@ const Login = (props: any) => {
 
     return (
         <>
-        <KeyboardAwareScrollView style={styles.mainView}>
-        <View
-            style={styles.mainView}
-        >
-            <SafeAreaView
-            >
-                <Image
-                    source={require('../Images/logokuber.png')}
-                    style={styles.imageView}
-                />
+            <KeyboardAwareScrollView style={styles.mainView}>
                 <View
-                    style={styles.otherLogo}
+                    style={styles.mainView}
                 >
-                    <View
-                        style={styles.MarginView}
+                    <SafeAreaView
                     >
-                        <Text
-                            style={styles.textHead}
-                        >Email</Text>
-                        <TextInput
-                            style={styles.emailId}
-                            returnKeyType='done'
-                            keyboardType='email-address'
-                            onChangeText={(text: string) => getUserName(text)}
+                        <Image
+                            source={require('../Images/logokuber.png')}
+                            style={styles.imageView}
                         />
-                    </View>
-                    <View
-                        style={styles.MarginView}
-                    >
-                        <Text
-                            style={styles.textHead}
-                        >Password</Text>
-                        <TextInput
-                            style={styles.passWord}
-                            onChangeText={(passWord: string) => getPassWord(passWord)}
-                            autoCapitalize='none'
-                            autoCorrect={false}
-                            secureTextEntry={true}
-                            returnKeyType='go'
-                            placeholderTextColor={'black'}
-                        />
-                        <View>
-                            <View>
-                                {incorrectPass &&
-                                    <Text style={styles.textPass}>{errorMessage && errorMessage}</Text>
-                                }
+                        <View
+                            style={styles.otherLogo}
+                        >
+                            <View
+                                style={styles.MarginView}
+                            >
+                                <Text
+                                    style={styles.textHead}
+                                >Email</Text>
+                                <TextInput
+                                    style={styles.emailId}
+                                    returnKeyType='done'
+                                    keyboardType='email-address'
+                                    onChangeText={(text: string) => getUserName(text)}
+                                />
+                            </View>
+                            <View
+                                style={styles.MarginView}
+                            >
+                                <Text
+                                    style={styles.textHead}
+                                >Password</Text>
+                                <TextInput
+                                    style={styles.passWord}
+                                    onChangeText={(passWord: string) => getPassWord(passWord)}
+                                    autoCapitalize='none'
+                                    autoCorrect={false}
+                                    secureTextEntry={true}
+                                    returnKeyType='go'
+                                    placeholderTextColor={'black'}
+                                />
+                                <View>
+                                    <View>
+                                        {incorrectPass &&
+                                            <Text style={styles.textPass}>{errorMessage && errorMessage}</Text>
+                                        }
 
+                                    </View>
+                                </View>
+                            </View>
+                            <View
+                                style={styles.logButton}
+                            >
+                                <TouchableOpacity
+                                    style={styles.Button}
+                                    onPress={() => loggedIn()}
+                                >
+                                    <Text
+                                        style={styles.textButton}
+                                    >Login</Text>
+                                </TouchableOpacity>
                             </View>
                         </View>
-                    </View>
-                    <View
-                        style={styles.logButton}
-                    >
-                        <TouchableOpacity
-                            style={styles.Button}
-                            onPress={() => loggedIn()}
-                        >
-                            <Text
-                                style={styles.textButton}
-                            >Login</Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity>
-                                <Text
-                                    style={styles.forgotText}
-                                >Forgot password ?</Text>
-                            </TouchableOpacity>
-                    </View>
+                    </SafeAreaView>
                 </View>
-            </SafeAreaView>
-        </View>
-        </KeyboardAwareScrollView>
-        <Spinner animating={loader}/>
+            </KeyboardAwareScrollView>
+            <Spinner animating={loader} />
 
         </>
 
@@ -214,7 +207,7 @@ const styles = StyleSheet.create({
     },
     logButton: {
         margin: 15,
-        marginBottom:153 
+        marginBottom: 153
     },
     textHead: {
         marginBottom: 8,

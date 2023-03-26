@@ -6,7 +6,6 @@ import moment from "moment";
 import { httpGet } from "../utils/http";
 import Spinner from "../component/Loader";
 
-
 const History = () => {
 
     const [datesearch, setDateSearch] = useState(new Date())
@@ -20,7 +19,7 @@ const History = () => {
 
     const LoadHistory = () => {
         setFetching(true)
-        httpGet('/api/food_order_history?order_type=2&from_date=2023-03-01&to_date=2023-03-27')
+        httpGet(`/api/food_order_history?order_type=2&from_date=${moment(datesearch).format("YYYY-MM-DD")}&to_date=${moment(datelast).format("YYYY-MM-DD")}`)
             .then((response: any) => {
                 setHistory(JSON.parse(response).data)
                 setFetching(false)
@@ -35,54 +34,23 @@ const History = () => {
     const renderTable = (itemData: any, index: number) => {
 
         return (
-            <View
-                style={styles.tableView}
-            >
-                <DataTable
-                >
-                    <DataTable.Header
-                        style={styles.rowStyle}
-                    >
-                        <DataTable.Title
-                            textStyle={styles.textHead}
-                        >Date</DataTable.Title>
-                        <DataTable.Title
-                            textStyle={styles.textHead}
-                        >Order ID</DataTable.Title>
-                    </DataTable.Header>
-                    <DataTable.Row
-                        style={styles.rowStyle}
-                    >
-                        <DataTable.Cell>{itemData.order_date}</DataTable.Cell>
-                        <DataTable.Cell>{itemData.id}</DataTable.Cell>
-                    </DataTable.Row>
-
-                </DataTable>
-
-            </View>
-
+            <DataTable>
+                <DataTable.Row style={styles.rowStyle}>
+                    <DataTable.Cell>{itemData.order_date}</DataTable.Cell>
+                    <DataTable.Cell>{itemData.id}</DataTable.Cell>
+                </DataTable.Row>
+            </DataTable>
         )
     }
 
-
     return (
-        <SafeAreaView
-            style={styles.mainView}
-        >
-
+        <SafeAreaView style={styles.mainView}>
             <Text style={styles.textOrder}>Dinner Order History:</Text>
-            <View
-                style={styles.textOrder}
-            >
+            <View style={styles.textOrder}>
                 <Text style={styles.textK}>Order date:</Text>
             </View>
-
-            <View
-                style={styles.ButtonImg}
-            >
-                <View
-                    style={styles.TextImg}
-                >
+            <View style={styles.ButtonImg}>
+                <View style={styles.TextImg}>
                     <TextInput
                         value={`${moment(datesearch).format('DD/MM/YYYY')}`}
                         placeholder="Search date"
@@ -133,7 +101,6 @@ const History = () => {
                     setOpenSearch(false)
                 }}
                 mode='date'
-
             />
             <DatePicker
                 modal
@@ -154,12 +121,29 @@ const History = () => {
                 </TouchableOpacity>
             </View>
 
-            <FlatList
-                renderItem={({ item, index }) => renderTable(item, index)}
-                data={history}
+            <View
+                style={styles.tableView}
+            >
+                <DataTable
+                >
+                    <DataTable.Header
+                        style={styles.headerView}
+                    >
+                        <DataTable.Title
+                            textStyle={styles.headerLunch}
+                        >Date</DataTable.Title>
+                        <DataTable.Title
+                            textStyle={styles.textHead}
+                        >Order ID</DataTable.Title>
+                    </DataTable.Header>
+                </DataTable>
+                <FlatList
+                    renderItem={({ item, index }) => renderTable(item, index)}
+                    data={history}
 
-                keyExtractor={(history: any) => history.id}
-            />
+                    keyExtractor={(history: any) => history.id}
+                />
+            </View>
             <Spinner animating={fetching} />
         </SafeAreaView>
 
@@ -212,10 +196,8 @@ const styles = StyleSheet.create({
     },
     tableView: {
         margin: 20,
-        borderWidth: 1,
-        borderRadius: 5,
         backgroundColor: 'white',
-        borderColor: 'black'
+        borderWidth: 1
     },
     ImgView: {
         padding: 10,
@@ -235,8 +217,8 @@ const styles = StyleSheet.create({
         color: 'black'
     },
     rowStyle: {
-        borderBottomWidth: 1,
-        borderColor: 'black'
+        borderBottomWidth: -2,
+
     },
     searchButton: {
         display: 'flex',
@@ -254,6 +236,15 @@ const styles = StyleSheet.create({
         color: 'white',
         alignContent: 'center',
         alignSelf: 'center'
+    },
+    headerView: {
+        backgroundColor: '#FFFFFF',
+        borderBottomWidth: 2,
+        borderBottomColor: 'black'
+    },
+    headerLunch: {
+        fontWeight: '400',
+        fontSize: 20
     }
 })
 

@@ -9,12 +9,14 @@ import Food from '../screens/Food';
 import History from '../screens/History';
 import PlaceOrder from '../screens/PlaceOrder';
 import { InitialSplashScreen } from '../screens/initialSplashScreen';
-import {Image, StyleSheet, TouchableOpacity, View, Text } from 'react-native';
+import { Image, StyleSheet, TouchableOpacity, View, Text } from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import Entypo from "react-native-vector-icons/Entypo";
 import { color } from 'react-native-reanimated';
+import { useEffect, useState } from 'react';
+import { httpGet } from '../utils/http';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -23,6 +25,49 @@ const navigationRef = createNavigationContainerRef()
 const NavigationDrawer = (props: any) => {
 
     const { navigation } = props
+
+    const [namedisplay, setNamedisplay] = useState();
+    const [surnamedisplay, setSurnamedisplay] = useState();
+    const [empdisplay, setEmpisplay] = useState();
+    const [empImg, setEmpImg] = useState();
+
+
+    useEffect(() => {
+        httpGet('api/user')
+            .then(async (response: any) => {
+                if (response !== null) {
+                    const EmployeeName = await JSON.parse(response).first_name
+                    const EmployeeLastName = await JSON.parse(response).last_name
+                    const EmpID = await JSON.parse(response).employee_id
+                    const EmpIMage = await JSON.parse(response).image_path
+
+                    AsyncStorage.setItem("EmployeeName", EmployeeName)
+                    AsyncStorage.setItem("EmployeeLastName", EmployeeLastName)
+                    AsyncStorage.setItem("EmpID", EmpID)
+                    AsyncStorage.setItem("EmpIMage", EmpIMage)
+                }
+            }
+            ).catch((error) => {
+                console.log(error);
+
+            })
+    }, [])
+
+    const profileName = async () => {
+        const nameProfile = await AsyncStorage.getItem('EmployeeName');
+        setNamedisplay(nameProfile)
+        const empName = await AsyncStorage.getItem('EmployeeLastName');
+        setSurnamedisplay(empName)
+        const empId = await AsyncStorage.getItem('EmpID');
+        setEmpisplay(empId)
+        const empImage = await AsyncStorage.getItem('EmpIMage');
+        setEmpImg(empImage)
+
+    }
+
+    useEffect(() => {
+        profileName();
+    }, [])
 
     function CustomDrawerContent(props: any) {
 
@@ -46,11 +91,11 @@ const NavigationDrawer = (props: any) => {
             >
                 <View style={styles.viewImg}>
                     <View>
-                        <Image source={require('../Images/profile.png')} style={styles.Img} />
+                        <Image source={{ uri: empImg }} style={styles.Img} />
                     </View>
                     <View style={styles.TextView}>
-                        <Text style={styles.textname}>Name Surname</Text>
-                        <Text style={styles.textname}>Emp ID: 1234</Text>
+                        <Text style={styles.textname}>{namedisplay} {surnamedisplay}</Text>
+                        <Text style={styles.textname1}>EMP ID: {empdisplay}</Text>
                     </View>
 
                 </View>
@@ -58,22 +103,24 @@ const NavigationDrawer = (props: any) => {
                     contentContainerStyle={{
                         backgroundColor: 'white'
                     }}
-                >   
+                >
                     <DrawerItemList {...props} />
                 </DrawerContentScrollView>
 
                 <View
-                        style={{ width: '100%',
+                    style={{
+                        width: '100%',
                         borderRadius: 0,
                         borderWidth: 0.5,
                         borderColor: '#D9D9D9',
                         position: 'absolute',
                         right: 0,
                         left: 0,
-                        bottom: 85 }}
-                    ></View>
+                        bottom: 85
+                    }}
+                ></View>
                 <View
-                style={styles.viewLogOut}
+                    style={styles.viewLogOut}
                 >
                     <Image source={require('../Images/logOut.png')} style={styles.ImglogOut} />
                     <TouchableOpacity
@@ -102,12 +149,12 @@ const NavigationDrawer = (props: any) => {
                 drawerStyle: {
                     width: 280
                 },
-                headerTitle: 'Dashboard', 
-                headerTitleAlign:'left',
-                headerBackgroundContainerStyle:{}
+                headerTitle: 'Dashboard',
+                headerTitleAlign: 'left',
+                headerBackgroundContainerStyle: {}
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
-            
+
         >
             <Drawer.Screen
                 name='DashBoard' component={DashBoard}
@@ -129,7 +176,7 @@ const NavigationDrawer = (props: any) => {
                     drawerIcon: ({ }) => (
                         <RNDrawer source={require('../Images/fork.png')} />
                     ),
-                    headerShown:false
+                    headerShown: false
                 }} />
         </Drawer.Navigator>
     )
@@ -145,10 +192,10 @@ const Navigation = (navigation: any) => {
                 <Stack.Screen
                     name='Login' component={Login}
                     options={{
-                        headerShown:false
+                        headerShown: false
                     }}
                 />
-                
+
                 <Stack.Screen
                     name='NavigationDrawer' component={NavigationDrawer} options={{ headerShown: false }}
                 />
@@ -173,9 +220,9 @@ const FoodNavigation = (props: any) => {
 
                         </TouchableOpacity>
                     ),
-                    headerTitleAlign:'center',
-                    headerShadowVisible:true,
-                    headerLeft: ()=>(
+                    headerTitleAlign: 'center',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
                         <TouchableOpacity
                             onPress={() => navigation.openDrawer()}
                         >
@@ -204,10 +251,11 @@ const styles = StyleSheet.create({
 
     },
     Img: {
-        height: 100,
-        width: 100,
+        height: 90,
+        width: 90,
         borderWidth: 2,
-        borderRadius: 100
+        borderRadius: 100,
+        margin: 10
     },
     viewImg: {
         flexDirection: 'row',
@@ -233,9 +281,9 @@ const styles = StyleSheet.create({
         fontWeight: '600'
 
     },
-    viewLogOut:{
-        justifyContent:'flex-start',
-        flexDirection:'row'
+    viewLogOut: {
+        justifyContent: 'flex-start',
+        flexDirection: 'row'
     },
     ImglogOut: {
         position: 'absolute',
@@ -243,12 +291,15 @@ const styles = StyleSheet.create({
         left: 30,
         bottom: 45
     },
-    textname:{
-        color:'black'
-    }
-    
-    
+    textname: {
+        color: '#2F2F2F',
+        fontWeight: 'bold',
+        fontSize: 17
+    },
+    textname1: {
+        color: '#2F2F2F',
 
+    }
 })
 
 export default Navigation;

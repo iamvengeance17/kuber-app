@@ -14,32 +14,37 @@ import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityI
 import { httpGet } from "../utils/http";
 import Spinner from "../component/Loader";
 import { FlatList } from 'react-native-gesture-handler';
+import moment from 'moment';
 
 const Food = (props: any) => {
     const { navigation } = props
     const [fetching, setFetching] = useState(false)
-    const [data, setData] = useState();
-    const [dataDinner, setDataDinner] = useState();
+    const [datalunch, setDataLunch] = useState([]);
+    const [dataDinner, setDataDinner] = useState([]);
     let ListviewRef;
+
+    const [dateArray, setDateArray] = useState<Date>(new Date());
 
     useEffect(() => {
         setFetching(true)
-        httpGet('/api/food_menu?from_date=2023-03-20&to_date=2023-03-20')
-            .then((response: any) => {
-                setData(JSON.parse(response).data[0].menu_launch.split(", "));
-                setDataDinner(JSON.parse(response).data[0].menu_dinner.split(", "))
-                setFetching(false)
-            }).catch(() => {
-                Alert.alert("Something went wrong")
-                setFetching(false)
-            })
-    }, [])
+        if (dateArray !== undefined) {
+            httpGet(`/api/food_menu?from_date=${moment(dateArray).format("YYYY-MM-DD")}&to_date=${moment(dateArray).format("YYYY-MM-DD")}`)
+                .then((response: any) => {
+                    setDataLunch(JSON.parse(response)?.data?.[0]?.menu_launch?.split(", "));
+                    setDataDinner(JSON.parse(response)?.data?.[0]?.menu_dinner?.split(", "))
+                    setFetching(false)
+                }).catch((err) => {
+                    Alert.alert("Something went wrong")
+                    setFetching(false)
+                })
+        }
+
+    }, [dateArray])
 
     const GoToOrder = () => {
         navigation.navigate('PlaceOrder')
     }
 
-    const [dateArray, setDateArray] = useState<Date>(new Date());
 
     const renderItemLunch = (itemData: any) => {
 
@@ -142,8 +147,8 @@ const Food = (props: any) => {
     }
 
     return (
-        <SafeAreaView>
-            <ScrollView>
+        <SafeAreaView style={{ flex: 1 }}>
+            <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
 
                 <View style={{ backgroundColor: '#fff', flexDirection: 'row', paddingVertical: 21 }}>
                     <TouchableOpacity
@@ -163,62 +168,86 @@ const Food = (props: any) => {
                     </TouchableOpacity>
                 </View>
 
+                {
+                    (datalunch?.length <= 0 || datalunch === undefined) && (dataDinner?.length <= 0 || dataDinner === undefined)
 
-                <View
-                    style={styles.tableView}
-                >
-                    <DataTable>
-                        <DataTable.Header
-                            style={styles.headerView}
-                        >
-                            <DataTable.Title
-                                textStyle={styles.headerLunch}
-                            >Lunch</DataTable.Title>
-                        </DataTable.Header>
-                        <FlatList
-                            renderItem={({ item }) => renderItemLunch(item)}
-                            data={data}
-                            ref={(ref) => { ListviewRef = ref; }}
-                            keyExtractor={(item: any) => item.id}
-                        />
-                    </DataTable>
+                    &&
+                    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                        <Text style={{color:'black'}}>Sorry, We are not serviceable on selected date.</Text>
+                    </View>
 
-                </View>
+                }
+                {datalunch?.length > 0
+                    &&
+                    <View
+                        style={styles.tableView}
+                    >
 
-                <View
-                    style={styles.tableView}
-                >
-                    <DataTable>
-                        <DataTable.Header
-                            style={styles.headerDinnerView}
-                        >
-                            <DataTable.Title
-                                textStyle={styles.headerDinner}
-                            >Dinner</DataTable.Title>
-                        </DataTable.Header>
-                        <FlatList
-                            renderItem={({ item }) => renderItemDinner(item)}
-                            data={dataDinner}
-                            ref={(ref) => { ListviewRef = ref; }}
-                            keyExtractor={(item: any) => item.id}
-                        />
-                    </DataTable>
-                </View>
+                        <DataTable>
+                            <DataTable.Header
+                                style={styles.headerView}
+                            >
+                                <DataTable.Title
+                                    textStyle={styles.headerLunch}
+                                >Lunch</DataTable.Title>
+                            </DataTable.Header>
+                            <FlatList
+                                renderItem={({ item }) => renderItemLunch(item)}
+                                data={datalunch}
+                                ref={(ref) => { ListviewRef = ref; }}
+                                keyExtractor={(item: any) => item.id}
+                            />
+                        </DataTable>
+                    </View>
+                }
+                {
+                    dataDinner?.length > 0
+                    &&
+                    <View
+                        style={styles.tableView}
+                    >
+                        <DataTable>
+                            <DataTable.Header
+                                style={styles.headerDinnerView}
+                            >
+                                <DataTable.Title
+                                    textStyle={styles.headerDinner}
+                                >Dinner</DataTable.Title>
+                            </DataTable.Header>
+                            <FlatList
+                                renderItem={({ item }) => renderItemDinner(item)}
+                                data={dataDinner}
+                                ref={(ref) => { ListviewRef = ref; }}
+                                keyExtractor={(item: any) => item.id}
+                            />
+                        </DataTable>
+                    </View>
+
+                }
+
             </ScrollView>
+            {
+                (datalunch?.length > 0 || dataDinner?.length > 0)
+                
+                &&
 
-            <TouchableOpacity
-                style={styles.ButtonView}
-                onPress={() => GoToOrder()}
-            >
-                <ImageBackground
-                    source={require('../Images/plusButton.png')}
-                    style={styles.ImgButton}
+                <TouchableOpacity
+                disabled={dateArray.toLocaleDateString() !== new Date().toLocaleDateString()}
+                    style={[styles.ButtonView, dateArray.toLocaleDateString() !== new Date().toLocaleDateString() && {opacity:0.5}]}
+                    onPress={() => GoToOrder()}
                 >
-                    <Text
-                        style={styles.TextButton}
-                    >Tap to order</Text>
-                </ImageBackground>
-            </TouchableOpacity>
+                    <ImageBackground
+                        source={require('../Images/plusButton.png')}
+                        style={styles.ImgButton}
+                    >
+                        <Text
+                            style={styles.TextButton}
+                        >Tap to order</Text>
+                    </ImageBackground>
+                </TouchableOpacity>
+
+            }
+            <Spinner animating={fetching} />
 
         </SafeAreaView>
     )

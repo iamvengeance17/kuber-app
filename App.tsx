@@ -3,7 +3,9 @@ import React from 'react';
 import {
   SafeAreaView,
   StyleSheet,
-  Text
+  Text,
+  YellowBox,
+  LogBox
 } from 'react-native';
 import Login from './screens/Login';
 import DashBoard from './screens/DashBoard';
@@ -14,8 +16,6 @@ import Food from './screens/Food';
 import Navigation from './Routes/Navigation';
 
 const App = () => {
-  // console.disableYellowBox() = true;
-
 
   return (
     <SafeAreaView
