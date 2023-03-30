@@ -17,23 +17,23 @@ const Attendance = () => {
                 style={styles.buttonView}
             >
                 <TouchableOpacity
-                    style={[styles.InButton, { backgroundColor: selectedButton == 0 ? '#58B99D' : '#FFFFFF' }]}
+                    style={[styles.InButton, { backgroundColor: selectedButton == 0 ? '#193C6D' : '#FFFFFF' }]}
                     onPress={() => {
                         setSelectedButton(0);
                     }}
                 >
                     <Text
-                        style={[styles.InButtonText, { color: selectedButton == 0 ? '#ffffff' : '#58B99D' }]}
+                        style={[styles.InButtonText, { color: selectedButton == 0 ? '#ffffff' : '#193C6D' }]}
                     >In</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                    style={[styles.OutButton, { backgroundColor: selectedButton == 1 ? '#58B99D' : '#FFFFFF' }]}
+                    style={[styles.OutButton, { backgroundColor: selectedButton == 1 ? '#193C6D' : '#FFFFFF' }]}
                     onPress={() => {
                         setSelectedButton(1);
                     }}
                 >
                     <Text
-                        style={[styles.OutButtonText, { color: selectedButton == 1 ? '#ffffff' : '#58B99D' }]}
+                        style={[styles.OutButtonText, { color: selectedButton == 1 ? '#ffffff' : '#193C6D' }]}
                     >Out</Text>
                 </TouchableOpacity>
             </View>
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
         width: 160,
         height: 48,
         borderRadius: 10,
-        borderColor: '#58B99D'
+        borderColor: '#193C6D'
     },
     InButtonText: {
         textAlign: 'center',
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
         width: 160,
         height: 48,
         borderRadius: 10,
-        borderColor: '#58B99D'
+        borderColor: '#193C6D'
     },
     OutButtonText: {
         textAlign: 'center',
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
         margin: 16,
         height: 327,
         width: 327,
-        borderColor: '#58B99D'
+        borderColor: '#193C6D'
     }
 
 })

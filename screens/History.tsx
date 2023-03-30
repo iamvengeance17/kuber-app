@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     },
     inputText: {
         borderWidth: 1,
-        borderColor: '#58B99D',
+        borderColor: '#193C6D',
         width: 120,
         height: 50,
         borderRadius: 5,
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     ImgView: {
         padding: 10,
         borderWidth: 1,
-        borderColor: '#58B99D',
+        borderColor: '#193C6D',
         marginLeft: 5,
         height: 50,
         width: 49,
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         width: 200,
         height: 50,
-        backgroundColor: '#58B99D',
+        backgroundColor: '#193C6D',
         alignSelf: 'center',
         borderColor: 'white',
         borderRadius: 15,

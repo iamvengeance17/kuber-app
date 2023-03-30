@@ -153,7 +153,7 @@ const Food = (props: any) => {
                 <View style={{ backgroundColor: '#fff', flexDirection: 'row', paddingVertical: 21 }}>
                     <TouchableOpacity
                         onPress={() => { dayDecreament() }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                        <MaterialCommunityIcons name="chevron-left" color={'#58B99D'} size={30} />
+                        <MaterialCommunityIcons name="chevron-left" color={'#193C6D'} size={30} />
                     </TouchableOpacity>
                     <View style={{ flex: 4, alignItems: 'center', justifyContent: 'center' }}>
                         <Text style={{ color: '#2F2F2F', fontSize: 18 }} >{getFullDayName(dateArraySplit?.[0])}</Text>
@@ -164,7 +164,7 @@ const Food = (props: any) => {
                         </View>
                     </View>
                     <TouchableOpacity onPress={() => { dayIncreament() }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                        <MaterialCommunityIcons name="chevron-right" color={'#58B99D'} size={30} />
+                        <MaterialCommunityIcons name="chevron-right" color={'#193C6D'} size={30} />
                     </TouchableOpacity>
                 </View>
 

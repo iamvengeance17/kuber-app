@@ -39,7 +39,7 @@ const NavigationDrawer = (props: any) => {
                     const EmployeeName = await JSON.parse(response).first_name
                     const EmployeeLastName = await JSON.parse(response).last_name
                     const EmpID = await JSON.parse(response).employee_id
-                    const EmpIMage = await JSON.parse(response).image_path
+                    const EmpIMage = await JSON.parse(response).profile_path
 
                     AsyncStorage.setItem("EmployeeName", EmployeeName)
                     AsyncStorage.setItem("EmployeeLastName", EmployeeLastName)
@@ -216,7 +216,7 @@ const FoodNavigation = (props: any) => {
                         <TouchableOpacity
                             onPress={() => navigation.navigate('History')}
                         >
-                            <FontAwesome name="history" color={'#58B99D'} size={20} />
+                            <FontAwesome name="history" color={'#193C6D'} size={20} />
 
                         </TouchableOpacity>
                     ),
@@ -226,7 +226,7 @@ const FoodNavigation = (props: any) => {
                         <TouchableOpacity
                             onPress={() => navigation.openDrawer()}
                         >
-                            <Entypo name="menu" color={'#58B99D'} size={24} />
+                            <Entypo name="menu" color={'#193C6D'} size={24} />
                         </TouchableOpacity>
 
                     )
