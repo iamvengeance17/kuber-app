@@ -122,11 +122,12 @@ const NavigationDrawer = (props: any) => {
                 <View
                     style={styles.viewLogOut}
                 >
-                    <Image source={require('../Images/logOut.png')} style={styles.ImglogOut} />
+                    {/* <Image source={require('../Images/Logout.png')} style={styles.ImglogOut} /> */}
                     <TouchableOpacity
                         style={styles.logOut}
                         onPress={removeData}
                     >
+                        <Image source={require('../Images/Logout.png')} style={{height:24, width:24, marginRight:16}}/>
                         <Text
                             style={styles.logOutText}
                         >Logout</Text>
@@ -154,6 +155,10 @@ const NavigationDrawer = (props: any) => {
                 drawerItemStyle:{
                     backgroundColor:'#F8F8F8'
                 },
+                headerTintColor: '#193C6D',
+                headerTitleStyle: {
+                    color: '#2F2F2F'
+                },
                 
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
@@ -164,12 +169,12 @@ const NavigationDrawer = (props: any) => {
                 name='DashBoard' component={DashBoard}
                 options={{
                     drawerIcon: ({ }) => (
-                        <RNDrawer source={require('../Images/id.png')} />
+                        <RNDrawer source={require('../Images/Dashboard.png')} />
                     ),
                     drawerStyle:{
                         backgroundColor:'#F8F8F8'
                     },
-                    
+                    drawerActiveTintColor:'#193C6D'
                 }}
             />
             {/* <Drawer.Screen name='Attendance' component={Attendance}
@@ -310,38 +315,45 @@ const styles = StyleSheet.create({
         marginHorizontal: -15
     },
     logOut: {
-        position: 'absolute',
-        right: 0,
-        left: 60,
-        bottom: 45
+        // position: 'absolute',
+        // right: 0,
+        // left: 60,
+        // bottom: 45
+        flexDirection:'row',
+        alignItems:'center',
+        justifyContent:'center'
+
     },
     logOutText: {
-        color: '#222222',
+        color: '#2F2F2F',
         fontSize: 16,
-        fontWeight: '600'
+        fontWeight: '400'
 
     },
     viewLogOut: {
         justifyContent: 'flex-start',
-        flexDirection: 'row'
+        flexDirection: 'row',
+        marginBottom:68,
+        marginLeft:16
     },
     ImglogOut: {
-        position: 'absolute',
+        // position: 'absolute',
         right: 0,
         left: 30,
         bottom: 45
     },
     textname: {
         color: '#2F2F2F',
-        fontWeight: '400',
+        fontWeight: '600',
         fontSize: 14,
-        fontFamily:'poppins'
+        fontFamily:'Poppins'
     },
     textname1: {
-        color: '#2F2F2F',
-        fontFamily:'poppins',
+        color: '#9D9D9D',
+        fontFamily:'Poppins',
         fontWeight: '400',
-        fontSize: 12
+        fontSize: 12,
+        marginTop:3
 
     }
 })

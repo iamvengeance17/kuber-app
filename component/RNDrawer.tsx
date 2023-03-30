@@ -20,7 +20,7 @@ const Style = StyleSheet.create({
     },
     RNDrawerTextStyle: {
         color: 'black',
-        marginLeft: 8,
+        // marginLeft: 8,
         fontSize: 15,
     }
 })

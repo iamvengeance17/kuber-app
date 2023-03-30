@@ -16,7 +16,7 @@ const RNActivityIndicator = (props: any) => {
                     <ActivityIndicator
                         animating={animating}
                         size='large'
-                        color={'#000'}
+                        color={'#193C6C'}
                         style={animating ? style.spinnerStyle : style.spinnerStyle1}
                         
                     />
@@ -45,7 +45,7 @@ const style = StyleSheet.create({
         bottom: 0,
         left: 0,
         right: 0,
-        backgroundColor:'rgba(0,0,0,0.5)'
+        backgroundColor:'rgba(0,0,0,0)'
     },
     spinnerStyle1: {
         alignItems: 'center',

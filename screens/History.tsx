@@ -36,8 +36,8 @@ const History = () => {
         return (
             <DataTable>
                 <DataTable.Row style={styles.rowStyle}>
-                    <DataTable.Cell>{itemData.order_date}</DataTable.Cell>
-                    <DataTable.Cell>{itemData.id}</DataTable.Cell>
+                    <DataTable.Cell style={{ borderRightWidth:1, borderColor:'black', alignItems:'center'}} textStyle={{textAlign:'center'}}>{itemData.order_date}</DataTable.Cell>
+                    {/* <DataTable.Cell textStyle={{textAlign:'center'}} >{itemData.id}</DataTable.Cell> */}
                 </DataTable.Row>
             </DataTable>
         )
@@ -116,7 +116,34 @@ const History = () => {
                 }}
                 mode='date'
             />
-            <View
+            {
+                history?.length > 0 &&
+                <View
+                style={styles.tableView}
+            >
+                <DataTable
+                >
+                    <DataTable.Header
+                        style={styles.headerView}
+                    >
+                        <DataTable.Title
+                        style={{ borderRightWidth:1, borderColor:'black'}}
+                            textStyle={styles.headerLunch}
+                        >Date</DataTable.Title>
+                        <DataTable.Title
+                            textStyle={styles.textHead}
+                        >Order ID</DataTable.Title>
+                    </DataTable.Header>
+                </DataTable>
+                <FlatList
+                    renderItem={({ item, index }) => renderTable(item, index)}
+                    data={history}
+
+                    keyExtractor={(history: any) => history.id}
+                />
+            </View>
+            }
+            {/* <View
                 style={styles.tableView}
             >
                 <DataTable
@@ -138,7 +165,7 @@ const History = () => {
 
                     keyExtractor={(history: any) => history.id}
                 />
-            </View>
+            </View> */}
             <Spinner animating={fetching} />
         </SafeAreaView>
 
@@ -218,10 +245,12 @@ const styles = StyleSheet.create({
     textHead: {
         fontWeight: '400',
         fontSize: 12,
-        color:'#2F2F2F'
+        color:'#2F2F2F',
+        textAlign:'center'
     },
     rowStyle: {
-        borderBottomWidth: -2,
+        borderBottomWidth: 1,
+        borderColor:'red'
 
     },
     searchButton: {
@@ -243,13 +272,14 @@ const styles = StyleSheet.create({
     },
     headerView: {
         backgroundColor: '#FFFFFF',
-        borderBottomWidth: 2,
-        borderBottomColor: 'black'
+        borderBottomWidth: 1,
+        borderBottomColor: 'black',
     },
     headerLunch: {
         fontWeight: '400',
         fontSize: 12,
-        color:'#2F2F2F'
+        color:'#2F2F2F',
+        textAlign:'center'
     }
 })
 

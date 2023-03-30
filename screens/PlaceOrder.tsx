@@ -13,6 +13,8 @@ import {RadioButtonProps, RadioGroup} from 'react-native-radio-buttons-group';
 import DatePicker from 'react-native-date-picker';
 import {httpPost} from '../utils/http';
 import Spinner from '../component/Loader';
+import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
+
 
 // import Geolocation from 'react-native-geolocation-service';
 import GetLocation from 'react-native-get-location';
@@ -30,6 +32,9 @@ const PlaceOrder = (props: Props) => {
   const [loader, setLoader] = useState(false);
   const [datetoday, setDatetoday] = useState<Date>(new Date());
   const [location, setLocation] = useState<any>();
+  const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>("")
+  const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false)
+  const [isblurQRcode, setIsblurQRcode] = useState<boolean>(false)
 
   let locationData: any = {};
 
@@ -43,6 +48,11 @@ const PlaceOrder = (props: Props) => {
       selected: true,
     },
   ]);
+
+  const errorHandlerClicked = (errorHandlerVisibility: boolean, errorHandlerMessage: string) => {
+    setErrorHandlerVisibility(errorHandlerVisibility)
+    setErrorHandlerMessage(errorHandlerMessage)
+  }
 
   useEffect(() => {
     setLoader(true);
@@ -69,14 +79,18 @@ const PlaceOrder = (props: Props) => {
             setLoader(false);
           })
           .catch(err => {
-            console.log(err);
-            Alert.alert('Something went wrong');
+            if (err?.response?.data?.message !== undefined && err?.response?.data?.message !== null && err?.response?.data?.message !== '') {
+              errorHandlerClicked(true, err?.response?.data?.message)
+            } else {
+              errorHandlerClicked(true, 'Something went wrong. Please try again later.')
+            }
+            setIsblurQRcode(true)
           });
         return location;
       })
       .catch(error => {
-        const {code, message} = error;
-        console.warn(code, message);
+        errorHandlerClicked(true, 'Please confirm your have enabled your device location.')
+        setIsblurQRcode(true)
       });
   };
 
@@ -89,10 +103,18 @@ const PlaceOrder = (props: Props) => {
         </Text>
 
         <View style={styles.Img}>
-          <Spinner animating={loader} />
-          <Image source={{uri: food}} style={styles.ImgView} />
+          {
+            !isblurQRcode && 
+            <Spinner animating={loader} />}
+          <Image source={ isblurQRcode ? require('../Images/blurQRcode.png'): {uri: food}} style={styles.ImgView} />
         </View>
+        <ErrorHandlerPopup
+      visible={errorHandlerVisibility}
+      errorHandlerMessage={errorHandlerMessage}
+      errorHandlerClicked={errorHandlerClicked}
+      />
       </SafeAreaView>
+
     </>
   );
 };
@@ -117,17 +139,22 @@ const styles = StyleSheet.create({
   Img: {
     borderWidth: 2,
     borderColor: '#193C6D',
-    margin: 16,
-    width: 328,
-    height: 328,
+    // margin: 16,
+    width: 355,
+    height: 355,
     alignSelf: 'center',
     borderRadius: 4,
+    backgroundColor:'white',
+    marginTop:10,
+    justifyContent:'center',
+    alignItems:'center'
+    
   },
   ImgView: {
     alignSelf: 'center',
-    height: 280,
-    width: 280,
-    margin: 24,
+    height: 255,
+    width: 255,
+    // margin: 24,
   },
   TextImg1: {
     flexDirection: 'column',

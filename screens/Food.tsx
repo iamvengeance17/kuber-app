@@ -15,6 +15,7 @@ import { httpGet } from "../utils/http";
 import Spinner from "../component/Loader";
 import { FlatList } from 'react-native-gesture-handler';
 import moment from 'moment';
+import { Image } from 'react-native';
 
 const Food = (props: any) => {
     const { navigation } = props
@@ -54,7 +55,8 @@ const Food = (props: any) => {
                     <DataTable.Row
                         style={styles.rowStyle}
                     >
-                        <DataTable.Cell>{itemData}</DataTable.Cell>
+                        <DataTable.Cell 
+                        style={styles.itemStyles}>{itemData}</DataTable.Cell>
                     </DataTable.Row>
 
                 </DataTable>
@@ -152,8 +154,9 @@ const Food = (props: any) => {
 
                 <View style={{ backgroundColor: '#fff', flexDirection: 'row', paddingVertical: 21 }}>
                     <TouchableOpacity
+                    disabled={dateArray.toLocaleDateString() === new Date().toLocaleDateString()}
                         onPress={() => { dayDecreament() }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                        <MaterialCommunityIcons name="chevron-left" color={'#193C6D'} size={30} />
+                        <MaterialCommunityIcons name="chevron-left" color={dateArray.toLocaleDateString() === new Date().toLocaleDateString() ? '#9D9D9D' :'#193C6D'} size={30} />
                     </TouchableOpacity>
                     <View style={{ flex: 4, alignItems: 'center', justifyContent: 'center' }}>
                         <Text style={{ color: '#2F2F2F', fontSize: 18 }} >{getFullDayName(dateArraySplit?.[0])}</Text>
@@ -173,7 +176,7 @@ const Food = (props: any) => {
 
                     &&
                     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                        <Text style={{color:'black'}}>Sorry, We are not serviceable on selected date.</Text>
+                        <Image source={require('../Images/FoodNotAvailable.png')} style={styles.FoodNotAvailable}/>
                     </View>
 
                 }
@@ -226,27 +229,30 @@ const Food = (props: any) => {
                 }
 
             </ScrollView>
-            {
-                (datalunch?.length > 0 || dataDinner?.length > 0)
-                
-                &&
-
+            
                 <TouchableOpacity
-                disabled={dateArray.toLocaleDateString() !== new Date().toLocaleDateString()}
-                    style={[styles.ButtonView, dateArray.toLocaleDateString() !== new Date().toLocaleDateString() && {opacity:0.5}]}
+                disabled={
+                    ((datalunch?.length <= 0 || datalunch === undefined) && (dataDinner?.length <= 0 || dataDinner === undefined)
+                        ||
+                        dateArray.toLocaleDateString() !== new Date().toLocaleDateString())
+                        }
+                    style={styles.ButtonView}
                     onPress={() => GoToOrder()}
                 >
                     <ImageBackground
-                        source={require('../Images/plusButton.png')}
+                    source={
+                        ((datalunch?.length <= 0 || datalunch === undefined) && (dataDinner?.length <= 0 || dataDinner === undefined)
+                        ||
+                        dateArray.toLocaleDateString() !== new Date().toLocaleDateString())
+                        ? require('../Images/greyCircle.png') : require('../Images/plusButton.png')}
                         style={styles.ImgButton}
                     >
-                        <Text
-                            style={styles.TextButton}
-                        >Tap to order</Text>
+    
+                        <Image source={require('../Images/plusImage.png')} style={styles.plusImage}/>
                     </ImageBackground>
                 </TouchableOpacity>
 
-            }
+            
             <Spinner animating={fetching} />
 
         </SafeAreaView>
@@ -257,25 +263,36 @@ const styles = StyleSheet.create({
     tableView: {
         margin: 20,
         backgroundColor: 'white',
-        borderWidth: 2
+        borderWidth: 1,
+        borderColor:'#193C6C',
+        borderRadius:5
     },
     headerView: {
         backgroundColor: '#FFDFAC',
-        borderBottomWidth: 2,
-        borderBottomColor: 'black'
+        borderTopRightRadius:5,
+        borderTopLeftRadius:5,
+        borderBottomWidth:1,
+        borderBottomColor:'#193C6C'
     },
     headerLunch: {
-        fontWeight: '400',
-        fontSize: 20
+        fontWeight: '800',
+        fontSize: 16,
+        fontFamily:'Poppins',
+        color:'#2F2F2F',
+        marginLeft:5
     },
     headerDinner: {
-        fontWeight: '400',
-        fontSize: 20
+        fontWeight: '800',
+        fontSize: 16,
+        color:'#2F2F2F',
+        marginLeft:5
     },
     headerDinnerView: {
         backgroundColor: '#BFDAFF',
-        borderBottomColor: 'black',
-        borderBottomWidth: 2
+        borderTopRightRadius:5,
+        borderTopLeftRadius:5,
+        borderBottomWidth:1,
+        borderBottomColor:'#193C6C'
     },
     ButtonView: {
         width: 60,
@@ -286,7 +303,9 @@ const styles = StyleSheet.create({
     ImgButton: {
         height: 60,
         width: 60,
-        resizeMode: 'cover'
+        resizeMode: 'cover',
+        justifyContent:'center',
+        alignItems:'center'
     },
     TextButton: {
         color: 'white',
@@ -304,7 +323,23 @@ const styles = StyleSheet.create({
         borderColor: 'red',
     },
     rowStyle: {
-        borderBottomWidth: -2
+        borderBottomWidth: -2,
+        margin:-7,
+        marginLeft:5
+    },
+    itemStyles:{
+        fontFamily:'Poppins',
+        fontWeight:'400',
+        fontSize:14,
+        color:'#2F2F2F'
+    },
+    plusImage:{
+        height:30,
+        width:30
+    },
+    FoodNotAvailable:{
+        height:137,
+        width:123
     }
 })
 
