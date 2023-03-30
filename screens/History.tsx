@@ -153,6 +153,8 @@ const History = () => {
             </Table>
             </View>
             :
+            !fetching
+            &&
             <View style={{ flex: 1, marginHorizontal: 16, justifyContent: 'center', alignItems: 'center'}}>
             <Text style={{color: '#000'}}>No Data Available</Text>
             </View>

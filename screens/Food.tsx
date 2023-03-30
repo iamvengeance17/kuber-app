@@ -172,7 +172,7 @@ const Food = (props: any) => {
                 </View>
 
                 {
-                    (datalunch?.length <= 0 || datalunch === undefined) && (dataDinner?.length <= 0 || dataDinner === undefined)
+                    (datalunch?.length <= 0 || datalunch === undefined) && (dataDinner?.length <= 0 || dataDinner === undefined) && !fetching
 
                     &&
                     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
