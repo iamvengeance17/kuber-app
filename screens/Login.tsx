@@ -20,7 +20,6 @@ const Login = (props: any) => {
   const { navigation } = props;
   const [userName, setUserName] = useState<string>('');
   const [password, setPassword] = useState<string>('');
-  const [incorrectPass, setIncorrectPass] = useState<Boolean>(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
   const [loader, setLoader] = useState(false);
   const [emailError, setEmailError] = useState<string>("")
@@ -72,7 +71,7 @@ const Login = (props: any) => {
       };
       httpPost('/api/login', payload)
         .then(async (response: any) => {
-          setIncorrectPass(false);
+          
           const AuthToken = await JSON.parse(response).data.token;
 
           if (AuthToken) {
@@ -88,11 +87,10 @@ const Login = (props: any) => {
         })
         .catch(err => {
           setLoader(false);
-          if (err.response.data.message === 'Incorrect username or password') {
-            setIncorrectPass(true);
-            setPasswordErrorMessage(err.response.data.message);
+          if (err?.response?.data?.message !== undefined && err?.response?.data?.message !== null && err?.response?.data?.message !== '') {
+            errorHandlerClicked(true, err?.response?.data?.message)
           } else {
-            setIncorrectPass(false);
+            errorHandlerClicked(true, 'Something went wrong. Please try again later.')
           }
         });
     }

@@ -42,7 +42,7 @@ const Food = (props: any) => {
     }, [dateArray])
 
     const GoToOrder = () => {
-        navigation.navigate('PlaceOrder')
+        navigation.navigate('Place order')
     }
 
 

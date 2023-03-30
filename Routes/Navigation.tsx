@@ -12,7 +12,7 @@ import { InitialSplashScreen } from '../screens/initialSplashScreen';
 import { Image, StyleSheet, TouchableOpacity, View, Text } from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import FontAwesome from "react-native-vector-icons/FontAwesome";
+import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 import Entypo from "react-native-vector-icons/Entypo";
 import { color } from 'react-native-reanimated';
 import { useEffect, useState } from 'react';
@@ -168,7 +168,8 @@ const NavigationDrawer = (props: any) => {
                     ),
                     drawerStyle:{
                         backgroundColor:'#F8F8F8'
-                    }
+                    },
+                    
                 }}
             />
             {/* <Drawer.Screen name='Attendance' component={Attendance}
@@ -220,21 +221,22 @@ const FoodNavigation = (props: any) => {
     return (
 
         <Stack.Navigator>
-            <Stack.Screen name='Food Menu' component={Food}
+            <Stack.Screen name='Food' component={Food}
                 options={{
                     headerRight: () => (
                         <TouchableOpacity
                             onPress={() => navigation.navigate('History')}
                         >
-                            <FontAwesome name="history" color={'#193C6D'} size={20} />
+                            <MaterialCommunityIcons name="history" color={'#193C6D'} size={24} />
 
                         </TouchableOpacity>
                     ),
-                    headerTitleAlign: 'center',
+                    headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
                             onPress={() => navigation.openDrawer()}
+                            style={{marginRight: 24}}
                         >
                             <Entypo name="menu" color={'#193C6D'} size={24} />
                         </TouchableOpacity>
@@ -243,8 +245,36 @@ const FoodNavigation = (props: any) => {
                 }}
 
             />
-            <Stack.Screen name='History' component={History} />
-            <Stack.Screen name='PlaceOrder' component={PlaceOrder}
+            <Stack.Screen name='History' component={History} 
+            options={{
+                headerShown:true,
+                headerLeft: ()=>(
+                    <TouchableOpacity
+                            onPress={() => navigation.openDrawer()}
+                            style={{marginVertical:10, marginRight:20}}
+                        >
+                            <Entypo name="chevron-left" color={'#193C6D'} size={24} />
+                        </TouchableOpacity>
+                ),
+                headerTitleStyle:{fontFamily:'Poppins', fontWeight:'700', fontSize:18, color:'#2F2F2F'},
+                headerStyle:{backgroundColor:'#FFFFFF'}
+                
+            }} />
+            <Stack.Screen name='Place order' component={PlaceOrder}
+            options={{
+                headerShown:true,
+                headerLeft: ()=>(
+                    <TouchableOpacity
+                            onPress={() => navigation.openDrawer()}
+                            style={{marginVertical:10, marginRight:20}}
+                        >
+                            <Entypo name="chevron-left" color={'#193C6D'} size={24} />
+                        </TouchableOpacity>
+                ),
+                headerTitleStyle:{fontFamily:'Poppins', fontWeight:'700', fontSize:18, color:'#2F2F2F'},
+                headerStyle:{backgroundColor:'#FFFFFF'}
+                
+            }}
             />
         </Stack.Navigator>
 

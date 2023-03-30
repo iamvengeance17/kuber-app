@@ -45,9 +45,9 @@ const History = () => {
 
     return (
         <SafeAreaView style={styles.mainView}>
-            <Text style={styles.textOrder}>Dinner Order History:</Text>
+            <Text style={styles.textOrder}>Dinner Order History</Text>
             <View style={styles.textOrder}>
-                <Text style={styles.textK}>Order date:</Text>
+                <Text style={styles.textK}>Order date</Text>
             </View>
             <View style={styles.ButtonImg}>
                 <View style={styles.TextImg}>
@@ -109,18 +109,13 @@ const History = () => {
                 onConfirm={(date) => {
                     setOpenlast(false)
                     setDateLast(date)
+                    LoadHistory()
                 }}
                 onCancel={() => {
                     setOpenlast(false)
                 }}
                 mode='date'
             />
-            <View style={styles.searchButton}>
-                <TouchableOpacity onPress={() => LoadHistory()}>
-                    <Text style={styles.searchText}>Search</Text>
-                </TouchableOpacity>
-            </View>
-
             <View
                 style={styles.tableView}
             >
@@ -163,18 +158,20 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         justifyContent: 'center',
         padding: 10,
-        height: 20,
-        width: 18,
+        height: 18,
+        width: 20,
         resizeMode: 'contain'
     },
     inputText: {
         borderWidth: 1,
         borderColor: '#193C6D',
-        width: 120,
-        height: 50,
+        width: 99,
+        height: 39,
         borderRadius: 5,
         backgroundColor: '#ffffff',
-        color: 'black'
+        fontWeight: '400',
+        fontSize: 12,
+        color:'#2F2F2F'
     },
     TextImg: {
         flexDirection: 'row',
@@ -182,8 +179,9 @@ const styles = StyleSheet.create({
     },
     ButtonImg: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        margin: 16
+        justifyContent:'space-around'
+       
+
     },
     TextImg1: {
         flexDirection: 'row',
@@ -191,8 +189,10 @@ const styles = StyleSheet.create({
     },
     textOrder: {
         margin: 16,
-        color: 'black',
-        fontSize: 20
+        color: '#2F2F2F',
+        fontSize: 14,
+        fontWeight:'bold',
+        fontFamily:'Poppins'
     },
     tableView: {
         margin: 20,
@@ -204,17 +204,21 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: '#193C6D',
         marginLeft: 5,
-        height: 50,
-        width: 49,
+        height: 39,
+        width: 39,
         borderRadius: 5
     },
     textK: {
-        color: 'black',
-        fontSize: 17
+        color: '#2F2F2F',
+        fontSize: 14,
+        fontWeight:'400',
+        fontFamily:'Poppins'
+
     },
     textHead: {
-        fontSize: 17,
-        color: 'black'
+        fontWeight: '400',
+        fontSize: 12,
+        color:'#2F2F2F'
     },
     rowStyle: {
         borderBottomWidth: -2,
@@ -244,7 +248,8 @@ const styles = StyleSheet.create({
     },
     headerLunch: {
         fontWeight: '400',
-        fontSize: 20
+        fontSize: 12,
+        color:'#2F2F2F'
     }
 })
 

@@ -31,35 +31,7 @@ const PlaceOrder = (props: Props) => {
   const [datetoday, setDatetoday] = useState<Date>(new Date());
   const [location, setLocation] = useState<any>();
 
-  let locationData: any = {}
-
-//   useEffect(()=>{
-
-//   },[location]);
-
-  const GeoLocationMobile = ()=>{
-    
-  }
-
-//   GeoLocationMobile()
-
-  // console.log("DAta=>>>>>>",location);
-
-//   GeoLocationMobile()
-//   console.log("Data=========>>>..",GeoLocationMobile());
-  
-
-  // GetLocation.getCurrentPosition({
-  //     enableHighAccuracy: true,
-  //     timeout: 60000,
-  // })
-  // .then(location => {
-  //     console.log(location);
-  // })
-  // .catch(error => {
-  //     const { code, message } = error;
-  //     console.warn(code, message);
-  // })
+  let locationData: any = {};
 
   const [radiobutton, setRadioButton] = useState<RadioButtonProps[]>([
     {
@@ -71,7 +43,7 @@ const PlaceOrder = (props: Props) => {
       selected: true,
     },
   ]);
-  
+
   useEffect(() => {
     setLoader(true);
     GoToOrder();
@@ -79,43 +51,42 @@ const PlaceOrder = (props: Props) => {
 
   const GoToOrder = () => {
     GetLocation.getCurrentPosition({
-        enableHighAccuracy: true,
-        timeout: 60000,
+      enableHighAccuracy: true,
+      timeout: 60000,
+    })
+      .then(location => {
+        console.log(location);
+        const payload = {
+          order_type: '2',
+          order_date: `${moment(datetoday).format('YYYY-MM-DD')}`,
+          latitude: `${location?.latitude}`,
+          longitude: `${location?.longitude}`,
+        };
+        httpPost('/api/generate_food_qr', payload)
+          .then(async (response: any) => {
+            setFood(JSON.parse(response)?.data?.file_name);
+
+            setLoader(false);
+          })
+          .catch(err => {
+            console.log(err);
+            Alert.alert('Something went wrong');
+          });
+        return location;
       })
-        .then(location=>{
-            console.log(location)
-            const payload = {
-                order_type: '2',
-                order_date: `${moment(datetoday).format("YYYY-MM-DD")}`,
-                latitude: `${location?.latitude}`,
-                longitude: `${location?.longitude}`,
-              };              
-              httpPost('/api/generate_food_qr', payload)
-                .then(async (response: any) => {
-                  setFood(JSON.parse(response)?.data?.file_name);
-                  
-                  setLoader(false);
-                })
-                .catch(err => {
-                  console.log(err);
-                  Alert.alert('Something went wrong');
-                });
-            return(location)
-        })
-        .catch(error => {
-          const {code, message} = error;
-          console.warn(code, message);
-        });
+      .catch(error => {
+        const {code, message} = error;
+        console.warn(code, message);
+      });
   };
 
   return (
     <>
       <SafeAreaView style={styles.mainView}>
-        <View>
-          <Text style={styles.textOrder}>
-            Please scan this code to place dinner order
-          </Text>
-        </View>
+        <Text style={styles.textOrderHead}>Dinner Order</Text>
+        <Text style={styles.textOrder}>
+          Please scan this code to place dinner order
+        </Text>
 
         <View style={styles.Img}>
           <Spinner animating={loader} />
@@ -136,14 +107,21 @@ const styles = StyleSheet.create({
     margin: 16,
   },
   textOrder: {
-    margin: 16,
-    fontSize: 16,
+    marginLeft: 16,
+    marginRight:16,
+    fontSize: 14,
     color: '#2F2F2F',
+    fontWeight: '400',
+    fontFamily: 'Poppins',
   },
   Img: {
     borderWidth: 2,
     borderColor: '#193C6D',
     margin: 16,
+    width: 328,
+    height: 328,
+    alignSelf: 'center',
+    borderRadius: 4,
   },
   ImgView: {
     alignSelf: 'center',
@@ -176,7 +154,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#2F2F2F',
   },
-  spinnerView: {},
+  textOrderHead: {
+    margin: 16,
+    color: '#2F2F2F',
+    fontSize: 14,
+    fontWeight: 'bold',
+    fontFamily: 'Poppins',
+  }
 });
 
 export default PlaceOrder;
