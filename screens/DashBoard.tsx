@@ -30,21 +30,23 @@ const DashBoard = () => {
   let ListviewRef;
 
   useEffect(() => {
-    setFetching(true);
-    var todayDate = moment(datefrom).format('YYYY-MM-DD');
-    var todayDateTo = moment(dateto).format('YYYY-MM-DD');
-    httpGet(
-      `/api/birthday_anniversary?fetch_type=anniversary&from_date=${todayDate}&to_date=${todayDateTo}&orderby=name&is_active=1&happy=0`,
-    )
-      .then((response: any) => {
-        setFetching(false);
-        var anniversary = JSON.parse(response);
-        setData(anniversary);
-      })
-      .catch(() => {
-        setFetching(false);
-        Alert.alert('Something went wrong');
-      });
+    
+      setFetching(true);
+      var todayDate = moment(datefrom).format('YYYY-MM-DD');
+      var todayDateTo = moment(dateto).format('YYYY-MM-DD');
+      httpGet(
+        `/api/birthday_anniversary?fetch_type=anniversary&from_date=${todayDate}&to_date=${todayDateTo}&orderby=name&is_active=1&happy=0`,
+      )
+        .then((response: any) => {
+          setFetching(false);
+          var anniversary = JSON.parse(response);
+          setData(anniversary);
+        })
+        .catch(() => {
+          setFetching(false);
+          Alert.alert('Something went wrong');
+        });
+    
   }, []);
 
   useEffect(() => {
@@ -228,7 +230,7 @@ const DashBoard = () => {
             <ImageBackground
               source={require('../Images/topBackground.png')}
               style={styles.ImageBackTop}>
-              <Text style={styles.textStyle}>Anniversaries &</Text>
+              <Text style={styles.textStyle}>Tudipversaries &</Text>
               <Text style={styles.textStyle1}>Birthdays</Text>
             </ImageBackground>
           </View>
@@ -312,6 +314,7 @@ const styles = StyleSheet.create({
     color: '#2F2F2F',
     textAlign: 'center',
     marginTop: 30,
+    fontFamily:'poppings'
   },
   textStyle1: {
     fontWeight: '400',
@@ -344,6 +347,8 @@ const styles = StyleSheet.create({
     display: 'flex',
     shadowRadius: 20,
     shadowColor: '#00000040',
+    borderWidth:2,
+    
   },
   cakeImgBack: {
     backgroundColor: '#FFDFAC',
@@ -363,22 +368,24 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 10,
   },
   viewText: {
-    margin: 10,
+    margin: 20,
   },
   styleText: {
     left: 10,
     fontSize: 20,
     color: '#193C6C',
-    fontWeight: 'bold',
+    fontWeight: 'normal',
     paddingBottom: 20,
     paddingTop: 20,
+    fontFamily:'poppings'
   },
   ImgPro: {
     height: 80,
     width: 80,
-    borderWidth: 1,
+    borderWidth: 2,
     borderRadius: 100,
     alignSelf: 'center',
+    borderColor:'#AF2C1B'
   },
 });
 

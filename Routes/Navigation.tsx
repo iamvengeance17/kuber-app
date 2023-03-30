@@ -107,7 +107,7 @@ const NavigationDrawer = (props: any) => {
                     <DrawerItemList {...props} />
                 </DrawerContentScrollView>
 
-                <View
+                {/* <View
                     style={{
                         width: '100%',
                         borderRadius: 0,
@@ -118,7 +118,7 @@ const NavigationDrawer = (props: any) => {
                         left: 0,
                         bottom: 85
                     }}
-                ></View>
+                ></View> */}
                 <View
                     style={styles.viewLogOut}
                 >
@@ -151,9 +151,13 @@ const NavigationDrawer = (props: any) => {
                 },
                 headerTitle: 'Dashboard',
                 headerTitleAlign: 'left',
-                headerBackgroundContainerStyle: {}
+                drawerItemStyle:{
+                    backgroundColor:'#F8F8F8'
+                },
+                
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
+            
 
         >
             <Drawer.Screen
@@ -161,22 +165,28 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer source={require('../Images/id.png')} />
-                    )
+                    ),
+                    drawerStyle:{
+                        backgroundColor:'#F8F8F8'
+                    }
                 }}
             />
-            <Drawer.Screen name='Attendance' component={Attendance}
+            {/* <Drawer.Screen name='Attendance' component={Attendance}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer source={require('../Images/id.png')} />
                     )
                 }}
-            />
+            /> */}
             <Drawer.Screen name='Food ' component={FoodNavigation}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer source={require('../Images/fork.png')} />
                     ),
-                    headerShown: false
+                    headerShown: false,
+                    drawerStyle:{
+                        backgroundColor:'#F8F8F8'
+                    }
                 }} />
         </Drawer.Navigator>
     )
@@ -251,15 +261,15 @@ const styles = StyleSheet.create({
 
     },
     Img: {
-        height: 90,
-        width: 90,
+        height: 56,
+        width: 56,
         borderWidth: 2,
         borderRadius: 100,
         margin: 10
     },
     viewImg: {
         flexDirection: 'row',
-        backgroundColor: 'white'
+        backgroundColor: '#FFFFFF'
     },
     TextView: {
         textAlign: 'center',
@@ -293,11 +303,15 @@ const styles = StyleSheet.create({
     },
     textname: {
         color: '#2F2F2F',
-        fontWeight: 'bold',
-        fontSize: 17
+        fontWeight: '400',
+        fontSize: 14,
+        fontFamily:'poppins'
     },
     textname1: {
         color: '#2F2F2F',
+        fontFamily:'poppins',
+        fontWeight: '400',
+        fontSize: 12
 
     }
 })

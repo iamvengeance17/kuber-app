@@ -16,7 +16,7 @@ const Style = StyleSheet.create({
     RNDrawerItemContainer: {
         flexDirection: 'row',
         // paddingHorizontal: 10,
-        alignItems: 'center'
+        alignItems: 'center',
     },
     RNDrawerTextStyle: {
         color: 'black',
