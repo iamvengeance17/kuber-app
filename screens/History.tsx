@@ -5,6 +5,7 @@ import DatePicker from 'react-native-date-picker';
 import moment from "moment";
 import { httpGet } from "../utils/http";
 import Spinner from "../component/Loader";
+import { Table, Row, Rows } from 'react-native-table-component';
 
 const History = () => {
 
@@ -12,8 +13,8 @@ const History = () => {
     const [datelast, setDateLast] = useState(new Date())
     const [opensearch, setOpenSearch] = useState(false)
     const [openlast, setOpenlast] = useState(false)
-    const [history, setHistory] = useState();
     const [fetching, setFetching] = useState(false)
+    const [tableData, setTableData] = useState<any>()
 
     let ListviewRef;
 
@@ -21,9 +22,20 @@ const History = () => {
         setFetching(true)
         httpGet(`/api/food_order_history?order_type=2&from_date=${moment(datesearch).format("YYYY-MM-DD")}&to_date=${moment(datelast).format("YYYY-MM-DD")}`)
             .then((response: any) => {
-                setHistory(JSON.parse(response).data)
+                console.log('RRRR', JSON.parse(response).data)
+                const tableColumn: Array<any> = [];
+                JSON.parse(response)?.data?.map((item: any, index: number)=>{
+                    const tempDate = item?.order_date?.split(' ')?.[0]?.split('-');
+                    const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`
+                    const innerItem = [date, item?.id]
+                    tableColumn?.push(innerItem)
+                })
+                const tableData = {
+                    tableHead: ['Date', 'Order ID'],
+                    tableData: tableColumn
+                }
+                setTableData(tableData)
                 setFetching(false)
-                console.log(JSON.parse(response).data);
 
             }).catch((err) => {
                 setFetching(false)
@@ -116,56 +128,15 @@ const History = () => {
                 }}
                 mode='date'
             />
-            {
-                history?.length > 0 &&
-                <View
-                style={styles.tableView}
-            >
-                <DataTable
-                >
-                    <DataTable.Header
-                        style={styles.headerView}
-                    >
-                        <DataTable.Title
-                        style={{ borderRightWidth:1, borderColor:'black'}}
-                            textStyle={styles.headerLunch}
-                        >Date</DataTable.Title>
-                        <DataTable.Title
-                            textStyle={styles.textHead}
-                        >Order ID</DataTable.Title>
-                    </DataTable.Header>
-                </DataTable>
-                <FlatList
-                    renderItem={({ item, index }) => renderTable(item, index)}
-                    data={history}
-
-                    keyExtractor={(history: any) => history.id}
-                />
+            { tableData?.tableData?.length > 0
+            &&
+            <View style={{marginTop: 20, marginHorizontal: 40}}>
+            <Table style={styles.tableStyle} borderStyle={{ borderWidth: 1, borderColor: '#193C6C' }}>
+                <Row data={tableData.tableHead} style={styles.head} textStyle={styles.headText} />
+                <Rows data={tableData.tableData} style={{}} textStyle={styles.text} />
+            </Table>
             </View>
             }
-            {/* <View
-                style={styles.tableView}
-            >
-                <DataTable
-                >
-                    <DataTable.Header
-                        style={styles.headerView}
-                    >
-                        <DataTable.Title
-                            textStyle={styles.headerLunch}
-                        >Date</DataTable.Title>
-                        <DataTable.Title
-                            textStyle={styles.textHead}
-                        >Order ID</DataTable.Title>
-                    </DataTable.Header>
-                </DataTable>
-                <FlatList
-                    renderItem={({ item, index }) => renderTable(item, index)}
-                    data={history}
-
-                    keyExtractor={(history: any) => history.id}
-                />
-            </View> */}
             <Spinner animating={fetching} />
         </SafeAreaView>
 
@@ -280,6 +251,28 @@ const styles = StyleSheet.create({
         fontSize: 12,
         color:'#2F2F2F',
         textAlign:'center'
+    },
+    head: {
+        height: 44,
+        backgroundColor: '#fff'
+    },
+    headText: { 
+        fontWeight: '500',
+        fontSize: 12,
+        color:'#2F2F2F',
+        textAlign:'center',
+        fontFamily:'poppings'  
+    },
+    text: {
+        fontWeight: '400',
+        fontSize: 12,
+        color:'#2F2F2F',
+        textAlign:'center',
+        fontFamily:'poppings',
+        margin: 12,
+    },
+    tableStyle: {
+
     }
 })
 
