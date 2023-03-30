@@ -1,11 +1,12 @@
-import React, { useState } from "react";
-import { Alert, FlatList, Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useState } from "react";
+import { Image, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { DataTable } from 'react-native-paper';
 import DatePicker from 'react-native-date-picker';
 import moment from "moment";
 import { httpGet } from "../utils/http";
 import Spinner from "../component/Loader";
 import { Table, Row, Rows } from 'react-native-table-component';
+import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 
 const History = () => {
 
@@ -15,14 +16,20 @@ const History = () => {
     const [openlast, setOpenlast] = useState(false)
     const [fetching, setFetching] = useState(false)
     const [tableData, setTableData] = useState<any>()
+    const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>("")
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false)
 
-    let ListviewRef;
+    useEffect(() => {
+        LoadHistory()
+    }, [datesearch, datelast])
 
     const LoadHistory = () => {
-        setFetching(true)
-        httpGet(`/api/food_order_history?order_type=2&from_date=${moment(datesearch).format("YYYY-MM-DD")}&to_date=${moment(datelast).format("YYYY-MM-DD")}`)
+        if( datesearch?.valueOf() >  datelast?.valueOf()){
+            errorHandlerClicked(true, 'Please select the date in correct range.')
+        } else {
+            setFetching(true)
+            httpGet(`/api/food_order_history?order_type=2&from_date=${moment(datesearch).format("YYYY-MM-DD")}&to_date=${moment(datelast).format("YYYY-MM-DD")}`)
             .then((response: any) => {
-                console.log('RRRR', JSON.parse(response).data)
                 const tableColumn: Array<any> = [];
                 JSON.parse(response)?.data?.map((item: any, index: number)=>{
                     const tempDate = item?.order_date?.split(' ')?.[0]?.split('-');
@@ -39,8 +46,18 @@ const History = () => {
 
             }).catch((err) => {
                 setFetching(false)
-                Alert.alert("Something went wrong")
+                if (err?.response?.data?.message !== undefined && err?.response?.data?.message !== null && err?.response?.data?.message !== '') {
+                    errorHandlerClicked(true, err?.response?.data?.message)
+                } else {
+                    errorHandlerClicked(true, 'Something went wrong. Please try again later.')
+                }
             })
+        }
+    }
+
+    const errorHandlerClicked = (errorHandlerVisibility: boolean, errorHandlerMessage: string) => {
+        setErrorHandlerVisibility(errorHandlerVisibility)
+        setErrorHandlerMessage(errorHandlerMessage)
     }
 
     const renderTable = (itemData: any, index: number) => {
@@ -121,7 +138,6 @@ const History = () => {
                 onConfirm={(date) => {
                     setOpenlast(false)
                     setDateLast(date)
-                    LoadHistory()
                 }}
                 onCancel={() => {
                     setOpenlast(false)
@@ -142,6 +158,11 @@ const History = () => {
             </View>
             }
             <Spinner animating={fetching} />
+            <ErrorHandlerPopup
+                visible={errorHandlerVisibility}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerClicked={errorHandlerClicked}
+            />
         </SafeAreaView>
 
     )
@@ -182,8 +203,6 @@ const styles = StyleSheet.create({
     ButtonImg: {
         flexDirection: 'row',
         justifyContent:'space-around'
-       
-
     },
     TextImg1: {
         flexDirection: 'row',
@@ -215,7 +234,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight:'400',
         fontFamily:'Poppins'
-
     },
     textHead: {
         fontWeight: '400',
@@ -226,7 +244,6 @@ const styles = StyleSheet.create({
     rowStyle: {
         borderBottomWidth: 1,
         borderColor:'red'
-
     },
     searchButton: {
         display: 'flex',
@@ -275,9 +292,6 @@ const styles = StyleSheet.create({
         fontFamily:'poppings',
         margin: 12,
     },
-    tableStyle: {
-
-    }
 })
 
 export default History;
