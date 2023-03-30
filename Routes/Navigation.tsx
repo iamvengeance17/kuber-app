@@ -101,7 +101,7 @@ const NavigationDrawer = (props: any) => {
                 </View>
                 <DrawerContentScrollView {...props}
                     contentContainerStyle={{
-                        backgroundColor: 'white'
+                        backgroundColor: '#F8F8F8'
                     }}
                 >
                     <DrawerItemList {...props} />
@@ -257,8 +257,7 @@ const styles = StyleSheet.create({
         height: '100%',
         borderBottomWidth: 1,
         borderBottomColor: '#F8F8F8',
-
-
+        
     },
     Img: {
         height: 56,
@@ -269,11 +268,12 @@ const styles = StyleSheet.create({
     },
     viewImg: {
         flexDirection: 'row',
-        backgroundColor: '#FFFFFF'
+        backgroundColor: '#FFFFFF',
+        height:100
     },
     TextView: {
         textAlign: 'center',
-        marginTop: 30,
+        marginTop: 20,
         marginLeft: 20
     },
     drawerImg: {

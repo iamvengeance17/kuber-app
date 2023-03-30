@@ -23,7 +23,7 @@ const Login = (props: any) => {
   const [userName, setUserName] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [incorrectPass, setIncorrectPass] = useState<Boolean>(false);
-  const [errorMessage, setErrorMessage] = useState<String>('');
+  const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
   const [loader, setLoader] = useState(false);
   const[emailError, setEmailError] = useState<string>("")
 
@@ -43,9 +43,21 @@ const Login = (props: any) => {
   }, []);
 
   const loggedIn = () => {
-    if(userName.length==0){
-      setEmailError('Please enter Email*')
-    }{
+    const userNameErrorMessage = validate("Email",userName);
+    console.log("Error message===>",userNameErrorMessage);
+    
+    if (userNameErrorMessage){
+      setEmailError(userNameErrorMessage)
+
+    } else if(userName.length < 1 ){
+      setEmailError("Please Enter Email")
+    }
+    else if(password.length < 1){
+      setPasswordErrorMessage("Please Enter Password")
+    }
+    
+    else
+    {
       setLoader(true);
       const payload = {
         username: userName,
@@ -71,7 +83,7 @@ const Login = (props: any) => {
           setLoader(false);
           if (err.response.data.message === 'Incorrect username or password') {
             setIncorrectPass(true);
-            setErrorMessage(err.response.data.message);
+            setPasswordErrorMessage(err.response.data.message);
           } else {
             setIncorrectPass(false);
           }
@@ -81,16 +93,14 @@ const Login = (props: any) => {
   };
 
   const getUserName = (text: string) => {
-    let validation = validate("Email",text)
-    if(!validation){
-      setEmailError("")
+    setEmailError('')
+    setPasswordErrorMessage('')
       setUserName(text);
-    }else{
-      setEmailError(validation)
-    }
   };
 
   const getPassWord = (passWord: string) => {
+    setEmailError('')
+    setPasswordErrorMessage('')
     setPassword(passWord);
   };
 
@@ -107,19 +117,23 @@ const Login = (props: any) => {
               <View style={styles.MarginView}>
                 <Text style={styles.textHead}>Email</Text>
                 <TextInput
-                  style={styles.emailId}
+                  style={[styles.emailId, emailError.length >0 && {
+                    borderColor:'#AF2C1B'
+                  }]}
                   returnKeyType="done"
                   keyboardType="email-address"
                   onChangeText={(text: string) => getUserName(text)}
                 />{ emailError &&
-                    <Text style={{color:'#9D9D9D'}} >{emailError}</Text>
+                    <Text style={styles.textPass} >{emailError}</Text>
                 }
                 
               </View>
               <View style={styles.MarginView}>
                 <Text style={styles.textHead}>Password</Text>
                 <TextInput
-                  style={styles.passWord}
+                  style={[styles.passWord, passwordErrorMessage.length > 0 && {
+                    borderColor:'#AF2C1B'
+                  }]}
                   onChangeText={(passWord: string) => getPassWord(passWord)}
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -129,9 +143,9 @@ const Login = (props: any) => {
                 />
                 <View>
                   <View>
-                    {incorrectPass && (
+                    {passwordErrorMessage && (
                       <Text style={styles.textPass}>
-                        {errorMessage && errorMessage}
+                        {passwordErrorMessage}
                       </Text>
                     )}
                   </View>
@@ -219,7 +233,8 @@ const styles = StyleSheet.create({
   },
   textPass: {
     color: '#9D9D9D',
-    padding: 5,
+    paddingVertical:5,
+    fontStyle:'italic'
   },
 });
 
