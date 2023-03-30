@@ -129,12 +129,16 @@ const History = () => {
                 mode='date'
             />
             { tableData?.tableData?.length > 0
-            &&
+            ?
             <View style={{marginTop: 20, marginHorizontal: 40}}>
             <Table style={styles.tableStyle} borderStyle={{ borderWidth: 1, borderColor: '#193C6C' }}>
                 <Row data={tableData.tableHead} style={styles.head} textStyle={styles.headText} />
                 <Rows data={tableData.tableData} style={{}} textStyle={styles.text} />
             </Table>
+            </View>
+            :
+            <View style={{ flex: 1, marginHorizontal: 16, justifyContent: 'center', alignItems: 'center'}}>
+            <Text style={{color: '#000'}}>No Data Available</Text>
             </View>
             }
             <Spinner animating={fetching} />
