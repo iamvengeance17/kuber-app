@@ -14,6 +14,7 @@ import { StackActions } from '@react-navigation/native';
 import { httpPost } from '../utils/http';
 import Spinner from '../component/Loader';
 import validate from '../utils/validation';
+import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 
 const Login = (props: any) => {
   const { navigation } = props;
@@ -23,6 +24,8 @@ const Login = (props: any) => {
   const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
   const [loader, setLoader] = useState(false);
   const [emailError, setEmailError] = useState<string>("")
+  const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>("")
+  const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false)
 
   const stayLogin = async () => {
     setLoader(true);
@@ -39,7 +42,15 @@ const Login = (props: any) => {
     stayLogin();
   }, []);
 
+  const errorHandlerClicked = (errorHandlerVisibility: boolean, errorHandlerMessage: string) => {
+    setErrorHandlerVisibility(errorHandlerVisibility)
+    setErrorHandlerMessage(errorHandlerMessage)
+  }
+
   const loggedIn = () => {
+
+    // errorHandlerClicked(true, 'Something went wrong. Please try again later.')
+
     const userNameErrorMessage = validate("Email", userName);
     console.log("Error message===>", userNameErrorMessage);
 
@@ -155,6 +166,10 @@ const Login = (props: any) => {
         </SafeAreaView>
       </KeyboardAwareScrollView>
       <Spinner animating={loader} />
+      <ErrorHandlerPopup
+      visible={errorHandlerVisibility}
+      errorHandlerMessage={errorHandlerMessage}
+      errorHandlerClicked={errorHandlerClicked}/>
     </>
   );
 };
