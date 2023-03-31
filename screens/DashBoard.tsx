@@ -36,65 +36,6 @@ const DashBoard = () => {
 
   useEffect(() => {
     setFetching(true);
-    var todayDate = moment(datefrom).format('YYYY-MM-DD');
-    var todayDateTo = moment(dateto).format('YYYY-MM-DD');
-    httpGet(
-      `/api/birthday_anniversary?fetch_type=anniversary&from_date=${todayDate}&to_date=${todayDateTo}&orderby=name&is_active=1&happy=0`,
-    )
-      .then((response: any) => {
-        setFetching(false);
-        var anniversary = JSON.parse(response);
-        setData(anniversary);
-      })
-      .catch(err => {
-        setFetching(false);
-        if (
-          err?.response?.data?.message !== undefined &&
-          err?.response?.data?.message !== null &&
-          err?.response?.data?.message !== ''
-        ) {
-          errorHandlerClicked(true, err?.response?.data?.message);
-        } else {
-          errorHandlerClicked(
-            true,
-            'Something went wrong. Please try again later.',
-          );
-        }
-      });
-  }, []);
-
-  useEffect(() => {
-    setFetching(true);
-    var todayDate = moment(datefrom).format('YYYY-MM-DD');
-    var todayDateTo = moment(dateto).format('YYYY-MM-DD');
-
-    httpGet(
-      `/api/birthday_anniversary?fetch_type=birthday&from_date=${todayDate}&to_date=${todayDateTo}&orderby=name&is_active=1&happy=1`,
-    )
-      .then((response: any) => {
-        var birthday = JSON.parse(response);
-        setData1(birthday);
-        setFetching(false);
-      })
-      .catch(err => {
-        setFetching(false);
-        if (
-          err?.response?.data?.message !== undefined &&
-          err?.response?.data?.message !== null &&
-          err?.response?.data?.message !== ''
-        ) {
-          errorHandlerClicked(true, err?.response?.data?.message);
-        } else {
-          errorHandlerClicked(
-            true,
-            'Something went wrong. Please try again later.',
-          );
-        }
-      });
-  }, []);
-
-  useEffect(() => {
-    setFetching(true);
     httpGet(
       `/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
         startmonthdata,
@@ -153,6 +94,37 @@ const DashBoard = () => {
       });
   }, []);
 
+  const anniversaryColoFinder = (index: number)=>{
+    
+    var returnType = ''
+    if((index +1) % 4 === 1){
+      returnType = '#7EB4FF'
+    } else if((index +1) % 4 === 2){
+      returnType = '#FD7777'
+      
+    } else if((index +1) % 4 === 3){
+      returnType = '#FFBD53'
+    } else {
+      returnType = '#7DC64F'
+    }
+    return returnType
+  }
+
+  const birthdayColorFinder =(index: number)=>{
+    var returnType = ''
+    if((index +1) % 4 === 1){
+      returnType = '#7DC64F'
+    } else if((index +1) % 4 === 2){
+      returnType = '#FFBD53'
+      
+    } else if((index +1) % 4 === 3){
+      returnType = '#FD7777'
+    } else {
+      returnType = '#7EB4FF'
+    }
+    return returnType
+  }
+  
   const errorHandlerClicked = (
     errorHandlerVisibility: boolean,
     errorHandlerMessage: string,
@@ -161,93 +133,8 @@ const DashBoard = () => {
     setErrorHandlerMessage(errorHandlerMessage);
   };
 
-  const renderItemData = (itemData: any) => {
-    return (
-      <>
-        {itemData && itemData?.length !== 0 && (
-          <View style={styles.viewText}>
-            <CardView
-              style={styles.cardView}
-              cardElevation={4}
-              cardMaxElevation={2}
-              cornerRadius={4}>
-              <View style={{flexDirection: 'row'}}>
-                <Image
-                  source={require('../Images/work.png')}
-                  style={{marginLeft: 6, marginTop: 6}}
-                />
-                <Image
-                  source={{uri: itemData?.item?.profile_image}}
-                  style={styles.ImgPro}
-                />
-                <View style={styles.cardTopRightView}>
-                  <Text style={styles.cardTopRightText}>
-                    {itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}
-                  </Text>
-                  <Text style={styles.cardTopRightText}>
-                    {itemData?.item?.date?.split(' ')?.[1]}
-                  </Text>
-                </View>
-              </View>
-              <View style={{justifyContent: 'center', alignItems: 'center'}}>
-                <Text numberOfLines={1} style={styles.cakeText}>
-                  {itemData?.item?.first_name} {itemData?.item?.last_name}
-                </Text>
-                <Text numberOfLines={1} style={styles.cakeNameText}>
-                  {itemData?.item?.message}!
-                </Text>
-              </View>
-            </CardView>
-          </View>
-        )}
-      </>
-    );
-  };
-
-  const renderItemData1 = (itemData: any) => {
-    return (
-      <>
-        {itemData && itemData?.length !== 0 && (
-          <View style={styles.viewText}>
-            <CardView
-              style={styles.cardView}
-              cardElevation={4}
-              cardMaxElevation={2}
-              cornerRadius={4}>
-              <View style={{flexDirection: 'row'}}>
-                <Image
-                  source={require('../Images/cakelogo.png')}
-                  style={{marginLeft: 6, marginTop: 6}}
-                />
-                <Image
-                  source={{uri: itemData?.item?.profile_image}}
-                  style={styles.ImgPro}
-                />
-                <View style={styles.cardTopRightViewBirthday}>
-                  <Text style={styles.cardTopRightText}>
-                    {itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}
-                  </Text>
-                  <Text style={styles.cardTopRightText}>
-                    {itemData?.item?.date?.split(' ')?.[1]}
-                  </Text>
-                </View>
-              </View>
-              <View style={{justifyContent: 'center', alignItems: 'center'}}>
-                <Text numberOfLines={1} style={styles.cakeText}>
-                  {itemData?.item?.first_name} {itemData?.item?.last_name}
-                </Text>
-                <Text numberOfLines={1} style={styles.cakeNameText}>
-                  {itemData?.item?.message}!
-                </Text>
-              </View>
-            </CardView>
-          </View>
-        )}
-      </>
-    );
-  };
-
-  const renderBirthMonth = (itemData: any) => {
+  
+  const renderBirthMonth = (item: any, index: number) => {
     return (
       <View style={styles.viewText}>
         <CardView
@@ -258,27 +145,29 @@ const DashBoard = () => {
           <View style={{flexDirection: 'row'}}>
             <Image
               source={require('../Images/cakelogo.png')}
-              style={{marginLeft: 6, marginTop: 6}}
+              style={[{marginLeft: 6, marginTop: 6},{
+                tintColor: birthdayColorFinder(index)
+              }]}
             />
             <Image
-              source={{uri: itemData?.item?.profile_image}}
+              source={{uri: item?.profile_image}}
               style={styles.ImgPro}
             />
-            <View style={styles.cardTopRightViewBirthday}>
+            <View style={[styles.cardTopRightViewBirthday, {backgroundColor:birthdayColorFinder(index)}]}>
               <Text style={styles.cardTopRightText}>
-                {itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}
+                {item?.date?.split(' ')?.[0]?.match(/\d/g)}
               </Text>
               <Text style={styles.cardTopRightText}>
-                {itemData?.item?.date?.split(' ')?.[1]}
+                {item?.date?.split(' ')?.[1]}
               </Text>
             </View>
           </View>
           <View style={{justifyContent: 'center', alignItems: 'center'}}>
             <Text numberOfLines={1} style={styles.cakeText}>
-              {itemData?.item?.first_name} {itemData?.item?.last_name}
+              {item?.first_name} {item?.last_name}
             </Text>
             <Text numberOfLines={1} style={styles.cakeNameText}>
-              {itemData?.item?.message}!
+              {item?.message}!
             </Text>
           </View>
         </CardView>
@@ -286,7 +175,9 @@ const DashBoard = () => {
     );
   };
 
-  const renderAnniMonth = (itemData: any) => {
+  // renderItem={({ item, index }) =>
+
+  const renderAnniMonth = (item: any, index: number) => {
     return (
       <View style={styles.viewText}>
         <CardView
@@ -297,27 +188,29 @@ const DashBoard = () => {
           <View style={{flexDirection: 'row'}}>
             <Image
               source={require('../Images/work.png')}
-              style={{marginLeft: 6, marginTop: 6}}
+              style={[{marginLeft: 6, marginTop: 6}, 
+                {tintColor:anniversaryColoFinder(index)}
+              ]}
             />
             <Image
-              source={{uri: itemData?.item?.profile_image}}
+              source={{uri: item?.profile_image}}
               style={styles.ImgPro}
             />
-            <View style={styles.cardTopRightView}>
+            <View style={[styles.cardTopRightView, {backgroundColor:anniversaryColoFinder(index)}]}>
               <Text style={styles.cardTopRightText}>
-                {itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}
+                {item?.date?.split(' ')?.[0]?.match(/\d/g)}
               </Text>
               <Text style={styles.cardTopRightText}>
-                {itemData?.item?.date?.split(' ')?.[1]}
+                {item?.date?.split(' ')?.[1]}
               </Text>
             </View>
           </View>
           <View style={{justifyContent: 'center', alignItems: 'center'}}>
             <Text numberOfLines={1} style={styles.cakeText}>
-              {itemData?.item?.first_name} {itemData?.item?.last_name}
+              {item?.first_name} {item?.last_name}
             </Text>
             <Text numberOfLines={1} style={styles.cakeNameText}>
-              {itemData?.item?.message}!
+              {item?.message}!
             </Text>
           </View>
         </CardView>
@@ -345,46 +238,13 @@ const DashBoard = () => {
               </ImageBackground>
             </ImageBackground>
           </View>
-
-          {data && data.data?.length !== 0 && (
+          {datamonth?.length > 0 && (
             <>
               <Text style={styles.styleText}>Happy Tudipversary!</Text>
               <FlatList
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                renderItem={renderItemData}
-                data={data.data}
-                ref={ref => {
-                  ListviewRef = ref;
-                }}
-                keyExtractor={(item: any) => item?.id}
-              />
-            </>
-          )}
-
-          {data1 && data1.data?.length !== 0 && (
-            <>
-              <Text style={styles.styleText}>Happy Birthday Tudipians!</Text>
-              <FlatList
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                renderItem={renderItemData1}
-                data={data1.data}
-                ref={ref => {
-                  ListviewRef = ref;
-                }}
-                keyExtractor={(item: any) => item?.id}
-              />
-            </>
-          )}
-
-          {datamonth?.length > 0 && (
-            <>
-              <Text style={styles.styleText}>Monthly Tudipversary!</Text>
-              <FlatList
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                renderItem={renderAnniMonth}
+                renderItem={({ item, index }) => renderAnniMonth(item, index)}
                 data={datamonth}
                 ref={ref => {
                   ListviewRef = ref;
@@ -395,11 +255,11 @@ const DashBoard = () => {
           )}
           {datamonthbirth?.length > 0 && (
             <>
-              <Text style={styles.styleText}>Monthly Birthday Tudipians!</Text>
+              <Text style={styles.styleText}>Happy Birthday Tudipians!</Text>
               <FlatList
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                renderItem={renderBirthMonth}
+                renderItem={({ item, index }) => renderBirthMonth(item, index)}
                 data={datamonthbirth}
                 ref={ref => {
                   ListviewRef = ref;
