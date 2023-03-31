@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Alert,
   FlatList,
@@ -10,10 +10,10 @@ import {
   Text,
   View,
 } from 'react-native';
-import { httpGet } from '../utils/http';
+import {httpGet} from '../utils/http';
 import moment from 'moment';
 import Spinner from '../component/Loader';
-import CardView from "react-native-cardview";
+import CardView from 'react-native-cardview';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 
 const DashBoard = () => {
@@ -28,13 +28,13 @@ const DashBoard = () => {
   const [dateto1, setDateto1] = useState(new Date());
   const [startmonthdata, setStartonthdata] = useState(new Date());
   const [lastmonthdata, setLastmonthdata] = useState(new Date());
-  const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>("")
-  const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false)
+  const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+  const [errorHandlerVisibility, setErrorHandlerVisibility] =
+    useState<boolean>(false);
 
   let ListviewRef;
 
   useEffect(() => {
-
     setFetching(true);
     var todayDate = moment(datefrom).format('YYYY-MM-DD');
     var todayDateTo = moment(dateto).format('YYYY-MM-DD');
@@ -46,15 +46,21 @@ const DashBoard = () => {
         var anniversary = JSON.parse(response);
         setData(anniversary);
       })
-      .catch((err) => {
+      .catch(err => {
         setFetching(false);
-        if (err?.response?.data?.message !== undefined && err?.response?.data?.message !== null && err?.response?.data?.message !== '') {
-          errorHandlerClicked(true, err?.response?.data?.message)
+        if (
+          err?.response?.data?.message !== undefined &&
+          err?.response?.data?.message !== null &&
+          err?.response?.data?.message !== ''
+        ) {
+          errorHandlerClicked(true, err?.response?.data?.message);
         } else {
-          errorHandlerClicked(true, 'Something went wrong. Please try again later.')
+          errorHandlerClicked(
+            true,
+            'Something went wrong. Please try again later.',
+          );
         }
       });
-
   }, []);
 
   useEffect(() => {
@@ -72,10 +78,17 @@ const DashBoard = () => {
       })
       .catch(err => {
         setFetching(false);
-        if (err?.response?.data?.message !== undefined && err?.response?.data?.message !== null && err?.response?.data?.message !== '') {
-          errorHandlerClicked(true, err?.response?.data?.message)
+        if (
+          err?.response?.data?.message !== undefined &&
+          err?.response?.data?.message !== null &&
+          err?.response?.data?.message !== ''
+        ) {
+          errorHandlerClicked(true, err?.response?.data?.message);
         } else {
-          errorHandlerClicked(true, 'Something went wrong. Please try again later.')
+          errorHandlerClicked(
+            true,
+            'Something went wrong. Please try again later.',
+          );
         }
       });
   }, []);
@@ -93,12 +106,19 @@ const DashBoard = () => {
         setDatamonth(JSON.parse(response)?.data);
         setFetching(false);
       })
-      .catch((err) => {
+      .catch(err => {
         setFetching(false);
-        if (err?.response?.data?.message !== undefined && err?.response?.data?.message !== null && err?.response?.data?.message !== '') {
-          errorHandlerClicked(true, err?.response?.data?.message)
+        if (
+          err?.response?.data?.message !== undefined &&
+          err?.response?.data?.message !== null &&
+          err?.response?.data?.message !== ''
+        ) {
+          errorHandlerClicked(true, err?.response?.data?.message);
         } else {
-          errorHandlerClicked(true, 'Something went wrong. Please try again later.')
+          errorHandlerClicked(
+            true,
+            'Something went wrong. Please try again later.',
+          );
         }
       });
   }, []);
@@ -116,51 +136,69 @@ const DashBoard = () => {
         setDatamonthbirth(JSON.parse(response)?.data);
         setFetching(false);
       })
-      .catch((err) => {
+      .catch(err => {
         setFetching(false);
-        if (err?.response?.data?.message !== undefined && err?.response?.data?.message !== null && err?.response?.data?.message !== '') {
-          errorHandlerClicked(true, err?.response?.data?.message)
+        if (
+          err?.response?.data?.message !== undefined &&
+          err?.response?.data?.message !== null &&
+          err?.response?.data?.message !== ''
+        ) {
+          errorHandlerClicked(true, err?.response?.data?.message);
         } else {
-          errorHandlerClicked(true, 'Something went wrong. Please try again later.')
+          errorHandlerClicked(
+            true,
+            'Something went wrong. Please try again later.',
+          );
         }
       });
   }, []);
 
-  const errorHandlerClicked = (errorHandlerVisibility: boolean, errorHandlerMessage: string) => {
-    setErrorHandlerVisibility(errorHandlerVisibility)
-    setErrorHandlerMessage(errorHandlerMessage)
-  }
+  const errorHandlerClicked = (
+    errorHandlerVisibility: boolean,
+    errorHandlerMessage: string,
+  ) => {
+    setErrorHandlerVisibility(errorHandlerVisibility);
+    setErrorHandlerMessage(errorHandlerMessage);
+  };
 
   const renderItemData = (itemData: any) => {
     return (
       <>
         {itemData && itemData.length !== 0 && (
           <View style={styles.viewText}>
-          <CardView
-            style={styles.cardView}
-            cardElevation={4}
-            cardMaxElevation={2}
-            cornerRadius={4}>
-            <View style={{ flexDirection: 'row' }}>
-              <Image
-                source={require('../Images/work.png')}
-                style={{ marginLeft: 6, marginTop: 6 }}
-              />
-              <Image
-                source={{ uri: itemData.item.profile_image }}
-                style={styles.ImgPro}
-              />
-              <View style={styles.cardTopRightView}>
-                <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}</Text>
-                <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[1]}</Text>
+            <CardView
+              style={styles.cardView}
+              cardElevation={4}
+              cardMaxElevation={2}
+              cornerRadius={4}>
+              <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={require('../Images/work.png')}
+                  style={{marginLeft: 6, marginTop: 6}}
+                />
+                <Image
+                  source={{uri: itemData.item.profile_image}}
+                  style={styles.ImgPro}
+                />
+                <View style={styles.cardTopRightView}>
+                  <Text style={styles.cardTopRightText}>
+                    {itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}
+                  </Text>
+                  <Text style={styles.cardTopRightText}>
+                    {itemData?.item?.date?.split(' ')?.[1]}
+                  </Text>
+                </View>
               </View>
-            </View>
-            <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-              <Text numberOfLines={1} style={styles.cakeText}>{itemData.item.first_name} {itemData.item.last_name}</Text>
-              <Text numberOfLines={1} style={styles.cakeNameText}>{itemData.item.message}!</Text>
-            </View>
-          </CardView>
-        </View>
+              <View style={{justifyContent: 'center', alignItems: 'center'}}>
+                <Text numberOfLines={1} style={styles.cakeText}>
+                  {itemData.item.first_name} {itemData.item.last_name}
+                </Text>
+                <Text numberOfLines={1} style={styles.cakeNameText}>
+                  {itemData.item.message}!
+                </Text>
+              </View>
+            </CardView>
+          </View>
         )}
       </>
     );
@@ -171,31 +209,39 @@ const DashBoard = () => {
       <>
         {itemData && itemData.length !== 0 && (
           <View style={styles.viewText}>
-          <CardView
-            style={styles.cardView}
-            cardElevation={4}
-            cardMaxElevation={2}
-            cornerRadius={4}>
-            <View style={{ flexDirection: 'row' }}>
-              <Image
-                source={require('../Images/cakelogo.png')}
-                style={{ marginLeft: 6, marginTop: 6 }}
-              />
-              <Image
-                source={{ uri: itemData.item.profile_image }}
-                style={styles.ImgPro}
-              />
-              <View style={styles.cardTopRightViewBirthday}>
-                <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}</Text>
-                <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[1]}</Text>
+            <CardView
+              style={styles.cardView}
+              cardElevation={4}
+              cardMaxElevation={2}
+              cornerRadius={4}>
+              <View style={{flexDirection: 'row'}}>
+                <Image
+                  source={require('../Images/cakelogo.png')}
+                  style={{marginLeft: 6, marginTop: 6}}
+                />
+                <Image
+                  source={{uri: itemData.item.profile_image}}
+                  style={styles.ImgPro}
+                />
+                <View style={styles.cardTopRightViewBirthday}>
+                  <Text style={styles.cardTopRightText}>
+                    {itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}
+                  </Text>
+                  <Text style={styles.cardTopRightText}>
+                    {itemData?.item?.date?.split(' ')?.[1]}
+                  </Text>
+                </View>
               </View>
-            </View>
-            <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-              <Text numberOfLines={1} style={styles.cakeText}>{itemData.item.first_name} {itemData.item.last_name}</Text>
-              <Text numberOfLines={1} style={styles.cakeNameText}>{itemData.item.message}!</Text>
-            </View>
-          </CardView>
-        </View>
+              <View style={{justifyContent: 'center', alignItems: 'center'}}>
+                <Text numberOfLines={1} style={styles.cakeText}>
+                  {itemData.item.first_name} {itemData.item.last_name}
+                </Text>
+                <Text numberOfLines={1} style={styles.cakeNameText}>
+                  {itemData.item.message}!
+                </Text>
+              </View>
+            </CardView>
+          </View>
         )}
       </>
     );
@@ -209,23 +255,31 @@ const DashBoard = () => {
           cardElevation={4}
           cardMaxElevation={2}
           cornerRadius={4}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={{flexDirection: 'row'}}>
             <Image
               source={require('../Images/cakelogo.png')}
-              style={{ marginLeft: 6, marginTop: 6 }}
+              style={{marginLeft: 6, marginTop: 6}}
             />
             <Image
-              source={{ uri: itemData.item.profile_image }}
+              source={{uri: itemData.item.profile_image}}
               style={styles.ImgPro}
             />
             <View style={styles.cardTopRightViewBirthday}>
-              <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}</Text>
-              <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[1]}</Text>
+              <Text style={styles.cardTopRightText}>
+                {itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}
+              </Text>
+              <Text style={styles.cardTopRightText}>
+                {itemData?.item?.date?.split(' ')?.[1]}
+              </Text>
             </View>
           </View>
-          <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-            <Text numberOfLines={1} style={styles.cakeText}>{itemData.item.first_name} {itemData.item.last_name}</Text>
-            <Text numberOfLines={1} style={styles.cakeNameText}>{itemData.item.message}!</Text>
+          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+            <Text numberOfLines={1} style={styles.cakeText}>
+              {itemData.item.first_name} {itemData.item.last_name}
+            </Text>
+            <Text numberOfLines={1} style={styles.cakeNameText}>
+              {itemData.item.message}!
+            </Text>
           </View>
         </CardView>
       </View>
@@ -240,23 +294,31 @@ const DashBoard = () => {
           cardElevation={4}
           cardMaxElevation={2}
           cornerRadius={4}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={{flexDirection: 'row'}}>
             <Image
               source={require('../Images/work.png')}
-              style={{ marginLeft: 6, marginTop: 6 }}
+              style={{marginLeft: 6, marginTop: 6}}
             />
             <Image
-              source={{ uri: itemData.item.profile_image }}
+              source={{uri: itemData.item.profile_image}}
               style={styles.ImgPro}
             />
             <View style={styles.cardTopRightView}>
-              <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}</Text>
-              <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[1]}</Text>
+              <Text style={styles.cardTopRightText}>
+                {itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}
+              </Text>
+              <Text style={styles.cardTopRightText}>
+                {itemData?.item?.date?.split(' ')?.[1]}
+              </Text>
             </View>
           </View>
-          <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-            <Text numberOfLines={1} style={styles.cakeText}>{itemData.item.first_name} {itemData.item.last_name}</Text>
-            <Text numberOfLines={1} style={styles.cakeNameText}>{itemData.item.message}!</Text>
+          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+            <Text numberOfLines={1} style={styles.cakeText}>
+              {itemData.item.first_name} {itemData.item.last_name}
+            </Text>
+            <Text numberOfLines={1} style={styles.cakeNameText}>
+              {itemData.item.message}!
+            </Text>
           </View>
         </CardView>
       </View>
@@ -267,19 +329,19 @@ const DashBoard = () => {
     <>
       <SafeAreaView>
         <ScrollView>
-          <View style={{paddingHorizontal: 16, marginBottom:41}}>
+          <View style={{paddingHorizontal: 16, marginBottom: 41}}>
             <ImageBackground
-              resizeMode='stretch'
+              resizeMode="stretch"
               source={require('../Images/topSecondBackground.png')}
               style={styles.ImageBackTop}>
               <ImageBackground
-              resizeMode='stretch'
-              source={require('../Images/topBackground.png')}
-              style={styles.SecondImageBackTop}>
-              <View>
-                <Text style={styles.textStyle}>Tudipversaries &</Text>
-                <Text style={styles.textStyle}>Birthday’s</Text>
-              </View>
+                resizeMode="stretch"
+                source={require('../Images/topBackground.png')}
+                style={styles.SecondImageBackTop}>
+                <View>
+                  <Text style={styles.textStyle}>Tudipversaries &</Text>
+                  <Text style={styles.textStyle}>Birthday’s</Text>
+                </View>
               </ImageBackground>
             </ImageBackground>
           </View>
@@ -316,28 +378,36 @@ const DashBoard = () => {
             </>
           )}
 
-          <Text style={styles.styleText}>Monthly Tudipversary!</Text>
-          <FlatList
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            renderItem={renderAnniMonth}
-            data={datamonth}
-            ref={ref => {
-              ListviewRef = ref;
-            }}
-            keyExtractor={(item: any) => item.id}
-          />
-          <Text style={styles.styleText}>Monthly Birthday Tudipians!</Text>
-          <FlatList
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            renderItem={renderBirthMonth}
-            data={datamonthbirth}
-            ref={ref => {
-              ListviewRef = ref;
-            }}
-            keyExtractor={(item: any) => item.id}
-          />
+          {datamonth?.length > 0 && (
+            <>
+              <Text style={styles.styleText}>Monthly Tudipversary!</Text>
+              <FlatList
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                renderItem={renderAnniMonth}
+                data={datamonth}
+                ref={ref => {
+                  ListviewRef = ref;
+                }}
+                keyExtractor={(item: any) => item.id}
+              />
+            </>
+          )}
+          {datamonthbirth?.length > 0 && (
+            <>
+              <Text style={styles.styleText}>Monthly Birthday Tudipians!</Text>
+              <FlatList
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                renderItem={renderBirthMonth}
+                data={datamonthbirth}
+                ref={ref => {
+                  ListviewRef = ref;
+                }}
+                keyExtractor={(item: any) => item.id}
+              />
+            </>
+          )}
         </ScrollView>
       </SafeAreaView>
       <Spinner animating={fetching} />
@@ -377,7 +447,7 @@ const styles = StyleSheet.create({
     fontSize: 19,
     color: '#2F2F2F',
     textAlign: 'center',
-    fontFamily: 'poppings'
+    fontFamily: 'poppings',
   },
   textStyle1: {
     fontWeight: '400',
@@ -398,7 +468,7 @@ const styles = StyleSheet.create({
     fontFamily: 'poppings',
     marginTop: 2,
     textAlign: 'center',
-    width: 100
+    width: 100,
   },
   cakeNameText: {
     textAlign: 'center',
@@ -407,7 +477,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     fontFamily: 'poppings',
     marginTop: 2,
-    width: 100
+    width: 100,
   },
   cakeImage: {
     alignSelf: 'center',
@@ -422,7 +492,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 8,
     borderBottomRightRadius: 8,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   cardTopRightText: {
     fontWeight: '600',
@@ -442,7 +512,7 @@ const styles = StyleSheet.create({
   },
   viewText: {
     marginLeft: 12,
-    marginBottom:41
+    marginBottom: 41,
   },
   styleText: {
     left: 10,
@@ -451,7 +521,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     // marginTop: 41,
     marginBottom: 18,
-    fontFamily: 'poppings'
+    fontFamily: 'poppings',
   },
   ImgPro: {
     height: 48,
@@ -462,17 +532,17 @@ const styles = StyleSheet.create({
     borderColor: '#AF2C1B',
     marginLeft: 25,
     marginRight: 15,
-    marginTop: 16
+    marginTop: 16,
   },
-  cardTopRightViewBirthday:{
+  cardTopRightViewBirthday: {
     width: 36,
     height: 36,
     backgroundColor: '#FFBD53',
     borderTopRightRadius: 8,
     borderBottomRightRadius: 8,
     justifyContent: 'center',
-    alignItems: 'center'
-  }
+    alignItems: 'center',
+  },
 });
 
 export default DashBoard;
