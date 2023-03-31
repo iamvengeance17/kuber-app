@@ -255,7 +255,7 @@ const FoodNavigation = (props: any) => {
                 headerShown:true,
                 headerLeft: ()=>(
                     <TouchableOpacity
-                            onPress={() => navigation.openDrawer()}
+                            onPress={() => navigation.navigate('Food')}
                             style={{marginVertical:10, marginRight:20}}
                         >
                             <Entypo name="chevron-left" color={'#193C6D'} size={24} />
@@ -270,7 +270,7 @@ const FoodNavigation = (props: any) => {
                 headerShown:true,
                 headerLeft: ()=>(
                     <TouchableOpacity
-                            onPress={() => navigation.openDrawer()}
+                            onPress={() => navigation.navigate('Food')}
                             style={{marginVertical:10, marginRight:20}}
                         >
                             <Entypo name="chevron-left" color={'#193C6D'} size={24} />

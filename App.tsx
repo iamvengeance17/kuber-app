@@ -17,6 +17,8 @@ import Navigation from './Routes/Navigation';
 
 const App = () => {
 
+  LogBox.ignoreAllLogs();
+
   return (
     <SafeAreaView
       style={styles.mainView}
