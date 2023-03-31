@@ -1,5 +1,5 @@
 import 'react-native-gesture-handler';
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   SafeAreaView,
   StyleSheet,
@@ -14,10 +14,14 @@ import History from './screens/History';
 import PlaceOrder from './screens/PlaceOrder';
 import Food from './screens/Food';
 import Navigation from './Routes/Navigation';
+import SplashScreen from 'react-native-splash-screen';
 
 const App = () => {
 
   LogBox.ignoreAllLogs();
+  useEffect(() => {
+    SplashScreen.hide();
+  }, [])
 
   return (
     <SafeAreaView
