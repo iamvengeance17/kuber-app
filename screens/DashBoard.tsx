@@ -164,7 +164,7 @@ const DashBoard = () => {
   const renderItemData = (itemData: any) => {
     return (
       <>
-        {itemData && itemData.length !== 0 && (
+        {itemData && itemData?.length !== 0 && (
           <View style={styles.viewText}>
             <CardView
               style={styles.cardView}
@@ -177,7 +177,7 @@ const DashBoard = () => {
                   style={{marginLeft: 6, marginTop: 6}}
                 />
                 <Image
-                  source={{uri: itemData.item.profile_image}}
+                  source={{uri: itemData?.item?.profile_image}}
                   style={styles.ImgPro}
                 />
                 <View style={styles.cardTopRightView}>
@@ -191,10 +191,10 @@ const DashBoard = () => {
               </View>
               <View style={{justifyContent: 'center', alignItems: 'center'}}>
                 <Text numberOfLines={1} style={styles.cakeText}>
-                  {itemData.item.first_name} {itemData.item.last_name}
+                  {itemData?.item?.first_name} {itemData?.item?.last_name}
                 </Text>
                 <Text numberOfLines={1} style={styles.cakeNameText}>
-                  {itemData.item.message}!
+                  {itemData?.item?.message}!
                 </Text>
               </View>
             </CardView>
@@ -207,7 +207,7 @@ const DashBoard = () => {
   const renderItemData1 = (itemData: any) => {
     return (
       <>
-        {itemData && itemData.length !== 0 && (
+        {itemData && itemData?.length !== 0 && (
           <View style={styles.viewText}>
             <CardView
               style={styles.cardView}
@@ -220,7 +220,7 @@ const DashBoard = () => {
                   style={{marginLeft: 6, marginTop: 6}}
                 />
                 <Image
-                  source={{uri: itemData.item.profile_image}}
+                  source={{uri: itemData?.item?.profile_image}}
                   style={styles.ImgPro}
                 />
                 <View style={styles.cardTopRightViewBirthday}>
@@ -234,10 +234,10 @@ const DashBoard = () => {
               </View>
               <View style={{justifyContent: 'center', alignItems: 'center'}}>
                 <Text numberOfLines={1} style={styles.cakeText}>
-                  {itemData.item.first_name} {itemData.item.last_name}
+                  {itemData?.item?.first_name} {itemData?.item?.last_name}
                 </Text>
                 <Text numberOfLines={1} style={styles.cakeNameText}>
-                  {itemData.item.message}!
+                  {itemData?.item?.message}!
                 </Text>
               </View>
             </CardView>
@@ -261,7 +261,7 @@ const DashBoard = () => {
               style={{marginLeft: 6, marginTop: 6}}
             />
             <Image
-              source={{uri: itemData.item.profile_image}}
+              source={{uri: itemData?.item?.profile_image}}
               style={styles.ImgPro}
             />
             <View style={styles.cardTopRightViewBirthday}>
@@ -275,10 +275,10 @@ const DashBoard = () => {
           </View>
           <View style={{justifyContent: 'center', alignItems: 'center'}}>
             <Text numberOfLines={1} style={styles.cakeText}>
-              {itemData.item.first_name} {itemData.item.last_name}
+              {itemData?.item?.first_name} {itemData?.item?.last_name}
             </Text>
             <Text numberOfLines={1} style={styles.cakeNameText}>
-              {itemData.item.message}!
+              {itemData?.item?.message}!
             </Text>
           </View>
         </CardView>
@@ -300,7 +300,7 @@ const DashBoard = () => {
               style={{marginLeft: 6, marginTop: 6}}
             />
             <Image
-              source={{uri: itemData.item.profile_image}}
+              source={{uri: itemData?.item?.profile_image}}
               style={styles.ImgPro}
             />
             <View style={styles.cardTopRightView}>
@@ -314,10 +314,10 @@ const DashBoard = () => {
           </View>
           <View style={{justifyContent: 'center', alignItems: 'center'}}>
             <Text numberOfLines={1} style={styles.cakeText}>
-              {itemData.item.first_name} {itemData.item.last_name}
+              {itemData?.item?.first_name} {itemData?.item?.last_name}
             </Text>
             <Text numberOfLines={1} style={styles.cakeNameText}>
-              {itemData.item.message}!
+              {itemData?.item?.message}!
             </Text>
           </View>
         </CardView>
@@ -357,7 +357,7 @@ const DashBoard = () => {
                 ref={ref => {
                   ListviewRef = ref;
                 }}
-                keyExtractor={(item: any) => item.id}
+                keyExtractor={(item: any) => item?.id}
               />
             </>
           )}
@@ -373,7 +373,7 @@ const DashBoard = () => {
                 ref={ref => {
                   ListviewRef = ref;
                 }}
-                keyExtractor={(item: any) => item.id}
+                keyExtractor={(item: any) => item?.id}
               />
             </>
           )}
@@ -389,7 +389,7 @@ const DashBoard = () => {
                 ref={ref => {
                   ListviewRef = ref;
                 }}
-                keyExtractor={(item: any) => item.id}
+                keyExtractor={(item: any) => item?.id}
               />
             </>
           )}
@@ -404,7 +404,7 @@ const DashBoard = () => {
                 ref={ref => {
                   ListviewRef = ref;
                 }}
-                keyExtractor={(item: any) => item.id}
+                keyExtractor={(item: any) => item?.id}
               />
             </>
           )}
