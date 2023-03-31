@@ -60,18 +60,6 @@ const History = () => {
         setErrorHandlerMessage(errorHandlerMessage)
     }
 
-    const renderTable = (itemData: any, index: number) => {
-
-        return (
-            <DataTable>
-                <DataTable.Row style={styles.rowStyle}>
-                    <DataTable.Cell style={{ borderRightWidth:1, borderColor:'black', alignItems:'center'}} textStyle={{textAlign:'center'}}>{itemData.order_date}</DataTable.Cell>
-                    {/* <DataTable.Cell textStyle={{textAlign:'center'}} >{itemData.id}</DataTable.Cell> */}
-                </DataTable.Row>
-            </DataTable>
-        )
-    }
-
     return (
         <SafeAreaView style={styles.mainView}>
             <Text style={styles.textOrder}>Dinner Order History</Text>
@@ -147,7 +135,7 @@ const History = () => {
             { tableData?.tableData?.length > 0
             ?
             <View style={{marginTop: 20, marginHorizontal: 40}}>
-            <Table style={styles.tableStyle} borderStyle={{ borderWidth: 1, borderColor: '#193C6C' }}>
+            <Table borderStyle={{ borderWidth: 1, borderColor: '#193C6C' }}>
                 <Row data={tableData.tableHead} style={styles.head} textStyle={styles.headText} />
                 <Rows data={tableData.tableData} style={{}} textStyle={styles.text} />
             </Table>

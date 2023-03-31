@@ -127,7 +127,7 @@ const NavigationDrawer = (props: any) => {
                         style={styles.logOut}
                         onPress={removeData}
                     >
-                        <Image source={require('../Images/logOut.png')} style={{height:24, width:24, marginRight:16}}/>
+                        <Image source={require('../Images/LogOutIcon.png')} style={{height:24, width:24, marginRight:16}}/>
                         <Text
                             style={styles.logOutText}
                         >Logout</Text>

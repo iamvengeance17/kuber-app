@@ -136,27 +136,31 @@ const DashBoard = () => {
       <>
         {itemData && itemData.length !== 0 && (
           <View style={styles.viewText}>
-            <View>
-              <View style={styles.cakeImgBack1}>
-                <Image
-                  source={require('../Images/work.png')}
-                  style={styles.cakeImage}
-                />
-              </View>
-              <View >
-                <Image
-                  source={{ uri: itemData.item.profile_image }}
-                  style={styles.ImgPro}
-                />
-                <Text style={styles.cakeText}>
-                  {itemData.item.first_name} {itemData.item.last_name}
-                </Text>
-                <Text style={styles.cakeNameText}>
-                  {itemData.item.message}, {itemData.item.date}
-                </Text>
+          <CardView
+            style={styles.cardView}
+            cardElevation={4}
+            cardMaxElevation={2}
+            cornerRadius={4}>
+            <View style={{ flexDirection: 'row' }}>
+              <Image
+                source={require('../Images/work.png')}
+                style={{ marginLeft: 6, marginTop: 6 }}
+              />
+              <Image
+                source={{ uri: itemData.item.profile_image }}
+                style={styles.ImgPro}
+              />
+              <View style={styles.cardTopRightView}>
+                <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}</Text>
+                <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[1]}</Text>
               </View>
             </View>
-          </View>
+            <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+              <Text numberOfLines={1} style={styles.cakeText}>{itemData.item.first_name} {itemData.item.last_name}</Text>
+              <Text numberOfLines={1} style={styles.cakeNameText}>{itemData.item.message}!</Text>
+            </View>
+          </CardView>
+        </View>
         )}
       </>
     );
@@ -167,27 +171,31 @@ const DashBoard = () => {
       <>
         {itemData && itemData.length !== 0 && (
           <View style={styles.viewText}>
-            <View >
-              <View style={styles.cakeImgBack}>
-                <Image
-                  source={require('../Images/cakelogo.png')}
-                  style={styles.cakeImage}
-                />
-              </View>
-              <View >
-                <Image
-                  source={{ uri: itemData.item.profile_image }}
-                  style={styles.ImgPro}
-                />
-                <Text style={styles.cakeText}>
-                  {itemData.item.first_name} {itemData.item.last_name}
-                </Text>
-                <Text style={styles.cakeNameText}>
-                  {itemData.item.message}, {itemData.item.date}
-                </Text>
+          <CardView
+            style={styles.cardView}
+            cardElevation={4}
+            cardMaxElevation={2}
+            cornerRadius={4}>
+            <View style={{ flexDirection: 'row' }}>
+              <Image
+                source={require('../Images/cakelogo.png')}
+                style={{ marginLeft: 6, marginTop: 6 }}
+              />
+              <Image
+                source={{ uri: itemData.item.profile_image }}
+                style={styles.ImgPro}
+              />
+              <View style={styles.cardTopRightViewBirthday}>
+                <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}</Text>
+                <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[1]}</Text>
               </View>
             </View>
-          </View>
+            <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+              <Text numberOfLines={1} style={styles.cakeText}>{itemData.item.first_name} {itemData.item.last_name}</Text>
+              <Text numberOfLines={1} style={styles.cakeNameText}>{itemData.item.message}!</Text>
+            </View>
+          </CardView>
+        </View>
         )}
       </>
     );
@@ -210,7 +218,7 @@ const DashBoard = () => {
               source={{ uri: itemData.item.profile_image }}
               style={styles.ImgPro}
             />
-            <View style={styles.cardTopRightView}>
+            <View style={styles.cardTopRightViewBirthday}>
               <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[0]?.match(/\d/g)}</Text>
               <Text style={styles.cardTopRightText}>{itemData?.item?.date?.split(' ')?.[1]}</Text>
             </View>
@@ -259,7 +267,7 @@ const DashBoard = () => {
     <>
       <SafeAreaView>
         <ScrollView>
-          <View style={{paddingHorizontal: 16}}>
+          <View style={{paddingHorizontal: 16, marginBottom:41}}>
             <ImageBackground
               resizeMode='stretch'
               source={require('../Images/topSecondBackground.png')}
@@ -308,7 +316,7 @@ const DashBoard = () => {
             </>
           )}
 
-          <Text style={styles.styleText}>Happy Tudipversary!</Text>
+          <Text style={styles.styleText}>Monthly Tudipversary!</Text>
           <FlatList
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -319,7 +327,7 @@ const DashBoard = () => {
             }}
             keyExtractor={(item: any) => item.id}
           />
-          <Text style={styles.styleText}>Happy Birthday Tudipians!</Text>
+          <Text style={styles.styleText}>Monthly Birthday Tudipians!</Text>
           <FlatList
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -434,13 +442,14 @@ const styles = StyleSheet.create({
   },
   viewText: {
     marginLeft: 12,
+    marginBottom:41
   },
   styleText: {
     left: 10,
     fontSize: 18,
     color: '#193C6C',
     fontWeight: '500',
-    marginTop: 41,
+    // marginTop: 41,
     marginBottom: 18,
     fontFamily: 'poppings'
   },
@@ -455,6 +464,15 @@ const styles = StyleSheet.create({
     marginRight: 15,
     marginTop: 16
   },
+  cardTopRightViewBirthday:{
+    width: 36,
+    height: 36,
+    backgroundColor: '#FFBD53',
+    borderTopRightRadius: 8,
+    borderBottomRightRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center'
+  }
 });
 
 export default DashBoard;
