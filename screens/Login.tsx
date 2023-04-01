@@ -241,6 +241,8 @@ const styles = StyleSheet.create({
     color: '#9D9D9D',
     paddingVertical: 5,
     fontStyle: 'italic',
+    fontWeight: '400',
+    fontSize: 12,
     fontFamily: 'Poppins-Regular',
   },
 });

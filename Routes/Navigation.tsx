@@ -172,7 +172,12 @@ const NavigationDrawer = (props: any) => {
                     drawerStyle:{
                         backgroundColor:'#F8F8F8'
                     },
-                    drawerActiveTintColor:'#193C6D'
+                    drawerActiveTintColor:'#193C6D',
+                    drawerLabelStyle: {
+                        fontWeight: '400',
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular'
+                    }
                 }}
             />
             {/* <Drawer.Screen name='Attendance' component={Attendance}
@@ -190,6 +195,12 @@ const NavigationDrawer = (props: any) => {
                     headerShown: false,
                     drawerStyle:{
                         backgroundColor:'#F8F8F8'
+                    },
+                    drawerActiveTintColor:'#193C6D',
+                    drawerLabelStyle: {
+                        fontWeight: '400',
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular'
                     }
                 }} />
         </Drawer.Navigator>
