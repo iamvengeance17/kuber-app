@@ -55,8 +55,7 @@ const Food = (props: any) => {
                     <DataTable.Row
                         style={styles.rowStyle}
                     >
-                        <DataTable.Cell 
-                        style={styles.itemStyles}>{itemData}</DataTable.Cell>
+                        <DataTable.Cell textStyle={{ fontFamily:'Poppins-Regular', fontWeight:'400', fontSize:14}}>{itemData}</DataTable.Cell>
                     </DataTable.Row>
 
                 </DataTable>
@@ -72,7 +71,7 @@ const Food = (props: any) => {
                     <DataTable.Row
                         style={styles.rowStyle}
                     >
-                        <DataTable.Cell>{itemData}</DataTable.Cell>
+                        <DataTable.Cell textStyle={{ fontFamily:'Poppins-Regular', fontWeight:'400', fontSize:14}}>{itemData}</DataTable.Cell>
                     </DataTable.Row>
 
                 </DataTable>
@@ -273,14 +272,14 @@ const styles = StyleSheet.create({
         borderBottomColor:'#193C6C'
     },
     headerLunch: {
-        fontWeight: '800',
+        fontWeight: '600',
         fontSize: 16,
         fontFamily:'Poppins-Regular',
         color:'#2F2F2F',
         marginLeft:5
     },
     headerDinner: {
-        fontWeight: '800',
+        fontWeight: '600',
         fontSize: 16,
         color:'#2F2F2F',
         marginLeft:5,
