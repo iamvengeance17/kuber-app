@@ -61,7 +61,8 @@ const styles = StyleSheet.create({
     InButtonText: {
         textAlign: 'center',
         fontSize: 15,
-        padding: 10
+        padding: 10,
+        fontFamily:'Poppins-Regular',
     },
     buttonView: {
         justifyContent: 'space-evenly',
@@ -81,12 +82,14 @@ const styles = StyleSheet.create({
     OutButtonText: {
         textAlign: 'center',
         fontSize: 15,
-        padding: 10
+        padding: 10,
+        fontFamily:'Poppins-Regular',
     },
     textHead: {
         color: '#2F2F2F',
         fontSize: 15,
-        margin: 16
+        margin: 16,
+        fontFamily:'Poppins-Regular',
     },
     qrImg: {
         flex: 1,

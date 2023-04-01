@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#2F2F2F',
     fontWeight: '400',
-    fontFamily: 'Poppins',
+    fontFamily: 'Poppins-Regular',
   },
   Img: {
     borderWidth: 2,
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     color: '#2F2F2F',
     fontSize: 14,
     fontWeight: 'bold',
-    fontFamily: 'Poppins',
+    fontFamily: 'Poppins-Regular',
   }
 });
 

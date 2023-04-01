@@ -1,27 +1,27 @@
-import React, {FC} from 'react';
-import {Modal, View, Text} from "react-native";
+import React, { FC } from 'react';
+import { Modal, View, Text } from "react-native";
 import CardView from "react-native-cardview";
 import Feather from "react-native-vector-icons/Feather";
 
 type Props = {
     visible?: boolean,
     errorHandlerMessage: string,
-    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string ) => void
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void
 }
 
 const ErrorHandlerPopup: FC<Props> = (props) => {
     const { visible, errorHandlerMessage, errorHandlerClicked } = props;
 
     if (visible) {
-        setTimeout(function(){
+        setTimeout(function () {
             errorHandlerClicked(false, '')
         }, 3000);
-     }
+    }
 
-    return(
+    return (
         <Modal transparent={visible}
-               visible={visible}
-               animationType="fade"
+            visible={visible}
+            animationType="fade"
         >
             <View
                 style={{
@@ -46,7 +46,7 @@ const ErrorHandlerPopup: FC<Props> = (props) => {
                     cardMaxElevation={2}
                     cornerRadius={4}>
                     <Feather name="alert-circle" color={'#AF2C1B'} size={24} />
-                    <Text style={{marginTop: 9, color: '#2F2F2F'}}>{errorHandlerMessage}</Text>
+                    <Text style={{ marginTop: 9, color: '#2F2F2F', fontFamily:'Poppins-Regular', fontSize: 12, fontWeight: '400' }}>{errorHandlerMessage}</Text>
                 </CardView>
             </View>
         </Modal>

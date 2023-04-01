@@ -157,11 +157,11 @@ const Food = (props: any) => {
                         <MaterialCommunityIcons name="chevron-left" color={dateArray.toLocaleDateString() === new Date().toLocaleDateString() ? '#9D9D9D' :'#193C6D'} size={30} />
                     </TouchableOpacity>
                     <View style={{ flex: 4, alignItems: 'center', justifyContent: 'center' }}>
-                        <Text style={{ color: '#2F2F2F', fontSize: 18 }} >{getFullDayName(dateArraySplit?.[0])}</Text>
+                        <Text style={{ color: '#2F2F2F', fontSize: 18, fontFamily:'Poppins-Regular', fontWeight: '500' }} >{getFullDayName(dateArraySplit?.[0])}</Text>
                         <View style={{ flexDirection: 'row', marginTop: 7 }}>
-                            <Text style={{ color: '#9D9D9D', fontSize: 14 }} >{getFullMonthName(dateArraySplit?.[1])} </Text>
-                            <Text style={{ color: '#9D9D9D', fontSize: 14 }} >{dateArraySplit?.[2]}, </Text>
-                            <Text style={{ color: '#9D9D9D', fontSize: 14 }} >{dateArraySplit?.[3]}</Text>
+                            <Text style={{ color: '#9D9D9D', fontSize: 14, fontFamily:'Poppins-Regular', fontWeight: '400' }} >{getFullMonthName(dateArraySplit?.[1])} </Text>
+                            <Text style={{ color: '#9D9D9D', fontSize: 14, fontFamily:'Poppins-Regular', fontWeight: '400' }} >{dateArraySplit?.[2]}, </Text>
+                            <Text style={{ color: '#9D9D9D', fontSize: 14, fontFamily:'Poppins-Regular', fontWeight: '400' }} >{dateArraySplit?.[3]}</Text>
                         </View>
                     </View>
                     <TouchableOpacity onPress={() => { dayIncreament() }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     headerLunch: {
         fontWeight: '800',
         fontSize: 16,
-        fontFamily:'Poppins',
+        fontFamily:'Poppins-Regular',
         color:'#2F2F2F',
         marginLeft:5
     },
@@ -283,7 +283,8 @@ const styles = StyleSheet.create({
         fontWeight: '800',
         fontSize: 16,
         color:'#2F2F2F',
-        marginLeft:5
+        marginLeft:5,
+        fontFamily:'Poppins-Regular',
     },
     headerDinnerView: {
         backgroundColor: '#BFDAFF',
@@ -326,7 +327,7 @@ const styles = StyleSheet.create({
         marginLeft:5
     },
     itemStyles:{
-        fontFamily:'Poppins',
+        fontFamily:'Poppins-Regular',
         fontWeight:'400',
         fontSize:14,
         color:'#2F2F2F'

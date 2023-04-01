@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     fontSize: 19,
     color: '#2F2F2F',
     textAlign: 'center',
-    fontFamily: 'poppings',
+    fontFamily: 'Poppins-Regular',
   },
   textStyle1: {
     fontWeight: '400',
@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#2F2F2F',
     fontWeight: '600',
-    fontFamily: 'poppings',
+    fontFamily: 'Poppins-Regular',
     marginTop: 2,
     textAlign: 'center',
     width: 100,
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: '#2F2F2F',
     fontWeight: '400',
-    fontFamily: 'poppings',
+    fontFamily: 'Poppins-Regular',
     marginTop: 2,
     width: 100,
   },
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
   cardTopRightText: {
     fontWeight: '600',
     fontSize: 10,
-    fontFamily: 'poppings',
+    fontFamily: 'Poppins-Regular',
     color: '#fff',
   },
   cakeImgBack: {
@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     // marginTop: 41,
     marginBottom: 18,
-    fontFamily: 'poppings',
+    fontFamily: 'Poppins-Regular',
   },
   ImgPro: {
     height: 48,

@@ -22,5 +22,6 @@ const Style = StyleSheet.create({
         color: 'black',
         // marginLeft: 8,
         fontSize: 15,
+        fontFamily:'Poppins-Regular',
     }
 })

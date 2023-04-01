@@ -1,5 +1,5 @@
 import React from "react";
-import { ActivityIndicator, StyleSheet, View, ScrollView} from 'react-native'
+import { ActivityIndicator, StyleSheet, View } from 'react-native'
 
 
 export type Props = {

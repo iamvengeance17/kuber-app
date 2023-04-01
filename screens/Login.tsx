@@ -215,6 +215,9 @@ const styles = StyleSheet.create({
   textButton: {
     textAlign: 'center',
     color: '#ffffff',
+    fontFamily: 'Poppins-Regular',
+    fontWeight: '500',
+    fontSize: 18
   },
   MarginView: {
     marginTop: 20
@@ -227,7 +230,7 @@ const styles = StyleSheet.create({
   textHead: {
     marginBottom: 6,
     color: '#2F2F2F',
-    fontFamily: 'Poppins',
+    fontFamily: 'Poppins-Regular',
     fontWeight: '400',
     fontSize: 14
   },
@@ -237,7 +240,8 @@ const styles = StyleSheet.create({
   textPass: {
     color: '#9D9D9D',
     paddingVertical: 5,
-    fontStyle: 'italic'
+    fontStyle: 'italic',
+    fontFamily: 'Poppins-Regular',
   },
 });
 

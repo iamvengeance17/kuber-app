@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { View, Image, StyleSheet, Text, Alert } from 'react-native';
+import { Alert } from 'react-native';
 import { httpGet } from "../utils/http";
-import Spinner from "../component/Loader";
 
 export const DateCompo = ()=>{
     const [data, setData] = useState();

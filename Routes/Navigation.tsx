@@ -259,7 +259,7 @@ const FoodNavigation = (props: any) => {
                             <Entypo name="chevron-left" color={'#193C6D'} size={24} />
                         </TouchableOpacity>
                 ),
-                headerTitleStyle:{fontFamily:'Poppins', fontWeight:'700', fontSize:18, color:'#2F2F2F'},
+                headerTitleStyle:{fontFamily:'Poppins-Regular', fontWeight:'700', fontSize:18, color:'#2F2F2F'},
                 headerStyle:{backgroundColor:'#FFFFFF'}
                 
             }} />
@@ -274,7 +274,7 @@ const FoodNavigation = (props: any) => {
                             <Entypo name="chevron-left" color={'#193C6D'} size={24} />
                         </TouchableOpacity>
                 ),
-                headerTitleStyle:{fontFamily:'Poppins', fontWeight:'700', fontSize:18, color:'#2F2F2F'},
+                headerTitleStyle:{fontFamily:'Poppins-Regular', fontWeight:'700', fontSize:18, color:'#2F2F2F'},
                 headerStyle:{backgroundColor:'#FFFFFF'}
                 
             }}
@@ -325,8 +325,8 @@ const styles = StyleSheet.create({
     logOutText: {
         color: '#2F2F2F',
         fontSize: 16,
-        fontWeight: '400'
-
+        fontWeight: '400',
+        fontFamily:'Poppins-Regular'
     },
     viewLogOut: {
         justifyContent: 'flex-start',
@@ -344,11 +344,11 @@ const styles = StyleSheet.create({
         color: '#2F2F2F',
         fontWeight: '600',
         fontSize: 14,
-        fontFamily:'Poppins'
+        fontFamily:'Poppins-Regular'
     },
     textname1: {
         color: '#9D9D9D',
-        fontFamily:'Poppins',
+        fontFamily:'Poppins-Regular',
         fontWeight: '400',
         fontSize: 12,
         marginTop:3

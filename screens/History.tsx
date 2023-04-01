@@ -144,7 +144,7 @@ const History = () => {
             !fetching
             &&
             <View style={{ flex: 1, marginHorizontal: 16, justifyContent: 'center', alignItems: 'center'}}>
-            <Text style={{color: '#000'}}>No Data Available</Text>
+            <Text style={{color: '#000', fontSize: 14, fontWeight:'400', fontFamily:'Poppins-Regular'}}>No Data Available</Text>
             </View>
             }
             <Spinner animating={fetching} />
@@ -184,7 +184,8 @@ const styles = StyleSheet.create({
         backgroundColor: '#ffffff',
         fontWeight: '400',
         fontSize: 12,
-        color:'#2F2F2F'
+        color:'#2F2F2F',
+        fontFamily:'Poppins-Regular'
     },
     TextImg: {
         flexDirection: 'row',
@@ -202,8 +203,8 @@ const styles = StyleSheet.create({
         margin: 16,
         color: '#2F2F2F',
         fontSize: 14,
-        fontWeight:'bold',
-        fontFamily:'Poppins'
+        fontWeight:'600',
+        fontFamily:'Poppins-Regular'
     },
     tableView: {
         margin: 20,
@@ -223,7 +224,7 @@ const styles = StyleSheet.create({
         color: '#2F2F2F',
         fontSize: 14,
         fontWeight:'400',
-        fontFamily:'Poppins'
+        fontFamily:'Poppins-Regular'
     },
     textHead: {
         fontWeight: '400',
@@ -272,14 +273,14 @@ const styles = StyleSheet.create({
         fontSize: 12,
         color:'#2F2F2F',
         textAlign:'center',
-        fontFamily:'poppings'  
+        fontFamily: 'Poppins-Regular',
     },
     text: {
         fontWeight: '400',
         fontSize: 12,
         color:'#2F2F2F',
         textAlign:'center',
-        fontFamily:'poppings',
+        fontFamily: 'Poppins-Regular',
         margin: 12,
     },
 })
