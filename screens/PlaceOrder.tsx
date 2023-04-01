@@ -65,7 +65,6 @@ const PlaceOrder = (props: Props) => {
       timeout: 60000,
     })
       .then(location => {
-        console.log(location);
         const payload = {
           order_type: '2',
           order_date: `${moment(datetoday).format('YYYY-MM-DD')}`,

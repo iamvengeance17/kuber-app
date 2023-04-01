@@ -51,8 +51,6 @@ const Login = (props: any) => {
     // errorHandlerClicked(true, 'Something went wrong. Please try again later.')
 
     const userNameErrorMessage = validate("Email", userName);
-    console.log("Error message===>", userNameErrorMessage);
-
     if (userNameErrorMessage) {
       setEmailError(userNameErrorMessage)
 

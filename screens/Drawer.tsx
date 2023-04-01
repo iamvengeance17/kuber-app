@@ -12,7 +12,6 @@ const WeekDays = () => {
         const monday = today.clone().startOf('week').add(1, 'day').format('ddd, MMM D');
         const friday = today.clone().startOf('week').add(5, 'day').format('ddd, MMM D');
         setMonday(monday);
-        console.log(monday);
         setFriday(friday);
     }
 

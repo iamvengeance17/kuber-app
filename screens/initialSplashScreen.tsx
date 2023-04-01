@@ -7,7 +7,6 @@ import { navigationRef } from "../Routes/Navigation";
     const stayLogin = async () => {
         const usertoken = await AsyncStorage.getItem('AuthToken')
         if (usertoken !== null) {
-            console.log('if')
             navigation.dispatch(
                 CommonActions.reset({
                   index: 0,
@@ -17,7 +16,6 @@ import { navigationRef } from "../Routes/Navigation";
                 })
               );
         } else {
-            console.log('else')
             navigation.dispatch(
                 StackActions.replace('Login')
             )

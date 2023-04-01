@@ -85,7 +85,6 @@ const Food = (props: any) => {
         var i = dataI.valueOf() + 86400000;
         dataI = new Date(i);
         setDateArray(dataI)
-        // console.log(dataI)
     }
 
     const dayDecreament = () => {
@@ -93,7 +92,6 @@ const Food = (props: any) => {
         var i = dataI.valueOf() - 86400000;
         dataI = new Date(i);
         setDateArray(dataI)
-        // console.log(dataI)
     }
 
     const dateArraySplit = dateArray?.toDateString()?.split(' ')
