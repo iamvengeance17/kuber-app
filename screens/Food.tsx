@@ -31,8 +31,8 @@ const Food = (props: any) => {
         if (dateArray !== undefined) {
             httpGet(`/api/food_menu?from_date=${moment(dateArray).format("YYYY-MM-DD")}&to_date=${moment(dateArray).format("YYYY-MM-DD")}`)
                 .then((response: any) => {
-                    setDataLunch(JSON.parse(response)?.data?.[0]?.menu_launch?.split(", "));
-                    setDataDinner(JSON.parse(response)?.data?.[0]?.menu_dinner?.split(", "))
+                    setDataLunch(JSON.parse(response)?.data?.[0]?.menu_launch?.split(","));
+                    setDataDinner(JSON.parse(response)?.data?.[0]?.menu_dinner?.split(","))
                     setFetching(false)
                 }).catch((err) => {
                     Alert.alert("Something went wrong")
