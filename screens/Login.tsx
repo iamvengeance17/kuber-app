@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Image,
   SafeAreaView,
@@ -7,24 +7,25 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  View
+  View,
 } from 'react-native';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import { StackActions } from '@react-navigation/native';
-import { httpPost } from '../utils/http';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {StackActions} from '@react-navigation/native';
+import {httpPost} from '../utils/http';
 import Spinner from '../component/Loader';
 import validate from '../utils/validation';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 
 const Login = (props: any) => {
-  const { navigation } = props;
+  const {navigation} = props;
   const [userName, setUserName] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
   const [loader, setLoader] = useState(false);
-  const [emailError, setEmailError] = useState<string>("")
-  const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>("")
-  const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false)
+  const [emailError, setEmailError] = useState<string>('');
+  const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+  const [errorHandlerVisibility, setErrorHandlerVisibility] =
+    useState<boolean>(false);
 
   const stayLogin = async () => {
     setLoader(true);
@@ -41,27 +42,23 @@ const Login = (props: any) => {
     stayLogin();
   }, []);
 
-  const errorHandlerClicked = (errorHandlerVisibility: boolean, errorHandlerMessage: string) => {
-    setErrorHandlerVisibility(errorHandlerVisibility)
-    setErrorHandlerMessage(errorHandlerMessage)
-  }
+  const errorHandlerClicked = (
+    errorHandlerVisibility: boolean,
+    errorHandlerMessage: string,
+  ) => {
+    setErrorHandlerVisibility(errorHandlerVisibility);
+    setErrorHandlerMessage(errorHandlerMessage);
+  };
 
   const loggedIn = () => {
-
-    // errorHandlerClicked(true, 'Something went wrong. Please try again later.')
-
-    const userNameErrorMessage = validate("Email", userName);
+    const userNameErrorMessage = validate('Email', userName);
     if (userNameErrorMessage) {
-      setEmailError(userNameErrorMessage)
-
+      setEmailError(userNameErrorMessage);
     } else if (userName.length < 1) {
-      setEmailError("Please Enter Email")
-    }
-    else if (password.length < 1) {
-      setPasswordErrorMessage("Please Enter Password")
-    }
-
-    else {
+      setEmailError('Please Enter Email');
+    } else if (password.length < 1) {
+      setPasswordErrorMessage('Please Enter Password');
+    } else {
       setLoader(true);
       const payload = {
         username: userName,
@@ -69,7 +66,6 @@ const Login = (props: any) => {
       };
       httpPost('/api/login', payload)
         .then(async (response: any) => {
-          
           const AuthToken = await JSON.parse(response).data.token;
 
           if (AuthToken) {
@@ -85,25 +81,31 @@ const Login = (props: any) => {
         })
         .catch(err => {
           setLoader(false);
-          if (err?.response?.data?.message !== undefined && err?.response?.data?.message !== null && err?.response?.data?.message !== '') {
-            errorHandlerClicked(true, err?.response?.data?.message)
+          if (
+            err?.response?.data?.message !== undefined &&
+            err?.response?.data?.message !== null &&
+            err?.response?.data?.message !== ''
+          ) {
+            errorHandlerClicked(true, err?.response?.data?.message);
           } else {
-            errorHandlerClicked(true, 'Something went wrong. Please try again later.')
+            errorHandlerClicked(
+              true,
+              'Something went wrong. Please try again later.',
+            );
           }
         });
     }
-
   };
 
   const getUserName = (text: string) => {
-    setEmailError('')
-    setPasswordErrorMessage('')
+    setEmailError('');
+    setPasswordErrorMessage('');
     setUserName(text);
   };
 
   const getPassWord = (passWord: string) => {
-    setEmailError('')
-    setPasswordErrorMessage('')
+    setEmailError('');
+    setPasswordErrorMessage('');
     setPassword(passWord);
   };
 
@@ -113,27 +115,32 @@ const Login = (props: any) => {
         <SafeAreaView>
           <Image
             source={require('../Images/KuberFinalLogo.png')}
-            resizeMode='contain'
+            resizeMode="contain"
             style={styles.imageView}
           />
           <View style={styles.otherLogo}>
             <Text style={styles.textHead}>Email</Text>
             <TextInput
-              style={[styles.emailId, emailError.length > 0 && {
-                borderColor: '#AF2C1B'
-              }]}
+              style={[
+                styles.emailId,
+                emailError.length > 0 && {
+                  borderColor: '#AF2C1B',
+                },
+              ]}
               returnKeyType="done"
               keyboardType="email-address"
               onChangeText={(text: string) => getUserName(text)}
-            />{emailError &&
-              <Text style={styles.textPass} >{emailError}</Text>
-            }
+            />
+            {emailError && <Text style={styles.textPass}>{emailError}</Text>}
             <View style={styles.MarginView}>
               <Text style={styles.textHead}>Password</Text>
               <TextInput
-                style={[styles.passWord, passwordErrorMessage.length > 0 && {
-                  borderColor: '#AF2C1B'
-                }]}
+                style={[
+                  styles.passWord,
+                  passwordErrorMessage.length > 0 && {
+                    borderColor: '#AF2C1B',
+                  },
+                ]}
                 onChangeText={(passWord: string) => getPassWord(passWord)}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -144,9 +151,7 @@ const Login = (props: any) => {
               <View>
                 <View>
                   {passwordErrorMessage && (
-                    <Text style={styles.textPass}>
-                      {passwordErrorMessage}
-                    </Text>
+                    <Text style={styles.textPass}>{passwordErrorMessage}</Text>
                   )}
                 </View>
               </View>
@@ -163,9 +168,10 @@ const Login = (props: any) => {
       </KeyboardAwareScrollView>
       <Spinner animating={loader} />
       <ErrorHandlerPopup
-      visible={errorHandlerVisibility}
-      errorHandlerMessage={errorHandlerMessage}
-      errorHandlerClicked={errorHandlerClicked}/>
+        visible={errorHandlerVisibility}
+        errorHandlerMessage={errorHandlerMessage}
+        errorHandlerClicked={errorHandlerClicked}
+      />
     </>
   );
 };
@@ -175,13 +181,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#ececec',
     height: '100%',
     width: '100%',
-    padding: 20
+    padding: 20,
   },
   imageView: {
     height: 65,
     width: 166,
     alignSelf: 'center',
-    marginTop: 90
+    marginTop: 90,
   },
   emailId: {
     padding: 5,
@@ -217,25 +223,23 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontFamily: 'Poppins-Regular',
     fontWeight: '500',
-    fontSize: 18
+    fontSize: 18,
   },
   MarginView: {
-    marginTop: 20
+    marginTop: 20,
   },
   logButton: {
-    marginTop: 95
-    // margin: 15,
-    // marginBottom: 153,
+    marginTop: 95,
   },
   textHead: {
     marginBottom: 6,
     color: '#2F2F2F',
     fontFamily: 'Poppins-Regular',
     fontWeight: '400',
-    fontSize: 14
+    fontSize: 14,
   },
   otherLogo: {
-    marginTop: 80
+    marginTop: 80,
   },
   textPass: {
     color: '#9D9D9D',

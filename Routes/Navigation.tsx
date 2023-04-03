@@ -274,7 +274,7 @@ const FoodNavigation = (props: any) => {
                 headerStyle:{backgroundColor:'#FFFFFF'}
                 
             }} />
-            <Stack.Screen name='Place order' component={PlaceOrder}
+            <Stack.Screen name='Dinner Order' component={PlaceOrder}
             options={{
                 headerShown:true,
                 headerLeft: ()=>(

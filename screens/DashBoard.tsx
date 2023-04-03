@@ -1,9 +1,10 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {
   Alert,
   FlatList,
   Image,
   ImageBackground,
+  RefreshControl,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -17,55 +18,30 @@ import CardView from 'react-native-cardview';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 
 const DashBoard = () => {
-  const [data, setData] = useState<any>();
-  const [data1, setData1] = useState<any>();
   const [datamonth, setDatamonth] = useState();
   const [datamonthbirth, setDatamonthbirth] = useState();
   const [fetching, setFetching] = useState(false);
-  const [datefrom, setDatefrom] = useState(new Date());
-  const [dateto, setDateto] = useState(new Date());
-  const [datefrom1, setDatefrom1] = useState(new Date());
-  const [dateto1, setDateto1] = useState(new Date());
   const [startmonthdata, setStartonthdata] = useState(new Date());
   const [lastmonthdata, setLastmonthdata] = useState(new Date());
   const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
   const [errorHandlerVisibility, setErrorHandlerVisibility] =
     useState<boolean>(false);
 
+  const [refreshing, setRefreshing] = useState<boolean>(false);
+
   let ListviewRef;
 
   useEffect(() => {
     setFetching(true);
-    httpGet(
-      `/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
-        startmonthdata,
-      ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
-        'YYYY-MM-' + moment().daysInMonth(),
-      )}&orderby=name&is_active=1&happy=0`,
-    )
-      .then((response: any) => {
-        setDatamonth(JSON.parse(response)?.data);
-        setFetching(false);
-      })
-      .catch(err => {
-        setFetching(false);
-        if (
-          err?.response?.data?.message !== undefined &&
-          err?.response?.data?.message !== null &&
-          err?.response?.data?.message !== ''
-        ) {
-          errorHandlerClicked(true, err?.response?.data?.message);
-        } else {
-          errorHandlerClicked(
-            true,
-            'Something went wrong. Please try again later.',
-          );
-        }
-      });
+    getAnniversary();
   }, []);
 
   useEffect(() => {
     setFetching(true);
+    getBirthDate();
+  }, []);
+
+  const getBirthDate = () => {
     httpGet(
       `/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(
         startmonthdata,
@@ -92,39 +68,74 @@ const DashBoard = () => {
           );
         }
       });
+  };
+
+  const getAnniversary = () => {
+    httpGet(
+      `/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
+        startmonthdata,
+      ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
+        'YYYY-MM-' + moment().daysInMonth(),
+      )}&orderby=name&is_active=1&happy=0`,
+    )
+      .then((response: any) => {
+        setDatamonth(JSON.parse(response)?.data);
+        setFetching(false);
+      })
+      .catch(err => {
+        setFetching(false);
+        if (
+          err?.response?.data?.message !== undefined &&
+          err?.response?.data?.message !== null &&
+          err?.response?.data?.message !== ''
+        ) {
+          errorHandlerClicked(true, err?.response?.data?.message);
+        } else {
+          errorHandlerClicked(
+            true,
+            'Something went wrong. Please try again later.',
+          );
+        }
+      });
+  };
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+      getAnniversary();
+      getBirthDate();
+    }, 2000);
   }, []);
 
-  const anniversaryColoFinder = (index: number)=>{
-    
-    var returnType = ''
-    if((index +1) % 4 === 1){
-      returnType = '#7EB4FF'
-    } else if((index +1) % 4 === 2){
-      returnType = '#FD7777'
-      
-    } else if((index +1) % 4 === 3){
-      returnType = '#FFBD53'
+  const anniversaryColoFinder = (index: number) => {
+    var returnType = '';
+    if ((index + 1) % 4 === 1) {
+      returnType = '#7EB4FF';
+    } else if ((index + 1) % 4 === 2) {
+      returnType = '#FD7777';
+    } else if ((index + 1) % 4 === 3) {
+      returnType = '#FFBD53';
     } else {
-      returnType = '#7DC64F'
+      returnType = '#7DC64F';
     }
-    return returnType
-  }
+    return returnType;
+  };
 
-  const birthdayColorFinder =(index: number)=>{
-    var returnType = ''
-    if((index +1) % 4 === 1){
-      returnType = '#7DC64F'
-    } else if((index +1) % 4 === 2){
-      returnType = '#FFBD53'
-      
-    } else if((index +1) % 4 === 3){
-      returnType = '#FD7777'
+  const birthdayColorFinder = (index: number) => {
+    var returnType = '';
+    if ((index + 1) % 4 === 1) {
+      returnType = '#7DC64F';
+    } else if ((index + 1) % 4 === 2) {
+      returnType = '#FFBD53';
+    } else if ((index + 1) % 4 === 3) {
+      returnType = '#FD7777';
     } else {
-      returnType = '#7EB4FF'
+      returnType = '#7EB4FF';
     }
-    return returnType
-  }
-  
+    return returnType;
+  };
+
   const errorHandlerClicked = (
     errorHandlerVisibility: boolean,
     errorHandlerMessage: string,
@@ -133,7 +144,6 @@ const DashBoard = () => {
     setErrorHandlerMessage(errorHandlerMessage);
   };
 
-  
   const renderBirthMonth = (item: any, index: number) => {
     return (
       <View style={styles.viewText}>
@@ -145,15 +155,19 @@ const DashBoard = () => {
           <View style={{flexDirection: 'row'}}>
             <Image
               source={require('../Images/cakelogo.png')}
-              style={[{marginLeft: 6, marginTop: 6},{
-                tintColor: birthdayColorFinder(index)
-              }]}
+              style={[
+                {marginLeft: 6, marginTop: 6},
+                {
+                  tintColor: birthdayColorFinder(index),
+                },
+              ]}
             />
-            <Image
-              source={{uri: item?.profile_image}}
-              style={styles.ImgPro}
-            />
-            <View style={[styles.cardTopRightViewBirthday, {backgroundColor:birthdayColorFinder(index)}]}>
+            <Image source={{uri: item?.profile_image}} style={styles.ImgPro} />
+            <View
+              style={[
+                styles.cardTopRightViewBirthday,
+                {backgroundColor: birthdayColorFinder(index)},
+              ]}>
               <Text style={styles.cardTopRightText}>
                 {item?.date?.split(' ')?.[0]?.match(/\d/g)}
               </Text>
@@ -175,8 +189,6 @@ const DashBoard = () => {
     );
   };
 
-  // renderItem={({ item, index }) =>
-
   const renderAnniMonth = (item: any, index: number) => {
     return (
       <View style={styles.viewText}>
@@ -188,15 +200,17 @@ const DashBoard = () => {
           <View style={{flexDirection: 'row'}}>
             <Image
               source={require('../Images/work.png')}
-              style={[{marginLeft: 6, marginTop: 6}, 
-                {tintColor:anniversaryColoFinder(index)}
+              style={[
+                {marginLeft: 6, marginTop: 6},
+                {tintColor: anniversaryColoFinder(index)},
               ]}
             />
-            <Image
-              source={{uri: item?.profile_image}}
-              style={styles.ImgPro}
-            />
-            <View style={[styles.cardTopRightView, {backgroundColor:anniversaryColoFinder(index)}]}>
+            <Image source={{uri: item?.profile_image}} style={styles.ImgPro} />
+            <View
+              style={[
+                styles.cardTopRightView,
+                {backgroundColor: anniversaryColoFinder(index)},
+              ]}>
               <Text style={styles.cardTopRightText}>
                 {item?.date?.split(' ')?.[0]?.match(/\d/g)}
               </Text>
@@ -221,7 +235,10 @@ const DashBoard = () => {
   return (
     <>
       <SafeAreaView>
-        <ScrollView>
+        <ScrollView
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }>
           <View style={{paddingHorizontal: 16, marginBottom: 41}}>
             <ImageBackground
               resizeMode="stretch"
@@ -244,7 +261,7 @@ const DashBoard = () => {
               <FlatList
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                renderItem={({ item, index }) => renderAnniMonth(item, index)}
+                renderItem={({item, index}) => renderAnniMonth(item, index)}
                 data={datamonth}
                 ref={ref => {
                   ListviewRef = ref;
@@ -259,7 +276,7 @@ const DashBoard = () => {
               <FlatList
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                renderItem={({ item, index }) => renderBirthMonth(item, index)}
+                renderItem={({item, index}) => renderBirthMonth(item, index)}
                 data={datamonthbirth}
                 ref={ref => {
                   ListviewRef = ref;
@@ -379,7 +396,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: '#193C6C',
     fontWeight: '500',
-    // marginTop: 41,
     marginBottom: 18,
     fontFamily: 'Poppins-Regular',
   },
