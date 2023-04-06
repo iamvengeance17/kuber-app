@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {Image, SafeAreaView, StyleSheet, Text, View} from 'react-native';
-import {RadioButtonProps} from 'react-native-radio-buttons-group';
 import {httpPost} from '../utils/http';
 import Spinner from '../component/Loader';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
@@ -20,6 +19,7 @@ const PlaceOrder = (props: Props) => {
   const [errorHandlerVisibility, setErrorHandlerVisibility] =
     useState<boolean>(false);
   const [isblurQRcode, setIsblurQRcode] = useState<boolean>(false);
+  const [orderstatusCompleted, setOrderstatusCompleted] = useState();
 
   let locationData: any = {};
 
@@ -48,13 +48,10 @@ const PlaceOrder = (props: Props) => {
           latitude: `${location?.latitude}`,
           longitude: `${location?.longitude}`,
         };
-        console.log('Payload==>', payload);
-
         httpPost('/api/generate_food_qr', payload)
           .then(async (response: any) => {
             setFood(JSON.parse(response)?.data?.file_name);
-            console.log('Data API', JSON.parse(response)?.data);
-
+            setOrderstatusCompleted(JSON.parse(response)?.data?.status);
             setLoader(false);
           })
           .catch(err => {
@@ -86,19 +83,32 @@ const PlaceOrder = (props: Props) => {
   return (
     <>
       <SafeAreaView style={styles.mainView}>
-        <Text style={styles.textOrderHead}>Dinner Order</Text>
-        <Text style={styles.textOrder}>
-          Please scan this code to place dinner order
-        </Text>
-        <View style={styles.Img}>
-          {!isblurQRcode && <Spinner animating={loader} />}
-          <Image
-            source={
-              isblurQRcode ? require('../Images/blurQRcode.png') : {uri: food}
-            }
-            style={styles.ImgView}
-          />
-        </View>
+        {orderstatusCompleted !== 'Completed' ? (
+          <>
+            <Text style={styles.textOrder}>
+              Please scan code to place order
+            </Text>
+            <View style={styles.Img}>
+              {!isblurQRcode && <Spinner animating={loader} />}
+              <Image
+                source={
+                  isblurQRcode
+                    ? require('../Images/blurQRcode.png')
+                    : {uri: food}
+                }
+                style={styles.ImgView}
+              />
+            </View>
+          </>
+        ) : (
+          <>
+            <View style={styles.HederView}>
+              <Text style={styles.HederTittle}>
+                Your order is already completed.
+              </Text>
+            </View>
+          </>
+        )}
         <ErrorHandlerPopup
           visible={errorHandlerVisibility}
           errorHandlerMessage={errorHandlerMessage}
@@ -125,6 +135,7 @@ const styles = StyleSheet.create({
     color: '#2F2F2F',
     fontWeight: '400',
     fontFamily: 'Poppins-Regular',
+    margin: 20,
   },
   Img: {
     borderWidth: 2,
@@ -174,6 +185,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 'bold',
     fontFamily: 'Poppins-Regular',
+  },
+  HederTittle: {
+    fontSize: 14,
+    color: '#2F2F2F',
+    fontWeight: '400',
+    fontFamily: 'Poppins-Regular',
+  },
+  HederView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

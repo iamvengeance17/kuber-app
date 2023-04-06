@@ -11,20 +11,34 @@ import {
 } from 'react-native';
 import {DataTable} from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {httpGet} from '../utils/http';
 import Spinner from '../component/Loader';
 import {FlatList} from 'react-native-gesture-handler';
 import moment from 'moment';
 import {Image} from 'react-native';
+import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 
 const Food = (props: any) => {
   const {navigation} = props;
   const [fetching, setFetching] = useState(false);
   const [datalunch, setDataLunch] = useState([]);
   const [dataDinner, setDataDinner] = useState([]);
+  const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+  const [errorHandlerVisibility, setErrorHandlerVisibility] =
+    useState<boolean>(false);
+
   let ListviewRef;
 
   const [dateArray, setDateArray] = useState<Date>(new Date());
+
+  const errorHandlerClicked = (
+    errorHandlerVisibility: boolean,
+    errorHandlerMessage: string,
+  ) => {
+    setErrorHandlerVisibility(errorHandlerVisibility);
+    setErrorHandlerMessage(errorHandlerMessage);
+  };
 
   useEffect(() => {
     setFetching(true);
@@ -37,15 +51,32 @@ const Food = (props: any) => {
         .then((response: any) => {
           const LunchData =
             JSON.parse(response)?.data?.[0]?.menu_launch.split(',');
+
+          const trimedLunchData = LunchData?.map((strLunch: string) => strLunch.trim());
+
           const DinnerData =
             JSON.parse(response)?.data?.[0]?.menu_launch?.split(',');
-          setDataLunch(LunchData);
-          setDataDinner(DinnerData);
+
+          const trimedDinnerData = DinnerData?.map((strDinner: string) => strDinner.trim());
+
+          setDataLunch(trimedLunchData);
+          setDataDinner(trimedDinnerData);
           setFetching(false);
         })
         .catch(err => {
-          Alert.alert('Something went wrong');
           setFetching(false);
+        if (
+          err?.response?.data?.message !== undefined &&
+          err?.response?.data?.message !== null &&
+          err?.response?.data?.message !== ''
+        ) {
+          errorHandlerClicked(true, err?.response?.data?.message);
+        } else {
+          errorHandlerClicked(
+            true,
+            'Something went wrong. Please try again later.',
+          );
+        }
         });
     }
   }, [dateArray]);
@@ -64,6 +95,7 @@ const Food = (props: any) => {
                 fontFamily: 'Poppins-Regular',
                 fontWeight: '400',
                 fontSize: 14,
+                textTransform: 'capitalize'
               }}>
               {itemData}
             </DataTable.Cell>
@@ -83,6 +115,7 @@ const Food = (props: any) => {
                 fontFamily: 'Poppins-Regular',
                 fontWeight: '400',
                 fontSize: 14,
+                textTransform: 'capitalize'
               }}>
               {itemData}
             </DataTable.Cell>
@@ -308,13 +341,20 @@ const Food = (props: any) => {
               : require('../Images/plusButton.png')
           }
           style={styles.ImgButton}>
-          <Image
+
+            <MaterialIcons name='fastfood' style={styles.plusImage} color={'#fff'} size={30} />
+          {/* <Image
             source={require('../Images/plusImage.png')}
             style={styles.plusImage}
-          />
+          /> */}
         </ImageBackground>
       </TouchableOpacity>
       <Spinner animating={fetching} />
+      <ErrorHandlerPopup
+        visible={errorHandlerVisibility}
+        errorHandlerMessage={errorHandlerMessage}
+        errorHandlerClicked={errorHandlerClicked}
+      />
     </SafeAreaView>
   );
 };
@@ -328,30 +368,30 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   headerView: {
-    backgroundColor: '#FFDFAC',
-    borderTopRightRadius: 5,
-    borderTopLeftRadius: 5,
+    backgroundColor: '#193C6C',
+    borderTopRightRadius: 4,
+    borderTopLeftRadius: 4,
     borderBottomWidth: 1,
-    borderBottomColor: '#193C6C',
+    borderBottomColor: '#193C6C'
   },
   headerLunch: {
     fontWeight: '600',
     fontSize: 16,
     fontFamily: 'Poppins-Regular',
-    color: '#2F2F2F',
+    color: '#fff',
     marginLeft: 5,
   },
   headerDinner: {
     fontWeight: '600',
     fontSize: 16,
-    color: '#2F2F2F',
+    color: '#FFFFFF',
     marginLeft: 5,
     fontFamily: 'Poppins-Regular',
   },
   headerDinnerView: {
-    backgroundColor: '#BFDAFF',
-    borderTopRightRadius: 5,
-    borderTopLeftRadius: 5,
+    backgroundColor: '#193C6C',
+    borderTopRightRadius: 4,
+    borderTopLeftRadius: 4,
     borderBottomWidth: 1,
     borderBottomColor: '#193C6C',
   },

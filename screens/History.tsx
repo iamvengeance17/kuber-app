@@ -14,6 +14,7 @@ import {httpGet} from '../utils/http';
 import Spinner from '../component/Loader';
 import {Table, Row, Rows} from 'react-native-table-component';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
 const History = () => {
   const [datesearch, setDateSearch] = useState(new Date());
@@ -163,7 +164,15 @@ const History = () => {
               data={tableData.tableData}
               style={{}}
               textStyle={styles.text}
+              
+              // renderRow={
+                
+              //   <View>
+              //     <MaterialIcons name='cancel' size={30} color='black'/>
+              //   </View>
+              // }
             />
+             
           </Table>
         </View>
       ) : (
@@ -308,8 +317,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   headText: {
-    fontWeight: '500',
-    fontSize: 12,
+    fontWeight: '900',
+    fontSize: 14,
     color: '#2F2F2F',
     textAlign: 'center',
     fontFamily: 'Poppins-Regular',

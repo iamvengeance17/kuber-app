@@ -160,11 +160,9 @@ const NavigationDrawer = (props: any) => {
                 
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
-            
-
         >
             <Drawer.Screen
-                name='DashBoard' component={DashBoard}
+                name='Dashboard' component={DashBoard}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer source={require('../Images/Dashboard.png')} />
@@ -187,7 +185,7 @@ const NavigationDrawer = (props: any) => {
                     )
                 }}
             /> */}
-            <Drawer.Screen name='Food ' component={FoodNavigation}
+            <Drawer.Screen name='Food' component={FoodNavigation}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer source={require('../Images/fork.png')} />
@@ -235,7 +233,7 @@ const FoodNavigation = (props: any) => {
     return (
 
         <Stack.Navigator>
-            <Stack.Screen name='Food' component={Food}
+            <Stack.Screen name='Food Menu' component={Food}
                 options={{
                     headerRight: () => (
                         <TouchableOpacity
@@ -264,7 +262,7 @@ const FoodNavigation = (props: any) => {
                 headerShown:true,
                 headerLeft: ()=>(
                     <TouchableOpacity
-                            onPress={() => navigation.navigate('Food')}
+                            onPress={() => navigation.navigate('Food Menu')}
                             style={{marginVertical:10, marginRight:20}}
                         >
                             <Entypo name="chevron-left" color={'#193C6D'} size={24} />
@@ -279,7 +277,7 @@ const FoodNavigation = (props: any) => {
                 headerShown:true,
                 headerLeft: ()=>(
                     <TouchableOpacity
-                            onPress={() => navigation.navigate('Food')}
+                            onPress={() => navigation.navigate('Food Menu')}
                             style={{marginVertical:10, marginRight:20}}
                         >
                             <Entypo name="chevron-left" color={'#193C6D'} size={24} />
