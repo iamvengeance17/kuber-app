@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {
   Image,
   SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -10,11 +11,12 @@ import {
 } from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import moment from 'moment';
-import {httpGet} from '../utils/http';
+import {httpGet, httpPost} from '../utils/http';
 import Spinner from '../component/Loader';
 import {Table, Row, Rows} from 'react-native-table-component';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import {Button} from 'react-native-paper';
 
 const History = () => {
   const [datesearch, setDateSearch] = useState(new Date());
@@ -26,6 +28,7 @@ const History = () => {
   const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
   const [errorHandlerVisibility, setErrorHandlerVisibility] =
     useState<boolean>(false);
+  const [todaydate, setTodaydate] = useState(new Date());
 
   useEffect(() => {
     LoadHistory();
@@ -48,11 +51,16 @@ const History = () => {
           JSON.parse(response)?.data?.map((item: any, index: number) => {
             const tempDate = item?.order_date?.split(' ')?.[0]?.split('-');
             const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
-            const innerItem = [date, item?.id];
+            const innerItem = [
+              date,
+              item?.id,
+              cancelOrderButton(todaydate, date),
+            ];
             tableColumn?.push(innerItem);
           });
+
           const tableData = {
-            tableHead: ['Date', 'Order ID'],
+            tableHead: ['Date', 'Order ID', 'Button'],
             tableData: tableColumn,
           };
           setTableData(tableData);
@@ -76,6 +84,43 @@ const History = () => {
     }
   };
 
+  const cancelOrderButtonFunction = ()=>{
+    // setFetching(true);
+    const payload = {
+      food_order_id: "21317"
+    }
+    httpPost('/api/cancel_food_order/', payload)
+    .then(async (res: any)=>{
+       const response = JSON.parse(res);
+       console.log("Cancel DAta response===>", response);
+    })
+
+
+    console.log("Pressed");
+    
+  }
+
+  const cancelOrderButton = (todaydate: string, date: string) => {
+    var todayDate = moment(todaydate).format('DD/MM/YYYY');
+
+    return (
+      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        {todayDate === date ? (
+          <TouchableOpacity
+          onPress={()=>cancelOrderButtonFunction()}
+
+            style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+            <Text style={{color: 'red'}}>Cancel</Text>
+          </TouchableOpacity>
+        ) : (
+          <>
+            <Text>Cancel</Text>
+          </>
+        )}
+      </View>
+    );
+  };
+
   const errorHandlerClicked = (
     errorHandlerVisibility: boolean,
     errorHandlerMessage: string,
@@ -86,122 +131,117 @@ const History = () => {
 
   return (
     <SafeAreaView style={styles.mainView}>
-      <Text style={styles.textOrder}>Dinner Order History</Text>
-      <View style={styles.textOrder}>
-        <Text style={styles.textK}>Order date</Text>
-      </View>
-      <View style={styles.ButtonImg}>
-        <View style={styles.TextImg}>
-          <TextInput
-            value={`${moment(datesearch).format('DD/MM/YYYY')}`}
-            placeholder="Search date"
-            textAlign="center"
-            style={styles.inputText}
-            onPressIn={() => setOpenSearch(true)}
-          />
-          <TouchableOpacity
-            onPress={() => setOpenSearch(true)}
-            style={styles.ImgView}>
-            <Image
-              source={require('../Images/calender.png')}
-              style={styles.calenderView}
-            />
-          </TouchableOpacity>
+      <ScrollView>
+        <Text style={styles.textOrder}>Dinner Order History</Text>
+        <View style={styles.textOrder}>
+          <Text style={styles.textK}>Order date</Text>
         </View>
-        <View style={styles.TextImg1}>
-          <TextInput
-            value={`${moment(datelast).format('DD/MM/YYYY')}`}
-            placeholder="Last Date"
-            textAlign="center"
-            style={styles.inputText}
-            onPressIn={() => setOpenlast(true)}
-          />
-          <TouchableOpacity
-            onPress={() => setOpenlast(true)}
-            style={styles.ImgView}>
-            <Image
-              source={require('../Images/calender.png')}
-              style={styles.calenderView}
+        <View style={styles.ButtonImg}>
+          <View style={styles.TextImg}>
+            <TextInput
+              value={`${moment(datesearch).format('DD/MM/YYYY')}`}
+              placeholder="Search date"
+              textAlign="center"
+              style={styles.inputText}
+              onPressIn={() => setOpenSearch(true)}
             />
-          </TouchableOpacity>
-        </View>
-      </View>
-      <DatePicker
-        modal
-        open={opensearch}
-        date={datesearch}
-        onConfirm={date => {
-          setOpenSearch(false);
-          setDateSearch(date);
-        }}
-        onCancel={() => {
-          setOpenSearch(false);
-        }}
-        mode="date"
-      />
-      <DatePicker
-        modal
-        open={openlast}
-        date={datelast}
-        onConfirm={date => {
-          setOpenlast(false);
-          setDateLast(date);
-        }}
-        onCancel={() => {
-          setOpenlast(false);
-        }}
-        mode="date"
-      />
-      {tableData?.tableData?.length > 0 ? (
-        <View style={{marginTop: 20, marginHorizontal: 40}}>
-          <Table borderStyle={{borderWidth: 1, borderColor: '#193C6C'}}>
-            <Row
-              data={tableData.tableHead}
-              style={styles.head}
-              textStyle={styles.headText}
-            />
-            <Rows
-              data={tableData.tableData}
-              style={{}}
-              textStyle={styles.text}
-              
-              // renderRow={
-                
-              //   <View>
-              //     <MaterialIcons name='cancel' size={30} color='black'/>
-              //   </View>
-              // }
-            />
-             
-          </Table>
-        </View>
-      ) : (
-        !fetching && (
-          <View
-            style={{
-              flex: 1,
-              marginHorizontal: 16,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
-            <Text
-              style={{
-                color: '#000',
-                fontSize: 14,
-                fontWeight: '400',
-                fontFamily: 'Poppins-Regular',
-              }}>
-              No Data Available
-            </Text>
+            <TouchableOpacity
+              onPress={() => setOpenSearch(true)}
+              style={styles.ImgView}>
+              <Image
+                source={require('../Images/calender.png')}
+                style={styles.calenderView}
+              />
+            </TouchableOpacity>
           </View>
-        )
-      )}
-      <Spinner animating={fetching} />
-      <ErrorHandlerPopup
-        visible={errorHandlerVisibility}
-        errorHandlerMessage={errorHandlerMessage}
-        errorHandlerClicked={errorHandlerClicked}
-      />
+          <View style={styles.TextImg1}>
+            <TextInput
+              value={`${moment(datelast).format('DD/MM/YYYY')}`}
+              placeholder="Last Date"
+              textAlign="center"
+              style={styles.inputText}
+              onPressIn={() => setOpenlast(true)}
+            />
+            <TouchableOpacity
+              onPress={() => setOpenlast(true)}
+              style={styles.ImgView}>
+              <Image
+                source={require('../Images/calender.png')}
+                style={styles.calenderView}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
+        <DatePicker
+          modal
+          open={opensearch}
+          date={datesearch}
+          onConfirm={date => {
+            setOpenSearch(false);
+            setDateSearch(date);
+          }}
+          onCancel={() => {
+            setOpenSearch(false);
+          }}
+          mode="date"
+        />
+        <DatePicker
+          modal
+          open={openlast}
+          date={datelast}
+          onConfirm={date => {
+            setOpenlast(false);
+            setDateLast(date);
+          }}
+          onCancel={() => {
+            setOpenlast(false);
+          }}
+          mode="date"
+        />
+
+        {tableData?.tableData?.length > 0 ? (
+          <View style={{marginTop: 20, marginHorizontal: 20}}>
+            <Table borderStyle={{borderWidth: 1, borderColor: '#193C6C'}}>
+              <Row
+                data={tableData.tableHead}
+                style={styles.head}
+                textStyle={styles.headText}
+              />
+              <Rows
+                data={tableData.tableData}
+                style={{}}
+                textStyle={styles.text}
+              />
+            </Table>
+          </View>
+        ) : (
+          !fetching && (
+            <View
+              style={{
+                flex: 1,
+                marginHorizontal: 16,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <Text
+                style={{
+                  color: '#000',
+                  fontSize: 14,
+                  fontWeight: '400',
+                  fontFamily: 'Poppins-Regular',
+                }}>
+                No Data Available
+              </Text>
+            </View>
+          )
+        )}
+        <Spinner animating={fetching} />
+        <ErrorHandlerPopup
+          visible={errorHandlerVisibility}
+          errorHandlerMessage={errorHandlerMessage}
+          errorHandlerClicked={errorHandlerClicked}
+        />
+      </ScrollView>
     </SafeAreaView>
   );
 };

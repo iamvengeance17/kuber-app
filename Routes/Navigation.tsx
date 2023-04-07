@@ -322,10 +322,6 @@ const styles = StyleSheet.create({
         marginHorizontal: -15
     },
     logOut: {
-        // position: 'absolute',
-        // right: 0,
-        // left: 60,
-        // bottom: 45
         flexDirection:'row',
         alignItems:'center',
         justifyContent:'center'
@@ -344,7 +340,6 @@ const styles = StyleSheet.create({
         marginLeft:16
     },
     ImglogOut: {
-        // position: 'absolute',
         right: 0,
         left: 30,
         bottom: 45
