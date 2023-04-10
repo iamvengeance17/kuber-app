@@ -17,6 +17,7 @@ import {Table, Row, Rows} from 'react-native-table-component';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {Button} from 'react-native-paper';
+import {async} from 'validate.js';
 
 const History = () => {
   const [datesearch, setDateSearch] = useState(new Date());
@@ -29,6 +30,11 @@ const History = () => {
   const [errorHandlerVisibility, setErrorHandlerVisibility] =
     useState<boolean>(false);
   const [todaydate, setTodaydate] = useState(new Date());
+  const [stausmessage, setStatusmessage] = useState();
+
+  useEffect(() => {
+    LoadHistory();
+  }, []);
 
   useEffect(() => {
     LoadHistory();
@@ -60,7 +66,7 @@ const History = () => {
           });
 
           const tableData = {
-            tableHead: ['Date', 'Order ID', 'Button'],
+            tableHead: ['Date', 'Order ID', ''],
             tableData: tableColumn,
           };
           setTableData(tableData);
@@ -84,37 +90,47 @@ const History = () => {
     }
   };
 
-  const cancelOrderButtonFunction = ()=>{
-    // setFetching(true);
-    const payload = {
-      food_order_id: "21317"
-    }
-    httpPost('/api/cancel_food_order/', payload)
-    .then(async (res: any)=>{
-       const response = JSON.parse(res);
-       console.log("Cancel DAta response===>", response);
-    })
-
-
-    console.log("Pressed");
-    
-  }
-
-  const cancelOrderButton = (todaydate: string, date: string) => {
+  const cancelOrderButtonFunction = () => {
     var todayDate = moment(todaydate).format('DD/MM/YYYY');
+    setFetching(true);
+    const findOrderId = async () => {
+      await tableData?.tableData?.map((ele: any) => {
+        if (ele[0] === todayDate) {
+          const payload = {
+            food_order_id: `${ele[1]}`,
+          };
+          httpPost('/api/cancel_food_order/', payload)
+            .then(async (res: any) => {
+              const response = JSON.parse(res);
+              const statusMessage = JSON.parse(res).data.status;
+              console.log(statusMessage);
+              
+              // LoadHistory();
+            })
+            .catch(err => {
+              setFetching(false);
+              console.log(err);
+            });
+        }
+      });
+    };
+    findOrderId();
+  };
 
+  const cancelOrderButton = (todaydate: Date, date: string) => {
+    var todayDate = moment(todaydate).format('DD/MM/YYYY');
     return (
       <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-        {todayDate === date ? (
+        {todayDate === date  && stausmessage === "Completed" ?
+        (
           <TouchableOpacity
-          onPress={()=>cancelOrderButtonFunction()}
-
+            onPress={() => cancelOrderButtonFunction()}
             style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
             <Text style={{color: 'red'}}>Cancel</Text>
           </TouchableOpacity>
         ) : (
           <>
-            <Text>Cancel</Text>
+            <Text style={{color: '#2F2F2F'}}>{statusMessage}</Text>
           </>
         )}
       </View>
@@ -198,7 +214,6 @@ const History = () => {
           }}
           mode="date"
         />
-
         {tableData?.tableData?.length > 0 ? (
           <View style={{marginTop: 20, marginHorizontal: 20}}>
             <Table borderStyle={{borderWidth: 1, borderColor: '#193C6C'}}>
