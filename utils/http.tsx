@@ -11,7 +11,7 @@ const instance = axios.create({
 
 
 instance.interceptors.request.use(
-    async (config) => {
+    async (config: any) => {
         config.headers.authorization =`Bearer ${await AsyncStorage.getItem('AuthToken')}`;
         return config;
     }

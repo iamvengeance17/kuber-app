@@ -26,10 +26,10 @@ const NavigationDrawer = (props: any) => {
 
     const { navigation } = props
 
-    const [namedisplay, setNamedisplay] = useState();
-    const [surnamedisplay, setSurnamedisplay] = useState();
-    const [empdisplay, setEmpisplay] = useState();
-    const [empImg, setEmpImg] = useState();
+    const [namedisplay, setNamedisplay] = useState<string | null>('');
+    const [surnamedisplay, setSurnamedisplay] = useState<string | null>();
+    const [empdisplay, setEmpisplay] = useState<string | null>();
+    const [empImg, setEmpImg] = useState<string>();
 
 
     useEffect(() => {
@@ -59,8 +59,9 @@ const NavigationDrawer = (props: any) => {
         const empId = await AsyncStorage.getItem('EmpID');
         setEmpisplay(empId)
         const empImage = await AsyncStorage.getItem('EmpIMage');
-        setEmpImg(empImage)
-
+        if(empImage !== null){
+            setEmpImg(empImage)
+        }
     }
 
     useEffect(() => {

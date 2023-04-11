@@ -1,4 +1,4 @@
-export const validation = ()=> ({
+export const validation : any = ()=> ({
 
     Email: {
         presence: {

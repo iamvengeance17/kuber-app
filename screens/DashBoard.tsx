@@ -18,8 +18,8 @@ import CardView from 'react-native-cardview';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 
 const DashBoard = () => {
-  const [datamonth, setDatamonth] = useState();
-  const [datamonthbirth, setDatamonthbirth] = useState();
+  const [datamonth, setDatamonth] = useState<Array<any>>([]);
+  const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
   const [fetching, setFetching] = useState(false);
   const [startmonthdata, setStartonthdata] = useState(new Date());
   const [lastmonthdata, setLastmonthdata] = useState(new Date());
