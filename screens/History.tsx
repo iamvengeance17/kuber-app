@@ -15,9 +15,6 @@ import {httpGet, httpPost} from '../utils/http';
 import Spinner from '../component/Loader';
 import {Table, Row, Rows} from 'react-native-table-component';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import {Button} from 'react-native-paper';
-import {async} from 'validate.js';
 
 const History = () => {
   const [datesearch, setDateSearch] = useState(new Date());
@@ -30,7 +27,6 @@ const History = () => {
   const [errorHandlerVisibility, setErrorHandlerVisibility] =
     useState<boolean>(false);
   const [todaydate, setTodaydate] = useState(new Date());
-  const [stausmessage, setStatusmessage] = useState();
 
   useEffect(() => {
     LoadHistory();
@@ -59,14 +55,17 @@ const History = () => {
             const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
             const innerItem = [
               date,
-              item?.id,
-              cancelOrderButton(todaydate, date),
+              getOrderIdViewCell(todaydate, date, item?.id, item?.status),
+              getOrderStatusViewCell(item?.status)
             ];
+            console.log("innerItem", JSON.parse(response)?.data);
             tableColumn?.push(innerItem);
           });
+        
+          
 
           const tableData = {
-            tableHead: ['Date', 'Order ID', ''],
+            tableHead: ['Date', 'Order ID', 'Status'],
             tableData: tableColumn,
           };
           setTableData(tableData);
@@ -90,6 +89,38 @@ const History = () => {
     }
   };
 
+  const getOrderIdViewCell= (todaydate: any, date: any, id: any, status: string)=>{
+    var todayDate = moment(todaydate).format('DD/MM/YYYY');
+    
+    return (
+      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', flexDirection:'row'}}>
+        <Text style={styles.text}>{id}</Text>
+        {
+          todayDate === date  && status!== "Cancelled"
+          &&
+          <TouchableOpacity
+              onPress={() => cancelOrderButtonFunction()}
+              style={{position:'absolute', right:10}}
+              >
+              <Image
+                source={require('../Images/CancelIcon.png')}
+                style={{height:15, width:15, resizeMode:'stretch'}}
+              />
+            </TouchableOpacity>
+            }
+      </View>
+    );
+
+  }
+
+  const getOrderStatusViewCell=(status: string)=>{
+    return(
+      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', flexDirection:'row'}}>
+        <Text style={[styles.text, status === "Cancelled" ? {color:'red'} : {color:'green'}] }>{status}</Text>
+      </View>
+    )
+  }
+
   const cancelOrderButtonFunction = () => {
     var todayDate = moment(todaydate).format('DD/MM/YYYY');
     setFetching(true);
@@ -102,39 +133,28 @@ const History = () => {
           httpPost('/api/cancel_food_order/', payload)
             .then(async (res: any) => {
               const response = JSON.parse(res);
-              const statusMessage = JSON.parse(res).data.status;
-              console.log(statusMessage);
-              
-              // LoadHistory();
+              LoadHistory()
+              setFetching(false)
             })
             .catch(err => {
               setFetching(false);
-              console.log(err);
+              if (
+                err?.response?.data?.message !== undefined &&
+                err?.response?.data?.message !== null &&
+                err?.response?.data?.message !== ''
+              ) {
+                errorHandlerClicked(true, err?.response?.data?.message);
+              } else {
+                errorHandlerClicked(
+                  true,
+                  'Something went wrong. Please try again later.',
+                );
+              }
             });
         }
       });
     };
     findOrderId();
-  };
-
-  const cancelOrderButton = (todaydate: Date, date: string) => {
-    var todayDate = moment(todaydate).format('DD/MM/YYYY');
-    return (
-      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-        {todayDate === date  && stausmessage === "Completed" ?
-        (
-          <TouchableOpacity
-            onPress={() => cancelOrderButtonFunction()}
-            style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-            <Text style={{color: 'red'}}>Cancel</Text>
-          </TouchableOpacity>
-        ) : (
-          <>
-            <Text style={{color: '#2F2F2F'}}>{statusMessage}</Text>
-          </>
-        )}
-      </View>
-    );
   };
 
   const errorHandlerClicked = (

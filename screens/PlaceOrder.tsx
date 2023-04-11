@@ -83,7 +83,15 @@ const PlaceOrder = (props: Props) => {
   return (
     <>
       <SafeAreaView style={styles.mainView}>
-        {orderstatusCompleted !== 'Completed' ? (
+        {orderstatusCompleted !== 'Placed' ? (
+          <>
+            <View style={styles.HederView}>
+              <Text style={styles.HederTittle}>
+                Your order is already completed.
+              </Text>
+            </View>
+          </>
+        ) : (
           <>
             <Text style={styles.textOrder}>
               Please scan code to place order
@@ -100,14 +108,7 @@ const PlaceOrder = (props: Props) => {
               />
             </View>
           </>
-        ) : (
-          <>
-            <View style={styles.HederView}>
-              <Text style={styles.HederTittle}>
-                Your order is already completed.
-              </Text>
-            </View>
-          </>
+          
         )}
         <ErrorHandlerPopup
           visible={errorHandlerVisibility}
