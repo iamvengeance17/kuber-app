@@ -30,6 +30,7 @@
     "react-native-get-location": "^3.0.1",
     "react-native-ionicons": "^4.6.5",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",
+    "react-native-linear-gradient": "^2.6.2",
     "react-native-paper": "^5.4.1",
     "react-native-radio-buttons-group": "^2.3.2",
     "react-native-reanimated": "^2.14.4",
