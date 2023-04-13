@@ -69,10 +69,6 @@ const History = () => {
                                 ),
                                 getOrderStatusViewCell(item?.status)
                             ];
-                            console.log(
-                                'innerItem',
-                                JSON.parse(response)?.data
-                            );
                             tableColumn?.push(innerItem);
                         }
                     );
@@ -175,6 +171,7 @@ const History = () => {
                     httpPost('/api/cancel_food_order/', payload)
                         .then(async (res: any) => {
                             const response = JSON.parse(res);
+                            
                             LoadHistory();
                             setFetching(false);
                         })
@@ -308,7 +305,8 @@ const History = () => {
                                 flex: 1,
                                 marginHorizontal: 16,
                                 justifyContent: 'center',
-                                alignItems: 'center'
+                                alignItems: 'center',
+                                marginTop:20
                             }}
                         >
                             <Text

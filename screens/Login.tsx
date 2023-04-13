@@ -177,7 +177,6 @@ const Login = (props: any) => {
                                     placeholderTextColor={'black'}
                                 />
                             </View>
-
                             <View>
                                 {passwordErrorMessage && (
                                     <Text style={styles.textPass}>

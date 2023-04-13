@@ -26,7 +26,6 @@ const DashBoard = () => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] =
         useState<boolean>(false);
-
     const [refreshing, setRefreshing] = useState<boolean>(false);
 
     let ListviewRef;

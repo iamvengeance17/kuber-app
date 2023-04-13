@@ -6,19 +6,16 @@ import {
     Text,
     View,
     TouchableOpacity,
-    ImageBackground,
-    Alert
+    ImageBackground
 } from 'react-native';
 import { DataTable } from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { httpGet } from '../utils/http';
 import Spinner from '../component/Loader';
 import { FlatList } from 'react-native-gesture-handler';
 import moment from 'moment';
 import { Image } from 'react-native';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
-import LinearGradient from 'react-native-linear-gradient';
 
 const Food = (props: any) => {
     const { navigation } = props;
@@ -28,10 +25,9 @@ const Food = (props: any) => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] =
         useState<boolean>(false);
+    const [dateArray, setDateArray] = useState<Date>(new Date());
 
     let ListviewRef;
-
-    const [dateArray, setDateArray] = useState<Date>(new Date());
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -97,15 +93,7 @@ const Food = (props: any) => {
             <View>
                 <DataTable>
                     <DataTable.Row style={styles.rowStyle}>
-                        <DataTable.Cell
-                            textStyle={{
-                                fontFamily: 'Poppins-Regular',
-                                fontWeight: '400',
-                                fontSize: 14,
-                                textTransform: 'capitalize',
-                                color: 'white'
-                            }}
-                        >
+                        <DataTable.Cell textStyle={styles.TextDataLunch}>
                             {itemData}
                         </DataTable.Cell>
                     </DataTable.Row>
@@ -119,18 +107,10 @@ const Food = (props: any) => {
             <View>
                 <DataTable>
                     <DataTable.Row style={styles.rowStyle}>
-                        <DataTable.Cell
-                            textStyle={{
-                                fontFamily: 'Poppins-Regular',
-                                fontWeight: '400',
-                                fontSize: 14,
-                                textTransform: 'capitalize',
-                                color: 'white'
-                            }}
-                        >
+                        <DataTable.Cell textStyle={styles.TextDataDinner}>
                             {itemData}
                         </DataTable.Cell>
-                    </DataTable.Row>
+                    </DataTable.Row> 
                 </DataTable>
             </View>
         );
@@ -205,13 +185,7 @@ const Food = (props: any) => {
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-                <View
-                    style={{
-                        backgroundColor: '#fff',
-                        flexDirection: 'row',
-                        paddingVertical: 21
-                    }}
-                >
+                <View style={styles.mainViewstyles}>
                     <TouchableOpacity
                         disabled={
                             dateArray.toLocaleDateString() ===
@@ -321,6 +295,7 @@ const Food = (props: any) => {
                             />
                         </View>
                     )}
+
                 {datalunch?.length > 0 && (
                     <View style={styles.tableView}>
                         <DataTable>
@@ -329,10 +304,9 @@ const Food = (props: any) => {
                                     Lunch
                                 </DataTable.Title>
                             </DataTable.Header>
-                            <LinearGradient
-                                start={{ x: 0, y: 1 }}
-                                end={{ x: 1, y: 0 }}
-                                colors={['#000', '#fff']}
+                            <ImageBackground
+                                source={require('../Images/Lunch.png')}
+                                resizeMode="cover"
                             >
                                 <FlatList
                                     renderItem={({ item }) =>
@@ -344,10 +318,11 @@ const Food = (props: any) => {
                                     }}
                                     keyExtractor={(item: any) => item.id}
                                 />
-                            </LinearGradient>
+                            </ImageBackground>
                         </DataTable>
                     </View>
                 )}
+
                 {dataDinner?.length > 0 && (
                     <View style={styles.tableView}>
                         <DataTable>
@@ -358,10 +333,9 @@ const Food = (props: any) => {
                                     Dinner
                                 </DataTable.Title>
                             </DataTable.Header>
-                            <LinearGradient
-                                start={{ x: 0, y: 1 }}
-                                end={{ x: 1, y: 0 }}
-                                colors={['#000', '#fff']}
+                            <ImageBackground
+                                source={require('../Images/Dinner.jpg')}
+                                resizeMode="cover"
                             >
                                 <FlatList
                                     renderItem={({ item }) =>
@@ -373,12 +347,11 @@ const Food = (props: any) => {
                                     }}
                                     keyExtractor={(item: any) => item.id}
                                 />
-                            </LinearGradient>
+                            </ImageBackground>
                         </DataTable>
                     </View>
                 )}
             </ScrollView>
-
             <TouchableOpacity
                 disabled={
                     ((datalunch?.length <= 0 || datalunch === undefined) &&
@@ -502,6 +475,25 @@ const styles = StyleSheet.create({
     FoodNotAvailable: {
         height: 137,
         width: 123
+    },
+    TextDataLunch: {
+        fontFamily: 'Poppins-Regular',
+        fontWeight: '400',
+        fontSize: 14,
+        textTransform: 'capitalize',
+        color: 'white'
+    },
+    TextDataDinner: {
+        fontFamily: 'Poppins-Regular',
+        fontWeight: '400',
+        fontSize: 14,
+        textTransform: 'capitalize',
+        color: 'white'
+    },
+    mainViewstyles: {
+        backgroundColor: '#fff',
+        flexDirection: 'row',
+        paddingVertical: 21
     }
 });
 
