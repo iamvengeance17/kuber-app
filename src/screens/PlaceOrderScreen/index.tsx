@@ -1,0 +1,101 @@
+import React, { useEffect, useState } from 'react';
+import { httpPost } from '../../utils/http';
+import GetLocation from 'react-native-get-location';
+import moment from 'moment';
+import PlaceOrderView from './PlaceOrderView';
+
+type Props = {
+    navigation: any;
+    route: any;
+};
+
+const PlaceOrder = (props: Props) => {
+
+    const { navigation } = props;
+    const [food, setFood] = useState();
+    const [loader, setLoader] = useState(false);
+    const [datetoday, setDatetoday] = useState<Date>(new Date());
+    const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
+    const [isblurQRcode, setIsblurQRcode] = useState<boolean>(false);
+    const [orderstatusCompleted, setOrderstatusCompleted] = useState();
+
+    let locationData: any = {};
+
+    const errorHandlerClicked = (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => {
+        setErrorHandlerVisibility(errorHandlerVisibility);
+        setErrorHandlerMessage(errorHandlerMessage);
+    };
+
+    useEffect(() => {
+        setLoader(true);
+        GoToOrder();
+    }, []);
+
+    const GoToOrder = () => {
+        GetLocation.getCurrentPosition({
+            enableHighAccuracy: true,
+            timeout: 60000
+        })
+            .then((location) => {
+                const payload = {
+                    order_type: '2',
+                    order_date: `${moment(datetoday).format('YYYY-MM-DD')}`,
+                    latitude: `${location?.latitude}`,
+                    longitude: `${location?.longitude}`
+                };
+                httpPost('/api/generate_food_qr', payload)
+                    .then(async (response: any) => {
+                        setFood(JSON.parse(response)?.data?.file_name);
+                        setOrderstatusCompleted(
+                            JSON.parse(response)?.data?.status
+                        );
+                        setLoader(false);
+                    })
+                    .catch((err) => {
+                        if (
+                            err?.response?.data?.message !== undefined &&
+                            err?.response?.data?.message !== null &&
+                            err?.response?.data?.message !== ''
+                        ) {
+                            errorHandlerClicked(
+                                true,
+                                err?.response?.data?.message
+                            );
+                        } else {
+                            errorHandlerClicked(
+                                true,
+                                'Something went wrong. Please try again later.'
+                            );
+                        }
+                        setIsblurQRcode(true);
+                    });
+                return location;
+            })
+            .catch((error) => {
+                errorHandlerClicked(
+                    true,
+                    'Please confirm your have enabled your device location.'
+                );
+                setIsblurQRcode(true);
+            });
+    };
+
+    return (
+        <PlaceOrderView
+            orderstatusCompleted={orderstatusCompleted}
+            isblurQRcode={isblurQRcode}
+            loader={loader}
+            food={food}
+            errorHandlerVisibility={errorHandlerVisibility}
+            errorHandlerMessage={errorHandlerMessage}
+            errorHandlerClicked={errorHandlerClicked}
+        />
+    );
+};
+
+export default PlaceOrder;
