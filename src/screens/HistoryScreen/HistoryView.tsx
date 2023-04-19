@@ -16,6 +16,7 @@ import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
+import RNImage from '../../component/RNImage';
 
 export type Props = {
     datesearch: any,
@@ -57,7 +58,7 @@ const HistoryView = (props: Props) => {
                             onPress={() => setOpenSearch(true)}
                             style={styles.ImgView}
                         >
-                            <Image
+                            <RNImage
                                 source={require('../../assets/Images/calender.png')}
                                 style={styles.calenderView}
                             />
@@ -75,7 +76,7 @@ const HistoryView = (props: Props) => {
                             onPress={() => setOpenlast(true)}
                             style={styles.ImgView}
                         >
-                            <Image
+                            <RNImage
                                 source={require('../../assets/Images/calender.png')}
                                 style={styles.calenderView}
                             />
