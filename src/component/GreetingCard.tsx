@@ -1,6 +1,7 @@
 import React from 'react';
 import { Image, Text, View } from 'react-native';
 import CardView from 'react-native-cardview';
+import RNImage from './RNImage';
 import RNText from './RNText';
 import styles from './Styles';
 
@@ -31,7 +32,7 @@ const GreetingCard = (props: Props) => {
             >
                 <View style={{ flexDirection: 'row' }}>
                     {isBirthdayCard ? (
-                        <Image
+                        <RNImage
                             source={require('../assets/Images/cakelogo.png')}
                             style={[
                                 { marginLeft: 6, marginTop: 6 },
@@ -41,7 +42,7 @@ const GreetingCard = (props: Props) => {
                             ]}
                         />
                     ) : (
-                        <Image
+                        <RNImage
                             source={require('../assets/Images/work.png')}
                             style={[
                                 { marginLeft: 6, marginTop: 6 },
@@ -49,7 +50,7 @@ const GreetingCard = (props: Props) => {
                             ]}
                         />
                     )}
-                    <Image
+                    <RNImage
                         source={{ uri: item?.profile_image }}
                         style={styles.ImgPro}
                     />

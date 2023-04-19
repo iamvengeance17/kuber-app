@@ -17,6 +17,7 @@ import styles from './styles';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
+import RNImage from '../../component/RNImage';
 
 let ListviewRef;
 
@@ -167,7 +168,7 @@ const FoodView = (props: Props) => {
                                 alignItems: 'center'
                             }}
                         >
-                            <Image
+                            <RNImage
                                 source={require('../../assets/Images/FoodNotAvailable.png')}
                                 style={styles.FoodNotAvailable}
                             />
@@ -253,7 +254,7 @@ const FoodView = (props: Props) => {
                     }
                     style={styles.ImgButton}
                 >
-                    <Image
+                    <RNImage
                         source={require('../../assets/Images/OrderPlace.png')}
                         style={styles.plusImage}
                     />

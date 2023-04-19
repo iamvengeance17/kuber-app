@@ -14,6 +14,7 @@ import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
+import RNImage from '../../component/RNImage';
 
 export type Props = {
     passwordErrorMessage: String;
@@ -47,7 +48,7 @@ const LoginView = (props: Props) => {
         <>
             <KeyboardAwareScrollView style={styles.mainView}>
                 <SafeAreaView>
-                    <Image
+                    <RNImage
                         source={require('../../assets/Images/KuberFinalLogo.png')}
                         resizeMode="contain"
                         style={styles.imageView}
@@ -62,7 +63,7 @@ const LoginView = (props: Props) => {
                                 }
                             ]}
                         >
-                            <Image
+                            <RNImage
                                 source={require('../../assets/Images/Emailicon.png')}
                                 style={styles.EmailIcon}
                             />
@@ -90,7 +91,7 @@ const LoginView = (props: Props) => {
                                     }
                                 ]}
                             >
-                                <Image
+                                <RNImage
                                     source={require('../../assets/Images/Passwordicon.png')}
                                     style={styles.PasswordIcon}
                                 />

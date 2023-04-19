@@ -5,6 +5,7 @@ import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
+import RNImage from '../../component/RNImage';
 
 export type Props = {
     orderstatusCompleted: any;
@@ -48,7 +49,7 @@ const PlaceOrderView = (props: Props) => {
                         </RNText>
                         <View style={styles.Img}>
                             {!isblurQRcode && <Spinner animating={loader} />}
-                            <Image
+                            <RNImage
                                 source={
                                     isblurQRcode
                                         ? require('../../assets/Images/blurQRcode.png')
