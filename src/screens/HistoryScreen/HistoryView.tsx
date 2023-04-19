@@ -15,6 +15,7 @@ import { Table, Row, Rows } from 'react-native-table-component';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
+import RNText from '../../component/RNText';
 
 export type Props = {
     datesearch: any,
@@ -39,9 +40,9 @@ const HistoryView = (props: Props) => {
     return(
         <SafeAreaView style={styles.mainView}>
             <ScrollView>
-                <Text style={styles.textOrder}>{stringText.DinnerHistory}</Text>
+                <RNText style={styles.textOrder}>{stringText.DinnerHistory}</RNText>
                 <View style={styles.textOrder}>
-                    <Text style={styles.textK}>{stringText.orderDate}</Text>
+                    <RNText style={styles.textK}>{stringText.orderDate}</RNText>
                 </View>
                 <View style={styles.ButtonImg}>
                     <View style={styles.TextImg}>
@@ -138,7 +139,7 @@ const HistoryView = (props: Props) => {
                                 marginTop:20
                             }}
                         >
-                            <Text
+                            <RNText
                                 style={{
                                     color: '#000',
                                     fontSize: 14,
@@ -147,7 +148,7 @@ const HistoryView = (props: Props) => {
                                 }}
                             >
                                 {stringText.DataNotAvailable}
-                            </Text>
+                            </RNText>
                         </View>
                     )
                 )}

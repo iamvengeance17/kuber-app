@@ -13,6 +13,7 @@ import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
+import RNText from '../../component/RNText';
 
 export type Props = {
     passwordErrorMessage: String;
@@ -52,7 +53,7 @@ const LoginView = (props: Props) => {
                         style={styles.imageView}
                     />
                     <View style={styles.otherLogo}>
-                        <Text style={styles.textHead}>{stringText.EmailText}</Text>
+                        <RNText style={styles.textHead}>{stringText.EmailText}</RNText>
                         <View
                             style={[
                                 styles.EmailInput,
@@ -77,10 +78,10 @@ const LoginView = (props: Props) => {
                             />
                         </View>
                         {emailError && (
-                            <Text style={styles.textPass}>{emailError}</Text>
+                            <RNText style={styles.textPass}>{emailError}</RNText>
                         )}
                         <View style={styles.MarginView}>
-                            <Text style={styles.textHead}>{stringText.PasswordText}</Text>
+                            <RNText style={styles.textHead}>{stringText.PasswordText}</RNText>
                             <View
                                 style={[
                                     styles.EmailInput,
@@ -109,9 +110,9 @@ const LoginView = (props: Props) => {
                             </View>
                             <View>
                                 {passwordErrorMessage && (
-                                    <Text style={styles.textPass}>
+                                    <RNText style={styles.textPass}>
                                         {passwordErrorMessage}
-                                    </Text>
+                                    </RNText>
                                 )}
                             </View>
                         </View>
@@ -120,7 +121,7 @@ const LoginView = (props: Props) => {
                                 style={styles.Button}
                                 onPress={() => loggedIn()}
                             >
-                                <Text style={styles.textButton}>Login</Text>
+                                <RNText style={styles.textButton}>Login</RNText>
                             </TouchableOpacity>
                         </View>
                     </View>

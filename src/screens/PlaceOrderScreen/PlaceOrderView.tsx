@@ -4,6 +4,7 @@ import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
+import RNText from '../../component/RNText';
 
 export type Props = {
     orderstatusCompleted: any;
@@ -35,16 +36,16 @@ const PlaceOrderView = (props: Props) => {
                 {orderstatusCompleted !== 'Placed' ? (
                     <>
                         <View style={styles.HederView}>
-                            <Text style={styles.HederTittle}>
+                            <RNText style={styles.HederTittle}>
                                 {stringText.OrderCompleted}
-                            </Text>
+                            </RNText>
                         </View>
                     </>
                 ) : (
                     <>
-                        <Text style={styles.textOrder}>
+                        <RNText style={styles.textOrder}>
                             {stringText.ScanOrder}
-                        </Text>
+                        </RNText>
                         <View style={styles.Img}>
                             {!isblurQRcode && <Spinner animating={loader} />}
                             <Image
