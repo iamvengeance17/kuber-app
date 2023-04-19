@@ -12,6 +12,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import { color } from '../../utils/constants/color';
+import { stringText } from '../../utils/constants/stringsText';
 
 export type Props = {
     passwordErrorMessage: String;
@@ -51,7 +52,7 @@ const LoginView = (props: Props) => {
                         style={styles.imageView}
                     />
                     <View style={styles.otherLogo}>
-                        <Text style={styles.textHead}>Email</Text>
+                        <Text style={styles.textHead}>{stringText.EmailText}</Text>
                         <View
                             style={[
                                 styles.EmailInput,
@@ -79,7 +80,7 @@ const LoginView = (props: Props) => {
                             <Text style={styles.textPass}>{emailError}</Text>
                         )}
                         <View style={styles.MarginView}>
-                            <Text style={styles.textHead}>Password</Text>
+                            <Text style={styles.textHead}>{stringText.PasswordText}</Text>
                             <View
                                 style={[
                                     styles.EmailInput,
