@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
     SafeAreaView,
     ScrollView,
-    StyleSheet,
     Text,
     View,
     TouchableOpacity,
@@ -16,6 +15,7 @@ import { Image } from 'react-native';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import { color } from '../../utils/constants/color';
+import { stringText } from '../../utils/constants/stringsText';
 
 let ListviewRef;
 
@@ -31,7 +31,7 @@ export type Props = {
     fetching: boolean;
     renderItemLunch: any;
     renderItemDinner: any;
-    GoToOrder: ()=> any;
+    GoToOrder: () => any;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
     errorHandlerClicked: (
@@ -81,7 +81,7 @@ const FoodView = (props: Props) => {
                             name="chevron-left"
                             color={
                                 dateArray.toLocaleDateString() ===
-                                new Date().toLocaleDateString()
+                                    new Date().toLocaleDateString()
                                     ? '#9D9D9D'
                                     : color.DARK_BLUE
                             }
@@ -178,7 +178,7 @@ const FoodView = (props: Props) => {
                         <DataTable>
                             <DataTable.Header style={styles.headerView}>
                                 <DataTable.Title textStyle={styles.headerLunch}>
-                                    Lunch
+                                    {stringText.LunchTittle}
                                 </DataTable.Title>
                             </DataTable.Header>
                             <ImageBackground
@@ -207,7 +207,7 @@ const FoodView = (props: Props) => {
                                 <DataTable.Title
                                     textStyle={styles.headerDinner}
                                 >
-                                    Dinner
+                                    {stringText.DinnerTittle}
                                 </DataTable.Title>
                             </DataTable.Header>
                             <ImageBackground
@@ -235,7 +235,7 @@ const FoodView = (props: Props) => {
                         (dataDinner?.length <= 0 ||
                             dataDinner === undefined)) ||
                     dateArray.toLocaleDateString() !==
-                        new Date().toLocaleDateString()
+                    new Date().toLocaleDateString()
                 }
                 style={styles.ButtonView}
                 onPress={() => GoToOrder()}
@@ -245,7 +245,7 @@ const FoodView = (props: Props) => {
                         ((datalunch?.length <= 0 || datalunch === undefined) &&
                             (dataDinner?.length <= 0 ||
                                 dataDinner === undefined)) ||
-                        dateArray.toLocaleDateString() !==
+                            dateArray.toLocaleDateString() !==
                             new Date().toLocaleDateString()
                             ? require('../../assets/Images/greyCircle.png')
                             : require('../../assets/Images/Circle.png')

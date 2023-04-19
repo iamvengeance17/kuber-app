@@ -3,6 +3,7 @@ import { Image, SafeAreaView, Text, View } from 'react-native';
 import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
+import { stringText } from '../../utils/constants/stringsText';
 
 export type Props = {
     orderstatusCompleted: any;
@@ -35,14 +36,14 @@ const PlaceOrderView = (props: Props) => {
                     <>
                         <View style={styles.HederView}>
                             <Text style={styles.HederTittle}>
-                                Your order is already completed.
+                                {stringText.OrderCompleted}
                             </Text>
                         </View>
                     </>
                 ) : (
                     <>
                         <Text style={styles.textOrder}>
-                            Please scan code to place order
+                            {stringText.ScanOrder}
                         </Text>
                         <View style={styles.Img}>
                             {!isblurQRcode && <Spinner animating={loader} />}

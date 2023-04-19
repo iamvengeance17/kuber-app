@@ -14,6 +14,7 @@ import Spinner from '../../component/Loader';
 import { Table, Row, Rows } from 'react-native-table-component';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
+import { stringText } from '../../utils/constants/stringsText';
 
 export type Props = {
     datesearch: any,
@@ -38,9 +39,9 @@ const HistoryView = (props: Props) => {
     return(
         <SafeAreaView style={styles.mainView}>
             <ScrollView>
-                <Text style={styles.textOrder}>Dinner Order History</Text>
+                <Text style={styles.textOrder}>{stringText.DinnerHistory}</Text>
                 <View style={styles.textOrder}>
-                    <Text style={styles.textK}>Order date</Text>
+                    <Text style={styles.textK}>{stringText.orderDate}</Text>
                 </View>
                 <View style={styles.ButtonImg}>
                     <View style={styles.TextImg}>
@@ -145,7 +146,7 @@ const HistoryView = (props: Props) => {
                                     fontFamily: 'Poppins-Regular'
                                 }}
                             >
-                                No Data Available
+                                {stringText.DataNotAvailable}
                             </Text>
                         </View>
                     )

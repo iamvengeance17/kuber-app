@@ -12,6 +12,7 @@ import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import GreetingCard from '../../component/GreetingCard';
+import { stringText } from '../../utils/constants/stringsText';
 
 export type Props = {
     refreshing: any;
@@ -69,10 +70,10 @@ const DashBoardView = (props: Props) => {
                             >
                                 <View>
                                     <Text style={styles.textStyle}>
-                                        Tudipversaries &
+                                        {stringText.DashboardTittle}
                                     </Text>
                                     <Text style={styles.textStyle}>
-                                        Birthday’s
+                                        {stringText.DashboardTittleBirthday}
                                     </Text>
                                 </View>
                             </ImageBackground>
@@ -81,7 +82,7 @@ const DashBoardView = (props: Props) => {
                     {datamonth?.length > 0 && (
                         <>
                             <Text style={styles.styleText}>
-                                Happy Tudipversary!
+                                {stringText.AnniversaryGreeting}
                             </Text>
                             <FlatList
                                 horizontal
@@ -105,7 +106,7 @@ const DashBoardView = (props: Props) => {
                     {datamonthbirth?.length > 0 && (
                         <>
                             <Text style={styles.styleText}>
-                                Happy Birthday Tudipians!
+                                {stringText.BirthdayGreeting}
                             </Text>
                             <FlatList
                                 horizontal
