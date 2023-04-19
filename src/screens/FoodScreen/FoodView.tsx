@@ -16,6 +16,7 @@ import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
+import RNText from '../../component/RNText';
 
 let ListviewRef;
 
@@ -95,7 +96,7 @@ const FoodView = (props: Props) => {
                             justifyContent: 'center'
                         }}
                     >
-                        <Text
+                        <RNText
                             style={{
                                 color: color.GREY_COLOR,
                                 fontSize: 18,
@@ -104,9 +105,9 @@ const FoodView = (props: Props) => {
                             }}
                         >
                             {getFullDayName(dateArraySplit?.[0])}
-                        </Text>
+                        </RNText>
                         <View style={{ flexDirection: 'row', marginTop: 7 }}>
-                            <Text
+                            <RNText
                                 style={{
                                     color: '#9D9D9D',
                                     fontSize: 14,
@@ -115,8 +116,8 @@ const FoodView = (props: Props) => {
                                 }}
                             >
                                 {getFullMonthName(dateArraySplit?.[1])}{' '}
-                            </Text>
-                            <Text
+                            </RNText>
+                            <RNText
                                 style={{
                                     color: '#9D9D9D',
                                     fontSize: 14,
@@ -125,8 +126,8 @@ const FoodView = (props: Props) => {
                                 }}
                             >
                                 {dateArraySplit?.[2]},{' '}
-                            </Text>
-                            <Text
+                            </RNText>
+                            <RNText
                                 style={{
                                     color: '#9D9D9D',
                                     fontSize: 14,
@@ -135,7 +136,7 @@ const FoodView = (props: Props) => {
                                 }}
                             >
                                 {dateArraySplit?.[3]}
-                            </Text>
+                            </RNText>
                         </View>
                     </View>
                     <TouchableOpacity

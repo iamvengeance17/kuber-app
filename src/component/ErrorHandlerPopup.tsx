@@ -3,6 +3,7 @@ import { Modal, View, Text } from "react-native";
 import CardView from "react-native-cardview";
 import Feather from "react-native-vector-icons/Feather";
 import { color } from '../utils/constants/color';
+import RNText from './RNText';
 
 type Props = {
     visible?: boolean,
@@ -47,7 +48,7 @@ const ErrorHandlerPopup: FC<Props> = (props) => {
                     cardMaxElevation={2}
                     cornerRadius={4}>
                     <Feather name="alert-circle" color={color.DARK_RED} size={24} />
-                    <Text style={{ marginTop: 9, color: color.GREY_COLOR, fontFamily:'Poppins-Regular', fontSize: 12, fontWeight: '400' }}>{errorHandlerMessage}</Text>
+                    <RNText style={{ marginTop: 9, color: color.GREY_COLOR, fontFamily:'Poppins-Regular', fontSize: 12, fontWeight: '400' }}>{errorHandlerMessage}</RNText>
                 </CardView>
             </View>
         </Modal>

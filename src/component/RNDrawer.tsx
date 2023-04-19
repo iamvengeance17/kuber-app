@@ -1,12 +1,13 @@
 import React from 'react'
 import { View, Image, StyleSheet, Text } from 'react-native';
+import RNText from './RNText';
 
 const RNDrawer = (props: any) => {
     const { label, source } = props
     return (
         <View style={Style.RNDrawerItemContainer}>
             <Image style={{ height: 25, width: 25 }} source={source} />
-            <Text style={Style.RNDrawerTextStyle}>{label}</Text>
+            <RNText style={Style.RNDrawerTextStyle}>{label}</RNText>
         </View>
     );
 };

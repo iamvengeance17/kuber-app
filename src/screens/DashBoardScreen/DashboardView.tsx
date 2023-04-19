@@ -13,6 +13,7 @@ import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import GreetingCard from '../../component/GreetingCard';
 import { stringText } from '../../utils/constants/stringsText';
+import RNText from '../../component/RNText';
 
 export type Props = {
     refreshing: any;
@@ -69,21 +70,21 @@ const DashBoardView = (props: Props) => {
                                 style={styles.SecondImageBackTop}
                             >
                                 <View>
-                                    <Text style={styles.textStyle}>
+                                    <RNText style={styles.textStyle}>
                                         {stringText.DashboardTittle}
-                                    </Text>
-                                    <Text style={styles.textStyle}>
+                                    </RNText>
+                                    <RNText style={styles.textStyle}>
                                         {stringText.DashboardTittleBirthday}
-                                    </Text>
+                                    </RNText>
                                 </View>
                             </ImageBackground>
                         </ImageBackground>
                     </View>
                     {datamonth?.length > 0 && (
                         <>
-                            <Text style={styles.styleText}>
+                            <RNText style={styles.styleText}>
                                 {stringText.AnniversaryGreeting}
-                            </Text>
+                            </RNText>
                             <FlatList
                                 horizontal
                                 showsHorizontalScrollIndicator={false}
@@ -105,9 +106,9 @@ const DashBoardView = (props: Props) => {
                     )}
                     {datamonthbirth?.length > 0 && (
                         <>
-                            <Text style={styles.styleText}>
+                            <RNText style={styles.styleText}>
                                 {stringText.BirthdayGreeting}
-                            </Text>
+                            </RNText>
                             <FlatList
                                 horizontal
                                 showsHorizontalScrollIndicator={false}

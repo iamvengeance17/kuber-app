@@ -1,6 +1,7 @@
 import React from 'react';
 import { Image, Text, View } from 'react-native';
 import CardView from 'react-native-cardview';
+import RNText from './RNText';
 import styles from './Styles';
 
 export type Props = {
@@ -71,12 +72,12 @@ const GreetingCard = (props: Props) => {
                                   ]
                         }
                     >
-                        <Text style={styles.cardTopRightText}>
+                        <RNText style={styles.cardTopRightText}>
                             {item?.date?.split(' ')?.[0]?.match(/\d/g)}
-                        </Text>
-                        <Text style={styles.cardTopRightText}>
+                        </RNText>
+                        <RNText style={styles.cardTopRightText}>
                             {item?.date?.split(' ')?.[1]}
-                        </Text>
+                        </RNText>
                     </View>
                 </View>
                 <View
@@ -85,12 +86,12 @@ const GreetingCard = (props: Props) => {
                         alignItems: 'center'
                     }}
                 >
-                    <Text numberOfLines={1} style={styles.cakeText}>
+                    <RNText numberOfLines={1} style={styles.cakeText}>
                         {item?.first_name} {item?.last_name}
-                    </Text>
-                    <Text numberOfLines={1} style={styles.cakeNameText}>
+                    </RNText>
+                    <RNText numberOfLines={1} style={styles.cakeNameText}>
                         {item?.message}!
-                    </Text>
+                    </RNText>
                 </View>
             </CardView>
         </View>
