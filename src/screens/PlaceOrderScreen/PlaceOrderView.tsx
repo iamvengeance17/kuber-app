@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, SafeAreaView, Text, View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';

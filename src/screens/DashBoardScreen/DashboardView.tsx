@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-    FlatList,
-    ImageBackground,
-    RefreshControl,
-    SafeAreaView,
-    ScrollView,
-    Text,
-    View
-} from 'react-native';
+import { FlatList, ImageBackground, RefreshControl, SafeAreaView, ScrollView, View} from 'react-native';
 import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
@@ -90,10 +82,10 @@ const DashBoardView = (props: Props) => {
                                 showsHorizontalScrollIndicator={false}
                                 renderItem={({ item, index }) =>
                                     <GreetingCard
-                                    item = {item}
-                                    index ={index}
-                                    isBirthdayCard={false}
-                                    anniversaryColorFinder={anniversaryColorFinder}
+                                        item={item}
+                                        index={index}
+                                        isBirthdayCard={false}
+                                        anniversaryColorFinder={anniversaryColorFinder}
                                     />
                                 }
                                 data={datamonth}
@@ -114,10 +106,10 @@ const DashBoardView = (props: Props) => {
                                 showsHorizontalScrollIndicator={false}
                                 renderItem={({ item, index }) =>
                                     <GreetingCard
-                                    item = {item}
-                                    index ={index}
-                                    birthdayColorFinder = {birthdayColorFinder}
-                                    isBirthdayCard={true}
+                                        item={item}
+                                        index={index}
+                                        birthdayColorFinder={birthdayColorFinder}
+                                        isBirthdayCard={true}
                                     />
                                 }
                                 data={datamonthbirth}

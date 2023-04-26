@@ -4,24 +4,24 @@ import { color } from '../../utils/constants/color';
 const styles = StyleSheet.create({
     tableView: {
         margin: 20,
-        backgroundColor: 'white',
+        backgroundColor: color.WHITE,
         borderWidth: 1,
-        borderColor: '#193C6C',
+        borderColor: color.ACCENT_BLUE,
         borderRadius: 5,
         overflow: 'hidden'
     },
     headerView: {
-        backgroundColor: '#193C6C',
+        backgroundColor: color.ACCENT_BLUE,
         borderTopRightRadius: 4,
         borderTopLeftRadius: 4,
         borderBottomWidth: 1,
-        borderBottomColor: '#193C6C'
+        borderBottomColor: color.ACCENT_BLUE
     },
     headerLunch: {
         fontWeight: '600',
         fontSize: 16,
         fontFamily: 'Poppins-Regular',
-        color: '#fff',
+        color: color.WHITE,
         marginLeft: 5
     },
     headerDinner: {
@@ -32,11 +32,11 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Regular'
     },
     headerDinnerView: {
-        backgroundColor: '#193C6C',
+        backgroundColor: color.ACCENT_BLUE,
         borderTopRightRadius: 4,
         borderTopLeftRadius: 4,
         borderBottomWidth: 1,
-        borderBottomColor: '#193C6C'
+        borderBottomColor: color.ACCENT_BLUE
     },
     ButtonView: {
         width: 60,
@@ -91,19 +91,67 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         fontSize: 14,
         textTransform: 'capitalize',
-        color: 'white'
+        color: color.WHITE
     },
     TextDataDinner: {
         fontFamily: 'Poppins-Regular',
         fontWeight: '400',
         fontSize: 14,
         textTransform: 'capitalize',
-        color: 'white'
+        color: color.WHITE
     },
     mainViewstyles: {
-        backgroundColor: '#fff',
+        backgroundColor: color.WHITE,
         flexDirection: 'row',
         paddingVertical: 21
+    },
+    LeftIcon: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    FullDayTextView: {
+        flex: 4,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    FullDayText: {
+        color: color.GREY_COLOR,
+        fontSize: 18,
+        fontFamily: 'Poppins-Regular',
+        fontWeight: '500'
+    },
+    FullMonthTextView: {
+        flexDirection: 'row',
+        marginTop: 7
+    },
+    FullMonthText: {
+        color: color.GREAYSCALE,
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        fontWeight: '400'
+    },
+    DateArraySpilt: {
+        color: color.GREAYSCALE,
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        fontWeight: '400'
+    },
+    ArraySplitDate: {
+        color: color.GREAYSCALE,
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        fontWeight: '400'
+    },
+    RightIcon: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    FoodNotAvailableText: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
     }
 });
 

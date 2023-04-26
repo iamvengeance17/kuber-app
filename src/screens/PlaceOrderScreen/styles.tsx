@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
         height: 355,
         alignSelf: 'center',
         borderRadius: 4,
-        backgroundColor: 'white',
+        backgroundColor: color.WHITE,
         marginTop: 10,
         justifyContent: 'center',
         alignItems: 'center'

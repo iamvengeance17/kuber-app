@@ -8,5 +8,6 @@ export const color = {
     LIGHT_YELLO : "#FFBD53",
     LIGHT_GREEN : "#7DC64F",
     GREY_COLOR : "#2F2F2F",
-    ACCENT_BLUE : "#193C6C"
+    ACCENT_BLUE : "#193C6C",
+    GREAYSCALE : "#9D9D9D"
 }

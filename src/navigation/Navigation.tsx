@@ -14,7 +14,7 @@ import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
-import { Image, StyleSheet, TouchableOpacity, View, Text } from 'react-native';
+import {TouchableOpacity, View} from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -23,6 +23,12 @@ import { useEffect, useState } from 'react';
 import { httpGet } from '../utils/http';
 import styles from './styles';
 import { color } from '../utils/constants/color';
+import Attendance from '../screens/AttendanceScreen';
+import RNText from '../component/RNText';
+import RNImage from '../component/RNImage';
+import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
+import LogoutPopup from '../component/LogOutMessagePopup';
+import { stringText } from '../utils/constants/stringsText';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -35,42 +41,52 @@ const NavigationDrawer = (props: any) => {
     const [surnamedisplay, setSurnamedisplay] = useState<string | null>();
     const [empdisplay, setEmpisplay] = useState<string | null>();
     const [empImg, setEmpImg] = useState<string>();
+    const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [logoutPopupVisibility, setLogoutPopupVisibility] = useState<boolean>(false);
+    
+    const logoutButtonClicked = (isVisible: boolean) => {
+        setLogoutPopupVisibility(!isVisible);
+      };
+
+    const errorHandlerClicked = (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => {
+        setErrorHandlerVisibility(errorHandlerVisibility);
+        setErrorHandlerMessage(errorHandlerMessage);
+    };
 
     useEffect(() => {
         httpGet('api/user')
             .then(async (response: any) => {
                 if (response !== null) {
-                    const EmployeeName = await JSON.parse(response).first_name;
-                    const EmployeeLastName = await JSON.parse(response)
-                        .last_name;
-                    const EmpID = await JSON.parse(response).employee_id;
-                    const EmpIMage = await JSON.parse(response).profile_path;
-
-                    AsyncStorage.setItem('EmployeeName', EmployeeName);
-                    AsyncStorage.setItem('EmployeeLastName', EmployeeLastName);
-                    AsyncStorage.setItem('EmpID', EmpID);
-                    AsyncStorage.setItem('EmpIMage', EmpIMage);
+                    setNamedisplay(JSON.parse(response).first_name);
+                    setSurnamedisplay(JSON.parse(response).last_name);
+                    setEmpisplay(JSON.parse(response).employee_id);
+                    if (JSON.parse(response).profile_path !== null) {
+                        setEmpImg(JSON.parse(response).profile_path);
+                    }
                 }
             })
-            .catch((error) => {});
-    }, []);
-
-    const profileName = async () => {
-        const nameProfile = await AsyncStorage.getItem('EmployeeName');
-        setNamedisplay(nameProfile);
-        const empName = await AsyncStorage.getItem('EmployeeLastName');
-        setSurnamedisplay(empName);
-        const empId = await AsyncStorage.getItem('EmpID');
-        setEmpisplay(empId);
-        const empImage = await AsyncStorage.getItem('EmpIMage');
-        if (empImage !== null) {
-            setEmpImg(empImage);
-        }
-    };
-
-    useEffect(() => {
-        profileName();
-    }, []);
+            .catch((err) => {
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(
+                        true,
+                        err?.response?.data?.message
+                    );
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        'Something went wrong. Please try again later.'
+                    );
+                }
+            });
+    }, [NavigationDrawer]);
 
     function CustomDrawerContent(props: any) {
         const { navigation } = props;
@@ -91,15 +107,15 @@ const NavigationDrawer = (props: any) => {
             <View style={styles.mainView}>
                 <View style={styles.viewImg}>
                     <View>
-                        <Image source={{ uri: empImg }} style={styles.Img} />
+                        <RNImage source={{ uri: empImg }} style={styles.Img} />
                     </View>
                     <View style={styles.TextView}>
-                        <Text style={styles.textname}>
+                        <RNText style={styles.textname}>
                             {namedisplay} {surnamedisplay}
-                        </Text>
-                        <Text style={styles.textname1}>
-                            EMP ID: {empdisplay}
-                        </Text>
+                        </RNText>
+                        <RNText style={styles.textname1}>
+                            {stringText.EmpText} {empdisplay}
+                        </RNText>
                     </View>
                 </View>
                 <DrawerContentScrollView
@@ -113,15 +129,26 @@ const NavigationDrawer = (props: any) => {
                 <View style={styles.viewLogOut}>
                     <TouchableOpacity
                         style={styles.logOut}
-                        onPress={removeData}
+                        onPress={()=>logoutButtonClicked(logoutPopupVisibility)}
                     >
-                        <Image
+                        <RNImage
                             source={require('../assets/Images/LogOutIcon.png')}
                             style={{ height: 24, width: 24, marginRight: 16 }}
                         />
-                        <Text style={styles.logOutText}>Logout</Text>
+                        <RNText style={styles.logOutText}>{stringText.LogoutText}</RNText>
                     </TouchableOpacity>
                 </View>
+                <ErrorHandlerPopup
+                    visible={errorHandlerVisibility}
+                    errorHandlerMessage={errorHandlerMessage}
+                    errorHandlerClicked={errorHandlerClicked}
+                />
+                <LogoutPopup 
+                visible= {logoutPopupVisibility}
+                removeData ={removeData}
+                navigation ={navigation}
+                setLogoutPopupVisibility={setLogoutPopupVisibility}
+                />
             </View>
         );
     }
@@ -138,7 +165,6 @@ const NavigationDrawer = (props: any) => {
                 drawerStyle: {
                     width: 280
                 },
-                headerTitle: 'Dashboard',
                 headerTitleAlign: 'left',
                 drawerItemStyle: {
                     backgroundColor: color.OFF_WHITE
@@ -146,7 +172,8 @@ const NavigationDrawer = (props: any) => {
                 headerTintColor: color.DARK_BLUE,
                 headerTitleStyle: {
                     color: color.GREY_COLOR
-                }
+                },
+                
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
@@ -157,6 +184,26 @@ const NavigationDrawer = (props: any) => {
                     drawerIcon: ({}) => (
                         <RNDrawer
                             source={require('../assets/Images/Dashboard.png')}
+                        />
+                    ),
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerLabelStyle: {
+                        fontWeight: '400',
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular'
+                    }
+                }}
+            />
+            <Drawer.Screen
+                name="Attendance"
+                component={Attendance}
+                options={{
+                    drawerIcon: ({}) => (
+                        <RNDrawer
+                            source={require('../assets/Images/AttendanceIcon.png')}
                         />
                     ),
                     drawerStyle: {

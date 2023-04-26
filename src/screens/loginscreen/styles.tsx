@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
         marginTop: 80
     },
     textPass: {
-        color: '#9D9D9D',
+        color: color.GREAYSCALE,
         paddingVertical: 5,
         fontStyle: 'italic',
         fontWeight: '400',

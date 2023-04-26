@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     },
     tableView: {
         margin: 20,
-        backgroundColor: 'white',
+        backgroundColor: color.WHITE,
         borderWidth: 1
     },
     ImgView: {
@@ -87,12 +87,12 @@ const styles = StyleSheet.create({
         height: 50,
         backgroundColor: color.DARK_BLUE,
         alignSelf: 'center',
-        borderColor: 'white',
+        borderColor: color.WHITE,
         borderRadius: 15,
         justifyContent: 'center'
     },
     searchText: {
-        color: 'white',
+        color: color.WHITE,
         alignContent: 'center',
         alignSelf: 'center'
     },
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     },
     head: {
         height: 44,
-        backgroundColor: '#fff'
+        backgroundColor: color.WHITE
     },
     headText: {
         fontWeight: '900',
@@ -125,6 +125,27 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontFamily: 'Poppins-Regular',
         margin: 12
+    },
+    TableBorder: {
+        borderWidth: 1,
+        borderColor: color.DARK_BLUE
+    },
+    TableView: {
+        marginTop: 20,
+        marginHorizontal: 20
+    },
+    DataNotAvailableTextView: {
+        flex: 1,
+        marginHorizontal: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 20
+    },
+    DataAvaibleText: {
+        color: '#000',
+        fontSize: 14,
+        fontWeight: '400',
+        fontFamily: 'Poppins-Regular'
     }
 });
 

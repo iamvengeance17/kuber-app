@@ -15,5 +15,11 @@ export const stringText = {
     GenerateQRcode: "Generate QR code for",
     InText: "In",
     OutText: "Out",
-    QRcodeText: "Get QR code here"
+    QRcodeText: "Get QR code here",
+    LogoutTextPopUp: "Do you want to Logout?",
+    NoText: "No",
+    YesText: "Yes",
+    EmpText: "EMP ID:",
+    LogoutText: "Logout",
+    LoginText: "Login"
 }
