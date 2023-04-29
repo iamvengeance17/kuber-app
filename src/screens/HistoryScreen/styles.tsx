@@ -132,7 +132,8 @@ const styles = StyleSheet.create({
     },
     TableView: {
         marginTop: 20,
-        marginHorizontal: 20
+        marginHorizontal: 20,
+        marginBottom: 20
     },
     DataNotAvailableTextView: {
         flex: 1,

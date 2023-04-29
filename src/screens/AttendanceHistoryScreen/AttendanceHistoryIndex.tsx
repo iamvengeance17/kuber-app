@@ -1,0 +1,130 @@
+import React, { useEffect, useState } from 'react';
+import moment from 'moment';
+import { httpGet } from '../../utils/http';
+import AttendanceHistoryView from './AttendanceHistoryView';
+import { TouchableOpacity, View } from 'react-native';
+import EvilIcons from 'react-native-vector-icons/EvilIcons';
+import { color } from '../../utils/constants/color';
+import styles from './AttendanceHistoryStyles';
+
+const AttendanceHistory = (props: any) => {
+    const {navigation} = props
+    const [datesearch, setDateSearch] = useState(new Date());
+    const [datelast, setDateLast] = useState(new Date());
+    const [opensearch, setOpenSearch] = useState<boolean>(false);
+    const [openlast, setOpenlast] = useState<boolean>(false);
+    const [fetching, setFetching] = useState<boolean>(false);
+    const [tableData, setTableData] = useState<any>();
+    const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+
+    useEffect(() => {
+        LoadHistory();
+    }, []);
+
+    useEffect(() => {
+        LoadHistory();
+    }, [datesearch, datelast]);
+
+    const LoadHistory = () => {
+        if (datesearch?.valueOf() > datelast?.valueOf()) {
+            errorHandlerClicked(
+                true,
+                'Please select the date in correct range.'
+            );
+        } else {
+            setFetching(true);
+            httpGet(
+                `/api/attendance_history?order_type=2&from_date=${moment(
+                    datesearch
+                ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
+                    'YYYY-MM-DD'
+                )}`
+            )
+                .then((response: any) => {
+                    const tableColumn: Array<any> = [];                    
+                    JSON.parse(response)?.data?.map(
+                        (item: any, index: number) => {
+                            const date = item?.date
+                            const inTime = item?.in_time
+                            const outTime = item?.out_time
+                            const totalHrs = item?.total_hours
+                            const innerItem = [
+                                date,
+                                inTime,
+                                outTime,
+                                totalHrs,
+                                getLogs(item.id)
+                            ];
+                            tableColumn?.push(innerItem);
+                        }
+                    );
+                    
+                    const tableData = {
+                        tableHead: ['Date', 'In Time', 'Out Time', 'Total Hrs', 'View Logs'],
+                        tableData: tableColumn
+                    };
+                    setTableData(tableData);
+                    setFetching(false);
+                })
+                .catch((err) => {
+                    setFetching(false);
+                    if (
+                        err?.response?.data?.message !== undefined &&
+                        err?.response?.data?.message !== null &&
+                        err?.response?.data?.message !== ''
+                    ) {
+                        errorHandlerClicked(true, err?.response?.data?.message);
+                    } else {
+                        errorHandlerClicked(
+                            true,
+                            'Something went wrong. Please try again later.'
+                        );
+                    }
+                });
+        }
+    };
+
+    const getLogs = (userId:any)=>{
+        return(
+
+            <View style={styles.viewLogsView}>
+                <TouchableOpacity onPress={()=> navigation.navigate("Attendance Logs",{"userId":userId})}>
+                <EvilIcons
+                    name="exclamation"
+                    color={color.DARK_BLUE}
+                    size={24}
+                />
+                </TouchableOpacity>
+            </View>
+        )
+    };
+    
+    const errorHandlerClicked = (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => {
+        setErrorHandlerVisibility(errorHandlerVisibility);
+        setErrorHandlerMessage(errorHandlerMessage);
+    };
+    return (
+        <AttendanceHistoryView
+            navigation={navigation}
+            datesearch={datesearch}
+            setOpenSearch={setOpenSearch}
+            datelast={datelast}
+            setOpenlast={setOpenlast}
+            opensearch={opensearch}
+            setDateSearch={setDateSearch}
+            openlast={openlast}
+            setDateLast={setDateLast}
+            tableData={tableData}
+            fetching={fetching}
+            errorHandlerVisibility={errorHandlerVisibility}
+            errorHandlerMessage={errorHandlerMessage}
+            errorHandlerClicked={errorHandlerClicked}
+        />
+    );
+};
+
+export default AttendanceHistory;

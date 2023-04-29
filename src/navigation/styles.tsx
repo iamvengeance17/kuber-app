@@ -62,6 +62,15 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         fontSize: 12,
         marginTop: 3
+    },
+    HistoryIcon:
+    { marginVertical: 10, marginRight: 15 },
+    headerName:{
+        fontFamily: 'Poppins-Regular',
+    },
+    headerStyles: {
+        fontFamily: 'Poppins-Regular',
+        color: color.GREY_COLOR
     }
 });
 
