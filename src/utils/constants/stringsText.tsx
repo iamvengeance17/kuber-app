@@ -21,5 +21,7 @@ export const stringText = {
     YesText: "Yes",
     EmpText: "EMP ID:",
     LogoutText: "Logout",
-    LoginText: "Login"
+    LoginText: "Login",
+    AttendanceHistory: "Your Attendance History",
+    selectDate: "Please select date"
 }

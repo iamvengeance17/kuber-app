@@ -14,7 +14,7 @@ import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
-import {TouchableOpacity, View} from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -29,10 +29,12 @@ import RNImage from '../component/RNImage';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 import LogoutPopup from '../component/LogOutMessagePopup';
 import { stringText } from '../utils/constants/stringsText';
+import AttendanceHistory from '../screens/AttendanceHistoryScreen/AttendanceHistoryIndex';
+import ViewAttendanceLogs from '../screens/ViewAttendanceLogScreen/viewAttendanceLogsindex';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
-const navigationRef = createNavigationContainerRef();
+export const navigationRef = createNavigationContainerRef();
 
 const NavigationDrawer = (props: any) => {
     const { navigation } = props;
@@ -44,10 +46,10 @@ const NavigationDrawer = (props: any) => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [logoutPopupVisibility, setLogoutPopupVisibility] = useState<boolean>(false);
-    
+
     const logoutButtonClicked = (isVisible: boolean) => {
         setLogoutPopupVisibility(!isVisible);
-      };
+    };
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -129,7 +131,7 @@ const NavigationDrawer = (props: any) => {
                 <View style={styles.viewLogOut}>
                     <TouchableOpacity
                         style={styles.logOut}
-                        onPress={()=>logoutButtonClicked(logoutPopupVisibility)}
+                        onPress={() => logoutButtonClicked(logoutPopupVisibility)}
                     >
                         <RNImage
                             source={require('../assets/Images/LogOutIcon.png')}
@@ -143,11 +145,11 @@ const NavigationDrawer = (props: any) => {
                     errorHandlerMessage={errorHandlerMessage}
                     errorHandlerClicked={errorHandlerClicked}
                 />
-                <LogoutPopup 
-                visible= {logoutPopupVisibility}
-                removeData ={removeData}
-                navigation ={navigation}
-                setLogoutPopupVisibility={setLogoutPopupVisibility}
+                <LogoutPopup
+                    visible={logoutPopupVisibility}
+                    removeData={removeData}
+                    navigation={navigation}
+                    setLogoutPopupVisibility={setLogoutPopupVisibility}
                 />
             </View>
         );
@@ -170,10 +172,8 @@ const NavigationDrawer = (props: any) => {
                     backgroundColor: color.OFF_WHITE
                 },
                 headerTintColor: color.DARK_BLUE,
-                headerTitleStyle: {
-                    color: color.GREY_COLOR
-                },
-                
+                headerTitleStyle: styles.headerStyles
+
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
@@ -181,7 +181,7 @@ const NavigationDrawer = (props: any) => {
                 name="Dashboard"
                 component={DashBoard}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/Dashboard.png')}
                         />
@@ -199,9 +199,9 @@ const NavigationDrawer = (props: any) => {
             />
             <Drawer.Screen
                 name="Attendance"
-                component={Attendance}
+                component={AttendanceNavigation}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AttendanceIcon.png')}
                         />
@@ -214,14 +214,16 @@ const NavigationDrawer = (props: any) => {
                         fontWeight: '400',
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
-                    }
+                    },
+                    headerShown: false
+                    
                 }}
             />
             <Drawer.Screen
                 name="Food"
                 component={FoodNavigation}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}
                         />
@@ -258,6 +260,7 @@ const Navigation = (navigation: any) => {
                     component={NavigationDrawer}
                     options={{ headerShown: false }}
                 />
+                
             </Stack.Navigator>
         </NavigationContainer>
     );
@@ -292,7 +295,8 @@ const FoodNavigation = (props: any) => {
                         >
                             <Entypo name="menu" color={color.DARK_BLUE} size={24} />
                         </TouchableOpacity>
-                    )
+                    ),
+                    headerTitleStyle: styles.headerStyles
                 }}
             />
             <Stack.Screen
@@ -312,12 +316,7 @@ const FoodNavigation = (props: any) => {
                             />
                         </TouchableOpacity>
                     ),
-                    headerTitleStyle: {
-                        fontFamily: 'Poppins-Regular',
-                        fontWeight: '700',
-                        fontSize: 18,
-                        color: color.GREY_COLOR
-                    },
+                    headerTitleStyle: styles.headerStyles,
                     headerStyle: { backgroundColor: color.WHITE }
                 }}
             />
@@ -338,12 +337,7 @@ const FoodNavigation = (props: any) => {
                             />
                         </TouchableOpacity>
                     ),
-                    headerTitleStyle: {
-                        fontFamily: 'Poppins-Regular',
-                        fontWeight: '700',
-                        fontSize: 18,
-                        color: color.GREY_COLOR
-                    },
+                    headerTitleStyle: styles.headerStyles,
                     headerStyle: { backgroundColor: color.WHITE }
                 }}
             />
@@ -351,4 +345,79 @@ const FoodNavigation = (props: any) => {
     );
 };
 
+const AttendanceNavigation = (props: any) =>{
+    const { navigation } = props;
+    return(
+        <Stack.Navigator 
+        initialRouteName='Attendance'
+        >
+            <Stack.Screen 
+            name='Daily Attendance'
+            component={Attendance}
+            options={{
+                headerRight: () => (
+                    <TouchableOpacity
+                        onPress={() => navigation.navigate('Attendance History')}
+                    >
+                        <MaterialCommunityIcons
+                            name="history"
+                            color={color.DARK_BLUE}
+                            size={24}
+                        />
+                    </TouchableOpacity>
+                ),
+                headerLeft: () => (
+                    <TouchableOpacity
+                        onPress={() => navigation.openDrawer()}
+                        style={{ marginRight: 24 }}
+                    >
+                        <Entypo name="menu" color={color.DARK_BLUE} size={24} />
+                    </TouchableOpacity>
+                ),
+                headerTitleStyle: styles.headerStyles
+            }}
+            />
+            <Stack.Screen
+                name='Attendance History'
+                component={AttendanceHistory}
+                options={{
+                    headerLeft:() => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate('Daily Attendance')}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles
+                }}
+                />
+                <Stack.Screen
+                    name='Attendance Logs'
+                    component={ViewAttendanceLogs}
+                    options={{
+                        headerLeft:() => (
+                            <TouchableOpacity
+                                onPress={() => navigation.navigate('Attendance History')}
+                                style={{ marginRight: 24 }}
+                            >
+                                <Entypo
+                                    name="chevron-left"
+                                    color={color.DARK_BLUE}
+                                    size={24}
+                                />
+                            </TouchableOpacity>
+                        ),
+                        headerTitleStyle: styles.headerStyles
+                    }}
+                />
+        </Stack.Navigator>
+    )
+};
+
 export default Navigation;
+
