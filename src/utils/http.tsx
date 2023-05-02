@@ -12,7 +12,7 @@ const instance = axios.create({
 
 instance.interceptors.request.use(
     async (config: any) => {
-        config.headers.authorization =`Bearer ${await AsyncStorage.getItem('AuthToken')}`;
+        config.headers.authorization = `Bearer ${await AsyncStorage.getItem('AuthToken')}`;
         return config;
     }
     , (error) =>
@@ -20,7 +20,7 @@ instance.interceptors.request.use(
 );
 
 instance.interceptors.response.use(
-      (response) => {
+    (response) => {
         const responseData = JSON.stringify(responseHandler(response.data));
         Promise.resolve(responseData)
         return responseData;
@@ -31,7 +31,6 @@ instance.interceptors.response.use(
 );
 
 const errorHandler = (error: string) => {
-
     return error;
 };
 
@@ -40,7 +39,7 @@ const responseHandler = (response: any) => {
 }
 
 export function httpGet(url: string) {
-    return  instance.get(url);
+    return instance.get(url);
 }
 
 export function httpPost(url: string, payload: any) {

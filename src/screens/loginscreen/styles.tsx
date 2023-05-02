@@ -3,7 +3,7 @@ import { color } from '../../utils/constants/color';
 
 const styles = StyleSheet.create({
     mainView: {
-        backgroundColor: '#ececec',
+        backgroundColor: color.BACKGROUND_COLOR,
         height: '100%',
         width: '100%',
         padding: 20
@@ -16,16 +16,11 @@ const styles = StyleSheet.create({
     },
     emailId: {
         flex: 1,
-        color: 'black'
+        color: color.GREY_COLOR
     },
     passWord: {
         flex: 1,
-        color: 'black'
-    },
-    forgotText: {
-        color: '#C11828',
-        margin: 2,
-        alignSelf: 'flex-end'
+        color: color.GREY_COLOR
     },
     Button: {
         borderWidth: 1,
@@ -75,7 +70,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#fff',
+        backgroundColor: color.WHITE,
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
         height: 40,

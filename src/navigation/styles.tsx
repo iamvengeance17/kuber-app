@@ -57,15 +57,17 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Regular'
     },
     textname1: {
-        color: '#9D9D9D',
+        color: color.GREAYSCALE,
         fontFamily: 'Poppins-Regular',
         fontWeight: '400',
         fontSize: 12,
         marginTop: 3
     },
-    HistoryIcon:
-    { marginVertical: 10, marginRight: 15 },
-    headerName:{
+    HistoryIcon: {
+        marginVertical: 10,
+        marginRight: 15
+    },
+    headerName: {
         fontFamily: 'Poppins-Regular',
     },
     headerStyles: {

@@ -4,14 +4,14 @@ import { Image } from 'react-native';
 export type Props = {
     source: any,
     style: any
-    resizeMode?:any
+    resizeMode?: any
 }
 
-const RNImage: React.FC<Props> =(props)=>{
+const RNImage: React.FC<Props> = (props) => {
 
-    const {source, style} = props;
+    const { source, style } = props;
 
-    return(
+    return (
         <Image {...props} />
     );
 };

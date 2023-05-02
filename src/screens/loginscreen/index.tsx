@@ -4,9 +4,12 @@ import { StackActions } from '@react-navigation/native';
 import { httpPost } from '../../utils/http';
 import validate from '../../utils/validation';
 import LoginView from './view';
+import { stringText } from '../../utils/constants/stringsText';
 
 const Login = (props: any) => {
+
     const { navigation } = props;
+
     const [userName, setUserName] = useState<string>('');
     const [password, setPassword] = useState<string>('');
     const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
@@ -43,9 +46,9 @@ const Login = (props: any) => {
         if (userNameErrorMessage) {
             setEmailError(userNameErrorMessage);
         } else if (userName.length < 1) {
-            setEmailError('Please Enter Email');
+            setEmailError(`${stringText.EmailErrorMessage}`);
         } else if (password.length < 1) {
-            setPasswordErrorMessage('Please Enter Password');
+            setPasswordErrorMessage(`${stringText.PasswordErrorMessage}`);
         } else {
             setLoader(true);
             const payload = {
@@ -80,7 +83,7 @@ const Login = (props: any) => {
                     } else {
                         errorHandlerClicked(
                             true,
-                            'Something went wrong. Please try again later.'
+                            `${stringText.SomethingWentwrong}`
                         );
                     }
                 });
@@ -98,6 +101,7 @@ const Login = (props: any) => {
         setPasswordErrorMessage('');
         setPassword(passWord);
     };
+
     return (
         <LoginView
             passwordErrorMessage={passwordErrorMessage}

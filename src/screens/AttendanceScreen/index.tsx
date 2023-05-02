@@ -3,13 +3,14 @@ import AttendanceView from './AttendanceView';
 import { httpPost } from '../../utils/http';
 import GetLocation from 'react-native-get-location';
 import moment from 'moment';
+import { stringText } from '../../utils/constants/stringsText';
 
 const AttendanceScreen = () => {
-    const [selectedButton, setSelectedButton] = useState(0);
-    const [attendanceInButtonClicked, setAttendanceInButtonClicked] = useState();
-    const [attendanceOutButtonClicked, setAttendanceOutButtonClicked] = useState();
+    const [selectedButton, setSelectedButton] = useState<number>(0);
+    const [attendanceInButtonClicked, setAttendanceInButtonClicked] = useState<string>('');
+    const [attendanceOutButtonClicked, setAttendanceOutButtonClicked] = useState<string>('');
     const [datetoday, setDatetoday] = useState<Date>(new Date());
-    const [loader, setLoader] = useState(false);
+    const [loader, setLoader] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
 
@@ -63,7 +64,7 @@ const AttendanceScreen = () => {
                         } else {
                             errorHandlerClicked(
                                 true,
-                                'Something went wrong. Please try again later.'
+                                `${stringText.SomethingWentwrong}`
                             );
                         }
                     });
@@ -72,7 +73,7 @@ const AttendanceScreen = () => {
             .catch((error) => {
                 errorHandlerClicked(
                     true,
-                    'Please confirm your have enabled your device location.'
+                    `${stringText.ConfirmLocation}`
                 );
             });
     };
@@ -109,16 +110,16 @@ const AttendanceScreen = () => {
                         } else {
                             errorHandlerClicked(
                                 true,
-                                'Something went wrong. Please try again later.'
+                                `${stringText.SomethingWentwrong}`
                             );
                         }
                     });
                 return location;
             })
-            .catch((error) => {
+            .catch(() => {
                 errorHandlerClicked(
                     true,
-                    'Please confirm your have enabled your device location.'
+                    `${stringText.ConfirmLocation}`
                 );
             });
     };

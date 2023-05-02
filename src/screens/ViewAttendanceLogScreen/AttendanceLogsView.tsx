@@ -7,21 +7,21 @@ import {
 import Spinner from '../../component/Loader';
 import { Table, Row, Rows } from 'react-native-table-component';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
-import styles from './viewAttendanceLogsStyles';
+import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 
 export type Props = {
     tableData: any,
     fetching: boolean,
-    errorHandlerVisibility: any,
+    errorHandlerVisibility: boolean,
     errorHandlerMessage: string,
-    errorHandlerClicked: any
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void
 }
 
 const AttendanceLogsView = (props: Props) => {
 
-    const { tableData, fetching, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked } = props
+    const { tableData, fetching, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked } = props;
 
     return (
         <SafeAreaView style={styles.mainView}>
@@ -56,7 +56,7 @@ const AttendanceLogsView = (props: Props) => {
                         </View>
                     )
                 )}
-                <Spinner animating={fetching}/>
+                <Spinner animating={fetching} />
                 <ErrorHandlerPopup
                     visible={errorHandlerVisibility}
                     errorHandlerMessage={errorHandlerMessage}

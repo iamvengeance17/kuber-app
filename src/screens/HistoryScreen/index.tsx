@@ -1,16 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import {Image,Text,TouchableOpacity,View} from 'react-native';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
 import moment from 'moment';
 import { httpGet, httpPost } from '../../utils/http';
 import HistoryView from './HistoryView';
 import styles from './styles';
+import { stringText } from '../../utils/constants/stringsText';
+import { color } from '../../utils/constants/color';
+import { OrderStatus } from '../../utils/enumConstants';
 
 const History = () => {
     const [datesearch, setDateSearch] = useState(new Date());
     const [datelast, setDateLast] = useState(new Date());
-    const [opensearch, setOpenSearch] = useState(false);
-    const [openlast, setOpenlast] = useState(false);
-    const [fetching, setFetching] = useState(false);
+    const [opensearch, setOpenSearch] = useState<boolean>(false);
+    const [openlast, setOpenlast] = useState<boolean>(false);
+    const [fetching, setFetching] = useState<boolean>(false);
     const [tableData, setTableData] = useState<any>();
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
@@ -28,7 +31,7 @@ const History = () => {
         if (datesearch?.valueOf() > datelast?.valueOf()) {
             errorHandlerClicked(
                 true,
-                'Please select the date in correct range.'
+                `${stringText.SelectCorrectDate}`
             );
         } else {
             setFetching(true);
@@ -62,7 +65,7 @@ const History = () => {
                     );
 
                     const tableData = {
-                        tableHead: ['Date', 'Order ID', 'Status'],
+                        tableHead: [`${stringText.DateText}`, `${stringText.OrderIDText}`, `${stringText.Status}`],
                         tableData: tableColumn
                     };
                     setTableData(tableData);
@@ -79,7 +82,7 @@ const History = () => {
                     } else {
                         errorHandlerClicked(
                             true,
-                            'Something went wrong. Please try again later.'
+                            `${stringText.SomethingWentwrong}`
                         );
                     }
                 });
@@ -104,7 +107,7 @@ const History = () => {
                 }}
             >
                 <Text style={styles.text}>{id}</Text>
-                {todayDate === date && status !== 'Cancelled' && (
+                {todayDate === date && status !== OrderStatus.CANCELLED && (
                     <TouchableOpacity
                         onPress={() => cancelOrderButtonFunction()}
                         style={{ position: 'absolute', right: 10 }}
@@ -136,9 +139,9 @@ const History = () => {
                 <Text
                     style={[
                         styles.text,
-                        status === 'Cancelled'
-                            ? { color: 'red' }
-                            : { color: 'green' }
+                        status === OrderStatus.CANCELLED
+                            ? { color: color.PRIMARY_ACTIVE }
+                            : { color: color.DARK_GREEN }
                     ]}
                 >
                     {status}
@@ -176,7 +179,7 @@ const History = () => {
                             } else {
                                 errorHandlerClicked(
                                     true,
-                                    'Something went wrong. Please try again later.'
+                                    `${stringText.SomethingWentwrong}`
                                 );
                             }
                         });
@@ -193,6 +196,7 @@ const History = () => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+
     return (
         <HistoryView
             datesearch={datesearch}

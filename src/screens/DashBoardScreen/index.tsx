@@ -3,11 +3,12 @@ import { httpGet } from '../../utils/http';
 import moment from 'moment';
 import DashBoardView from './DashboardView';
 import { color } from '../../utils/constants/color';
+import { stringText } from '../../utils/constants/stringsText';
 
 const DashBoardScreen = () => {
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
-    const [fetching, setFetching] = useState(false);
+    const [fetching, setFetching] = useState<boolean>(false);
     const [startmonthdata, setStartonthdata] = useState(new Date());
     const [lastmonthdata, setLastmonthdata] = useState(new Date());
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
@@ -48,7 +49,7 @@ const DashBoardScreen = () => {
                 } else {
                     errorHandlerClicked(
                         true,
-                        'Something went wrong. Please try again later.'
+                        `${stringText.SomethingWentwrong}`
                     );
                 }
             });
@@ -77,7 +78,7 @@ const DashBoardScreen = () => {
                 } else {
                     errorHandlerClicked(
                         true,
-                        'Something went wrong. Please try again later.'
+                        `${stringText.SomethingWentwrong}`
                     );
                 }
             });

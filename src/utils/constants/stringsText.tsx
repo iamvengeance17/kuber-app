@@ -1,5 +1,5 @@
 export const stringText = {
-    EmailText:"Email",
+    EmailText: "Email",
     PasswordText: "Password",
     DashboardTittle: "Tudipversaries &",
     DashboardTittleBirthday: "Birthday’s",
@@ -23,5 +23,20 @@ export const stringText = {
     LogoutText: "Logout",
     LoginText: "Login",
     AttendanceHistory: "Your Attendance History",
-    selectDate: "Please select date"
+    selectDate: "Please select date",
+    SelectCorrectDate: "Please select the date in correct range.",
+    SomethingWentwrong: "Something went wrong. Please try again later.",
+    ConfirmLocation: "Please confirm your have enabled your device location.",
+    SelectDate: "Search date",
+    LastDate: "Last Date",
+    EmailErrorMessage: "Please Enter Email",
+    PasswordErrorMessage: "Please Enter Password",
+    IncorrectEmail: "Incorrect email",
+    DateText: "Date",
+    InTime: "In Time",
+    OutTime: "Out Time",
+    TotalHrs: "Total Hrs",
+    ViewLogs: "View Logs",
+    OrderIDText: "Order ID",
+    Status: "Status"
 }

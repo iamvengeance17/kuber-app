@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     TextButton: {
-        color: 'white',
+        color: color.WHITE,
         fontSize: 15,
         textAlign: 'center',
         fontWeight: '400',
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
         height: 20,
         width: 20,
         borderWidth: 1,
-        borderColor: 'red'
+        borderColor: color.PRIMARY_ACTIVE
     },
     rowStyle: {
         borderBottomWidth: -2,
@@ -152,6 +152,12 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center'
+    },
+    mainSafeAreaView:{
+        flex: 1
+    },
+    mainScrollView:{ 
+        flexGrow: 1 
     }
 });
 

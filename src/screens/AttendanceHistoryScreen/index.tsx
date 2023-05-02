@@ -5,16 +5,24 @@ import AttendanceHistoryView from './AttendanceHistoryView';
 import { TouchableOpacity, View } from 'react-native';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import { color } from '../../utils/constants/color';
-import styles from './AttendanceHistoryStyles';
+import styles from './styles';
+import { stringText } from '../../utils/constants/stringsText';
+import { AttendanceHistoryResponse } from '../../interfaces';
 
-const AttendanceHistory = (props: any) => {
-    const {navigation} = props
+export type Props = {
+    navigation: any
+}
+
+const AttendanceHistoryScreen = (props: Props) => {
+
+    const { navigation } = props;
+
     const [datesearch, setDateSearch] = useState(new Date());
     const [datelast, setDateLast] = useState(new Date());
     const [opensearch, setOpenSearch] = useState<boolean>(false);
     const [openlast, setOpenlast] = useState<boolean>(false);
     const [fetching, setFetching] = useState<boolean>(false);
-    const [tableData, setTableData] = useState<any>();
+    const [tableData, setTableData] = useState<Array<AttendanceHistoryResponse> | any>();
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
 
@@ -30,7 +38,7 @@ const AttendanceHistory = (props: any) => {
         if (datesearch?.valueOf() > datelast?.valueOf()) {
             errorHandlerClicked(
                 true,
-                'Please select the date in correct range.'
+                `${stringText.SelectCorrectDate}`
             );
         } else {
             setFetching(true);
@@ -42,26 +50,21 @@ const AttendanceHistory = (props: any) => {
                 )}`
             )
                 .then((response: any) => {
-                    const tableColumn: Array<any> = [];                    
+                    const tableColumn: Array<any> = [];
                     JSON.parse(response)?.data?.map(
                         (item: any, index: number) => {
                             const date = item?.date
                             const inTime = item?.in_time
                             const outTime = item?.out_time
                             const totalHrs = item?.total_hours
-                            const innerItem = [
-                                date,
-                                inTime,
-                                outTime,
-                                totalHrs,
-                                getLogs(item.id)
-                            ];
+                            const innerItem = [date, inTime, outTime, totalHrs, getLogs(item?.id)];
                             tableColumn?.push(innerItem);
                         }
                     );
-                    
-                    const tableData = {
-                        tableHead: ['Date', 'In Time', 'Out Time', 'Total Hrs', 'View Logs'],
+
+                    const tableData: any = {
+                        tableHead: [`${stringText.DateText}`, `${stringText.InTime}`, `${stringText.OutTime}`,
+                        `${stringText.TotalHrs}`, `${stringText.ViewLogs}`],
                         tableData: tableColumn
                     };
                     setTableData(tableData);
@@ -78,28 +81,27 @@ const AttendanceHistory = (props: any) => {
                     } else {
                         errorHandlerClicked(
                             true,
-                            'Something went wrong. Please try again later.'
+                            `${stringText.SomethingWentwrong}`
                         );
                     }
                 });
         }
     };
 
-    const getLogs = (userId:any)=>{
-        return(
-
+    const getLogs = (userId: any) => {
+        return (
             <View style={styles.viewLogsView}>
-                <TouchableOpacity onPress={()=> navigation.navigate("Attendance Logs",{"userId":userId})}>
-                <EvilIcons
-                    name="exclamation"
-                    color={color.DARK_BLUE}
-                    size={24}
-                />
+                <TouchableOpacity onPress={() => navigation.navigate("Attendance Logs", { "userId": userId })}>
+                    <EvilIcons
+                        name="exclamation"
+                        color={color.DARK_BLUE}
+                        size={24}
+                    />
                 </TouchableOpacity>
             </View>
         )
     };
-    
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -107,6 +109,7 @@ const AttendanceHistory = (props: any) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+
     return (
         <AttendanceHistoryView
             navigation={navigation}
@@ -127,4 +130,4 @@ const AttendanceHistory = (props: any) => {
     );
 };
 
-export default AttendanceHistory;
+export default AttendanceHistoryScreen;

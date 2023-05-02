@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     },
     rowStyle: {
         borderBottomWidth: 1,
-        borderColor: 'red'
+        borderColor: color.PRIMARY_ACTIVE
     },
     searchButton: {
         display: 'flex',
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     headerView: {
         backgroundColor: color.WHITE,
         borderBottomWidth: 1,
-        borderBottomColor: 'black'
+        borderBottomColor: color.GREY_COLOR
     },
     headerLunch: {
         fontWeight: '400',
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
         marginTop: 20
     },
     DataAvaibleText: {
-        color: '#000',
+        color: color.BLACK,
         fontSize: 14,
         fontWeight: '400',
         fontFamily: 'Poppins-Regular'

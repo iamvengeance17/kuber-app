@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     },
     inputText: {
         borderWidth: 1,
-        borderColor: '#58B99D',
+        borderColor: color.DARK_BLUE,
         width: 120,
         height: 40,
         borderRadius: 5,

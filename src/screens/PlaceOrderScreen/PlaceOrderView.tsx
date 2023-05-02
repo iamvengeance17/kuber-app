@@ -6,35 +6,27 @@ import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
+import { OrderStatus } from '../../utils/enumConstants';
 
 export type Props = {
-    orderstatusCompleted: any;
+    orderstatusCompleted: string;
     isblurQRcode: boolean;
     loader: boolean;
-    food: any;
-    errorHandlerVisibility: any;
+    food: string;
+    errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
-    errorHandlerClicked: (
-        errorHandlerVisibility: boolean,
-        errorHandlerMessage: string
-    ) => void;
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void;
 };
 
 const PlaceOrderView = (props: Props) => {
-    const {
-        orderstatusCompleted,
-        isblurQRcode,
-        loader,
-        food,
-        errorHandlerVisibility,
-        errorHandlerMessage,
-        errorHandlerClicked
-    } = props;
+
+    const { orderstatusCompleted, isblurQRcode, loader, food, errorHandlerVisibility,
+        errorHandlerMessage, errorHandlerClicked } = props;
 
     return (
         <>
             <SafeAreaView style={styles.mainView}>
-                {orderstatusCompleted !== 'Placed' ? (
+                {orderstatusCompleted !== OrderStatus.PLACED ? (
                     <>
                         <View style={styles.HederView}>
                             <RNText style={styles.HederTittle}>

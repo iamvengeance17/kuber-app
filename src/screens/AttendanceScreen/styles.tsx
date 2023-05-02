@@ -18,7 +18,6 @@ const styles = StyleSheet.create({
     buttonView: {
         justifyContent: 'space-evenly',
         flexDirection: 'row'
-
     },
     mainView: {
         flex:1
@@ -37,7 +36,7 @@ const styles = StyleSheet.create({
         fontFamily:'Poppins-Regular',
     },
     textHead: {
-        color: '#2F2F2F',
+        color: color.GREY_COLOR,
         fontSize: 15,
         margin: 16,
         fontFamily:'Poppins-Regular',
@@ -60,7 +59,6 @@ const styles = StyleSheet.create({
         width: 327,
         borderColor: color.DARK_BLUE
     }
-
 })
 
 export default styles;

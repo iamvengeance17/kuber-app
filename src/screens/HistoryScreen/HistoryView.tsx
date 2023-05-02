@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { SetStateAction } from 'react';
 import {
     SafeAreaView,
     ScrollView,
@@ -17,24 +17,26 @@ import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
 
 export type Props = {
-    datesearch: any,
-    setOpenSearch: any,
-    datelast: any,
-    setOpenlast: any,
-    opensearch: any,
-    setDateSearch: any,
-    openlast: any,
-    setDateLast: any,
+    datesearch: Date,
+    setOpenSearch: React.Dispatch<SetStateAction<boolean>>,
+    datelast: Date,
+    setOpenlast: React.Dispatch<SetStateAction<boolean>>,
+    opensearch: boolean,
+    setDateSearch: React.Dispatch<SetStateAction<Date>>,
+    openlast: boolean,
+    setDateLast: React.Dispatch<SetStateAction<Date>>,
     tableData: any,
-    fetching: any,
-    errorHandlerVisibility: any,
-    errorHandlerMessage: any,
-    errorHandlerClicked: any
+    fetching: boolean,
+    errorHandlerVisibility: boolean,
+    errorHandlerMessage: string,
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void
 }
 
 const HistoryView = (props: Props) => {
 
-    const { datesearch, setOpenSearch, datelast, setOpenlast, opensearch, setDateSearch, openlast, setDateLast, tableData, fetching, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked } = props
+    const { datesearch, setOpenSearch, datelast, setOpenlast, opensearch, setDateSearch,
+        openlast, setDateLast, tableData, fetching, errorHandlerVisibility, errorHandlerMessage,
+        errorHandlerClicked } = props;
 
     return (
         <SafeAreaView style={styles.mainView}>
@@ -47,7 +49,7 @@ const HistoryView = (props: Props) => {
                     <View style={styles.TextImg}>
                         <TextInput
                             value={`${moment(datesearch).format('DD/MM/YYYY')}`}
-                            placeholder="Search date"
+                            placeholder={stringText.SelectDate}
                             textAlign="center"
                             style={styles.inputText}
                             onPressIn={() => setOpenSearch(true)}
@@ -65,7 +67,7 @@ const HistoryView = (props: Props) => {
                     <View style={styles.TextImg1}>
                         <TextInput
                             value={`${moment(datelast).format('DD/MM/YYYY')}`}
-                            placeholder="Last Date"
+                            placeholder={stringText.LastDate}
                             textAlign="center"
                             style={styles.inputText}
                             onPressIn={() => setOpenlast(true)}
@@ -136,7 +138,7 @@ const HistoryView = (props: Props) => {
                         </View>
                     )
                 )}
-                <Spinner animating={fetching}/>
+                <Spinner animating={fetching} />
                 <ErrorHandlerPopup
                     visible={errorHandlerVisibility}
                     errorHandlerMessage={errorHandlerMessage}

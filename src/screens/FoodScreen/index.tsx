@@ -1,19 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
-import { DataTable } from 'react-native-paper';
 import { httpGet } from '../../utils/http';
 import moment from 'moment';
 import FoodView from './FoodView';
-import styles from './styles';
+import { stringText } from '../../utils/constants/stringsText';
 
 export type Props = {
     navigation: any
 }
+
 const FoodScreen = (props: Props) => {
+
     const { navigation } = props;
+
     const [fetching, setFetching] = useState<boolean>(false);
-    const [datalunch, setDataLunch] = useState<any>([]);
-    const [dataDinner, setDataDinner] = useState<any>([]);
+    const [datalunch, setDataLunch] = useState<Array<any>>([]);
+    const [dataDinner, setDataDinner] = useState<Array<any>>([]);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] =
         useState<boolean>(false);
@@ -69,7 +70,7 @@ const FoodScreen = (props: Props) => {
                     } else {
                         errorHandlerClicked(
                             true,
-                            'Something went wrong. Please try again later.'
+                            `${stringText.SomethingWentwrong}`
                         );
                     }
                 });
@@ -78,34 +79,6 @@ const FoodScreen = (props: Props) => {
 
     const GoToOrder = () => {
         navigation.navigate('Dinner Order');
-    };
-
-    const renderItemLunch = (itemData: any) => {
-        return (
-            <View>
-                <DataTable>
-                    <DataTable.Row style={styles.rowStyle}>
-                        <DataTable.Cell textStyle={styles.TextDataLunch}>
-                            {itemData}
-                        </DataTable.Cell>
-                    </DataTable.Row>
-                </DataTable>
-            </View>
-        );
-    };
-
-    const renderItemDinner = (itemData: any) => {
-        return (
-            <View>
-                <DataTable>
-                    <DataTable.Row style={styles.rowStyle}>
-                        <DataTable.Cell textStyle={styles.TextDataDinner}>
-                            {itemData}
-                        </DataTable.Cell>
-                    </DataTable.Row>
-                </DataTable>
-            </View>
-        );
     };
 
     const dayIncreament = () => {
@@ -185,8 +158,6 @@ const FoodScreen = (props: Props) => {
             datalunch={datalunch}
             dataDinner={dataDinner}
             fetching={fetching}
-            renderItemLunch={renderItemLunch}
-            renderItemDinner={renderItemDinner}
             GoToOrder={GoToOrder}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}

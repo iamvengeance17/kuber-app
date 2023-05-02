@@ -29,8 +29,8 @@ import RNImage from '../component/RNImage';
 import ErrorHandlerPopup from '../component/ErrorHandlerPopup';
 import LogoutPopup from '../component/LogOutMessagePopup';
 import { stringText } from '../utils/constants/stringsText';
-import AttendanceHistory from '../screens/AttendanceHistoryScreen/AttendanceHistoryIndex';
-import ViewAttendanceLogs from '../screens/ViewAttendanceLogScreen/viewAttendanceLogsindex';
+import AttendanceHistoryScreen from '../screens/AttendanceHistoryScreen';
+import ViewAttendanceLogsScreen from '../screens/ViewAttendanceLogScreen/index';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -84,7 +84,7 @@ const NavigationDrawer = (props: any) => {
                 } else {
                     errorHandlerClicked(
                         true,
-                        'Something went wrong. Please try again later.'
+                        `${stringText.SomethingWentwrong}`
                     );
                 }
             });
@@ -216,7 +216,7 @@ const NavigationDrawer = (props: any) => {
                         fontFamily: 'Poppins-Regular'
                     },
                     headerShown: false
-                    
+
                 }}
             />
             <Drawer.Screen
@@ -260,7 +260,7 @@ const Navigation = (navigation: any) => {
                     component={NavigationDrawer}
                     options={{ headerShown: false }}
                 />
-                
+
             </Stack.Navigator>
         </NavigationContainer>
     );
@@ -345,43 +345,43 @@ const FoodNavigation = (props: any) => {
     );
 };
 
-const AttendanceNavigation = (props: any) =>{
+const AttendanceNavigation = (props: any) => {
     const { navigation } = props;
-    return(
-        <Stack.Navigator 
-        initialRouteName='Attendance'
+    return (
+        <Stack.Navigator
+            initialRouteName='Attendance'
         >
-            <Stack.Screen 
-            name='Daily Attendance'
-            component={Attendance}
-            options={{
-                headerRight: () => (
-                    <TouchableOpacity
-                        onPress={() => navigation.navigate('Attendance History')}
-                    >
-                        <MaterialCommunityIcons
-                            name="history"
-                            color={color.DARK_BLUE}
-                            size={24}
-                        />
-                    </TouchableOpacity>
-                ),
-                headerLeft: () => (
-                    <TouchableOpacity
-                        onPress={() => navigation.openDrawer()}
-                        style={{ marginRight: 24 }}
-                    >
-                        <Entypo name="menu" color={color.DARK_BLUE} size={24} />
-                    </TouchableOpacity>
-                ),
-                headerTitleStyle: styles.headerStyles
-            }}
+            <Stack.Screen
+                name='Daily Attendance'
+                component={Attendance}
+                options={{
+                    headerRight: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate('Attendance History')}
+                        >
+                            <MaterialCommunityIcons
+                                name="history"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.openDrawer()}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo name="menu" color={color.DARK_BLUE} size={24} />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles
+                }}
             />
             <Stack.Screen
                 name='Attendance History'
-                component={AttendanceHistory}
+                component={AttendanceHistoryScreen}
                 options={{
-                    headerLeft:() => (
+                    headerLeft: () => (
                         <TouchableOpacity
                             onPress={() => navigation.navigate('Daily Attendance')}
                             style={{ marginRight: 24 }}
@@ -395,26 +395,26 @@ const AttendanceNavigation = (props: any) =>{
                     ),
                     headerTitleStyle: styles.headerStyles
                 }}
-                />
-                <Stack.Screen
-                    name='Attendance Logs'
-                    component={ViewAttendanceLogs}
-                    options={{
-                        headerLeft:() => (
-                            <TouchableOpacity
-                                onPress={() => navigation.navigate('Attendance History')}
-                                style={{ marginRight: 24 }}
-                            >
-                                <Entypo
-                                    name="chevron-left"
-                                    color={color.DARK_BLUE}
-                                    size={24}
-                                />
-                            </TouchableOpacity>
-                        ),
-                        headerTitleStyle: styles.headerStyles
-                    }}
-                />
+            />
+            <Stack.Screen
+                name='Attendance Logs'
+                component={ViewAttendanceLogsScreen}
+                options={{
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate('Attendance History')}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles
+                }}
+            />
         </Stack.Navigator>
     )
 };
