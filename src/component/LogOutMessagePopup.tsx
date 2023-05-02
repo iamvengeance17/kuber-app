@@ -12,8 +12,8 @@ type Props = {
 };
 
 const LogoutPopup: FC<Props> = (props) => {
-    const { visible, removeData, navigation, setLogoutPopupVisibility } =
-        props;
+
+    const { visible, removeData, navigation, setLogoutPopupVisibility } = props;
 
     return (
         <Modal transparent={visible} visible={visible} animationType="fade">

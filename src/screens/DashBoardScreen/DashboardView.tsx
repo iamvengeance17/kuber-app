@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, ImageBackground, RefreshControl, SafeAreaView, ScrollView, View} from 'react-native';
+import { FlatList, ImageBackground, RefreshControl, SafeAreaView, ScrollView, View } from 'react-native';
 import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
@@ -8,36 +8,28 @@ import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 
 export type Props = {
-    refreshing: any;
-    datamonth: any;
-    datamonthbirth: any;
-    fetching: any;
-    errorHandlerVisibility: any;
-    errorHandlerMessage: any;
+    refreshing: boolean;
+    datamonth: Array<any>;
+    datamonthbirth: Array<any>;
+    fetching: boolean;
+    errorHandlerVisibility: boolean;
+    errorHandlerMessage: string;
     errorHandlerClicked: (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
     ) => void;
-    onRefresh: any
+    onRefresh: ()=> void,
     anniversaryColorFinder: Function,
-    birthdayColorFinder: any
+    birthdayColorFinder: (index:number)=> void
 
 };
 
 const DashBoardView = (props: Props) => {
     let ListviewRef;
-    const {
-        refreshing,
-        datamonth,
-        datamonthbirth,
-        fetching,
-        errorHandlerVisibility,
-        errorHandlerMessage,
-        errorHandlerClicked,
-        onRefresh,
-        anniversaryColorFinder,
-        birthdayColorFinder
-    } = props;
+
+    const { refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
+        errorHandlerMessage, errorHandlerClicked, onRefresh, anniversaryColorFinder,
+        birthdayColorFinder } = props;
 
     return (
         <>
@@ -50,7 +42,7 @@ const DashBoardView = (props: Props) => {
                         />
                     }
                 >
-                    <View style={{ paddingHorizontal: 16, marginBottom: 41 }}>
+                    <View style={styles.mainViewStyles}>
                         <ImageBackground
                             resizeMode="stretch"
                             source={require('../../assets/Images/topSecondBackground.png')}

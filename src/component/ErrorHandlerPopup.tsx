@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { Modal, View} from "react-native";
+import { Modal, View } from "react-native";
 import CardView from "react-native-cardview";
 import Feather from "react-native-vector-icons/Feather";
 import { color } from '../utils/constants/color';
@@ -34,7 +34,7 @@ const ErrorHandlerPopup: FC<Props> = (props) => {
                     cardMaxElevation={2}
                     cornerRadius={4}>
                     <Feather name="alert-circle" color={color.DARK_RED} size={24} />
-                    <RNText style={{ marginTop: 9, color: color.GREY_COLOR, fontFamily: 'Poppins-Regular', fontSize: 12, fontWeight: '400' }}>{errorHandlerMessage}</RNText>
+                    <RNText style={styles.ErrorHandlerText}>{errorHandlerMessage}</RNText>
                 </CardView>
             </View>
         </Modal>

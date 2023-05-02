@@ -25,17 +25,9 @@ export type Props = {
 };
 
 const LoginView = (props: Props) => {
-    const {
-        passwordErrorMessage,
-        loader,
-        emailError,
-        getUserName,
-        getPassWord,
-        loggedIn,
-        errorHandlerVisibility,
-        errorHandlerMessage,
-        errorHandlerClicked
-    } = props;
+
+    const { passwordErrorMessage, loader, emailError, getUserName, getPassWord,
+        loggedIn, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked } = props;
 
     return (
         <>
@@ -98,7 +90,7 @@ const LoginView = (props: Props) => {
                                     autoCorrect={false}
                                     secureTextEntry={true}
                                     returnKeyType="go"
-                                    placeholderTextColor={'black'}
+                                    placeholderTextColor={color.GREY_COLOR}
                                 />
                             </View>
                             <View>

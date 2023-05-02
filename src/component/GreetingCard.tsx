@@ -1,5 +1,5 @@
 import React from 'react';
-import {View } from 'react-native';
+import { View } from 'react-native';
 import CardView from 'react-native-cardview';
 import RNImage from './RNImage';
 import RNText from './RNText';
@@ -14,13 +14,8 @@ export type Props = {
 };
 
 const GreetingCard = (props: Props) => {
-    const {
-        item,
-        index,
-        birthdayColorFinder,
-        isBirthdayCard,
-        anniversaryColorFinder
-    } = props;
+
+    const { item, index, birthdayColorFinder, isBirthdayCard, anniversaryColorFinder } = props;
 
     return (
         <View style={styles.viewText}>
@@ -30,7 +25,7 @@ const GreetingCard = (props: Props) => {
                 cardMaxElevation={2}
                 cornerRadius={4}
             >
-                <View style={{ flexDirection: 'row' }}>
+                <View style={styles.greetingCardContainer}>
                     {isBirthdayCard ? (
                         <RNImage
                             source={require('../assets/Images/cakelogo.png')}
@@ -50,27 +45,24 @@ const GreetingCard = (props: Props) => {
                             ]}
                         />
                     )}
-                    <RNImage
-                        source={{ uri: item?.profile_image }}
-                        style={styles.ImgPro}
-                    />
+                    <RNImage source={{ uri: item?.profile_image }} style={styles.ImgPro} />
                     <View
                         style={
                             isBirthdayCard
                                 ? [
-                                      styles.cardTopRightViewBirthday,
-                                      {
-                                          backgroundColor:
-                                              birthdayColorFinder(index)
-                                      }
-                                  ]
+                                    styles.cardTopRightViewBirthday,
+                                    {
+                                        backgroundColor:
+                                            birthdayColorFinder(index)
+                                    }
+                                ]
                                 : [
-                                      styles.cardTopRightView,
-                                      {
-                                          backgroundColor:
-                                          anniversaryColorFinder(index)
-                                      }
-                                  ]
+                                    styles.cardTopRightView,
+                                    {
+                                        backgroundColor:
+                                            anniversaryColorFinder(index)
+                                    }
+                                ]
                         }
                     >
                         <RNText style={styles.cardTopRightText}>
@@ -81,12 +73,7 @@ const GreetingCard = (props: Props) => {
                         </RNText>
                     </View>
                 </View>
-                <View
-                    style={{
-                        justifyContent: 'center',
-                        alignItems: 'center'
-                    }}
-                >
+                <View style={styles.firstNameAndMessageView}  >
                     <RNText numberOfLines={1} style={styles.cakeText}>
                         {item?.first_name} {item?.last_name}
                     </RNText>

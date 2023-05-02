@@ -1,5 +1,5 @@
 import validatejs from 'validate.js';
-import {validation} from './validationConstraints';
+import { validation } from './validationConstraints';
 
 export default function validate(fieldName: string, value: any) {
     var options = {

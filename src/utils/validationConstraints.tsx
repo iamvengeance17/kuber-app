@@ -1,4 +1,6 @@
-export const validation : any = ()=> ({
+import { stringText } from "./constants/stringsText";
+
+export const validation: any = () => ({
 
     Email: {
         presence: {
@@ -7,7 +9,7 @@ export const validation : any = ()=> ({
         },
         format: {
             pattern: /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
-            message: 'Incorrect email'
+            message: `${stringText.IncorrectEmail}`
         }
     },
 })

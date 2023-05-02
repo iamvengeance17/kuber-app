@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
+import { stringText } from '../../utils/constants/stringsText';
 import { httpGet } from '../../utils/http';
-import AttendanceLogsView from './viewAttendanceLogsView';
+import AttendanceLogsView from './AttendanceLogsView';
 
-const ViewAttendanceLogs = (props:any) => {
-    const {route} = props
-    const{userId} = route.params
-    const [id, setId] = useState(route?.params && route?.params?.userId ? route?.params?.userId:null)
+const ViewAttendanceLogsScreen = (props: any) => {
+
+    const { route } = props;
+
+    const { userId } = route.params
+    const [id, setId] = useState(route?.params && route?.params?.userId ? route?.params?.userId : null)
     const [fetching, setFetching] = useState<boolean>(false);
     const [tableData, setTableData] = useState<any>();
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
@@ -17,9 +20,7 @@ const ViewAttendanceLogs = (props:any) => {
     }, []);
 
     const getLogs = () => {
-        httpGet(
-            `/api/attendance_history_logs?attendance_id=${id}`
-        )
+        httpGet(`/api/attendance_history_logs?attendance_id=${id}`)
             .then((res: any) => {
                 const tableColumn: Array<any> = [];
                 JSON.parse(res)?.data?.map(
@@ -39,7 +40,7 @@ const ViewAttendanceLogs = (props:any) => {
                     }
                 );
                 const tableData = {
-                    tableHead: ['Date', 'In Time', 'Out Time', 'Total Hrs'],
+                    tableHead: [`${stringText.DateText}`, `${stringText.InTime}`, `${stringText.OutTime}`, `${stringText.TotalHrs}`],
                     tableData: tableColumn
                 };
                 setTableData(tableData);
@@ -56,20 +57,17 @@ const ViewAttendanceLogs = (props:any) => {
                 } else {
                     errorHandlerClicked(
                         true,
-                        'Something went wrong. Please try again later.'
+                        `${stringText.SomethingWentwrong}`
                     );
                 }
             });
     };
 
-
-    const errorHandlerClicked = (
-        errorHandlerVisibility: boolean,
-        errorHandlerMessage: string
-    ) => {
+    const errorHandlerClicked = (errorHandlerVisibility: boolean, errorHandlerMessage: string) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+
     return (
         <AttendanceLogsView
             tableData={tableData}
@@ -81,4 +79,4 @@ const ViewAttendanceLogs = (props:any) => {
     );
 };
 
-export default ViewAttendanceLogs;
+export default ViewAttendanceLogsScreen;

@@ -1,41 +1,38 @@
-import React from 'react';
-import {
-    SafeAreaView,
-    ScrollView,
-    TextInput,
-    TouchableOpacity,
-    View
-} from 'react-native';
+import React, { SetStateAction } from 'react';
+import { SafeAreaView, ScrollView, TextInput, TouchableOpacity, View } from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import moment from 'moment';
 import Spinner from '../../component/Loader';
 import { Table, Row, Rows } from 'react-native-table-component';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
-import styles from './AttendanceHistoryStyles';
+import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
+import { AttendanceHistoryResponse } from '../../interfaces';
 
 export type Props = {
-    navigation:any
+    navigation: any
     datesearch: Date,
-    setOpenSearch: any,
+    setOpenSearch: React.Dispatch<SetStateAction<boolean>>,
     datelast: Date,
-    setOpenlast: any,
-    opensearch: any,
-    setDateSearch: any,
-    openlast: any,
-    setDateLast: any,
-    tableData: any,
+    setOpenlast: React.Dispatch<SetStateAction<boolean>>,
+    opensearch: boolean,
+    setDateSearch: React.Dispatch<SetStateAction<Date>>,
+    openlast: boolean,
+    setDateLast: React.Dispatch<SetStateAction<Date>>,
+    tableData: AttendanceHistoryResponse | any,
     fetching: boolean,
     errorHandlerVisibility: boolean,
     errorHandlerMessage: string,
-    errorHandlerClicked: any
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void
 }
 
 const AttendanceHistoryView = (props: Props) => {
 
-    const { datesearch, setOpenSearch, datelast, setOpenlast, opensearch, setDateSearch, openlast, setDateLast, tableData, fetching, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked, navigation } = props
+    const { datesearch, setOpenSearch, datelast, setOpenlast, opensearch, setDateSearch,
+        openlast, setDateLast, tableData, fetching, errorHandlerVisibility, errorHandlerMessage,
+        errorHandlerClicked } = props;
 
     return (
         <SafeAreaView style={styles.mainView}>
@@ -47,7 +44,7 @@ const AttendanceHistoryView = (props: Props) => {
                     <View style={styles.TextImg}>
                         <TextInput
                             value={`${moment(datesearch).format('DD/MM/YYYY')}`}
-                            placeholder="Search date"
+                            placeholder={stringText.SelectDate}
                             textAlign="center"
                             style={styles.inputText}
                             onPressIn={() => setOpenSearch(true)}
@@ -65,7 +62,7 @@ const AttendanceHistoryView = (props: Props) => {
                     <View style={styles.TextImg1}>
                         <TextInput
                             value={`${moment(datelast).format('DD/MM/YYYY')}`}
-                            placeholder="Last Date"
+                            placeholder={stringText.LastDate}
                             textAlign="center"
                             style={styles.inputText}
                             onPressIn={() => setOpenlast(true)}
@@ -113,15 +110,14 @@ const AttendanceHistoryView = (props: Props) => {
                             borderStyle={styles.TableBorder}
                         >
                             <Row
-                                data={tableData.tableHead}
+                                data={tableData?.tableHead}
                                 style={styles.head}
                                 textStyle={styles.headText}
                             />
                             <Rows
-                                data={tableData.tableData}
+                                data={tableData?.tableData}
                                 textStyle={styles.text}
                             />
-                            
                         </Table>
                     </View>
                 ) : (
@@ -137,7 +133,7 @@ const AttendanceHistoryView = (props: Props) => {
                         </View>
                     )
                 )}
-                <Spinner animating={fetching}/>
+                <Spinner animating={fetching} />
                 <ErrorHandlerPopup
                     visible={errorHandlerVisibility}
                     errorHandlerMessage={errorHandlerMessage}

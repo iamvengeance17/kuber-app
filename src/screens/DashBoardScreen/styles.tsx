@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     },
     cardView: {
         alignSelf: 'center',
-        backgroundColor: '#fff',
+        backgroundColor: color.WHITE,
         justifyContent: 'center',
         paddingBottom: 11
     },
@@ -79,27 +79,16 @@ const styles = StyleSheet.create({
         fontWeight: '600',
         fontSize: 10,
         fontFamily: 'Poppins-Regular',
-        color: '#fff'
-    },
-    cakeImgBack: {
-        backgroundColor: '#FFDFAC',
-        height: 150,
-        width: 50
-    },
-    cakeImgBack1: {
-        backgroundColor: '#BFDAFF',
-        height: 150,
-        width: 50
+        color: color.WHITE
     },
     viewText: {
         marginLeft: 12,
         marginBottom: 41
     },
-    
     styleText: {
         left: 10,
         fontSize: 18,
-        color: '#193C6C',
+        color: color.ACCENT_BLUE,
         fontWeight: '500',
         marginBottom: 18,
         fontFamily: 'Poppins-Regular'
@@ -123,6 +112,10 @@ const styles = StyleSheet.create({
         borderBottomRightRadius: 8,
         justifyContent: 'center',
         alignItems: 'center'
+    },
+    mainViewStyles:{
+        paddingHorizontal: 16, 
+        marginBottom: 41
     }
 });
 

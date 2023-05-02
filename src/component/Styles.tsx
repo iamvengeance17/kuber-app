@@ -38,9 +38,12 @@ const styles = StyleSheet.create({
     },
     cardView: {
         alignSelf: 'center',
-        backgroundColor: '#fff',
+        backgroundColor: color.WHITE,
         justifyContent: 'center',
         paddingBottom: 11
+    },
+    greetingCardContainer: {
+        flexDirection: 'row'
     },
     cakeText: {
         fontSize: 12,
@@ -79,28 +82,21 @@ const styles = StyleSheet.create({
         fontWeight: '600',
         fontSize: 10,
         fontFamily: 'Poppins-Regular',
-        color: '#fff'
+        color: color.WHITE
     },
-    cakeImgBack: {
-        backgroundColor: '#FFDFAC',
-        height: 150,
-        width: 50
-    },
-    cakeImgBack1: {
-        backgroundColor: '#BFDAFF',
-        height: 150,
-        width: 50
+    firstNameAndMessageView: {
+        justifyContent: 'center',
+        alignItems: 'center'
     },
     viewText: {
         marginLeft: 12,
         marginBottom: 41,
         marginRight: 6
     },
-
     styleText: {
         left: 10,
         fontSize: 18,
-        color: '#193C6C',
+        color: color.ACCENT_BLUE,
         fontWeight: '500',
         marginBottom: 18,
         fontFamily: 'Poppins-Regular'
@@ -134,7 +130,7 @@ const styles = StyleSheet.create({
     },
     ErrorCardView: {
         alignSelf: 'center',
-        backgroundColor: '#fff',
+        backgroundColor: color.WHITE,
         width: '90%',
         justifyContent: 'center',
         alignItems: 'center',
@@ -142,8 +138,10 @@ const styles = StyleSheet.create({
         paddingBottom: 12,
         paddingHorizontal: 9
     },
-    GrettingCardImage:
-        { marginLeft: 6, marginTop: 6 },
+    GrettingCardImage: {
+        marginLeft: 6,
+        marginTop: 6
+    },
     activityIndicatorContainer: {
         height: '100%',
         width: '100%',
@@ -170,15 +168,15 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
     },
-    LogOutPopup:{
+    LogOutPopup: {
         backgroundColor: "rgba(0,0,0,0)",
         flex: 1,
         flexDirection: "column",
         justifyContent: "center",
     },
-    LogOutPopUpCardView:{
+    LogOutPopUpCardView: {
         alignSelf: "center",
-        backgroundColor: "#fff",
+        backgroundColor: color.WHITE,
         width: "90%",
         justifyContent: "center",
         alignItems: "center",
@@ -186,15 +184,18 @@ const styles = StyleSheet.create({
         paddingBottom: 12,
         paddingHorizontal: 9,
     },
-    LogOutTextPopup:{
+    LogOutTextPopup: {
         marginTop: 9,
         color: color.GREY_COLOR,
         fontWeight: "400",
         fontSize: 14,
         fontFamily: "Poppins-Regular",
     },
-    LogOutPopUpButtonView:{ flexDirection: "row", marginTop: 15 },
-    NoTextView:{
+    LogOutPopUpButtonView: {
+        flexDirection: "row",
+        marginTop: 15
+    },
+    NoTextView: {
         flex: 1,
         backgroundColor: color.WHITE,
         justifyContent: "center",
@@ -205,13 +206,13 @@ const styles = StyleSheet.create({
         borderColor: color.DARK_BLUE,
         borderWidth: 1,
     },
-    NoTextStyles:{
+    NoTextStyles: {
         color: color.DARK_BLUE,
         fontWeight: "400",
         fontSize: 13,
         fontFamily: "Poppins-Regular",
     },
-    LogOutPopUpYesView:{
+    LogOutPopUpYesView: {
         flex: 1,
         backgroundColor: color.DARK_BLUE,
         justifyContent: "center",
@@ -220,13 +221,28 @@ const styles = StyleSheet.create({
         borderRadius: 4,
         paddingVertical: 7,
     },
-    LogOutTextStyles:{
-        color: "#fff",
+    LogOutTextStyles: {
+        color: color.WHITE,
         fontWeight: "400",
         fontSize: 13,
         fontFamily: "Poppins-Regular",
+    },
+    ErrorHandlerText: {
+        marginTop: 9,
+        color: color.GREY_COLOR,
+        fontFamily: 'Poppins-Regular',
+        fontSize: 12,
+        fontWeight: '400'
+    },
+    RNDrawerItemContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    RNDrawerTextStyle: {
+        color: color.BLACK,
+        fontSize: 15,
+        fontFamily: 'Poppins-Regular',
     }
-
 });
 
 export default styles;

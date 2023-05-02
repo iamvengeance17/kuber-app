@@ -3,6 +3,7 @@ import { httpPost } from '../../utils/http';
 import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import PlaceOrderView from './PlaceOrderView';
+import { stringText } from '../../utils/constants/stringsText';
 
 type Props = {
     navigation: any;
@@ -12,14 +13,14 @@ type Props = {
 const PlaceOrder = (props: Props) => {
 
     const { navigation } = props;
-    const [food, setFood] = useState();
-    const [loader, setLoader] = useState(false);
+
+    const [food, setFood] = useState<string>('');
+    const [loader, setLoader] = useState<boolean>(false);
     const [datetoday, setDatetoday] = useState<Date>(new Date());
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [isblurQRcode, setIsblurQRcode] = useState<boolean>(false);
-    const [orderstatusCompleted, setOrderstatusCompleted] = useState();
+    const [orderstatusCompleted, setOrderstatusCompleted] = useState<string>('');
 
     let locationData: any = {};
 
@@ -69,17 +70,17 @@ const PlaceOrder = (props: Props) => {
                         } else {
                             errorHandlerClicked(
                                 true,
-                                'Something went wrong. Please try again later.'
+                                `${stringText.SomethingWentwrong}`
                             );
                         }
                         setIsblurQRcode(true);
                     });
                 return location;
             })
-            .catch((error) => {
+            .catch(() => {
                 errorHandlerClicked(
                     true,
-                    'Please confirm your have enabled your device location.'
+                    `${stringText.ConfirmLocation}`
                 );
                 setIsblurQRcode(true);
             });

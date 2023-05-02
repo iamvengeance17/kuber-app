@@ -10,52 +10,35 @@ import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
+import LunchDinnerCard from './LunchDinnerCard';
 
 let ListviewRef;
 
 export type Props = {
     dateArray: Date;
     dayDecreament: () => void;
-    getFullDayName: any;
-    dateArraySplit: any;
-    getFullMonthName: any;
+    getFullDayName: (day: string) => void;
+    dateArraySplit: Array<string>;
+    getFullMonthName: (month: string) => void;
     dayIncreament: () => void;
-    datalunch: any;
-    dataDinner: any;
+    datalunch: Array<any>;
+    dataDinner: Array<any>;
     fetching: boolean;
-    renderItemLunch: any;
-    renderItemDinner: any;
-    GoToOrder: () => any;
+    GoToOrder: () => void;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
-    errorHandlerClicked: (
-        errorHandlerVisibility: boolean,
-        errorHandlerMessage: string
-    ) => void;
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void;
 };
 
 const FoodView = (props: Props) => {
-    const {
-        dateArray,
-        dayDecreament,
-        getFullDayName,
-        dateArraySplit,
-        getFullMonthName,
-        dayIncreament,
-        datalunch,
-        dataDinner,
-        fetching,
-        renderItemLunch,
-        renderItemDinner,
-        GoToOrder,
-        errorHandlerVisibility,
-        errorHandlerMessage,
-        errorHandlerClicked
-    } = props;
+
+    const { dateArray, dayDecreament, getFullDayName, dateArraySplit, getFullMonthName,
+        dayIncreament, datalunch, dataDinner, fetching, GoToOrder, errorHandlerVisibility,
+        errorHandlerMessage, errorHandlerClicked } = props;
 
     return (
-        <SafeAreaView style={{ flex: 1 }}>
-            <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <SafeAreaView style={styles.mainSafeAreaView}>
+            <ScrollView contentContainerStyle={styles.mainScrollView}>
                 <View style={styles.mainViewstyles}>
                     <TouchableOpacity
                         disabled={
@@ -78,9 +61,7 @@ const FoodView = (props: Props) => {
                             size={30}
                         />
                     </TouchableOpacity>
-                    <View
-                        style={styles.FullDayTextView}
-                    >
+                    <View style={styles.FullDayTextView} >
                         <RNText
                             style={styles.FullDayText}
                         >
@@ -145,7 +126,9 @@ const FoodView = (props: Props) => {
                             >
                                 <FlatList
                                     renderItem={({ item }) =>
-                                        renderItemLunch(item)
+                                        <LunchDinnerCard
+                                            itemData={item}
+                                        />
                                     }
                                     data={datalunch}
                                     ref={(ref) => {
@@ -174,7 +157,10 @@ const FoodView = (props: Props) => {
                             >
                                 <FlatList
                                     renderItem={({ item }) =>
-                                        renderItemDinner(item)
+                                        <LunchDinnerCard
+                                            itemData={item}
+                                            isDinnerCard={true}
+                                        />
                                     }
                                     data={dataDinner}
                                     ref={(ref) => {

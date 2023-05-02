@@ -1,4 +1,4 @@
-import React from "react";
+import React, { SetStateAction } from "react";
 import { SafeAreaView, TouchableOpacity, View } from 'react-native';
 import ErrorHandlerPopup from "../../component/ErrorHandlerPopup";
 import RNImage from "../../component/RNImage";
@@ -9,32 +9,29 @@ import styles from '../AttendanceScreen/styles';
 import Spinner from '../../component/Loader';
 
 export type Props = {
-    setSelectedButton: any,
-    selectedButton: any,
-    InAttedanceGenerate: any,
-    attendanceInButtonClicked: any,
-    OutAttedanceGenerate: any,
-    attendanceOutButtonClicked: any,
-    errorHandlerVisibility: any;
+    setSelectedButton: React.Dispatch<SetStateAction<number>>,
+    selectedButton: number,
+    InAttedanceGenerate: () => void,
+    attendanceInButtonClicked: string,
+    OutAttedanceGenerate: () => void,
+    attendanceOutButtonClicked: string,
+    errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
-    errorHandlerClicked: (
-        errorHandlerVisibility: boolean,
-        errorHandlerMessage: string
-    ) => void;
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void;
     loader: boolean;
 };
 
 const AttendanceView = (props: Props) => {
 
-    const { setSelectedButton, selectedButton, InAttedanceGenerate, attendanceInButtonClicked, OutAttedanceGenerate, attendanceOutButtonClicked, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked, loader } = props
+    const { setSelectedButton, selectedButton, InAttedanceGenerate, attendanceInButtonClicked,
+        OutAttedanceGenerate, attendanceOutButtonClicked, errorHandlerVisibility, errorHandlerMessage,
+        errorHandlerClicked, loader } = props;
 
     return (
         <SafeAreaView
             style={styles.mainView}
         >
-            <RNText
-                style={styles.textHead}
-            >{stringText.GenerateQRcode}</RNText>
+            <RNText style={styles.textHead} >{stringText.GenerateQRcode}</RNText>
             <View
                 style={styles.buttonView}
             >
