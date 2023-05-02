@@ -1,0 +1,83 @@
+import React from "react";
+import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import ErrorHandlerPopup from "../../component/ErrorHandlerPopup";
+import RNImage from "../../component/RNImage";
+import RNText from "../../component/RNText";
+import { color } from "../../utils/constants/color";
+import { stringText } from "../../utils/constants/stringsText";
+import styles from '../AttendanceScreen/styles';
+import Spinner from '../../component/Loader';
+
+export type Props = {
+    setSelectedButton: any,
+    selectedButton: any,
+    InAttedanceGenerate: any,
+    attendanceInButtonClicked: any,
+    OutAttedanceGenerate: any,
+    attendanceOutButtonClicked: any,
+    errorHandlerVisibility: any;
+    errorHandlerMessage: string;
+    errorHandlerClicked: (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => void;
+    loader: boolean;
+};
+
+const AttendanceView = (props: Props) => {
+
+    const { setSelectedButton, selectedButton, InAttedanceGenerate, attendanceInButtonClicked, OutAttedanceGenerate, attendanceOutButtonClicked, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked, loader } = props
+
+    return (
+        <SafeAreaView
+            style={styles.mainView}
+        >
+            <RNText
+                style={styles.textHead}
+            >{stringText.GenerateQRcode}</RNText>
+            <View
+                style={styles.buttonView}
+            >
+                <TouchableOpacity
+                    style={[styles.InButton, { backgroundColor: selectedButton == 0 ? color.DARK_BLUE : color.WHITE }]}
+                    onPress={() => {
+                        setSelectedButton(0);
+                        InAttedanceGenerate();
+                    }}
+                >
+                    <RNText
+                        style={[styles.InButtonText, { color: selectedButton == 0 ? color.WHITE : color.DARK_BLUE }]}
+                    >{stringText.InText}</RNText>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    style={[styles.OutButton, { backgroundColor: selectedButton == 1 ? color.DARK_BLUE : color.WHITE }]}
+                    onPress={() => {
+                        setSelectedButton(1);
+                        OutAttedanceGenerate();
+                    }}
+                >
+                    <RNText
+                        style={[styles.OutButtonText, { color: selectedButton == 1 ? color.WHITE : color.DARK_BLUE }]}
+                    >{stringText.OutText}</RNText>
+                </TouchableOpacity>
+            </View>
+            <RNText
+                style={styles.textHead}
+            >{stringText.QRcodeText}</RNText>
+            <View style={styles.ImgView}>
+                <RNImage
+                    source={{ uri: !selectedButton ? attendanceInButtonClicked : attendanceOutButtonClicked }}
+                    style={styles.qrImg}
+                />
+            </View>
+            <Spinner animating={loader} />
+            <ErrorHandlerPopup
+                visible={errorHandlerVisibility}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerClicked={errorHandlerClicked}
+            />
+        </SafeAreaView>
+    )
+}
+
+export default AttendanceView;

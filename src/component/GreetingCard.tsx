@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, Text, View } from 'react-native';
+import {View } from 'react-native';
 import CardView from 'react-native-cardview';
 import RNImage from './RNImage';
 import RNText from './RNText';
@@ -35,7 +35,7 @@ const GreetingCard = (props: Props) => {
                         <RNImage
                             source={require('../assets/Images/cakelogo.png')}
                             style={[
-                                { marginLeft: 6, marginTop: 6 },
+                                styles.GrettingCardImage,
                                 {
                                     tintColor: birthdayColorFinder(index)
                                 }
@@ -45,7 +45,7 @@ const GreetingCard = (props: Props) => {
                         <RNImage
                             source={require('../assets/Images/work.png')}
                             style={[
-                                { marginLeft: 6, marginTop: 6 },
+                                styles.GrettingCardImage,
                                 { tintColor: anniversaryColorFinder(index) }
                             ]}
                         />

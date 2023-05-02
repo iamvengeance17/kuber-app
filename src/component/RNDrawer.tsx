@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Image, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import RNImage from './RNImage';
 import RNText from './RNText';
 
@@ -17,13 +17,11 @@ export default RNDrawer;
 const Style = StyleSheet.create({
     RNDrawerItemContainer: {
         flexDirection: 'row',
-        // paddingHorizontal: 10,
         alignItems: 'center',
     },
     RNDrawerTextStyle: {
         color: 'black',
-        // marginLeft: 8,
         fontSize: 15,
-        fontFamily:'Poppins-Regular',
+        fontFamily: 'Poppins-Regular',
     }
 })

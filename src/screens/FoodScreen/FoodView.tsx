@@ -1,17 +1,9 @@
 import React from 'react';
-import {
-    SafeAreaView,
-    ScrollView,
-    Text,
-    View,
-    TouchableOpacity,
-    ImageBackground
-} from 'react-native';
+import { SafeAreaView, ScrollView, View, TouchableOpacity, ImageBackground } from 'react-native';
 import { DataTable } from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Spinner from '../../component/Loader';
 import { FlatList } from 'react-native-gesture-handler';
-import { Image } from 'react-native';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
 import { color } from '../../utils/constants/color';
@@ -73,68 +65,40 @@ const FoodView = (props: Props) => {
                         onPress={() => {
                             dayDecreament();
                         }}
-                        style={{
-                            flex: 1,
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                        }}
+                        style={styles.LeftIcon}
                     >
                         <MaterialCommunityIcons
                             name="chevron-left"
                             color={
                                 dateArray.toLocaleDateString() ===
                                     new Date().toLocaleDateString()
-                                    ? '#9D9D9D'
+                                    ? color.GREAYSCALE
                                     : color.DARK_BLUE
                             }
                             size={30}
                         />
                     </TouchableOpacity>
                     <View
-                        style={{
-                            flex: 4,
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                        }}
+                        style={styles.FullDayTextView}
                     >
                         <RNText
-                            style={{
-                                color: color.GREY_COLOR,
-                                fontSize: 18,
-                                fontFamily: 'Poppins-Regular',
-                                fontWeight: '500'
-                            }}
+                            style={styles.FullDayText}
                         >
                             {getFullDayName(dateArraySplit?.[0])}
                         </RNText>
-                        <View style={{ flexDirection: 'row', marginTop: 7 }}>
+                        <View style={styles.FullMonthTextView}>
                             <RNText
-                                style={{
-                                    color: '#9D9D9D',
-                                    fontSize: 14,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: '400'
-                                }}
+                                style={styles.FullMonthText}
                             >
                                 {getFullMonthName(dateArraySplit?.[1])}{' '}
                             </RNText>
                             <RNText
-                                style={{
-                                    color: '#9D9D9D',
-                                    fontSize: 14,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: '400'
-                                }}
+                                style={styles.DateArraySpilt}
                             >
                                 {dateArraySplit?.[2]},{' '}
                             </RNText>
                             <RNText
-                                style={{
-                                    color: '#9D9D9D',
-                                    fontSize: 14,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: '400'
-                                }}
+                                style={styles.ArraySplitDate}
                             >
                                 {dateArraySplit?.[3]}
                             </RNText>
@@ -144,11 +108,7 @@ const FoodView = (props: Props) => {
                         onPress={() => {
                             dayIncreament();
                         }}
-                        style={{
-                            flex: 1,
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                        }}
+                        style={styles.RightIcon}
                     >
                         <MaterialCommunityIcons
                             name="chevron-right"
@@ -162,11 +122,7 @@ const FoodView = (props: Props) => {
                     (dataDinner?.length <= 0 || dataDinner === undefined) &&
                     !fetching && (
                         <View
-                            style={{
-                                flex: 1,
-                                justifyContent: 'center',
-                                alignItems: 'center'
-                            }}
+                            style={styles.FoodNotAvailableText}
                         >
                             <RNImage
                                 source={require('../../assets/Images/FoodNotAvailable.png')}

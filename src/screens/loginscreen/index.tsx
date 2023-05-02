@@ -9,13 +9,11 @@ const Login = (props: any) => {
     const { navigation } = props;
     const [userName, setUserName] = useState<string>('');
     const [password, setPassword] = useState<string>('');
-    const [passwordErrorMessage, setPasswordErrorMessage] =
-        useState<String>('');
+    const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
     const [loader, setLoader] = useState(false);
     const [emailError, setEmailError] = useState<string>('');
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
 
     const stayLogin = async () => {
         setLoader(true);

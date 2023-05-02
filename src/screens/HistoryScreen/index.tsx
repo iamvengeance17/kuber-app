@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-    Image,
-    Text,
-    TouchableOpacity,
-    View
-} from 'react-native';
+import {Image,Text,TouchableOpacity,View} from 'react-native';
 import moment from 'moment';
 import { httpGet, httpPost } from '../../utils/http';
 import HistoryView from './HistoryView';
@@ -18,8 +13,7 @@ const History = () => {
     const [fetching, setFetching] = useState(false);
     const [tableData, setTableData] = useState<any>();
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [todaydate, setTodaydate] = useState(new Date());
 
     useEffect(() => {
@@ -165,7 +159,6 @@ const History = () => {
                     httpPost('/api/cancel_food_order/', payload)
                         .then(async (res: any) => {
                             const response = JSON.parse(res);
-
                             LoadHistory();
                             setFetching(false);
                         })

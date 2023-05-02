@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-    Image,
-    SafeAreaView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
-} from 'react-native';
+import { SafeAreaView, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from './styles';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Spinner from '../../component/Loader';
@@ -67,10 +60,9 @@ const LoginView = (props: Props) => {
                                 source={require('../../assets/Images/Emailicon.png')}
                                 style={styles.EmailIcon}
                             />
-
                             <TextInput
                                 style={styles.emailId}
-                                selectionColor= "#193C6D"
+                                selectionColor={color.DARK_BLUE}
                                 returnKeyType="done"
                                 keyboardType="email-address"
                                 onChangeText={(text: string) =>
@@ -101,7 +93,7 @@ const LoginView = (props: Props) => {
                                     onChangeText={(passWord: string) =>
                                         getPassWord(passWord)
                                     }
-                                    selectionColor="#193C6D"
+                                    selectionColor={color.DARK_BLUE}
                                     autoCapitalize="none"
                                     autoCorrect={false}
                                     secureTextEntry={true}
@@ -122,7 +114,7 @@ const LoginView = (props: Props) => {
                                 style={styles.Button}
                                 onPress={() => loggedIn()}
                             >
-                                <RNText style={styles.textButton}>Login</RNText>
+                                <RNText style={styles.textButton}>{stringText.LoginText}</RNText>
                             </TouchableOpacity>
                         </View>
                     </View>

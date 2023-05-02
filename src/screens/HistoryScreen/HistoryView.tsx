@@ -1,9 +1,7 @@
 import React from 'react';
 import {
-    Image,
     SafeAreaView,
     ScrollView,
-    Text,
     TextInput,
     TouchableOpacity,
     View
@@ -36,9 +34,9 @@ export type Props = {
 
 const HistoryView = (props: Props) => {
 
-    const {datesearch, setOpenSearch, datelast, setOpenlast, opensearch, setDateSearch, openlast, setDateLast, tableData, fetching, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked} = props
+    const { datesearch, setOpenSearch, datelast, setOpenlast, opensearch, setDateSearch, openlast, setDateLast, tableData, fetching, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked } = props
 
-    return(
+    return (
         <SafeAreaView style={styles.mainView}>
             <ScrollView>
                 <RNText style={styles.textOrder}>{stringText.DinnerHistory}</RNText>
@@ -110,12 +108,9 @@ const HistoryView = (props: Props) => {
                     mode="date"
                 />
                 {tableData?.tableData?.length > 0 ? (
-                    <View style={{ marginTop: 20, marginHorizontal: 20 }}>
+                    <View style={styles.TableView}>
                         <Table
-                            borderStyle={{
-                                borderWidth: 1,
-                                borderColor: '#193C6C'
-                            }}
+                            borderStyle={styles.TableBorder}
                         >
                             <Row
                                 data={tableData.tableHead}
@@ -124,7 +119,6 @@ const HistoryView = (props: Props) => {
                             />
                             <Rows
                                 data={tableData.tableData}
-                                style={{}}
                                 textStyle={styles.text}
                             />
                         </Table>
@@ -132,28 +126,17 @@ const HistoryView = (props: Props) => {
                 ) : (
                     !fetching && (
                         <View
-                            style={{
-                                flex: 1,
-                                marginHorizontal: 16,
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                marginTop:20
-                            }}
+                            style={styles.DataNotAvailableTextView}
                         >
                             <RNText
-                                style={{
-                                    color: '#000',
-                                    fontSize: 14,
-                                    fontWeight: '400',
-                                    fontFamily: 'Poppins-Regular'
-                                }}
+                                style={styles.DataAvaibleText}
                             >
                                 {stringText.DataNotAvailable}
                             </RNText>
                         </View>
                     )
                 )}
-                <Spinner animating={fetching} />
+                <Spinner animating={fetching}/>
                 <ErrorHandlerPopup
                     visible={errorHandlerVisibility}
                     errorHandlerMessage={errorHandlerMessage}

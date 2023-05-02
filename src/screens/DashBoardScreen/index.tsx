@@ -137,9 +137,9 @@ const DashBoardScreen = () => {
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
             errorHandlerClicked={errorHandlerClicked}
-            onRefresh = {onRefresh}
-            anniversaryColorFinder ={anniversaryColorFinder}
-            birthdayColorFinder = {birthdayColorFinder}
+            onRefresh={onRefresh}
+            anniversaryColorFinder={anniversaryColorFinder}
+            birthdayColorFinder={birthdayColorFinder}
         />
     );
 };
