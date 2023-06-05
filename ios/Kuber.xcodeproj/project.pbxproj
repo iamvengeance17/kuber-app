@@ -573,7 +573,7 @@
 				DEVELOPMENT_TEAM = 7YDDXE3AEC;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Kuber/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Kuber;
+				INFOPLIST_KEY_CFBundleDisplayName = TudipCare;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -602,7 +602,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7YDDXE3AEC;
 				INFOPLIST_FILE = Kuber/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Kuber;
+				INFOPLIST_KEY_CFBundleDisplayName = TudipCare;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
