@@ -60,6 +60,7 @@ const LoginView = (props: Props) => {
                                 onChangeText={(text: string) =>
                                     getUserName(text)
                                 }
+                                autoCapitalize= 'none'
                             />
                         </View>
                         {emailError && (

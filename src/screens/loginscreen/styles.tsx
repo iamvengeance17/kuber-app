@@ -16,11 +16,13 @@ const styles = StyleSheet.create({
     },
     emailId: {
         flex: 1,
-        color: color.GREY_COLOR
+        color: color.GREY_COLOR,
+        padding: 10
     },
     passWord: {
         flex: 1,
-        color: color.GREY_COLOR
+        color: color.GREY_COLOR,
+        padding: 10
     },
     Button: {
         borderWidth: 1,
