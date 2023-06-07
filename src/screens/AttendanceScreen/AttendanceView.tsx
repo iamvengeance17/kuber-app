@@ -62,10 +62,13 @@ const AttendanceView = (props: Props) => {
                 style={styles.textHead}
             >{stringText.QRcodeText}</RNText>
             <View style={styles.ImgView}>
+                { !loader
+                &&
                 <RNImage
                     source={{ uri: !selectedButton ? attendanceInButtonClicked : attendanceOutButtonClicked }}
                     style={styles.qrImg}
                 />
+                }
             </View>
             <Spinner animating={loader} />
             <ErrorHandlerPopup

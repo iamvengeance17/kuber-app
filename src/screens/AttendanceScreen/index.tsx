@@ -23,16 +23,11 @@ const AttendanceScreen = () => {
     };
 
     useEffect(() =>{
-        setLoader(true);
         InAttedanceGenerate();
     }, []);
 
-    useEffect(() =>{
-        setLoader(true);
-        OutAttedanceGenerate();
-    }, []);
-
     const InAttedanceGenerate = () => {
+        setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
             timeout: 60000
@@ -52,6 +47,7 @@ const AttendanceScreen = () => {
                         setLoader(false);
                     })
                     .catch((err) => {
+                        setLoader(false);
                         if (
                             err?.response?.data?.message !== undefined &&
                             err?.response?.data?.message !== null &&
@@ -71,6 +67,7 @@ const AttendanceScreen = () => {
                 return location;
             })
             .catch((error) => {
+                setLoader(false);
                 errorHandlerClicked(
                     true,
                     `${stringText.ConfirmLocation}`
@@ -79,6 +76,7 @@ const AttendanceScreen = () => {
     };
 
     const OutAttedanceGenerate = () => {
+        setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
             timeout: 60000
@@ -98,6 +96,7 @@ const AttendanceScreen = () => {
                         setLoader(false);
                     })
                     .catch((err) => {
+                        setLoader(false);
                         if (
                             err?.response?.data?.message !== undefined &&
                             err?.response?.data?.message !== null &&
@@ -117,6 +116,7 @@ const AttendanceScreen = () => {
                 return location;
             })
             .catch(() => {
+                setLoader(false);
                 errorHandlerClicked(
                     true,
                     `${stringText.ConfirmLocation}`
