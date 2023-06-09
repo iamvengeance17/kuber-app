@@ -1,4 +1,4 @@
 export default {
-    BASE_URL: 'http://care.api.tudip.com',
+    BASE_URL: 'https://care.api.tudip.com',
     API_KEY: '',
 };
