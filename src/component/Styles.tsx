@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
         width: 36,
         height: 36,
         backgroundColor: color.LIGHT_BLUE,
-        borderTopRightRadius: 8,
+        borderTopRightRadius: 4,
         borderBottomRightRadius: 8,
         justifyContent: 'center',
         alignItems: 'center'
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
         width: 36,
         height: 36,
         backgroundColor: color.LIGHT_YELLO,
-        borderTopRightRadius: 8,
+        borderTopRightRadius: 4,
         borderBottomRightRadius: 8,
         justifyContent: 'center',
         alignItems: 'center'
