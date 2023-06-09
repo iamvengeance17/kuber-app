@@ -109,7 +109,7 @@ const HistoryView = (props: Props) => {
                     }}
                     mode="date"
                 />
-                {tableData?.tableData?.length > 0 ? (
+                {tableData?.tableData?.length > 0 && (
                     <View style={styles.TableView}>
                         <Table
                             borderStyle={styles.TableBorder}
@@ -125,26 +125,26 @@ const HistoryView = (props: Props) => {
                             />
                         </Table>
                     </View>
-                ) : (
-                    !fetching && (
-                        <View
-                            style={styles.DataNotAvailableTextView}
-                        >
-                            <RNText
-                                style={styles.DataAvaibleText}
-                            >
-                                {stringText.DataNotAvailable}
-                            </RNText>
-                        </View>
-                    )
                 )}
-                <Spinner animating={fetching} />
                 <ErrorHandlerPopup
                     visible={errorHandlerVisibility}
                     errorHandlerMessage={errorHandlerMessage}
                     errorHandlerClicked={errorHandlerClicked}
                 />
             </ScrollView>
+            {
+                !(tableData?.tableData?.length > 0) && !fetching &&
+                    <View
+                    style={styles.notAvailableView}
+                    >
+                        <RNText
+                            style={styles.DataAvaibleText}
+                        >
+                            {stringText.DataNotAvailable}
+                        </RNText>
+                    </View>
+            }
+            <Spinner animating={fetching} />
         </SafeAreaView>
     )
 }

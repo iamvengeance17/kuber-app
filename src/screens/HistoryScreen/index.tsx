@@ -44,6 +44,7 @@ const History = () => {
             )
                 .then((response: any) => {
                     const tableColumn: Array<any> = [];
+                    if (JSON.parse(response)?.data?.length > 0){
                     JSON.parse(response)?.data?.map(
                         (item: any, index: number) => {
                             const tempDate = item?.order_date
@@ -63,6 +64,7 @@ const History = () => {
                             tableColumn?.push(innerItem);
                         }
                     );
+                    }
 
                     const tableData = {
                         tableHead: [`${stringText.DateText}`, `${stringText.OrderIDText}`, `${stringText.Status}`],

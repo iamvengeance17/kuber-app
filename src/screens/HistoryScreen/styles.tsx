@@ -142,6 +142,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginTop: 20
     },
+    notAvailableView: {
+        position: 'absolute',
+        height: '100%',
+        width: '100%',
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
     DataAvaibleText: {
         color: color.BLACK,
         fontSize: 14,
