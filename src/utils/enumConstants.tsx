@@ -1,4 +1,5 @@
 export enum OrderStatus {
     PLACED = 'Placed',
-    CANCELLED = 'Cancelled'
+    CANCELLED = 'Cancelled',
+    COMPLETED = 'Completed'
 }

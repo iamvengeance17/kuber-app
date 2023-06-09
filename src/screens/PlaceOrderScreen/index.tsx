@@ -33,11 +33,11 @@ const PlaceOrder = (props: Props) => {
     };
 
     useEffect(() => {
-        setLoader(true);
         GoToOrder();
     }, []);
 
     const GoToOrder = () => {
+        setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
             timeout: 60000
@@ -58,6 +58,7 @@ const PlaceOrder = (props: Props) => {
                         setLoader(false);
                     })
                     .catch((err) => {
+                        setLoader(false);
                         if (
                             err?.response?.data?.message !== undefined &&
                             err?.response?.data?.message !== null &&
@@ -78,6 +79,7 @@ const PlaceOrder = (props: Props) => {
                 return location;
             })
             .catch(() => {
+                setLoader(false);
                 errorHandlerClicked(
                     true,
                     `${stringText.ConfirmLocation}`

@@ -26,7 +26,7 @@ const PlaceOrderView = (props: Props) => {
     return (
         <>
             <SafeAreaView style={styles.mainView}>
-                {orderstatusCompleted !== OrderStatus.PLACED ? (
+                {orderstatusCompleted === OrderStatus.COMPLETED ? (
                     <>
                         <View style={styles.HederView}>
                             <RNText style={styles.HederTittle}>
