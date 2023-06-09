@@ -51,17 +51,18 @@ const AttendanceHistoryScreen = (props: Props) => {
             )
                 .then((response: any) => {
                     const tableColumn: Array<any> = [];
-                    JSON.parse(response)?.data?.map(
-                        (item: any, index: number) => {
-                            const date = item?.date
-                            const inTime = item?.in_time
-                            const outTime = item?.out_time
-                            const totalHrs = item?.total_hours
-                            const innerItem = [date, inTime, outTime, totalHrs, getLogs(item?.id)];
-                            tableColumn?.push(innerItem);
-                        }
-                    );
-
+                    if (JSON.parse(response)?.data?.length > 0){
+                        JSON.parse(response)?.data?.map(
+                            (item: any, index: number) => {
+                                const date = item?.date
+                                const inTime = item?.in_time
+                                const outTime = item?.out_time
+                                const totalHrs = item?.total_hours
+                                const innerItem = [date, inTime, outTime, totalHrs, getLogs(item?.id)];
+                                tableColumn?.push(innerItem);
+                            }
+                        );
+                    }
                     const tableData: any = {
                         tableHead: [`${stringText.DateText}`, `${stringText.InTime}`, `${stringText.OutTime}`,
                         `${stringText.TotalHrs}`, `${stringText.ViewLogs}`],
