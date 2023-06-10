@@ -190,8 +190,8 @@ const NavigationDrawer = (props: any) => {
                         backgroundColor: color.OFF_WHITE
                     },
                     drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
                     drawerLabelStyle: {
-                        fontWeight: '400',
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
                     }
@@ -210,8 +210,8 @@ const NavigationDrawer = (props: any) => {
                         backgroundColor: color.OFF_WHITE
                     },
                     drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
                     drawerLabelStyle: {
-                        fontWeight: '400',
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
                     },
@@ -233,8 +233,8 @@ const NavigationDrawer = (props: any) => {
                         backgroundColor: color.OFF_WHITE
                     },
                     drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
                     drawerLabelStyle: {
-                        fontWeight: '400',
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
                     }

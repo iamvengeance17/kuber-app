@@ -35,8 +35,7 @@ const styles = StyleSheet.create({
     },
     logOutText: {
         color: color.GREY_COLOR,
-        fontSize: 16,
-        fontWeight: '400',
+        fontSize: 14,
         fontFamily: 'Poppins-Regular'
     },
     viewLogOut: {
@@ -52,14 +51,12 @@ const styles = StyleSheet.create({
     },
     textname: {
         color: color.GREY_COLOR,
-        fontWeight: '600',
         fontSize: 14,
         fontFamily: 'Poppins-Regular'
     },
     textname1: {
         color: color.GREAYSCALE,
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400',
         fontSize: 12,
         marginTop: 3
     },

@@ -10,7 +10,7 @@ const RNDrawer = (props: any) => {
 
     return (
         <View style={styles.RNDrawerItemContainer}>
-            <RNImage style={{ height: 25, width: 25 }} source={source} />
+            <RNImage style={{ height: 20, width: 20 }} source={source} />
             <RNText style={styles.RNDrawerTextStyle}>{label}</RNText>
         </View>
     );

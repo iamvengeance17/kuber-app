@@ -66,10 +66,7 @@ const GreetingCard = (props: Props) => {
                         }
                     >
                         <RNText style={styles.cardTopRightText}>
-                            {item?.date?.split(' ')?.[0]?.match(/\d/g)}
-                        </RNText>
-                        <RNText style={styles.cardTopRightText}>
-                            {item?.date?.split(' ')?.[1]}
+                            {item?.date?.split(' ')?.[0]?.match(/\d/g)}{'\n'}{item?.date?.split(' ')?.[1]}
                         </RNText>
                     </View>
                 </View>

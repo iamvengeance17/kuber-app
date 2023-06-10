@@ -19,7 +19,7 @@ export const stringText = {
     LogoutTextPopUp: "Do you want to Logout?",
     NoText: "No",
     YesText: "Yes",
-    EmpText: "EMP ID:",
+    EmpText: "Emp ID:",
     LogoutText: "Logout",
     LoginText: "Login",
     AttendanceHistory: "Your Attendance History",

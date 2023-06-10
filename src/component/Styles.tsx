@@ -48,8 +48,7 @@ const styles = StyleSheet.create({
     cakeText: {
         fontSize: 12,
         color: color.GREY_COLOR,
-        fontWeight: '600',
-        fontFamily: 'Poppins-Regular',
+        fontFamily: 'Poppins-SemiBold',
         marginTop: 2,
         textAlign: 'center',
         width: 100
@@ -58,7 +57,6 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontSize: 10,
         color: color.GREY_COLOR,
-        fontWeight: '400',
         fontFamily: 'Poppins-Regular',
         marginTop: 2,
         width: 100
@@ -79,10 +77,10 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     cardTopRightText: {
-        fontWeight: '600',
         fontSize: 10,
-        fontFamily: 'Poppins-Regular',
-        color: color.WHITE
+        fontFamily: 'Poppins-SemiBold',
+        color: color.WHITE,
+        textAlign: 'center'
     },
     firstNameAndMessageView: {
         justifyContent: 'center',

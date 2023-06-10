@@ -24,11 +24,10 @@ const styles = StyleSheet.create({
         alignSelf: 'center'
     },
     textStyle: {
-        fontWeight: '700',
         fontSize: 19,
         color: color.GREY_COLOR,
         textAlign: 'center',
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-SemiBold'
     },
     textStyle1: {
         fontWeight: '400',
@@ -87,11 +86,10 @@ const styles = StyleSheet.create({
     },
     styleText: {
         left: 10,
-        fontSize: 18,
+        fontSize: 15,
         color: color.ACCENT_BLUE,
-        fontWeight: '500',
         marginBottom: 18,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-SemiBold'
     },
     ImgPro: {
         height: 48,
