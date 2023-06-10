@@ -297,6 +297,7 @@ const FoodNavigation = (props: any) => {
                         </TouchableOpacity>
                     ),
                     headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
                           <RNText style={styles.headerStyles}>Food Menu</RNText>
@@ -324,6 +325,7 @@ const FoodNavigation = (props: any) => {
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
                           <RNText style={styles.headerStyles}>History</RNText>
@@ -351,6 +353,7 @@ const FoodNavigation = (props: any) => {
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
                           <RNText style={styles.headerStyles}>Dinner Order</RNText>
@@ -393,6 +396,7 @@ const AttendanceNavigation = (props: any) => {
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
+                    headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
                           <RNText style={styles.headerStyles}>Daily Attendance</RNText>
@@ -418,6 +422,7 @@ const AttendanceNavigation = (props: any) => {
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
+                    headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
                           <RNText style={styles.headerStyles}>Attendance History</RNText>
@@ -443,6 +448,7 @@ const AttendanceNavigation = (props: any) => {
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
+                    headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
                           <RNText style={styles.headerStyles}>Attendance Logs</RNText>
