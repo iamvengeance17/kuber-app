@@ -296,7 +296,12 @@ const FoodNavigation = (props: any) => {
                             <Entypo name="menu" color={color.DARK_BLUE} size={24} />
                         </TouchableOpacity>
                     ),
-                    headerTitleStyle: styles.headerStyles
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                          <RNText style={styles.headerStyles}>Food Menu</RNText>
+                        </View>
+                      ),
                 }}
             />
             <Stack.Screen
@@ -318,7 +323,12 @@ const FoodNavigation = (props: any) => {
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
-                    headerStyle: { backgroundColor: color.WHITE }
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                          <RNText style={styles.headerStyles}>History</RNText>
+                        </View>
+                      ),
                 }}
             />
             <Stack.Screen
@@ -340,7 +350,12 @@ const FoodNavigation = (props: any) => {
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
-                    headerStyle: { backgroundColor: color.WHITE }
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                          <RNText style={styles.headerStyles}>Dinner Order</RNText>
+                        </View>
+                      ),
                 }}
             />
         </Stack.Navigator>
@@ -378,6 +393,11 @@ const AttendanceNavigation = (props: any) => {
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                          <RNText style={styles.headerStyles}>Daily Attendance</RNText>
+                        </View>
+                      ),
                 }}
             />
             <Stack.Screen
@@ -397,7 +417,12 @@ const AttendanceNavigation = (props: any) => {
                         </TouchableOpacity>
                     ),
                     headerTitleStyle: styles.headerStyles,
-                    headerTitleAlign: 'left'
+                    headerTitleAlign: 'left',
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                          <RNText style={styles.headerStyles}>Attendance History</RNText>
+                        </View>
+                      ),
                 }}
             />
             <Stack.Screen
@@ -418,6 +443,11 @@ const AttendanceNavigation = (props: any) => {
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                          <RNText style={styles.headerStyles}>Attendance Logs</RNText>
+                        </View>
+                      ),
                 }}
             />
         </Stack.Navigator>
