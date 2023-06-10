@@ -36,7 +36,6 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         color: color.WHITE,
         fontFamily: 'Poppins-Regular',
-        fontWeight: '500',
         fontSize: 18
     },
     MarginView: {
@@ -49,7 +48,6 @@ const styles = StyleSheet.create({
         marginBottom: 6,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400',
         fontSize: 14
     },
     otherLogo: {
@@ -59,7 +57,6 @@ const styles = StyleSheet.create({
         color: color.GREAYSCALE,
         paddingVertical: 5,
         fontStyle: 'italic',
-        fontWeight: '400',
         fontSize: 12,
         fontFamily: 'Poppins-Regular'
     },

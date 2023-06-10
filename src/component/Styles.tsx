@@ -24,17 +24,16 @@ const styles = StyleSheet.create({
         alignSelf: 'center'
     },
     textStyle: {
-        fontWeight: '700',
         fontSize: 19,
         color: color.GREY_COLOR,
         textAlign: 'center',
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-SemiBold'
     },
     textStyle1: {
-        fontWeight: '400',
         fontSize: 25,
         color: color.GREY_COLOR,
-        textAlign: 'center'
+        textAlign: 'center',
+        fontFamily: 'Poppins-Regular'
     },
     cardView: {
         alignSelf: 'center',
@@ -95,7 +94,6 @@ const styles = StyleSheet.create({
         left: 10,
         fontSize: 18,
         color: color.ACCENT_BLUE,
-        fontWeight: '500',
         marginBottom: 18,
         fontFamily: 'Poppins-Regular'
     },
@@ -185,7 +183,6 @@ const styles = StyleSheet.create({
     LogOutTextPopup: {
         marginTop: 9,
         color: color.GREY_COLOR,
-        fontWeight: "400",
         fontSize: 14,
         fontFamily: "Poppins-Regular",
     },
@@ -206,7 +203,6 @@ const styles = StyleSheet.create({
     },
     NoTextStyles: {
         color: color.DARK_BLUE,
-        fontWeight: "400",
         fontSize: 13,
         fontFamily: "Poppins-Regular",
     },
@@ -221,7 +217,6 @@ const styles = StyleSheet.create({
     },
     LogOutTextStyles: {
         color: color.WHITE,
-        fontWeight: "400",
         fontSize: 13,
         fontFamily: "Poppins-Regular",
     },
@@ -230,7 +225,6 @@ const styles = StyleSheet.create({
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
         fontSize: 12,
-        fontWeight: '400'
     },
     RNDrawerItemContainer: {
         flexDirection: 'row',

@@ -25,7 +25,6 @@ const styles = StyleSheet.create({
         height: 39,
         borderRadius: 5,
         backgroundColor: color.WHITE,
-        fontWeight: '400',
         fontSize: 12,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular'
@@ -46,8 +45,7 @@ const styles = StyleSheet.create({
         margin: 16,
         color: color.GREY_COLOR,
         fontSize: 14,
-        fontWeight: '600',
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-SemiBold'
     },
     tableView: {
         margin: 20,
@@ -66,14 +64,13 @@ const styles = StyleSheet.create({
     textK: {
         color: color.GREY_COLOR,
         fontSize: 14,
-        fontWeight: '400',
         fontFamily: 'Poppins-Regular'
     },
     textHead: {
-        fontWeight: '400',
         fontSize: 12,
         color: color.GREY_COLOR,
-        textAlign: 'center'
+        textAlign: 'center',
+        fontFamily: 'Poppins-Regular'
     },
     rowStyle: {
         borderBottomWidth: 1,
@@ -102,7 +99,7 @@ const styles = StyleSheet.create({
         borderBottomColor: color.GREY_COLOR
     },
     headerLunch: {
-        fontWeight: '400',
+        fontFamily: 'Poppins-Regular',
         fontSize: 12,
         color: color.GREY_COLOR,
         textAlign: 'center'
@@ -112,14 +109,12 @@ const styles = StyleSheet.create({
         backgroundColor: color.WHITE
     },
     headText: {
-        fontWeight: '900',
         fontSize: 14,
         color: color.GREY_COLOR,
         textAlign: 'center',
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Bold'
     },
     text: {
-        fontWeight: '400',
         fontSize: 12,
         color: color.GREY_COLOR,
         textAlign: 'center',
@@ -153,7 +148,6 @@ const styles = StyleSheet.create({
     DataAvaibleText: {
         color: color.BLACK,
         fontSize: 14,
-        fontWeight: '400',
         fontFamily: 'Poppins-Regular'
     },
     viewLogsView: {

@@ -18,18 +18,16 @@ const styles = StyleSheet.create({
         borderBottomColor: color.ACCENT_BLUE
     },
     headerLunch: {
-        fontWeight: '600',
         fontSize: 16,
-        fontFamily: 'Poppins-Regular',
+        fontFamily: 'Poppins-SemiBold',
         color: color.WHITE,
         marginLeft: 5
     },
     headerDinner: {
-        fontWeight: '600',
         fontSize: 16,
         color: color.WHITE,
         marginLeft: 5,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-SemiBold',
     },
     headerDinnerView: {
         backgroundColor: color.ACCENT_BLUE,
@@ -55,7 +53,7 @@ const styles = StyleSheet.create({
         color: color.WHITE,
         fontSize: 15,
         textAlign: 'center',
-        fontWeight: '400',
+        fontFamily: 'Poppins-Regular',
         height: 60,
         width: 60,
         marginTop: 10
@@ -73,7 +71,6 @@ const styles = StyleSheet.create({
     },
     itemStyles: {
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400',
         fontSize: 14,
         color: color.GREY_COLOR
     },
@@ -88,14 +85,12 @@ const styles = StyleSheet.create({
     },
     TextDataLunch: {
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400',
         fontSize: 14,
         textTransform: 'capitalize',
         color: color.WHITE
     },
     TextDataDinner: {
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400',
         fontSize: 14,
         textTransform: 'capitalize',
         color: color.WHITE
@@ -119,29 +114,25 @@ const styles = StyleSheet.create({
         color: color.GREY_COLOR,
         fontSize: 18,
         fontFamily: 'Poppins-Regular',
-        fontWeight: '500'
     },
     FullMonthTextView: {
         flexDirection: 'row',
-        marginTop: 7
+        marginTop: 3
     },
     FullMonthText: {
         color: color.GREAYSCALE,
         fontSize: 14,
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400'
     },
     DateArraySpilt: {
         color: color.GREAYSCALE,
         fontSize: 14,
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400'
     },
     ArraySplitDate: {
         color: color.GREAYSCALE,
         fontSize: 14,
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400'
     },
     RightIcon: {
         flex: 1,

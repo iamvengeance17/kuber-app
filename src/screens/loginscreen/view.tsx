@@ -92,6 +92,7 @@ const LoginView = (props: Props) => {
                                     secureTextEntry={true}
                                     returnKeyType="go"
                                     placeholderTextColor={color.GREY_COLOR}
+                                    onSubmitEditing={()=>{loggedIn()}}
                                 />
                             </View>
                             <View>

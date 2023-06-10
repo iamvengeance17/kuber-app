@@ -15,7 +15,6 @@ const styles = StyleSheet.create({
         marginRight: 16,
         fontSize: 14,
         color: color.GREY_COLOR,
-        fontWeight: '400',
         fontFamily: 'Poppins-Regular',
         margin: 20
     },
@@ -65,13 +64,11 @@ const styles = StyleSheet.create({
         margin: 16,
         color: color.GREY_COLOR,
         fontSize: 14,
-        fontWeight: 'bold',
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-SemiBold'
     },
     HederTittle: {
         fontSize: 14,
         color: color.GREY_COLOR,
-        fontWeight: '400',
         fontFamily: 'Poppins-Regular'
     },
     HederView: {

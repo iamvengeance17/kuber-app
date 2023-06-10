@@ -41,7 +41,7 @@ const HistoryView = (props: Props) => {
     return (
         <SafeAreaView style={styles.mainView}>
             <ScrollView>
-                <RNText style={styles.textOrder}>{stringText.DinnerHistory}</RNText>
+                <RNText style={[styles.textOrder, {marginTop: 35, marginBottom: 0 }]}>{stringText.DinnerHistory}</RNText>
                 <View style={styles.textOrder}>
                     <RNText style={styles.textK}>{stringText.orderDate}</RNText>
                 </View>
