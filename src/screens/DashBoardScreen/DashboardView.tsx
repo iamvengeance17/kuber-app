@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, ImageBackground, RefreshControl, SafeAreaView, ScrollView, View } from 'react-native';
+import { FlatList, ImageBackground, Platform, RefreshControl, SafeAreaView, ScrollView, View } from 'react-native';
 import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
@@ -66,7 +66,7 @@ const DashBoardView = (props: Props) => {
                     </View>
                     {datamonth?.length > 0 && (
                         <>
-                            <RNText style={styles.styleText}>
+                            <RNText style={[styles.styleText, Platform.OS === 'ios' && {fontWeight: '500'}]}>
                                 {stringText.AnniversaryGreeting}
                             </RNText>
                             <FlatList

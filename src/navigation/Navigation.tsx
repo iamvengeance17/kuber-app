@@ -14,7 +14,7 @@ import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View, Platform } from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -191,10 +191,10 @@ const NavigationDrawer = (props: any) => {
                     },
                     drawerActiveTintColor: color.DARK_BLUE,
                     drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: {
+                    drawerLabelStyle: [{
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
-                    }
+                    }, Platform.OS === 'ios' && {fontWeight: '400'}]
                 }}
             />
             <Drawer.Screen
@@ -211,10 +211,10 @@ const NavigationDrawer = (props: any) => {
                     },
                     drawerActiveTintColor: color.DARK_BLUE,
                     drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: {
+                    drawerLabelStyle: [{
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
-                    },
+                    }, Platform.OS === 'ios' && {fontWeight: '400'}],
                     headerShown: false
 
                 }}
@@ -234,10 +234,10 @@ const NavigationDrawer = (props: any) => {
                     },
                     drawerActiveTintColor: color.DARK_BLUE,
                     drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: {
+                    drawerLabelStyle: [{
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
-                    }
+                    }, Platform.OS === 'ios' && {fontWeight: '400'}]
                 }}
             />
         </Drawer.Navigator>

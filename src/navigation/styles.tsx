@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { color } from "../utils/constants/color";
 
 const styles = StyleSheet.create({
@@ -66,11 +66,14 @@ const styles = StyleSheet.create({
     headerName: {
         fontFamily: 'Poppins-Regular',
     },
-    headerStyles: {
+    headerStyles: [{
         fontFamily: 'Poppins-Regular',
         color: color.GREY_COLOR,
         fontSize: 18
-    }
+    }, Platform.OS === 'ios' && {
+        fontFamily: 'Poppins-SemiBold',
+        fontWeight: '500'
+    }]
 });
 
 export default styles;
