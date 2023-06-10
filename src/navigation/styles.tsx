@@ -11,7 +11,6 @@ const styles = StyleSheet.create({
     Img: {
         height: 56,
         width: 56,
-        borderWidth: 2,
         borderRadius: 100,
         margin: 10
     },
@@ -69,7 +68,8 @@ const styles = StyleSheet.create({
     },
     headerStyles: {
         fontFamily: 'Poppins-Regular',
-        color: color.GREY_COLOR
+        color: color.GREY_COLOR,
+        fontSize: 18
     }
 });
 

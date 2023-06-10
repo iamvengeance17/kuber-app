@@ -317,6 +317,7 @@ const FoodNavigation = (props: any) => {
                         </TouchableOpacity>
                     ),
                     headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE }
                 }}
             />
@@ -338,6 +339,7 @@ const FoodNavigation = (props: any) => {
                         </TouchableOpacity>
                     ),
                     headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE }
                 }}
             />
@@ -374,7 +376,8 @@ const AttendanceNavigation = (props: any) => {
                             <Entypo name="menu" color={color.DARK_BLUE} size={24} />
                         </TouchableOpacity>
                     ),
-                    headerTitleStyle: styles.headerStyles
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
                 }}
             />
             <Stack.Screen
@@ -393,7 +396,8 @@ const AttendanceNavigation = (props: any) => {
                             />
                         </TouchableOpacity>
                     ),
-                    headerTitleStyle: styles.headerStyles
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left'
                 }}
             />
             <Stack.Screen
@@ -412,7 +416,8 @@ const AttendanceNavigation = (props: any) => {
                             />
                         </TouchableOpacity>
                     ),
-                    headerTitleStyle: styles.headerStyles
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
                 }}
             />
         </Stack.Navigator>

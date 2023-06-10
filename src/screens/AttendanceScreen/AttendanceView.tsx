@@ -69,8 +69,8 @@ const AttendanceView = (props: Props) => {
                     style={styles.qrImg}
                 />
                 }
+                <Spinner animating={loader} />
             </View>
-            <Spinner animating={loader} />
             <ErrorHandlerPopup
                 visible={errorHandlerVisibility}
                 errorHandlerMessage={errorHandlerMessage}
