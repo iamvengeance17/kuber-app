@@ -90,7 +90,7 @@ const DashBoardView = (props: Props) => {
                     )}
                     {datamonthbirth?.length > 0 && (
                         <>
-                            <RNText style={styles.styleText}>
+                            <RNText style={[styles.styleText, Platform.OS === 'ios' && {fontWeight: '500'}]}>
                                 {stringText.BirthdayGreeting}
                             </RNText>
                             <FlatList
