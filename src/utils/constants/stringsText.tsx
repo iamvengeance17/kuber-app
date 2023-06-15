@@ -10,7 +10,7 @@ export const stringText = {
     DinnerHistory: "Dinner Order History",
     orderDate: "Order date",
     DataNotAvailable: "No Data Available",
-    OrderCompleted: "Your order is already completed.",
+    OrderCompleted: "Your order is already completed or cancelled.",
     ScanOrder: "Please scan code to place order",
     GenerateQRcode: "Generate QR code for",
     InText: "In",
