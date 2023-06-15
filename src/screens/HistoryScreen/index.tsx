@@ -111,7 +111,7 @@ const History = () => {
                 <Text style={styles.text}>{id}</Text>
                 {todayDate === date && status !== OrderStatus.CANCELLED && (
                     <TouchableOpacity
-                        onPress={() => cancelOrderButtonFunction()}
+                        onPress={() => cancelOrderButtonFunction(id)}
                         style={{ position: 'absolute', right: 10 }}
                     >
                         <Image
@@ -152,20 +152,16 @@ const History = () => {
         );
     };
 
-    const cancelOrderButtonFunction = () => {
-        var todayDate = moment(todaydate).format('DD/MM/YYYY');
+    const cancelOrderButtonFunction = (id: number) => {
         setFetching(true);
-        const findOrderId = async () => {
-            await tableData?.tableData?.map((ele: any) => {
-                if (ele[0] === todayDate) {
                     const payload = {
-                        food_order_id: `${ele[1]}`
+                        food_order_id: id
                     };
                     httpPost('/api/cancel_food_order/', payload)
                         .then(async (res: any) => {
+                            setFetching(false);
                             const response = JSON.parse(res);
                             LoadHistory();
-                            setFetching(false);
                         })
                         .catch((err) => {
                             setFetching(false);
@@ -185,10 +181,6 @@ const History = () => {
                                 );
                             }
                         });
-                }
-            });
-        };
-        findOrderId();
     };
 
     const errorHandlerClicked = (
