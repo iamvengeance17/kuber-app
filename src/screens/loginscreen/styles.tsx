@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
         marginTop: 20
     },
     logButton: {
-        marginTop: 95
+        marginTop: 75
     },
     textHead: {
         marginBottom: 6,
@@ -79,7 +79,12 @@ const styles = StyleSheet.create({
         width: 16,
         height: 21,
         marginLeft: 8
-    }
+    },
+    copyRightText: {
+        color: color.BLACK,
+        fontFamily: 'Poppins-Regular',
+        fontSize: 12,
+    },
 });
 
 export default styles;

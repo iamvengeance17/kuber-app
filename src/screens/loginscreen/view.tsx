@@ -1,5 +1,5 @@
 import React from 'react';
-import { SafeAreaView, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView, TextInput, TouchableOpacity, View, Linking } from 'react-native';
 import styles from './styles';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Spinner from '../../component/Loader';
@@ -28,6 +28,9 @@ const LoginView = (props: Props) => {
 
     const { passwordErrorMessage, loader, emailError, getUserName, getPassWord,
         loggedIn, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked } = props;
+
+    const CopyRightString = stringText.CopyRightString;
+    const CopyRightStringArray = CopyRightString.split(' ');
 
     return (
         <>
@@ -111,6 +114,23 @@ const LoginView = (props: Props) => {
                                 <RNText style={styles.textButton}>{stringText.LoginText}</RNText>
                             </TouchableOpacity>
                         </View>
+                        <RNText style={[styles.copyRightText, {textAlign: 'center', marginTop: 10}]}>
+                            {CopyRightStringArray?.map((text: string) => {
+                                if (text === 'XXXXX.') {
+                                    return (
+                                            <RNText onPress={()=>{Linking.openURL('https://tudip.com/')}} style={[styles.copyRightText, {color: '#C11728'}]}>{stringText.TudipTechnologies}{` `}</RNText>
+                                    );
+                                }
+                                if (text === 'YYYYY.') {
+                                    return (
+                                        <RNText onPress={()=>{Linking.openURL('https://tudip.com/privacy-policy/')}} style={[styles.copyRightText, {color: '#C11728'}]}>{stringText.PrivacyPolicy}{` `}</RNText>
+                                    );
+                                }
+                                return (
+                                    <RNText style={styles.copyRightText}>{text}{` `}</RNText>
+                                );
+                            })}
+                        </RNText>
                     </View>
                 </SafeAreaView>
             </KeyboardAwareScrollView>

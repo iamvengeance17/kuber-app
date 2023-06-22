@@ -38,5 +38,8 @@ export const stringText = {
     TotalHrs: "Total Hrs",
     ViewLogs: "View Logs",
     OrderIDText: "Order ID",
-    Status: "Status"
+    Status: "Status",
+    CopyRightString: "Copyright © 2023 by XXXXX. \n All Rights Reserved.\n YYYYY.",
+    TudipTechnologies: "Tudip Technologies.",
+    PrivacyPolicy: "Privacy Policy."
 }
