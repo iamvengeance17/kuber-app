@@ -247,7 +247,11 @@ const NavigationDrawer = (props: any) => {
 const Navigation = (navigation: any) => {
     return (
         <NavigationContainer independent={true} ref={navigationRef}>
-            <Stack.Navigator initialRouteName="Login">
+            <Stack.Navigator initialRouteName="Login"
+            screenOptions={{
+                orientation: 'portrait'
+            }}
+            >
                 <Stack.Screen
                     name="Login"
                     component={Login}
