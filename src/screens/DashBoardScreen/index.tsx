@@ -15,6 +15,8 @@ const DashBoardScreen = () => {
     const [errorHandlerVisibility, setErrorHandlerVisibility] =
         useState<boolean>(false);
     const [refreshing, setRefreshing] = useState<boolean>(false);
+    const [expandedCards, setExpandedCards] = useState(Array(datamonthbirth.length).fill(false));
+
 
     useEffect(() => {
         setFetching(true);

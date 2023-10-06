@@ -41,8 +41,30 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         paddingBottom: 11
     },
+    viewText: {
+        marginLeft: 12,
+        marginBottom: 41,
+        marginRight: 6,
+    },
     greetingCardContainer: {
-        flexDirection: 'row'
+        flexDirection: 'row',
+        // backgroundColor:'red',
+
+    },
+    iconContainer: {
+        // position: 'absolute',
+        top: 0,
+        left: 0,
+        // padding: 10,
+        margin:10,
+        // backgroundColor:'red'
+    },
+    textContainer: {
+        flexDirection: 'row',
+        top: -17,
+        right:-22
+        // alignItems: 'center',
+        // paddingRight: 10, // Add padding as needed
     },
     cakeText: {
         fontSize: 12,
@@ -50,7 +72,7 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-SemiBold',
         marginTop: 2,
         textAlign: 'center',
-        width: 100
+        width: 200
     },
     cakeNameText: {
         textAlign: 'center',
@@ -58,7 +80,7 @@ const styles = StyleSheet.create({
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
         marginTop: 2,
-        width: 100
+        width: 200
     },
     cakeImage: {
         alignSelf: 'center',
@@ -69,14 +91,14 @@ const styles = StyleSheet.create({
     cardTopRightView: {
         width: 36,
         height: 36,
-        backgroundColor: color.LIGHT_BLUE,
+        // backgroundColor: color.LIGHT_BLUE,
         borderTopRightRadius: 4,
         borderBottomRightRadius: 8,
-        justifyContent: 'center',
-        alignItems: 'center'
+        // justifyContent: 'center',
+        // alignItems: 'center'
     },
     cardTopRightText: {
-        fontSize: 10,
+        fontSize: 11,
         fontFamily: 'Poppins-SemiBold',
         color: color.WHITE,
         textAlign: 'center'
@@ -85,11 +107,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center'
     },
-    viewText: {
-        marginLeft: 12,
-        marginBottom: 41,
-        marginRight: 6
-    },
+
     styleText: {
         left: 10,
         fontSize: 18,
@@ -103,19 +121,24 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 100,
         alignSelf: 'center',
+        alignItems:'center',
         borderColor: color.DARK_RED,
-        marginLeft: 25,
+        marginLeft: 35,
         marginRight: 15,
-        marginTop: 16
+        marginTop: 16,
+        // backgroundColor:'red'
     },
     cardTopRightViewBirthday: {
+        top: 0,
+        right:0,
         width: 36,
         height: 36,
-        backgroundColor: color.LIGHT_YELLO,
+        // backgroundColor: "red",
         borderTopRightRadius: 4,
         borderBottomRightRadius: 8,
-        justifyContent: 'center',
-        alignItems: 'center'
+        // justifyContent: 'center',
+        // alignItems: 'center',
+
     },
     Errorstyle: {
         backgroundColor: 'rgba(0,0,0,0)',
@@ -135,8 +158,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: 9
     },
     GrettingCardImage: {
-        marginLeft: 6,
-        marginTop: 6
+        top: -20,
+        left: -5,
+        // backgroundColor:'red',
+        height:25,
+        width:25
     },
     activityIndicatorContainer: {
         height: '100%',

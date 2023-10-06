@@ -177,6 +177,7 @@ const NavigationDrawer = (props: any) => {
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
+
             <Drawer.Screen
                 name="Dashboard"
                 component={DashBoard}
@@ -187,16 +188,17 @@ const NavigationDrawer = (props: any) => {
                         />
                     ),
                     drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
+                        backgroundColor: color.OFF_WHITE,
                     },
                     drawerActiveTintColor: color.DARK_BLUE,
                     drawerInactiveTintColor: color.GREY_COLOR,
                     drawerLabelStyle: [{
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
-                    }, Platform.OS === 'ios' && {fontWeight: '400'}]
+                    }, Platform.OS === 'ios' && { fontWeight: '400' }]
                 }}
             />
+
             <Drawer.Screen
                 name="Attendance"
                 component={AttendanceNavigation}
@@ -213,8 +215,8 @@ const NavigationDrawer = (props: any) => {
                     drawerInactiveTintColor: color.GREY_COLOR,
                     drawerLabelStyle: [{
                         fontSize: 14,
-                        fontFamily: 'Poppins-Regular'
-                    }, Platform.OS === 'ios' && {fontWeight: '400'}],
+                        fontFamily: 'Poppins-Regular',
+                    }, Platform.OS === 'ios' && { fontWeight: '400' }],
                     headerShown: false
 
                 }}
@@ -237,7 +239,7 @@ const NavigationDrawer = (props: any) => {
                     drawerLabelStyle: [{
                         fontSize: 14,
                         fontFamily: 'Poppins-Regular'
-                    }, Platform.OS === 'ios' && {fontWeight: '400'}]
+                    }, Platform.OS === 'ios' && { fontWeight: '400' }]
                 }}
             />
         </Drawer.Navigator>
@@ -248,9 +250,9 @@ const Navigation = (navigation: any) => {
     return (
         <NavigationContainer independent={true} ref={navigationRef}>
             <Stack.Navigator initialRouteName="Login"
-            screenOptions={{
-                orientation: 'portrait'
-            }}
+                screenOptions={{
+                    orientation: 'portrait'
+                }}
             >
                 <Stack.Screen
                     name="Login"
@@ -304,9 +306,9 @@ const FoodNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                          <RNText style={styles.headerStyles}>Food Menu</RNText>
+                            <RNText style={styles.headerStyles}>Food Menu</RNText>
                         </View>
-                      ),
+                    ),
                 }}
             />
             <Stack.Screen
@@ -332,9 +334,9 @@ const FoodNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                          <RNText style={styles.headerStyles}>History</RNText>
+                            <RNText style={styles.headerStyles}>History</RNText>
                         </View>
-                      ),
+                    ),
                 }}
             />
             <Stack.Screen
@@ -360,9 +362,9 @@ const FoodNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                          <RNText style={styles.headerStyles}>Dinner Order</RNText>
+                            <RNText style={styles.headerStyles}>Dinner Order</RNText>
                         </View>
-                      ),
+                    ),
                 }}
             />
         </Stack.Navigator>
@@ -403,9 +405,9 @@ const AttendanceNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                          <RNText style={styles.headerStyles}>Daily Attendance</RNText>
+                            <RNText style={styles.headerStyles}>Daily Attendance</RNText>
                         </View>
-                      ),
+                    ),
                 }}
             />
             <Stack.Screen
@@ -429,9 +431,9 @@ const AttendanceNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                          <RNText style={styles.headerStyles}>Attendance History</RNText>
+                            <RNText style={styles.headerStyles}>Attendance History</RNText>
                         </View>
-                      ),
+                    ),
                 }}
             />
             <Stack.Screen
@@ -455,9 +457,9 @@ const AttendanceNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                          <RNText style={styles.headerStyles}>Attendance Logs</RNText>
+                            <RNText style={styles.headerStyles}>Attendance Logs</RNText>
                         </View>
-                      ),
+                    ),
                 }}
             />
         </Stack.Navigator>

@@ -1,9 +1,15 @@
-import React from 'react';
-import { View } from 'react-native';
+import React, { useState } from 'react';
+import { View, TouchableWithoutFeedback, Animated } from 'react-native';
 import CardView from 'react-native-cardview';
 import RNImage from './RNImage';
 import RNText from './RNText';
 import styles from './Styles';
+import FontAwesome5
+    from 'react-native-vector-icons/FontAwesome5';
+import MaterialIcons
+    from 'react-native-vector-icons/MaterialIcons';
+
+
 
 export type Props = {
     item: any;
@@ -16,70 +22,127 @@ export type Props = {
 const GreetingCard = (props: Props) => {
 
     const { item, index, birthdayColorFinder, isBirthdayCard, anniversaryColorFinder } = props;
+    const [isExpanded, setIsExpanded] = useState(false);
+    const scaleValue = new Animated.Value(1);
+    const cardHeight = 150;
+
+    const handleCardPress = () => {
+        Animated.timing(scaleValue, {
+            toValue: isExpanded ? 1 : 2, // Expand the card to 110% of its size
+            duration: 300, // Adjust the duration as needed
+            useNativeDriver: false, // Add this line if you're not using the native driver
+        }).start(() => {
+            setIsExpanded(!isExpanded);
+        });
+    };
+
 
     return (
-        <View style={styles.viewText}>
+        <View style={[styles.viewText, { height: cardHeight }]}>
+            {/* <TouchableWithoutFeedback onPress={handleCardPress}>
+                <Animated.View
+                    style={[
+                        styles.cardView,
+                        {
+                            height: cardHeight,
+                            transform: [{ scale: scaleValue }],
+                        },
+                    ]}
+                > */}
+
             <CardView
-                style={styles.cardView}
+                style={[styles.cardView, { height: cardHeight }]}
                 cardElevation={4}
                 cardMaxElevation={2}
                 cornerRadius={4}
             >
                 <View style={styles.greetingCardContainer}>
-                    {isBirthdayCard ? (
-                        <RNImage
-                            source={require('../assets/Images/cakelogo.png')}
-                            style={[
-                                styles.GrettingCardImage,
-                                {
-                                    tintColor: birthdayColorFinder(index)
-                                }
-                            ]}
-                        />
-                    ) : (
-                        <RNImage
-                            source={require('../assets/Images/work.png')}
-                            style={[
-                                styles.GrettingCardImage,
-                                { tintColor: anniversaryColorFinder(index) }
-                            ]}
-                        />
-                    )}
+                    <View style={styles.iconContainer}>
+                        {isBirthdayCard ? (
+                            <FontAwesome5
+                                name="birthday-cake"
+                                // color={color.DARK_BLUE}
+                                size={25}
+                                style={[
+                                    styles.GrettingCardImage,
+                                    {
+                                        color: birthdayColorFinder(index)
+                                    }
+                                ]}
+                            />
+                            // <RNImage 
+                            //     source={require('../assets/Images/cakelogo.png')}
+                            //     style={[
+                            //         styles.GrettingCardImage,
+                            //         {
+                            //             tintColor: birthdayColorFinder(index)
+                            //         }
+                            //     ]}
+                            // />
+                        ) : (
+                            <MaterialIcons
+                                name="celebration"
+                                // color={color.DARK_BLUE}
+                                size={25}
+                                style={[
+                                    styles.GrettingCardImage,
+                                    { color: anniversaryColorFinder(index) }
+                                ]}
+                            />
+
+                            // <RNImage
+                            //     source={require('../assets/Images/work.png')}
+                            // style={[
+                            //     styles.GrettingCardImage,
+                            //     { tintColor: anniversaryColorFinder(index) }
+                            // ]}
+                            // />
+                        )}
+                    </View>
                     <RNImage source={{ uri: item?.profile_image }} style={styles.ImgPro} />
-                    <View
-                        style={
-                            isBirthdayCard
-                                ? [
-                                    styles.cardTopRightViewBirthday,
-                                    {
-                                        backgroundColor:
-                                            birthdayColorFinder(index)
-                                    }
-                                ]
-                                : [
-                                    styles.cardTopRightView,
-                                    {
-                                        backgroundColor:
-                                            anniversaryColorFinder(index)
-                                    }
-                                ]
-                        }
-                    >
-                        <RNText style={styles.cardTopRightText}>
-                            {item?.date?.split(' ')?.[0]?.match(/\d/g)}{'\n'}{item?.date?.split(' ')?.[1]}
-                        </RNText>
+
+                    <View style={styles.textContainer}>
+                        <View
+                            style={
+                                isBirthdayCard
+                                    ? [
+                                        styles.cardTopRightViewBirthday,
+                                        {
+                                            backgroundColor:
+                                                birthdayColorFinder(index)
+                                        }
+                                    ]
+                                    : [
+                                        styles.cardTopRightView,
+                                        {
+                                            backgroundColor:
+                                                anniversaryColorFinder(index)
+                                        }
+                                    ]
+                            }
+                        >
+                            {/* <RNText style={styles.cardTopRightText}>
+                                {item?.date?.split(' ')?.[0]?.match(/\d/g)}{'\n'}{item?.date?.split(' ')?.[1]}
+                            </RNText> */}
+                            <RNText style={styles.cardTopRightText}>
+                                {item?.date?.split(' ')?.[0]?.substring(0, 4)}{'\n'}{item?.date?.split(' ')?.[1]?.substring(0, 3)}
+                            </RNText>
+                        </View>
                     </View>
                 </View>
                 <View style={styles.firstNameAndMessageView}  >
-                    <RNText numberOfLines={1} style={styles.cakeText}>
+                    <RNText numberOfLines={4} style={styles.cakeText}>
                         {item?.first_name} {item?.last_name}
                     </RNText>
-                    <RNText numberOfLines={1} style={styles.cakeNameText}>
-                        {item?.message}!
+                    <RNText numberOfLines={4} style={styles.cakeNameText}>
+                        Happy {item?.message}!
                     </RNText>
                 </View>
-            </CardView>
-        </View>
+            </CardView >
+            {/* </Animated.View>
+            </TouchableWithoutFeedback> */}
+        </View >
+
     );
 };
 

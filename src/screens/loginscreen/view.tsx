@@ -8,6 +8,7 @@ import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
+import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 
 export type Props = {
     passwordErrorMessage: String;
@@ -22,12 +23,15 @@ export type Props = {
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
     ) => void;
+    showPassword: any,
+    toggleShowPassword: any
 };
 
 const LoginView = (props: Props) => {
 
     const { passwordErrorMessage, loader, emailError, getUserName, getPassWord,
-        loggedIn, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked } = props;
+        loggedIn, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked,
+        showPassword, toggleShowPassword } = props;
 
     const CopyRightString = stringText.CopyRightString;
     const CopyRightStringArray = CopyRightString.split(' ');
@@ -63,7 +67,7 @@ const LoginView = (props: Props) => {
                                 onChangeText={(text: string) =>
                                     getUserName(text)
                                 }
-                                autoCapitalize= 'none'
+                                autoCapitalize='none'
                             />
                         </View>
                         {emailError && (
@@ -92,10 +96,19 @@ const LoginView = (props: Props) => {
                                     selectionColor={color.DARK_BLUE}
                                     autoCapitalize="none"
                                     autoCorrect={false}
-                                    secureTextEntry={true}
+                                    secureTextEntry={!showPassword}
+                                    // secureTextEntry={true}
                                     returnKeyType="go"
                                     placeholderTextColor={color.GREY_COLOR}
-                                    onSubmitEditing={()=>{loggedIn()}}
+                                    onSubmitEditing={() => { loggedIn() }}
+                                />
+                                <MaterialCommunityIcons
+                                    name={showPassword ? 'eye-off' : 'eye'}
+                                    size={24}
+                                    color="#aaa"
+                                    style={styles.icon}
+                                    onPress={toggleShowPassword}
+
                                 />
                             </View>
                             <View>
@@ -114,16 +127,16 @@ const LoginView = (props: Props) => {
                                 <RNText style={styles.textButton}>{stringText.LoginText}</RNText>
                             </TouchableOpacity>
                         </View>
-                        <RNText style={[styles.copyRightText, {textAlign: 'center', marginTop: 10}]}>
+                        <RNText style={[styles.copyRightText, { textAlign: 'center', marginTop: 10 }]}>
                             {CopyRightStringArray?.map((text: string) => {
                                 if (text === 'XXXXX.') {
                                     return (
-                                            <RNText onPress={()=>{Linking.openURL('https://tudip.com/')}} style={[styles.copyRightText, {color: '#C11728'}]}>{stringText.TudipTechnologies}{` `}</RNText>
+                                        <RNText onPress={() => { Linking.openURL('https://tudip.com/') }} style={[styles.copyRightText, { color: '#C11728' }]}>{stringText.TudipTechnologies}{` `}</RNText>
                                     );
                                 }
                                 if (text === 'YYYYY.') {
                                     return (
-                                        <RNText onPress={()=>{Linking.openURL('https://tudip.com/privacy-policy/')}} style={[styles.copyRightText, {color: '#C11728'}]}>{stringText.PrivacyPolicy}{` `}</RNText>
+                                        <RNText onPress={() => { Linking.openURL('https://tudip.com/privacy-policy/') }} style={[styles.copyRightText, { color: '#C11728' }]}>{stringText.PrivacyPolicy}{` `}</RNText>
                                     );
                                 }
                                 return (

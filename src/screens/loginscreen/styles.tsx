@@ -85,6 +85,11 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Regular',
         fontSize: 12,
     },
+    icon: {
+        width: 27,
+        height: 27,
+        marginRight: 5
+      },
 });
 
 export default styles;

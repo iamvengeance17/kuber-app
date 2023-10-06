@@ -44,6 +44,8 @@ const AttendanceScreen = () => {
                         setAttendanceInButtonClicked(
                             JSON.parse(response)?.data?.file_name
                         );
+                        console.log("response harshada attendance",JSON.parse(response)?.data);
+                        
                         setLoader(false);
                     })
                     .catch((err) => {

@@ -17,6 +17,7 @@ const Login = (props: any) => {
     const [emailError, setEmailError] = useState<string>('');
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [showPassword, setShowPassword] = useState(false);
 
     const stayLogin = async () => {
         setLoader(true);
@@ -102,6 +103,10 @@ const Login = (props: any) => {
         setPassword(passWord);
     };
 
+    const toggleShowPassword = () => {
+        setShowPassword(!showPassword);
+    };
+
     return (
         <LoginView
             passwordErrorMessage={passwordErrorMessage}
@@ -113,6 +118,8 @@ const Login = (props: any) => {
             getUserName={getUserName}
             getPassWord={getPassWord}
             loggedIn={loggedIn}
+            showPassword={showPassword}
+        toggleShowPassword={toggleShowPassword}
         />
     );
 };
