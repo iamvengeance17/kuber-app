@@ -5,6 +5,7 @@ export const stringText = {
     DashboardTittleBirthday: "Birthday’s",
     AnniversaryGreeting: "Happy Tudipversary!",
     BirthdayGreeting: "Tudipians!",
+    HolidaysText:"Upcoming Holidays!",
     LunchTittle: "Lunch",
     DinnerTittle: "Dinner",
     DinnerHistory: "Dinner Order History",

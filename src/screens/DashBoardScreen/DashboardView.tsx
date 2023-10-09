@@ -18,9 +18,9 @@ export type Props = {
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
     ) => void;
-    onRefresh: ()=> void,
+    onRefresh: () => void,
     anniversaryColorFinder: Function,
-    birthdayColorFinder: (index:number)=> void
+    birthdayColorFinder: (index: number) => void
 
 };
 
@@ -66,7 +66,7 @@ const DashBoardView = (props: Props) => {
                     </View>
                     {datamonth?.length > 0 && (
                         <>
-                            <RNText style={[styles.styleText, Platform.OS === 'ios' && {fontWeight: '500'}]}>
+                            <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
                                 {stringText.AnniversaryGreeting}
                             </RNText>
                             <FlatList
@@ -90,7 +90,7 @@ const DashBoardView = (props: Props) => {
                     )}
                     {datamonthbirth?.length > 0 && (
                         <>
-                            <RNText style={[styles.styleText, Platform.OS === 'ios' && {fontWeight: '500'}]}>
+                            <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
                                 {stringText.BirthdayGreeting}
                             </RNText>
                             <FlatList
@@ -112,6 +112,32 @@ const DashBoardView = (props: Props) => {
                             />
                         </>
                     )}
+                    <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
+                        {stringText.HolidaysText}
+                    </RNText>
+                    <View style={styles.mainViewHolidayStyles}>
+                        <ImageBackground
+                            resizeMode="stretch"
+                            source={require('../../assets/Images/diwali.jpeg')}
+                            imageStyle={{ opacity: 5, borderRadius: 8 }}
+                            style={styles.ImageBackDown}
+                        >
+                            <View style={styles.mainViewHolidaytextStyles}>
+                                <RNText style={styles.textStyleBottomTittle}>
+                                    Diwali
+                                </RNText>
+                                <RNText style={styles.holidaysBottomTittle}>
+                                    Monday, 13 Nov 2023
+                                </RNText>
+                                <RNText style={styles.holidaysBottomTittle}>
+                                    Tuesday, 14 Nov 2023
+                                </RNText>
+                                <RNText style={styles.holidaysBottomTittle}>
+                                    Wednesday, 15 Nov 2023
+                                </RNText>
+                            </View>
+                        </ImageBackground>
+                    </View>
                 </ScrollView>
             </SafeAreaView>
             <Spinner animating={fetching} />

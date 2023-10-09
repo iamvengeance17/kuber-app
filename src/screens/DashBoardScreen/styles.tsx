@@ -23,10 +23,32 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         alignSelf: 'center'
     },
+    ImageBackDown: {
+        height: 150,
+        width: '100%',
+        borderRadius: 8,
+        marginTop: 12,
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
+        // margin:10
+    },
     textStyle: {
         fontSize: 19,
         color: color.GREY_COLOR,
         textAlign: 'center',
+        fontFamily: 'Poppins-SemiBold'
+    },
+    textStyleBottomTittle: {
+        fontSize: 19,
+        color: color.WHITE,
+        textAlign: 'left',
+        fontFamily: 'Poppins-SemiBold'
+    },
+    holidaysBottomTittle: {
+        fontSize: 13,
+        color: color.WHITE,
+        textAlign: 'left',
         fontFamily: 'Poppins-SemiBold'
     },
     textStyle1: {
@@ -108,9 +130,23 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center'
     },
-    mainViewStyles:{
-        paddingHorizontal: 16, 
+    mainViewStyles: {
+        paddingHorizontal: 16,
         marginBottom: 41
+    },
+    mainViewHolidayStyles: {
+        paddingHorizontal: 10,
+        marginBottom: 20,
+        // backgroundColor: 'rgba(0, 0, 0, 0.5)'
+        // backgroundColor:'white'
+    },
+    mainViewHolidaytextStyles: {
+        flex: 1,
+        marginRight: 150,
+        marginTop: 20
+    },
+    dullImageBackground:{
+        backgroundColor: 'rgba(0, 0, 0, 0.5)'
     }
 });
 
