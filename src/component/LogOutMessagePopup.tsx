@@ -19,7 +19,7 @@ const LogoutPopup: FC<Props> = (props) => {
     return (
         <Modal transparent={visible} visible={visible} animationType="fade">
             <View style={styles.LogOutPopup}>
-                 <Card containerStyle={[styles.LogOutPopUpCardView, { elevation:4,padding:0,borderRadius:4,margin:0 }]}>
+                 <Card wrapperStyle={{alignItems:'center'}} containerStyle={[styles.LogOutPopUpCardView, { elevation:4,padding:0,borderRadius:4,margin:0 }]}>
                     <Text
                         style={styles.LogOutTextPopup}
                     >

@@ -29,7 +29,7 @@ const ErrorHandlerPopup: FC<Props> = (props) => {
         >
             <View
                 style={styles.Errorstyle}>
-               <Card containerStyle={[styles.ErrorCardView, { elevation:4,padding:0,borderRadius:4,margin:0 }]}>
+               <Card wrapperStyle={{alignItems:'center'}} containerStyle={[styles.ErrorCardView, { elevation:4,padding:0,borderRadius:4,margin:0 }]}>
                 <Feather name="alert-circle" color={color.DARK_RED} size={24} />
                     <RNText style={styles.ErrorHandlerText}>{errorHandlerMessage}</RNText>
                 </Card>
