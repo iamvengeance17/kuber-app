@@ -4,16 +4,16 @@ import EditServiceRequestsView from './EditServiceRequestsView';
 import { httpGet } from '../../utils/http';
 
 export type Props = {
-    navigation: any
+navigation: any
 }
 
 const EditServiceRequests = (props: Props) => {
-    const { navigation } = props;
+const { navigation } = props;
 
-    return (
-        <EditServiceRequestsView
-        />
-    );
+return (
+<EditServiceRequestsView
+/>
+);
 };
 
 export default EditServiceRequests;

@@ -45,5 +45,11 @@ export const stringText = {
     PrivacyPolicy: "Privacy Policy.",
     MyRequest:"My Request",
     NewRequest: "New Request",
-    SearchByTitle:"Search By Title"
+    SearchByTitle:"Search By Title",
+    Department: "Department",
+    RequestType:"Request Type",
+    Title: "Title",
+    Description: "Description",
+    Priority: "Priority",
+    Create: "Create"
 }
