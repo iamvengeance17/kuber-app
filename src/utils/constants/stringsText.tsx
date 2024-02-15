@@ -42,5 +42,11 @@ export const stringText = {
     Status: "Status",
     CopyRightString: "Copyright © 2023 by XXXXX. \n All Rights Reserved.\n YYYYY.",
     TudipTechnologies: "Tudip Technologies.",
-    PrivacyPolicy: "Privacy Policy."
+    PrivacyPolicy: "Privacy Policy.",
+    Department: "Department",
+    RequestType:"Request Type",
+    Title: "Title",
+    Description: "Description",
+    Priority: "Priority",
+    Create: "Create"
 }
