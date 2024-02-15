@@ -12,6 +12,7 @@ import {
 import Login from '../screens/loginscreen/index';
 import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
+import ServiceRequests from '../screens/ServiceRequestScreens/ServiceRequestsScreen';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
 import { TouchableOpacity, View, Platform } from 'react-native';
@@ -19,6 +20,7 @@ import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Entypo from 'react-native-vector-icons/Entypo';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { httpGet } from '../utils/http';
 import styles from './styles';
@@ -31,6 +33,8 @@ import LogoutPopup from '../component/LogOutMessagePopup';
 import { stringText } from '../utils/constants/stringsText';
 import AttendanceHistoryScreen from '../screens/AttendanceHistoryScreen';
 import ViewAttendanceLogsScreen from '../screens/ViewAttendanceLogScreen/index';
+import EditServiceRequests from '../screens/EditServiceRequests';
+import ServiceRequestsScreen2 from '../screens/ServiceRequestScreens/ServiceRequestScreen2';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -224,6 +228,48 @@ const NavigationDrawer = (props: any) => {
             <Drawer.Screen
                 name="Food"
                 component={FoodNavigation}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/fork.png')}
+                        />
+                    ),
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [{
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular'
+                    }, Platform.OS === 'ios' && { fontWeight: '400' }]
+                }}
+            />
+            <Drawer.Screen
+                name="Service Requests"
+                component={ServiceRequestsNavigation}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/fork.png')}
+                        />
+                    ),
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [{
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular'
+                    }, Platform.OS === 'ios' && { fontWeight: '400' }]
+                }}
+            />
+            <Drawer.Screen
+                name="Service Requests 2"
+                component={ServiceRequestsNavigation2}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer
@@ -466,5 +512,98 @@ const AttendanceNavigation = (props: any) => {
     )
 };
 
+
+const ServiceRequestsNavigation = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name="Service Requests Screen"
+                component={ServiceRequests}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.openDrawer()}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo name="menu" color={color.DARK_BLUE} size={24} />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>Service Requests</RNText>
+                        </View>
+                    ),
+                }}
+            />
+            <Stack.Screen
+                name="Edit Service Requests"
+                component={EditServiceRequests}
+                options={{
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate('Service Requests Screen')}
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>Edit Service Requests</RNText>
+                        </View>
+                    ),
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
+
+
+const ServiceRequestsNavigation2 = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name="Service Requests Screen"
+                component={ServiceRequestsScreen2}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.openDrawer()}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo name="menu" color={color.DARK_BLUE} size={24} />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>Service Requests</RNText>
+                        </View>
+                    ),
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
 export default Navigation;
 
