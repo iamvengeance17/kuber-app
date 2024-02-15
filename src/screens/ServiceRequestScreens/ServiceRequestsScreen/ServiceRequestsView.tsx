@@ -109,7 +109,7 @@ const ServiceRequestsView = (props: Props) => {
                     </DataTable.Header>
                     <ScrollView>
                         {items.map((item) => (
-                            <TouchableOpacity
+                            <TouchableOpacity key={item.key}
                                 onPress={() => GoToEditServiceRequests()}
                             >
                                 <DataTable.Row key={item.key}>

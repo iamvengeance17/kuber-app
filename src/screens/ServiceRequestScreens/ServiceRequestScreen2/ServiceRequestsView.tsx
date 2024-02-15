@@ -90,7 +90,7 @@ const ServiceRequestsView = (props: Props) => {
                     <DataTable style={{ width: '100%' }}>
                         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
                             {items.map((item) => (
-                                <TouchableOpacity
+                                <TouchableOpacity key={item.key}
                                     style={{
                                         flexDirection: 'row',
                                         paddingHorizontal: 10
