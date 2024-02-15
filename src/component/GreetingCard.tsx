@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, TouchableWithoutFeedback, Animated } from 'react-native';
-import CardView from 'react-native-cardview';
+// import CardView from 'react-native-cardview';
+import { Card } from '@rneui/themed';
 import RNImage from './RNImage';
 import RNText from './RNText';
 import styles from './Styles';
@@ -20,7 +21,7 @@ export type Props = {
 };
 
 const GreetingCard = (props: Props) => {
-
+    
     const { item, index, birthdayColorFinder, isBirthdayCard, anniversaryColorFinder } = props;
     const [isExpanded, setIsExpanded] = useState(false);
     const scaleValue = new Animated.Value(1);
@@ -50,12 +51,7 @@ const GreetingCard = (props: Props) => {
                     ]}
                 > */}
 
-            <CardView
-                style={[styles.cardView, { height: cardHeight }]}
-                cardElevation={4}
-                cardMaxElevation={2}
-                cornerRadius={4}
-            >
+            <Card containerStyle={[styles.cardView, { height: cardHeight,elevation:4,padding:0,borderRadius:4,margin:0 }]}>
                 <View style={styles.greetingCardContainer}>
                     <View style={styles.iconContainer}>
                         {isBirthdayCard ? (
@@ -70,16 +66,16 @@ const GreetingCard = (props: Props) => {
                                     }
                                 ]}
                             />
-                            // <RNImage 
+                            // <RNImage
                             //     source={require('../assets/Images/cakelogo.png')}
                             //     style={[
-                            //         styles.GrettingCardImage,
-                            //         {
-                            //             tintColor: birthdayColorFinder(index)
-                            //         }
-                            //     ]}
-                            // />
-                        ) : (
+                                //         styles.GrettingCardImage,
+                                //         {
+                                    //             tintColor: birthdayColorFinder(index)
+                                    //         }
+                                    //     ]}
+                                    // />
+                                    ) : (
                             <MaterialIcons
                                 name="celebration"
                                 // color={color.DARK_BLUE}
@@ -106,19 +102,19 @@ const GreetingCard = (props: Props) => {
                             style={
                                 isBirthdayCard
                                     ? [
-                                        styles.cardTopRightViewBirthday,
-                                        {
-                                            backgroundColor:
-                                                birthdayColorFinder(index)
-                                        }
-                                    ]
+                                          styles.cardTopRightViewBirthday,
+                                          {
+                                              backgroundColor:
+                                                  birthdayColorFinder(index)
+                                          }
+                                      ]
                                     : [
-                                        styles.cardTopRightView,
-                                        {
-                                            backgroundColor:
-                                                anniversaryColorFinder(index)
-                                        }
-                                    ]
+                                          styles.cardTopRightView,
+                                          {
+                                              backgroundColor:
+                                                  anniversaryColorFinder(index)
+                                          }
+                                      ]
                             }
                         >
                             {/* <RNText style={styles.cardTopRightText}>
@@ -138,7 +134,8 @@ const GreetingCard = (props: Props) => {
                         Happy {item?.message}!
                     </RNText>
                 </View>
-            </CardView >
+            </Card>
+
             {/* </Animated.View>
             </TouchableWithoutFeedback> */}
         </View >

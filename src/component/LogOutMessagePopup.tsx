@@ -1,8 +1,9 @@
-import React, { FC } from "react";
-import { Modal, View, Text, TouchableOpacity } from "react-native";
-import CardView from "react-native-cardview";
-import { stringText } from "../utils/constants/stringsText";
-import styles from "./Styles";
+import React, { FC } from 'react';
+import { Modal, View, Text, TouchableOpacity } from 'react-native';
+// import CardView from "react-native-cardview";
+import { Card, Icon } from '@rneui/themed';
+import { stringText } from '../utils/constants/stringsText';
+import styles from './Styles';
 
 type Props = {
     visible?: boolean;
@@ -17,15 +18,8 @@ const LogoutPopup: FC<Props> = (props) => {
 
     return (
         <Modal transparent={visible} visible={visible} animationType="fade">
-            <View
-                style={styles.LogOutPopup}
-            >
-                <CardView
-                    style={styles.LogOutPopUpCardView}
-                    cardElevation={4}
-                    cardMaxElevation={2}
-                    cornerRadius={4}
-                >
+            <View style={styles.LogOutPopup}>
+                 <Card containerStyle={[styles.LogOutPopUpCardView, { elevation:4,padding:0,borderRadius:4,margin:0 }]}>
                     <Text
                         style={styles.LogOutTextPopup}
                     >
@@ -59,7 +53,7 @@ const LogoutPopup: FC<Props> = (props) => {
                             </Text>
                         </TouchableOpacity>
                     </View>
-                </CardView>
+                </Card>
             </View>
         </Modal>
     );
