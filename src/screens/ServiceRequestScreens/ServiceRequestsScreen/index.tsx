@@ -24,8 +24,8 @@ const ServiceRequestsScreen = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    const GoToEditServiceRequests = () => {
-        navigation.navigate('Edit Service Requests');
+    const GoToEditServiceRequests = (ticketID?:string) => {
+        navigation.navigate('Edit Service Requests',{ticketID:ticketID});
     };
 
     return (

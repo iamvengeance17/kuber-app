@@ -52,5 +52,6 @@ export const stringText = {
     Description: "Description",
     Priority: "Priority",
     Create: "Create",
-    LeaveAccrualReport:"Leave Accrual Report"
+    LeaveAccrualReport:"Leave Accrual Report",
+    SelectDepartment:"Select Department"
 }

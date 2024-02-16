@@ -46,7 +46,10 @@ const statusData = [
 ]
 
 
-const EditServiceRequestsView = () => {
+export type Props = {
+};
+
+const AddServiceRequestsView = (props: Props) => {
     const [department, setDepartment] = useState<string>('');
     const [requestType, setRequestType] = useState<string>('');
     const [priority, setPriority] = useState<string>('');
@@ -74,8 +77,8 @@ const EditServiceRequestsView = () => {
                         value={department}
                         onFocus={() => setIsFocus(true)}
                         onBlur={() => setIsFocus(false)}
-                        onChange={item => {
-                            setDepartment(item.value);
+                        onChange={(item:any) => {
+                            setDepartment(item.value.toString());
                             setIsFocus(false);
                         }}
 
@@ -91,7 +94,7 @@ const EditServiceRequestsView = () => {
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
-                        placeholder='Select Department'
+                        placeholder={stringText.SelectDepartment}
                         value={requestType}
                         onFocus={() => setIsFocus(true)}
                         onBlur={() => setIsFocus(false)}
@@ -170,5 +173,5 @@ const EditServiceRequestsView = () => {
     );
 };
 
-export default EditServiceRequestsView;
+export default AddServiceRequestsView;
 

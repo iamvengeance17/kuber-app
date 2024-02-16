@@ -20,7 +20,7 @@ import RNText from '../../../component/RNText';
 import RNImage from '../../../component/RNImage';
 
 export type Props = {
-    GoToEditServiceRequests: () => void;
+    GoToEditServiceRequests: (ticketID?:string) => void;
 };
 
 //remove it after api intigartion
@@ -110,7 +110,7 @@ const ServiceRequestsView = (props: Props) => {
                     <ScrollView>
                         {items.map((item) => (
                             <TouchableOpacity key={item.key}
-                                onPress={() => GoToEditServiceRequests()}
+                                onPress={() => GoToEditServiceRequests(item.TicketNo)}
                             >
                                 <DataTable.Row key={item.key}>
                                     <TableValueRow title={item.TicketNo} />
