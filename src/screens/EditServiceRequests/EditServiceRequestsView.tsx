@@ -7,22 +7,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Value, color } from 'react-native-reanimated';
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
+import DeparmentData from "../../utils/constants/DepartmentsData.json"
 
-
-const deparmentDropDownData = [
-    { label: 'Admin', value: '1' },
-    { label: 'Google Infrastructure Team', value: '2' },
-    { label: 'Google Leads', value: '3' },
-    { label: 'HR and Accounts', value: '4' },
-    { label: 'Human Resource', value: '5' },
-    { label: 'Infrastructure Team', value: '6' },
-    { label: 'Learning and Development', value: '7' },
-    { label: 'Procurement', value: '8' },
-    { label: 'Recruitment', value: '9' },
-    { label: 'Resource Management Group', value: '10' },
-    { label: 'Ring the Bell', value: '11' },
-    { label: 'Senior Technical Lead', value: '12' }
-];
+const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
+    label: item.dept_name,
+    value: item.id
+}));
 
 const requestTypeData = [
     { label: 'Coffee', Value: '1' },
@@ -76,7 +66,7 @@ const EditServiceRequestsView = () => {
                     </RNText>
                     <Dropdown
                         style={styles.departmentdropDown}
-                        data={deparmentDropDownData}
+                        data={DeparmentDropDownData}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"

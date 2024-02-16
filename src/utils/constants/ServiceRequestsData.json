@@ -1,0 +1,3197 @@
+{
+    "statusCode": 200,
+    "message": "Service requests fetched successfully.",
+    "data": {
+        "totalCount": 554,
+        "data": [
+            {
+                "id": 789,
+                "id_department": 3,
+                "title": "sfdsfd",
+                "description": "kjkjk",
+                "priority": 4,
+                "status": 1,
+                "project_group": "kskbsd@tudip.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2024-02-14T10:43:21.000Z",
+                "created_by": 440,
+                "srId": "TSR #789",
+                "dueBy": "2 days 2 hours 43 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 457,
+                    "leave_start_date": "2024-02-14T00:00:00.000Z",
+                    "leave_end_date": "2024-02-14T00:00:00.000Z"
+                },
+                "leaveFor": 2,
+                "userId": 457
+            },
+            {
+                "id": 788,
+                "id_department": 3,
+                "title": "dsffbdjkskjb",
+                "description": "kjbkbb",
+                "priority": 4,
+                "status": 1,
+                "project_group": "kfbjdkjfdkb@tudip.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2024-02-14T10:42:52.000Z",
+                "created_by": 440,
+                "srId": "TSR #788",
+                "dueBy": "2 days 2 hours 43 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2024-02-14T00:00:00.000Z",
+                    "leave_end_date": "2024-02-14T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 787,
+                "id_department": 2,
+                "title": "I need water",
+                "description": "I need water",
+                "priority": 3,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 28,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-11-08T17:07:49.000Z",
+                "created_by": 440,
+                "srId": "TSR #787",
+                "dueBy": "99 days 20 hours 18 minutes",
+                "issues": {
+                    "id": 28,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 786,
+                "id_department": 2,
+                "title": "I need bed",
+                "description": "I need bed",
+                "priority": 3,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 28,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-11-08T16:51:17.000Z",
+                "created_by": 440,
+                "srId": "TSR #786",
+                "dueBy": "99 days 20 hours 35 minutes",
+                "issues": {
+                    "id": 28,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 785,
+                "id_department": 2,
+                "title": "I need towel",
+                "description": "I need towl",
+                "priority": 3,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 28,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-11-08T15:58:31.000Z",
+                "created_by": 440,
+                "srId": "TSR #785",
+                "dueBy": "99 days 21 hours 28 minutes",
+                "issues": {
+                    "id": 28,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 784,
+                "id_department": 2,
+                "title": "Testing",
+                "description": "Testing",
+                "priority": 3,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 28,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-11-08T15:46:35.000Z",
+                "created_by": 440,
+                "srId": "TSR #784",
+                "dueBy": "99 days 21 hours 40 minutes",
+                "issues": {
+                    "id": 28,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 783,
+                "id_department": 2,
+                "title": "I need towel",
+                "description": "I need towel",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 25,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-11-08T13:11:16.000Z",
+                "created_by": 440,
+                "srId": "TSR #783",
+                "dueBy": "100 days 0 hours 15 minutes",
+                "issues": {
+                    "id": 25,
+                    "title": "Coffee machine issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 782,
+                "id_department": 3,
+                "title": "bug testing",
+                "description": "eaifekjfeaf",
+                "priority": 3,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 67,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-18T11:17:59.000Z",
+                "created_by": 440,
+                "srId": "TSR #782",
+                "dueBy": "121 days 2 hours 8 minutes",
+                "issues": {
+                    "id": 67,
+                    "title": "Resignation"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 781,
+                "id_department": 4,
+                "title": "sdfs",
+                "description": "dsfzz",
+                "priority": 3,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 35,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-17T10:04:26.000Z",
+                "created_by": 440,
+                "srId": "TSR #781",
+                "dueBy": "122 days 3 hours 22 minutes",
+                "issues": {
+                    "id": 35,
+                    "title": "TDS issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [
+                    {
+                        "id": 206,
+                        "id_service_request": 781,
+                        "id_user": 440,
+                        "comment": "Hi",
+                        "request_status": 1,
+                        "created_at": "2023-10-17T11:29:25.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-17T11:29:25.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    }
+                ],
+                "userId": "NA"
+            },
+            {
+                "id": 780,
+                "id_department": 4,
+                "title": "Assigned request",
+                "description": "fksjfjks",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 33,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-16T16:49:55.000Z",
+                "created_by": 440,
+                "srId": "TSR #780",
+                "dueBy": "122 days 20 hours 36 minutes",
+                "issues": {
+                    "id": 33,
+                    "title": "Salary slip issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [
+                    {
+                        "id": 205,
+                        "id_service_request": 780,
+                        "id_user": 440,
+                        "comment": "test",
+                        "request_status": 1,
+                        "created_at": "2023-10-17T09:08:30.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-17T09:08:30.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    },
+                    {
+                        "id": 210,
+                        "id_service_request": 780,
+                        "id_user": 440,
+                        "comment": "hiiii",
+                        "request_status": 1,
+                        "created_at": "2023-10-19T09:11:34.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-19T09:11:34.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    }
+                ],
+                "userId": "NA"
+            },
+            {
+                "id": 779,
+                "id_department": 3,
+                "title": "test leave count",
+                "description": "dtrdyt",
+                "priority": 3,
+                "status": 1,
+                "project_group": "n@tudip.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-12T14:10:33.000Z",
+                "created_by": 440,
+                "srId": "TSR #779",
+                "dueBy": "126 days 23 hours 16 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [
+                    {
+                        "id": 207,
+                        "id_service_request": 779,
+                        "id_user": 440,
+                        "comment": "TESTTTTTT",
+                        "request_status": 1,
+                        "created_at": "2023-10-17T11:29:56.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-17T11:29:56.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    },
+                    {
+                        "id": 208,
+                        "id_service_request": 779,
+                        "id_user": 440,
+                        "comment": "TATATATA",
+                        "request_status": 1,
+                        "created_at": "2023-10-17T11:32:28.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-17T11:32:28.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    }
+                ],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-13T00:00:00.000Z",
+                    "leave_end_date": "2023-10-16T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 778,
+                "id_department": 3,
+                "title": "vdgsHfvshwj",
+                "description": "sdfbsfhb",
+                "priority": 3,
+                "status": 1,
+                "project_group": "n@tudip.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-12T10:12:18.000Z",
+                "created_by": 440,
+                "srId": "TSR #778",
+                "dueBy": "127 days 3 hours 14 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-13T00:00:00.000Z",
+                    "leave_end_date": "2023-10-17T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 776,
+                "id_department": 11,
+                "title": "A",
+                "description": "A",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 89,
+                "amount": null,
+                "file_paths": "1696849034775_Neeraj joshi intraday stocks (1).docx",
+                "created_at": "2023-10-09T10:57:15.000Z",
+                "created_by": 440,
+                "srId": "TSR #776",
+                "dueBy": "130 days 2 hours 29 minutes",
+                "issues": {
+                    "id": 89,
+                    "title": "Refer A Candidate "
+                },
+                "department": {
+                    "id": 11,
+                    "dept_code": "RC",
+                    "dept_name": "Recruitment"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 775,
+                "id_department": 11,
+                "title": "A",
+                "description": "A",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 89,
+                "amount": null,
+                "file_paths": "1696848911278_10th Marksheet.pdf",
+                "created_at": "2023-10-09T10:55:11.000Z",
+                "created_by": 440,
+                "srId": "TSR #775",
+                "dueBy": "130 days 2 hours 31 minutes",
+                "issues": {
+                    "id": 89,
+                    "title": "Refer A Candidate "
+                },
+                "department": {
+                    "id": 11,
+                    "dept_code": "RC",
+                    "dept_name": "Recruitment"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 774,
+                "id_department": 11,
+                "title": "dsaDD",
+                "description": "asdaDa",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 89,
+                "amount": null,
+                "file_paths": "1696848436198_1696012047771_sample.pdf",
+                "created_at": "2023-10-09T10:47:16.000Z",
+                "created_by": 440,
+                "srId": "TSR #774",
+                "dueBy": "130 days 2 hours 39 minutes",
+                "issues": {
+                    "id": 89,
+                    "title": "Refer A Candidate "
+                },
+                "department": {
+                    "id": 11,
+                    "dept_code": "RC",
+                    "dept_name": "Recruitment"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 773,
+                "id_department": 4,
+                "title": "fcasFaaa",
+                "description": "aSCaD",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 34,
+                "amount": "132",
+                "file_paths": "1696848401606_1696012047771_sample.pdf",
+                "created_at": "2023-10-09T10:46:42.000Z",
+                "created_by": 440,
+                "srId": "TSR #773",
+                "dueBy": "130 days 2 hours 40 minutes",
+                "issues": {
+                    "id": 34,
+                    "title": "Reimbursments issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 772,
+                "id_department": 4,
+                "title": "A",
+                "description": "A",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 34,
+                "amount": "20",
+                "file_paths": "10th Marksheet.pdf",
+                "created_at": "2023-10-09T10:37:30.000Z",
+                "created_by": 440,
+                "srId": "TSR #772",
+                "dueBy": "130 days 2 hours 49 minutes",
+                "issues": {
+                    "id": 34,
+                    "title": "Reimbursments issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 771,
+                "id_department": 4,
+                "title": "test",
+                "description": "test",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 34,
+                "amount": "1100",
+                "file_paths": "Soumyaranjan CV (1).pdf",
+                "created_at": "2023-10-09T10:31:40.000Z",
+                "created_by": 440,
+                "srId": "TSR #771",
+                "dueBy": "130 days 2 hours 55 minutes",
+                "issues": {
+                    "id": 34,
+                    "title": "Reimbursments issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 770,
+                "id_department": 3,
+                "title": "hhghgh",
+                "description": "bvnbvnbn",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 29,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-06T17:06:56.000Z",
+                "created_by": 440,
+                "srId": "TSR #770",
+                "dueBy": "132 days 20 hours 19 minutes",
+                "issues": {
+                    "id": 29,
+                    "title": "Address related issue"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 769,
+                "id_department": 3,
+                "title": "vbbnnnmm",
+                "description": "bhjjjkkjjjj",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 30,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-06T14:44:45.000Z",
+                "created_by": 440,
+                "srId": "TSR #769",
+                "dueBy": "132 days 22 hours 42 minutes",
+                "issues": {
+                    "id": 30,
+                    "title": "Bonafied certificate issue"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 768,
+                "id_department": 2,
+                "title": " bbbbbbb",
+                "description": "vvbbnnbn",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 16,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-06T14:44:14.000Z",
+                "created_by": 440,
+                "srId": "TSR #768",
+                "dueBy": "132 days 22 hours 42 minutes",
+                "issues": {
+                    "id": 16,
+                    "title": "Electric issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 767,
+                "id_department": 4,
+                "title": "hhjjk",
+                "description": "nbnbmn",
+                "priority": 4,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 36,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-06T14:43:43.000Z",
+                "created_by": 440,
+                "srId": "TSR #767",
+                "dueBy": "132 days 22 hours 43 minutes",
+                "issues": {
+                    "id": 36,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 766,
+                "id_department": 3,
+                "title": "test",
+                "description": "test",
+                "priority": 1,
+                "status": 1,
+                "project_group": "rashmi.agrawal@tudip.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-06T11:06:44.000Z",
+                "created_by": 440,
+                "srId": "TSR #766",
+                "dueBy": "133 days 2 hours 20 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [
+                    {
+                        "id": 209,
+                        "id_service_request": 766,
+                        "id_user": 440,
+                        "comment": "testting",
+                        "request_status": 1,
+                        "created_at": "2023-10-18T12:26:45.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-18T12:26:45.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    }
+                ],
+                "leaveDates": {
+                    "id_employee": 947,
+                    "leave_start_date": "2023-10-06T00:00:00.000Z",
+                    "leave_end_date": "2023-10-07T00:00:00.000Z"
+                },
+                "leaveFor": 2,
+                "userId": 947
+            },
+            {
+                "id": 765,
+                "id_department": 1,
+                "title": "TEST",
+                "description": "B",
+                "priority": 4,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 1,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-06T09:24:44.000Z",
+                "created_by": 440,
+                "srId": "TSR #765",
+                "dueBy": "133 days 4 hours 2 minutes",
+                "issues": {
+                    "id": 1,
+                    "title": "Internet Issue"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 764,
+                "id_department": 2,
+                "title": "ACX",
+                "description": "AQ",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 24,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-06T09:23:31.000Z",
+                "created_by": 440,
+                "srId": "TSR #764",
+                "dueBy": "133 days 4 hours 3 minutes",
+                "issues": {
+                    "id": 24,
+                    "title": "Floor cleaning"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 763,
+                "id_department": 3,
+                "title": "test qa",
+                "description": "testing leave sr",
+                "priority": 1,
+                "status": 1,
+                "project_group": "test@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T16:42:43.000Z",
+                "created_by": 440,
+                "srId": "TSR #763",
+                "dueBy": "133 days 20 hours 44 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 457,
+                    "leave_start_date": "2023-10-05T00:00:00.000Z",
+                    "leave_end_date": "2023-10-05T00:00:00.000Z"
+                },
+                "leaveFor": 2,
+                "userId": 457
+            },
+            {
+                "id": 762,
+                "id_department": 3,
+                "title": "Test Leave Request",
+                "description": "Test leave request",
+                "priority": 0,
+                "status": 1,
+                "project_group": "test@tudip.com, test@gmail.com, testqa@tudip.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T16:41:09.000Z",
+                "created_by": 440,
+                "srId": "TSR #762",
+                "dueBy": "133 days 20 hours 45 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 1117,
+                    "leave_start_date": "2023-10-04T00:00:00.000Z",
+                    "leave_end_date": "2023-10-05T00:00:00.000Z"
+                },
+                "leaveFor": 2,
+                "userId": 1117
+            },
+            {
+                "id": 761,
+                "id_department": 2,
+                "title": "yuewyiu",
+                "description": "yegehekj",
+                "priority": 4,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 16,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T15:05:04.000Z",
+                "created_by": 440,
+                "srId": "TSR #761",
+                "dueBy": "133 days 22 hours 21 minutes",
+                "issues": {
+                    "id": 16,
+                    "title": "Electric issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 760,
+                "id_department": 2,
+                "title": "uyruyeui",
+                "description": "jegkhk",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 23,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T15:04:13.000Z",
+                "created_by": 440,
+                "srId": "TSR #760",
+                "dueBy": "133 days 22 hours 22 minutes",
+                "issues": {
+                    "id": 23,
+                    "title": "No water in washroom"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 759,
+                "id_department": 2,
+                "title": "tetertet",
+                "description": "hhfhfh",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 20,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T15:02:06.000Z",
+                "created_by": 440,
+                "srId": "TSR #759",
+                "dueBy": "133 days 22 hours 24 minutes",
+                "issues": {
+                    "id": 20,
+                    "title": "Dustbin Stinks"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 758,
+                "id_department": 2,
+                "title": "fhfhghgh",
+                "description": "hhghghg",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 23,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T15:00:48.000Z",
+                "created_by": 440,
+                "srId": "TSR #758",
+                "dueBy": "133 days 22 hours 25 minutes",
+                "issues": {
+                    "id": 23,
+                    "title": "No water in washroom"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 757,
+                "id_department": 2,
+                "title": "tyteyg",
+                "description": "hgdhgdh",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 24,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T14:51:13.000Z",
+                "created_by": 440,
+                "srId": "TSR #757",
+                "dueBy": "133 days 22 hours 35 minutes",
+                "issues": {
+                    "id": 24,
+                    "title": "Floor cleaning"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 756,
+                "id_department": 1,
+                "title": "test",
+                "description": "dlgkdsge",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 2,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T14:02:31.000Z",
+                "created_by": 440,
+                "srId": "TSR #756",
+                "dueBy": "133 days 23 hours 24 minutes",
+                "issues": {
+                    "id": 2,
+                    "title": "Laptop is not working"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 755,
+                "id_department": 2,
+                "title": "fghjuytfd",
+                "description": "fvgbhnyhg",
+                "priority": 4,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 24,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T13:26:24.000Z",
+                "created_by": 440,
+                "srId": "TSR #755",
+                "dueBy": "134 days 0 hours 0 minutes",
+                "issues": {
+                    "id": 24,
+                    "title": "Floor cleaning"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 754,
+                "id_department": 2,
+                "title": "tesdszxds",
+                "description": "cvbhgtrfdc",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 24,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-05T13:24:32.000Z",
+                "created_by": 440,
+                "srId": "TSR #754",
+                "dueBy": "134 days 0 hours 2 minutes",
+                "issues": {
+                    "id": 24,
+                    "title": "Floor cleaning"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 753,
+                "id_department": 3,
+                "title": "test",
+                "description": "test",
+                "priority": 1,
+                "status": 1,
+                "project_group": "projectgroup@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-04T15:57:13.000Z",
+                "created_by": 440,
+                "srId": "TSR #753",
+                "dueBy": "134 days 21 hours 29 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-04T00:00:00.000Z",
+                    "leave_end_date": "2023-10-04T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 752,
+                "id_department": 4,
+                "title": "test",
+                "description": "title",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 34,
+                "amount": "200",
+                "file_paths": "Screenshot from 2023-10-04 15-12-01.png",
+                "created_at": "2023-10-04T15:52:35.000Z",
+                "created_by": 440,
+                "srId": "TSR #752",
+                "dueBy": "134 days 21 hours 34 minutes",
+                "issues": {
+                    "id": 34,
+                    "title": "Reimbursments issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 751,
+                "id_department": 4,
+                "title": "testingAccount",
+                "description": "testingAccount",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 34,
+                "amount": "100",
+                "file_paths": "Screenshot from 2023-10-04 19-59-58.png",
+                "created_at": "2023-10-04T15:50:37.000Z",
+                "created_by": 440,
+                "srId": "TSR #751",
+                "dueBy": "134 days 21 hours 36 minutes",
+                "issues": {
+                    "id": 34,
+                    "title": "Reimbursments issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 750,
+                "id_department": 3,
+                "title": "test",
+                "description": "test",
+                "priority": 4,
+                "status": 1,
+                "project_group": "SRgrp@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-04T15:48:30.000Z",
+                "created_by": 440,
+                "srId": "TSR #750",
+                "dueBy": "134 days 21 hours 38 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-04T00:00:00.000Z",
+                    "leave_end_date": "2023-10-04T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 749,
+                "id_department": 3,
+                "title": "testtitle",
+                "description": "TestTitle",
+                "priority": 2,
+                "status": 1,
+                "project_group": "testtitle@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-04T15:47:16.000Z",
+                "created_by": 440,
+                "srId": "TSR #749",
+                "dueBy": "134 days 21 hours 39 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-04T00:00:00.000Z",
+                    "leave_end_date": "2023-10-04T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 748,
+                "id_department": 3,
+                "title": "title",
+                "description": "testing",
+                "priority": 1,
+                "status": 1,
+                "project_group": "srgroup@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-04T15:45:06.000Z",
+                "created_by": 440,
+                "srId": "TSR #748",
+                "dueBy": "134 days 21 hours 41 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-04T00:00:00.000Z",
+                    "leave_end_date": "2023-10-04T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 747,
+                "id_department": 3,
+                "title": "testingSR",
+                "description": "testingSR",
+                "priority": 4,
+                "status": 1,
+                "project_group": "testingSR@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-04T15:41:24.000Z",
+                "created_by": 440,
+                "srId": "TSR #747",
+                "dueBy": "134 days 21 hours 45 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-04T00:00:00.000Z",
+                    "leave_end_date": "2023-10-04T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 746,
+                "id_department": 3,
+                "title": "srtest",
+                "description": "SRtest",
+                "priority": 2,
+                "status": 1,
+                "project_group": "tst@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-04T15:39:49.000Z",
+                "created_by": 440,
+                "srId": "TSR #746",
+                "dueBy": "134 days 21 hours 46 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-04T00:00:00.000Z",
+                    "leave_end_date": "2023-10-04T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 745,
+                "id_department": 3,
+                "title": "testing",
+                "description": "testing SR",
+                "priority": 2,
+                "status": 1,
+                "project_group": "srtesting@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-04T15:32:26.000Z",
+                "created_by": 440,
+                "srId": "TSR #745",
+                "dueBy": "134 days 21 hours 54 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-10-04T00:00:00.000Z",
+                    "leave_end_date": "2023-10-04T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 744,
+                "id_department": 4,
+                "title": "testing 12121",
+                "description": "test",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 34,
+                "amount": "10000",
+                "file_paths": "dummy.pdf",
+                "created_at": "2023-10-04T08:44:01.000Z",
+                "created_by": 440,
+                "srId": "TSR #744",
+                "dueBy": "135 days 4 hours 42 minutes",
+                "issues": {
+                    "id": 34,
+                    "title": "Reimbursments issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [
+                    {
+                        "id": 202,
+                        "id_service_request": 744,
+                        "id_user": 440,
+                        "comment": "test",
+                        "request_status": 1,
+                        "created_at": "2023-10-04T13:11:19.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-04T13:11:19.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    }
+                ],
+                "userId": "NA"
+            },
+            {
+                "id": 743,
+                "id_department": 11,
+                "title": "testing 2222",
+                "description": "test",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 89,
+                "amount": null,
+                "file_paths": "sample.pdf",
+                "created_at": "2023-10-04T08:42:53.000Z",
+                "created_by": 440,
+                "srId": "TSR #743",
+                "dueBy": "135 days 4 hours 43 minutes",
+                "issues": {
+                    "id": 89,
+                    "title": "Refer A Candidate "
+                },
+                "department": {
+                    "id": 11,
+                    "dept_code": "RC",
+                    "dept_name": "Recruitment"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 742,
+                "id_department": 2,
+                "title": "test 1111111",
+                "description": "test",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 25,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-10-04T08:39:16.000Z",
+                "created_by": 440,
+                "srId": "TSR #742",
+                "dueBy": "135 days 4 hours 47 minutes",
+                "issues": {
+                    "id": 25,
+                    "title": "Coffee machine issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 741,
+                "id_department": 3,
+                "title": "test",
+                "description": "test",
+                "priority": 2,
+                "status": 1,
+                "project_group": "testing@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:32:59.000Z",
+                "created_by": 440,
+                "srId": "TSR #741",
+                "dueBy": "143 days 4 hours 53 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 947,
+                    "leave_start_date": "2023-09-26T00:00:00.000Z",
+                    "leave_end_date": "2023-09-26T00:00:00.000Z"
+                },
+                "leaveFor": 2,
+                "userId": 947
+            },
+            {
+                "id": 740,
+                "id_department": 3,
+                "title": "leave request",
+                "description": "leave request",
+                "priority": 1,
+                "status": 1,
+                "project_group": "testing@gmail.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:32:15.000Z",
+                "created_by": 440,
+                "srId": "TSR #740",
+                "dueBy": "143 days 4 hours 54 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-09-26T00:00:00.000Z",
+                    "leave_end_date": "2023-09-26T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 739,
+                "id_department": 3,
+                "title": "leave related issue",
+                "description": "leave related issue",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 31,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:31:13.000Z",
+                "created_by": 440,
+                "srId": "TSR #739",
+                "dueBy": "143 days 4 hours 55 minutes",
+                "issues": {
+                    "id": 31,
+                    "title": "Leave related issue"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 738,
+                "id_department": 3,
+                "title": "extension in wfh",
+                "description": "extension in wfh",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 82,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:30:15.000Z",
+                "created_by": 440,
+                "srId": "TSR #738",
+                "dueBy": "143 days 4 hours 56 minutes",
+                "issues": {
+                    "id": 82,
+                    "title": "Extension in Work From Home"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 737,
+                "id_department": 3,
+                "title": "contact number change",
+                "description": "contact number change",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 40,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:28:50.000Z",
+                "created_by": 440,
+                "srId": "TSR #737",
+                "dueBy": "143 days 4 hours 57 minutes",
+                "issues": {
+                    "id": 40,
+                    "title": "Contact Number Change"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 736,
+                "id_department": 3,
+                "title": "bonafied certificate issue",
+                "description": "bonafied certificate issue",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 30,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:28:13.000Z",
+                "created_by": 440,
+                "srId": "TSR #736",
+                "dueBy": "143 days 4 hours 58 minutes",
+                "issues": {
+                    "id": 30,
+                    "title": "Bonafied certificate issue"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 735,
+                "id_department": 3,
+                "title": "address related issue",
+                "description": "address related issue",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 29,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:27:27.000Z",
+                "created_by": 440,
+                "srId": "TSR #735",
+                "dueBy": "143 days 4 hours 59 minutes",
+                "issues": {
+                    "id": 29,
+                    "title": "Address related issue"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 734,
+                "id_department": 4,
+                "title": "tds issue",
+                "description": "tds issue",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 35,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:25:31.000Z",
+                "created_by": 440,
+                "srId": "TSR #734",
+                "dueBy": "143 days 5 hours 1 minutes",
+                "issues": {
+                    "id": 35,
+                    "title": "TDS issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 733,
+                "id_department": 4,
+                "title": "salary slip issue",
+                "description": "salary slip issue",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 33,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:25:03.000Z",
+                "created_by": 440,
+                "srId": "TSR #733",
+                "dueBy": "143 days 5 hours 1 minutes",
+                "issues": {
+                    "id": 33,
+                    "title": "Salary slip issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 732,
+                "id_department": 4,
+                "title": "reimbursements issue",
+                "description": "reimbursements issue",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 34,
+                "amount": "92",
+                "file_paths": "1695716666463_Screenshot from 2023-09-25 17-22-57.png",
+                "created_at": "2023-09-26T08:24:27.000Z",
+                "created_by": 440,
+                "srId": "TSR #732",
+                "dueBy": "143 days 5 hours 2 minutes",
+                "issues": {
+                    "id": 34,
+                    "title": "Reimbursments issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 731,
+                "id_department": 4,
+                "title": "other",
+                "description": "other",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 36,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:23:16.000Z",
+                "created_by": 440,
+                "srId": "TSR #731",
+                "dueBy": "143 days 5 hours 3 minutes",
+                "issues": {
+                    "id": 36,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 730,
+                "id_department": 2,
+                "title": "water bottle issue",
+                "description": "water bottle issue",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 19,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:22:47.000Z",
+                "created_by": 440,
+                "srId": "TSR #730",
+                "dueBy": "143 days 5 hours 3 minutes",
+                "issues": {
+                    "id": 19,
+                    "title": "Water bottle issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 729,
+                "id_department": 2,
+                "title": "tasks from management",
+                "description": "tasks from management",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 27,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:22:11.000Z",
+                "created_by": 440,
+                "srId": "TSR #729",
+                "dueBy": "143 days 5 hours 4 minutes",
+                "issues": {
+                    "id": 27,
+                    "title": "Tasks from management"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 728,
+                "id_department": 2,
+                "title": "request for cab",
+                "description": "request for cab",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 18,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:21:24.000Z",
+                "created_by": 440,
+                "srId": "TSR #728",
+                "dueBy": "143 days 5 hours 5 minutes",
+                "issues": {
+                    "id": 18,
+                    "title": "Request for Cab"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 727,
+                "id_department": 2,
+                "title": "other",
+                "description": "other",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 28,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:20:52.000Z",
+                "created_by": 440,
+                "srId": "TSR #727",
+                "dueBy": "143 days 5 hours 5 minutes",
+                "issues": {
+                    "id": 28,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 726,
+                "id_department": 2,
+                "title": "No water",
+                "description": "No water",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 23,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:20:17.000Z",
+                "created_by": 440,
+                "srId": "TSR #726",
+                "dueBy": "143 days 5 hours 6 minutes",
+                "issues": {
+                    "id": 23,
+                    "title": "No water in washroom"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 725,
+                "id_department": 2,
+                "title": "No drinking water",
+                "description": "No drinking water",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 22,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:19:48.000Z",
+                "created_by": 440,
+                "srId": "TSR #725",
+                "dueBy": "143 days 5 hours 6 minutes",
+                "issues": {
+                    "id": 22,
+                    "title": "No drinking Water"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 724,
+                "id_department": 2,
+                "title": "leakage issue",
+                "description": "leakage issue",
+                "priority": 4,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 17,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-26T08:19:04.000Z",
+                "created_by": 440,
+                "srId": "TSR #724",
+                "dueBy": "143 days 5 hours 7 minutes",
+                "issues": {
+                    "id": 17,
+                    "title": "Leakage issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 723,
+                "id_department": 2,
+                "title": "furniture",
+                "description": "furniture",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 15,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:28:43.000Z",
+                "created_by": 440,
+                "srId": "TSR #723",
+                "dueBy": "143 days 19 hours 58 minutes",
+                "issues": {
+                    "id": 15,
+                    "title": "Furniture issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 722,
+                "id_department": 2,
+                "title": "food issue",
+                "description": "food issue",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 26,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:24:31.000Z",
+                "created_by": 440,
+                "srId": "TSR #722",
+                "dueBy": "143 days 20 hours 2 minutes",
+                "issues": {
+                    "id": 26,
+                    "title": "Food issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 721,
+                "id_department": 1,
+                "title": "nvhhj",
+                "description": "vhh",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 11,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:21:36.000Z",
+                "created_by": 440,
+                "srId": "TSR #721",
+                "dueBy": "143 days 20 hours 5 minutes",
+                "issues": {
+                    "id": 11,
+                    "title": "Block accounts"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 720,
+                "id_department": 1,
+                "title": "n nnmmnm",
+                "description": "hghghhjk",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 9,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:20:03.000Z",
+                "created_by": 440,
+                "srId": "TSR #720",
+                "dueBy": "143 days 20 hours 6 minutes",
+                "issues": {
+                    "id": 9,
+                    "title": "Create Group"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 719,
+                "id_department": 4,
+                "title": "ghghhj",
+                "description": "cghvhh",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 35,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:19:32.000Z",
+                "created_by": 440,
+                "srId": "TSR #719",
+                "dueBy": "143 days 20 hours 7 minutes",
+                "issues": {
+                    "id": 35,
+                    "title": "TDS issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 718,
+                "id_department": 2,
+                "title": "floor cleaning",
+                "description": "floor cleaning",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 24,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:18:53.000Z",
+                "created_by": 440,
+                "srId": "TSR #718",
+                "dueBy": "143 days 20 hours 7 minutes",
+                "issues": {
+                    "id": 24,
+                    "title": "Floor cleaning"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 717,
+                "id_department": 1,
+                "title": "ghghhh",
+                "description": "gghhj",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 5,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:18:39.000Z",
+                "created_by": 440,
+                "srId": "TSR #717",
+                "dueBy": "143 days 20 hours 8 minutes",
+                "issues": {
+                    "id": 5,
+                    "title": "Laptop slowness issue"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 716,
+                "id_department": 2,
+                "title": "electeric",
+                "description": "electric",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 16,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:18:18.000Z",
+                "created_by": 440,
+                "srId": "TSR #716",
+                "dueBy": "143 days 20 hours 8 minutes",
+                "issues": {
+                    "id": 16,
+                    "title": "Electric issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [
+                    {
+                        "id": 204,
+                        "id_service_request": 716,
+                        "id_user": 440,
+                        "comment": "test",
+                        "request_status": 1,
+                        "created_at": "2023-10-05T16:33:11.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-05T16:33:11.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    }
+                ],
+                "userId": "NA"
+            },
+            {
+                "id": 715,
+                "id_department": 2,
+                "title": "dustbin",
+                "description": "dustbin",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 20,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:17:07.000Z",
+                "created_by": 440,
+                "srId": "TSR #715",
+                "dueBy": "143 days 20 hours 9 minutes",
+                "issues": {
+                    "id": 20,
+                    "title": "Dustbin Stinks"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 714,
+                "id_department": 1,
+                "title": "ghghjj",
+                "description": "nmmnmn",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 8,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:16:43.000Z",
+                "created_by": 440,
+                "srId": "TSR #714",
+                "dueBy": "143 days 20 hours 10 minutes",
+                "issues": {
+                    "id": 8,
+                    "title": "Add in Group & SteerSimple"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 713,
+                "id_department": 2,
+                "title": "test2",
+                "description": "test2",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 25,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:16:15.000Z",
+                "created_by": 440,
+                "srId": "TSR #713",
+                "dueBy": "143 days 20 hours 10 minutes",
+                "issues": {
+                    "id": 25,
+                    "title": "Coffee machine issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 712,
+                "id_department": 1,
+                "title": "test1",
+                "description": "test1",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 7,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:15:03.000Z",
+                "created_by": 440,
+                "srId": "TSR #712",
+                "dueBy": "143 days 20 hours 11 minutes",
+                "issues": {
+                    "id": 7,
+                    "title": "Mobile Device requirement"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 711,
+                "id_department": 2,
+                "title": "bbvvvbbbnnb",
+                "description": "hfhghg",
+                "priority": 3,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 27,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:14:26.000Z",
+                "created_by": 440,
+                "srId": "TSR #711",
+                "dueBy": "143 days 20 hours 12 minutes",
+                "issues": {
+                    "id": 27,
+                    "title": "Tasks from management"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 710,
+                "id_department": 1,
+                "title": "nbxnb",
+                "description": "nxnmx",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 1,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:13:57.000Z",
+                "created_by": 440,
+                "srId": "TSR #710",
+                "dueBy": "143 days 20 hours 12 minutes",
+                "issues": {
+                    "id": 1,
+                    "title": "Internet Issue"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 709,
+                "id_department": 1,
+                "title": "nsvsn",
+                "description": "nvnvc",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 8,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:13:25.000Z",
+                "created_by": 440,
+                "srId": "TSR #709",
+                "dueBy": "143 days 20 hours 13 minutes",
+                "issues": {
+                    "id": 8,
+                    "title": "Add in Group & SteerSimple"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 708,
+                "id_department": 2,
+                "title": "hhvh",
+                "description": "cgghh",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 25,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:13:00.000Z",
+                "created_by": 440,
+                "srId": "TSR #708",
+                "dueBy": "143 days 20 hours 13 minutes",
+                "issues": {
+                    "id": 25,
+                    "title": "Coffee machine issue"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 707,
+                "id_department": 4,
+                "title": "hghghgj",
+                "description": "jhjhjj",
+                "priority": 0,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 36,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:12:38.000Z",
+                "created_by": 440,
+                "srId": "TSR #707",
+                "dueBy": "143 days 20 hours 14 minutes",
+                "issues": {
+                    "id": 36,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 706,
+                "id_department": 3,
+                "title": "mnmnm",
+                "description": "nbnnm",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 82,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:11:40.000Z",
+                "created_by": 440,
+                "srId": "TSR #706",
+                "dueBy": "143 days 20 hours 15 minutes",
+                "issues": {
+                    "id": 82,
+                    "title": "Extension in Work From Home"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 705,
+                "id_department": 3,
+                "title": "uteutur",
+                "description": "dhsdhg",
+                "priority": 4,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 67,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:11:11.000Z",
+                "created_by": 440,
+                "srId": "TSR #705",
+                "dueBy": "143 days 20 hours 15 minutes",
+                "issues": {
+                    "id": 67,
+                    "title": "Resignation"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 704,
+                "id_department": 3,
+                "title": "hghghgh",
+                "description": "gcgfgfg",
+                "priority": 1,
+                "status": 1,
+                "project_group": "tettyt@tudi.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:06:19.000Z",
+                "created_by": 440,
+                "srId": "TSR #704",
+                "dueBy": "143 days 20 hours 20 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-09-04T00:00:00.000Z",
+                    "leave_end_date": "2023-09-06T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 703,
+                "id_department": 3,
+                "title": "ytytyty",
+                "description": "hgghgh",
+                "priority": 1,
+                "status": 1,
+                "project_group": "testtyii@tuud.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:04:54.000Z",
+                "created_by": 440,
+                "srId": "TSR #703",
+                "dueBy": "143 days 20 hours 21 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-09-04T00:00:00.000Z",
+                    "leave_end_date": "2023-09-07T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 702,
+                "id_department": 3,
+                "title": "gfgfgfg",
+                "description": "fghfhfh",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 32,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:03:40.000Z",
+                "created_by": 440,
+                "srId": "TSR #702",
+                "dueBy": "143 days 20 hours 23 minutes",
+                "issues": {
+                    "id": 32,
+                    "title": "Other"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 701,
+                "id_department": 3,
+                "title": "ytyty",
+                "description": "hdhgh",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 39,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:03:21.000Z",
+                "created_by": 440,
+                "srId": "TSR #701",
+                "dueBy": "143 days 20 hours 23 minutes",
+                "issues": {
+                    "id": 39,
+                    "title": "Week off Change"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 700,
+                "id_department": 3,
+                "title": "grtrtr",
+                "description": "hghghgh",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 67,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:02:32.000Z",
+                "created_by": 440,
+                "srId": "TSR #700",
+                "dueBy": "143 days 20 hours 24 minutes",
+                "issues": {
+                    "id": 67,
+                    "title": "Resignation"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 699,
+                "id_department": 3,
+                "title": "trtrtrt",
+                "description": "hfhfhf",
+                "priority": 4,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 81,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:01:56.000Z",
+                "created_by": 440,
+                "srId": "TSR #699",
+                "dueBy": "143 days 20 hours 24 minutes",
+                "issues": {
+                    "id": 81,
+                    "title": "Permanent Work From Home"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 698,
+                "id_department": 3,
+                "title": "tytty",
+                "description": "gfgfgf",
+                "priority": 2,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 31,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:01:33.000Z",
+                "created_by": 440,
+                "srId": "TSR #698",
+                "dueBy": "143 days 20 hours 25 minutes",
+                "issues": {
+                    "id": 31,
+                    "title": "Leave related issue"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 697,
+                "id_department": 2,
+                "title": "nmmm",
+                "description": "hhgghg",
+                "priority": 3,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 18,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T17:00:13.000Z",
+                "created_by": 440,
+                "srId": "TSR #697",
+                "dueBy": "143 days 20 hours 26 minutes",
+                "issues": {
+                    "id": 18,
+                    "title": "Request for Cab"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [
+                    {
+                        "id": 201,
+                        "id_service_request": 697,
+                        "id_user": 440,
+                        "comment": "nbnbnb",
+                        "request_status": 1,
+                        "created_at": "2023-09-25T17:00:27.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-09-25T17:00:27.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    },
+                    {
+                        "id": 203,
+                        "id_service_request": 697,
+                        "id_user": 440,
+                        "comment": "ghgjjn",
+                        "request_status": 1,
+                        "created_at": "2023-10-05T15:06:03.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-10-05T15:06:03.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    }
+                ],
+                "userId": "NA"
+            },
+            {
+                "id": 696,
+                "id_department": 4,
+                "title": "hghgh",
+                "description": "vbvbvb",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 33,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T16:59:14.000Z",
+                "created_by": 440,
+                "srId": "TSR #696",
+                "dueBy": "143 days 20 hours 27 minutes",
+                "issues": {
+                    "id": 33,
+                    "title": "Salary slip issue"
+                },
+                "department": {
+                    "id": 4,
+                    "dept_code": "HR-ACC",
+                    "dept_name": "HR and Accounts"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 695,
+                "id_department": 3,
+                "title": "test",
+                "description": "ytytyt",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 40,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T16:58:14.000Z",
+                "created_by": 440,
+                "srId": "TSR #695",
+                "dueBy": "143 days 20 hours 28 minutes",
+                "issues": {
+                    "id": 40,
+                    "title": "Contact Number Change"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 694,
+                "id_department": 3,
+                "title": "mjhgfdfgh",
+                "description": "kjhghjkl",
+                "priority": 3,
+                "status": 1,
+                "project_group": "hgfdf@erfg.vom",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T16:57:15.000Z",
+                "created_by": 440,
+                "srId": "TSR #694",
+                "dueBy": "143 days 20 hours 29 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-09-25T00:00:00.000Z",
+                    "leave_end_date": "2023-09-25T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 693,
+                "id_department": 1,
+                "title": "ghgh",
+                "description": "nbnbn",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 6,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T16:56:18.000Z",
+                "created_by": 440,
+                "srId": "TSR #693",
+                "dueBy": "143 days 20 hours 30 minutes",
+                "issues": {
+                    "id": 6,
+                    "title": "Laptop replacement"
+                },
+                "department": {
+                    "id": 1,
+                    "dept_code": "NT",
+                    "dept_name": "Network"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 692,
+                "id_department": 2,
+                "title": "hvhgh",
+                "description": "ghghghg",
+                "priority": 4,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 20,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T16:55:52.000Z",
+                "created_by": 440,
+                "srId": "TSR #692",
+                "dueBy": "143 days 20 hours 30 minutes",
+                "issues": {
+                    "id": 20,
+                    "title": "Dustbin Stinks"
+                },
+                "department": {
+                    "id": 2,
+                    "dept_code": "AD",
+                    "dept_name": "Admin"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "userId": "NA"
+            },
+            {
+                "id": 691,
+                "id_department": 3,
+                "title": "Sufi",
+                "description": "kjuytrtyu fghjlkj",
+                "priority": 2,
+                "status": 1,
+                "project_group": "ngfd@sdfg.vhj",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T16:54:09.000Z",
+                "created_by": 440,
+                "srId": "TSR #691",
+                "dueBy": "143 days 20 hours 32 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-09-25T00:00:00.000Z",
+                    "leave_end_date": "2023-09-25T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            },
+            {
+                "id": 690,
+                "id_department": 3,
+                "title": "Test SR",
+                "description": "Testing SR",
+                "priority": 1,
+                "status": 1,
+                "project_group": null,
+                "id_issue_type": 29,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T16:53:25.000Z",
+                "created_by": 440,
+                "srId": "TSR #690",
+                "dueBy": "143 days 20 hours 33 minutes",
+                "issues": {
+                    "id": 29,
+                    "title": "Address related issue"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [
+                    {
+                        "id": 200,
+                        "id_service_request": 690,
+                        "id_user": 440,
+                        "comment": "test",
+                        "request_status": 1,
+                        "created_at": "2023-09-25T16:53:52.000Z",
+                        "created_by": "Nirmal",
+                        "updated_at": "2023-09-25T16:53:52.000Z",
+                        "updated_by": null,
+                        "is_deleted": 0,
+                        "deleted_at": null,
+                        "deleted_by": null
+                    }
+                ],
+                "userId": "NA"
+            },
+            {
+                "id": 689,
+                "id_department": 3,
+                "title": "Sufiffv v",
+                "description": "fffwde veef",
+                "priority": 3,
+                "status": 1,
+                "project_group": "dfff@dfgf.com",
+                "id_issue_type": 80,
+                "amount": null,
+                "file_paths": null,
+                "created_at": "2023-09-25T16:50:55.000Z",
+                "created_by": 440,
+                "srId": "TSR #689",
+                "dueBy": "143 days 20 hours 35 minutes",
+                "issues": {
+                    "id": 80,
+                    "title": "Leave Request"
+                },
+                "department": {
+                    "id": 3,
+                    "dept_code": "HR",
+                    "dept_name": "Human Resource"
+                },
+                "employeeId": "14",
+                "employeeName": "Nirmal Behera",
+                "comments": [],
+                "leaveDates": {
+                    "id_employee": 440,
+                    "leave_start_date": "2023-09-25T00:00:00.000Z",
+                    "leave_end_date": "2023-09-27T00:00:00.000Z"
+                },
+                "leaveFor": 1,
+                "userId": 440
+            }
+        ]
+    }
+}

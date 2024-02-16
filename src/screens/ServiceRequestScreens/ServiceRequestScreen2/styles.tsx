@@ -27,24 +27,24 @@ const styles = StyleSheet.create({
         backgroundColor: color.ACCENT_BLUE,
         flexDirection: 'row',
         padding: 10,
-        width: '100%'
+        width: '100%',
     },
     tableTitleText: {
         color: color.WHITE,
         fontSize: 15,
         fontWeight: '900',
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',
     },
     tableValueTextWrapper: {
         borderBottomWidth: 1,
         borderBottomColor: color.OFF_WHITE,
-        paddingVertical: 10
+        paddingVertical: 10,
     },
     tableValueText: {
         color: color.GREY_COLOR,
         fontSize: 15,
         fontFamily: 'Poppins-Regular',
-        flexWrap: 'wrap'
+        flexWrap: 'wrap',
     },
     ButtonView: {
         position: 'absolute',

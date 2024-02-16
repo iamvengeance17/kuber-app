@@ -73,54 +73,47 @@ const ServiceRequestsView = (props: Props) => {
                     placeholder={stringText.SearchByTitle}
                     placeholderTextColor={color.ACCENT_BLUE}
                     style={styles.ServiceRequestButtonText}
-            />
+                />
             </View>
-           
-                <View style={{ width: '100%'}}>
-                    <View style={styles.tableTitleWrapper}>
-                        <View
-                            style={[ { width: 100 }]}
-                        >
-                            <RNText style={[styles.tableTitleText]}>
-                                Ticket No
-                            </RNText>
-                        </View>
-                            <RNText style={styles.tableTitleText}>Title</RNText>
-                    </View>
-                    <DataTable style={{ width: '100%' }}>
-                        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-                            {items.map((item) => (
-                                <TouchableOpacity key={item.key}
-                                    style={{
-                                        flexDirection: 'row',
-                                        paddingHorizontal: 10
-                                    }}
-                                    onPress={() => GoToEditServiceRequests()}
-                                >
-                                    <View
-                                        style={[
-                                            styles.tableValueTextWrapper,
-                                            {
-                                                width: 100
-                                            }
-                                        ]}
-                                    >
-                                        <RNText style={[styles.tableValueText]}>
-                                            {item.TicketNo}
-                                        </RNText>
-                                    </View>
-                                    <View
-                                        style={[styles.tableValueTextWrapper]}
-                                    >
-                                        <RNText style={[styles.tableValueText]}>
-                                            {item.Title}
-                                        </RNText>
-                                    </View>
-                                </TouchableOpacity>
-                            ))}
-                        </ScrollView>
-                    </DataTable>
+
+            <View style={{ width: '100%' }}>
+                <View style={styles.tableTitleWrapper}>
+                    <RNText style={[styles.tableTitleText]}>Ticket No</RNText>
+                    <RNText style={styles.tableTitleText}>Title</RNText>
                 </View>
+                <DataTable style={{ width: '100%' }}>
+                    <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+                        {items.map((item) => (
+                            <TouchableOpacity
+                                key={item.key}
+                                style={{
+                                    flexDirection: 'row',
+                                    paddingHorizontal: 10
+                                }}
+                                onPress={() => GoToEditServiceRequests()}
+                            >
+                                <View
+                                    style={[
+                                        styles.tableValueTextWrapper,
+                                        {
+                                            width: 100
+                                        }
+                                    ]}
+                                >
+                                    <RNText style={[styles.tableValueText]}>
+                                        {item.TicketNo}
+                                    </RNText>
+                                </View>
+                                <View style={[styles.tableValueTextWrapper]}>
+                                    <RNText style={[styles.tableValueText]}>
+                                        {item.Title}
+                                    </RNText>
+                                </View>
+                            </TouchableOpacity>
+                        ))}
+                    </ScrollView>
+                </DataTable>
+            </View>
             <TouchableOpacity
                 style={styles.ButtonView}
                 onPress={() => GoToEditServiceRequests()}
