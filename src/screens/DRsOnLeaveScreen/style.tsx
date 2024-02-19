@@ -5,7 +5,6 @@ import { Dropdown } from "react-native-element-dropdown";
 
 const styles = StyleSheet.create({
     parentContainer:{
-        // backgroundColor:color.WHITE,
         justifyContent:'center'
     },
     headerText:{
@@ -27,10 +26,8 @@ const styles = StyleSheet.create({
     dropDownContainer:{
         flexDirection:'row',
         justifyContent:'space-around',
-        // backgroundColor:'blue'
     },
     dropdown:{
-        // backgroundColor:'red'
         borderWidth:1,
         width:'45%',
         borderRadius:5,
@@ -39,23 +36,25 @@ const styles = StyleSheet.create({
 
     },
     tableTitleWrapper:{
-        width: 200,
+        width: 240,
+
     },
     tableTitleText:{
         color: color.WHITE,
         fontSize: 15,
         fontWeight:'900',
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',
+        marginRight:6
 
     },
     tableValueTextWrapper:{
-        width: 200,
-        marginRight:6
+        width: 240,
+        
     },
     tableValueText:{
         color: color.GREY_COLOR,
         fontSize: 15,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',  
     }
 })
 

@@ -1,13 +1,14 @@
-import React, { useState } from "react";
-import { Text, View, ScrollView, SafeAreaView, TextInput } from "react-native";
+import React, { useState, SetStateAction, Dispatch } from "react";
+import { Text, View, ScrollView, SafeAreaView, TextInput, TouchableOpacity } from "react-native";
 import RNText from "../../component/RNText";
 import { Dropdown } from "react-native-element-dropdown";
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import styles from "./style"
 import { color } from "../../utils/constants/color";
 import { DataTable } from 'react-native-paper';
-
-
+import Entypo from "react-native-vector-icons/Entypo"
+import { stringText } from "../../utils/constants/stringsText";
+import ActionStatusPopUpView from "../ActionStatusPopUp/ActionStatusPopUpView";
 
 
 
@@ -42,7 +43,7 @@ const items = [
         "leave_end_date": "2023-10-07T00:00:00.000Z",
         "desc": "test",
         "service_request_id": 766,
-        "status": 1,
+        "status": 0,
         "name": "Deepak Kumar"
     },
     {
@@ -54,15 +55,38 @@ const items = [
         "desc": "Test leave request",
         "service_request_id": 762,
         "status": 1,
+        "name": "Jhon "
+    },
+    {
+        "id": 12767,
+        "id_employee": "676",
+        "id_leave_type": 246,
+        "leave_start_date": "2023-10-04T00:00:00.000Z",
+        "leave_end_date": "2023-10-05T00:00:00.000Z",
+        "desc": "Test leave request",
+        "service_request_id": 762,
+        "status": 2,
         "name": "Sayali Kuchekar "
     }
 ]
 
+export type Props = {
+    navigation: any;
+    setStatus: Dispatch<SetStateAction<string>>;
+    status: string;
+    setMonth: Dispatch<SetStateAction<string>>;
+    setActionPopupVisibility: Dispatch<SetStateAction<boolean>>;
+    month: string;
+    actionButtonClicked: (isVisible: boolean) => void;
+    isVisible: boolean;
+};
 
-const DrsOnLeaveView: React.FC = () => {
 
-    const [status, setStatus] = useState<string>('');
-    const [month, setMonth] = useState<string>('');
+const DrsOnLeaveView = (props: Props) => {
+
+    const { navigation, isVisible, status, setStatus, month, setMonth, actionButtonClicked, setActionPopupVisibility } = props;
+    const [popupVisibility, setPopupVisibility] = useState<boolean>(false);
+    const [empName, setEmpName] = useState<string>("")
 
     const TableRow: React.FC<{ title: string }> = ({ title }) => {
         return (
@@ -72,9 +96,15 @@ const DrsOnLeaveView: React.FC = () => {
         );
     };
 
-    const TableValueRow: React.FC<{ title: string }> = ({ title }) => {
+    const TableValueRow: React.FC<{ title?: string, iconName?: string,status?:number,isCross?:boolean }> = ({ title, iconName,status,isCross }) => {
         return (
             <DataTable.Cell style={styles.tableValueTextWrapper}>
+                {
+                    iconName !== "" ?
+                        <Entypo name={iconName} style={[styles.tableValueText,{color:isCross ? color.DARK_RED:status==0?color.BLACK : status == 1 ? color.DARK_GREEN:color.DARK_RED}]} />
+                        :
+                        <RNText style={styles.tableValueText}>{title}</RNText>
+                }
                 <RNText style={styles.tableValueText}>{title}</RNText>
             </DataTable.Cell>
         );
@@ -87,13 +117,13 @@ const DrsOnLeaveView: React.FC = () => {
                 <View style={styles.parentContainer}>
                     <View>
                         <RNText style={styles.headerText}>
-                            DRs On Leave In Selected Month
+                            {stringText.DRsOnLeaveInSelectedMonth}
                         </RNText>
                     </View>
                     <View style={styles.searchService}>
                         <Ionicons name="search" color={color.DARK_BLUE} size={24} />
                         <TextInput
-                            placeholder='Search'
+                            placeholder={stringText.Search}
                             placeholderTextColor={color.ACCENT_BLUE}
                         />
                     </View>
@@ -104,7 +134,7 @@ const DrsOnLeaveView: React.FC = () => {
                             maxHeight={600}
                             labelField="label"
                             valueField="value"
-                            placeholder='Select Department'
+                            placeholder={stringText.SelectDepartment}
                             value={status}
                             onChange={item => {
                                 setStatus(item.value);
@@ -116,7 +146,7 @@ const DrsOnLeaveView: React.FC = () => {
                             maxHeight={600}
                             labelField="label"
                             valueField="value"
-                            placeholder='Select Month'
+                            placeholder={stringText.SelectMonth}
                             value={month}
                             onChange={item => {
                                 setMonth(item.value);
@@ -126,33 +156,36 @@ const DrsOnLeaveView: React.FC = () => {
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                         <DataTable >
                             <DataTable.Header style={{ backgroundColor: color.ACCENT_BLUE }}>
-                                <TableRow title="EMPLOYEE ID" />
-                                <TableRow title="EMPLOYEE NAME" />
-                                <TableRow title="LEAVE START DATE" />
-                                <TableRow title="LEAVE END DATE" />
-                                <TableRow title="DESCRIPTION" />
-                                <TableRow title="STATUS" />
-                                <TableRow title="ACTION" />
+                                <TableRow title={stringText.EmployeeID} />
+                                <TableRow title={stringText.EmployeeName} />
+                                <TableRow title={stringText.LeaveStartDate} />
+                                <TableRow title={stringText.LeaveEndDate} />
+                                <TableRow title={stringText.Description} />
+                                <TableRow title={stringText.Status} />
+                                <TableRow title={stringText.Action} />
                             </DataTable.Header>
-
                             <ScrollView>
                                 {items.map((item) => (
-
                                     <DataTable.Row key={item.id}>
                                         <TableValueRow title={item.id_employee} />
                                         <TableValueRow title={item.name} />
                                         <TableValueRow title={item.leave_start_date} />
                                         <TableValueRow title={item.leave_end_date} />
                                         <TableValueRow title={item.desc} />
-                                        <TableValueRow title={item.status.toString()} />
+                                        <TouchableOpacity>
+                                            <TableValueRow status={item.status} iconName={item.status.toString() == '0' ? "icloud" : item.status.toString() == '1' ? "check" : "cross"} />
+                                        </TouchableOpacity>
+                                        <TouchableOpacity onPress={() => (setPopupVisibility(!popupVisibility), setEmpName(item.name))}>
+                                            <TableValueRow isCross={true} status={item.status} iconName={"cross"} />
+                                        </TouchableOpacity>
+
                                     </DataTable.Row>
                                 ))}
                             </ScrollView>
                         </DataTable>
-
-
                     </ScrollView>
                 </View>
+                <ActionStatusPopUpView setActionPopupVisibility={setPopupVisibility} visible={popupVisibility} navigation={navigation} employeeName={empName} />
             </ScrollView>
         </SafeAreaView>
     )
