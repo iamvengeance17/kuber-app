@@ -53,5 +53,17 @@ export const stringText = {
     Priority: "Priority",
     Create: "Create",
     LeaveAccrualReport:"Leave Accrual Report",
-    SelectDepartment:"Select Department"
+    SelectDepartment:"Select Department",
+    DRsOnLeaveInSelectedMonth:"DRs On Leave In Selected Month",
+    Search:"Search",
+    SelectMonth:"Select Month",
+    EmployeeID : "Employee ID",
+    EmployeeName : "Employee Name",
+    LeaveStartDate : "Leave Start Date",
+    LeaveEndDate : "Leave End Date",
+    Action:"Action",
+    AreYouSureWantToReject:"Are You Sure Want To Reject",
+    Leave:"Leave",
+    Cancel:"Cancel",
+    Ok:"Ok"
 }
