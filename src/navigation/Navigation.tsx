@@ -37,6 +37,7 @@ import EditServiceRequests from '../screens/EditServiceRequests';
 import ServiceRequestsScreen2 from '../screens/ServiceRequestScreens/ServiceRequestScreen2';
 import LeavesDetailsScreen from '../screens/LeavesDetails';
 import AddServiceRequests from '../screens/AddServiceRequests';
+import EmplyeeTreeScreen from '../screens/EmplyeeTreeScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -293,6 +294,27 @@ const NavigationDrawer = (props: any) => {
             <Drawer.Screen
                 name="Leaves Details"
                 component={LeavesDetails}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/fork.png')}
+                        />
+                    ),
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [{
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular'
+                    }, Platform.OS === 'ios' && { fontWeight: '400' }]
+                }}
+            />
+             <Drawer.Screen
+                name="Employee Tree Details"
+                component={EmployeeTreeDetails}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer
@@ -736,6 +758,37 @@ const LeavesDetails = (props: any) => {
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
                             <RNText style={styles.headerStyles}>Leaves Details</RNText>
+                        </View>
+                    ),
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
+const EmployeeTreeDetails = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name="Employee Tree Details"
+                component={EmplyeeTreeScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.openDrawer()}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo name="menu" color={color.DARK_BLUE} size={24} />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>Employee Tree Details</RNText>
                         </View>
                     ),
                 }}
