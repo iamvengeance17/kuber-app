@@ -23,14 +23,20 @@ const ServiceRequestsScreen2 = (props: Props) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
-
-    const GoToEditServiceRequests = () => {
-        navigation.navigate('Edit Service Requests');
+    const GoToEditServiceRequests = (ticketID?:string) => {
+        navigation.navigate('Edit Service Requests',{ticketID:ticketID});
     };
+    const GoToAddServiceRequests = () => {
+        navigation.navigate('Add Service Requests');
+    };
+
+    
+
 
     return (
         <ServiceRequestsView
         GoToEditServiceRequests={GoToEditServiceRequests}
+        GoToAddServiceRequests={GoToAddServiceRequests}
         />
     );
 };

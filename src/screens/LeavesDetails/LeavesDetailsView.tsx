@@ -35,13 +35,13 @@ const LeavesDetailsView = (props: Props) => {
             return text.substring(0, maxLength) + '...';
         };
         return (
-            <>
+            <View style={styles.tableWrapper}>
                 <RNText
                     style={[
                         styles.tableTopTitleText,
                         {
                             fontWeight: '700',
-                            marginTop: 20,
+                            marginVertical: 10,
                             textAlign: 'center'
                         }
                     ]}
@@ -53,7 +53,7 @@ const LeavesDetailsView = (props: Props) => {
                     showsHorizontalScrollIndicator={false}
                     contentContainerStyle={{ flexGrow: 1 }}
                 >
-                    <View style={styles.tableWrapper}>
+                    <View >
                         <View>
                             <View style={styles.tableTitleWrapper}>
                                 <RNText style={[styles.tableTitleText]}>
@@ -82,6 +82,7 @@ const LeavesDetailsView = (props: Props) => {
                                             .slice(0, 5)
                                             .map(([key, value]) => (
                                                 <View
+                                                key={key}
                                                     style={
                                                         styles.tableValueTextWrapper
                                                     }
@@ -97,9 +98,7 @@ const LeavesDetailsView = (props: Props) => {
                                                               ).toLocaleDateString(
                                                                   'en-GB'
                                                               )
-                                                            : truncateText(
-                                                                  value.toString()
-                                                              )}
+                                                            : index > 2 ? value.toString():  truncateText(value.toString())}
                                                     </RNText>
                                                 </View>
                                             ))}
@@ -109,7 +108,7 @@ const LeavesDetailsView = (props: Props) => {
                         </View>
                     </View>
                 </ScrollView>
-            </>
+            </View>
         );
     };
 
@@ -137,7 +136,8 @@ const LeavesDetailsView = (props: Props) => {
                             backgroundColor: isVisible
                                 ? color.WHITE
                                 : color.WHITE,
-                            borderRadius: 6,
+                            borderRadius:isVisible? 0: 6,
+                            borderTopEndRadius:6,
                             elevation: 2
                         }
                     ]}
@@ -188,7 +188,7 @@ const LeavesDetailsView = (props: Props) => {
                     {stringText.LeaveAccrualReport}
                 </RNText>
 
-                <View style={styles.tableWrapper}>
+                <View style={[styles.tableWrapper,{borderRadius:6,marginVertical:10}]}>
                     <DataTable style={{ width: '100%' }}>
                         {Object.entries(LeavesData.data)
                             .slice(0, 11)
@@ -223,7 +223,7 @@ const LeavesDetailsView = (props: Props) => {
 
                 {LeavesData.data.leaveAccrualList?.map(
                     (leaveAccrualListData, index) => (
-                        <YearlyLeavedDetails
+                        <YearlyLeavedDetails key={index}
                             leaveAccrualListData={leaveAccrualListData}
                         />
                     )

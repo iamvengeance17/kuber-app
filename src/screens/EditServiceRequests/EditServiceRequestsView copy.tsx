@@ -1,17 +1,16 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, Text,TextInput,TouchableOpacity,ScrollView } from 'react-native';
+import {  View, Text,TextInput,TouchableOpacity,ScrollView } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
-import AntDesign from "react-native-vector-icons/AntDesign"
 import styles from './style';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Value, color } from 'react-native-reanimated';
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
 import DeparmentData from "../../utils/constants/DepartmentsData.json"
+import { ServiceDataTypes } from '.';
 
 const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
     label: item.dept_name,
-    value: item.id
+    value: item
 }));
 
 const requestTypeData = [
@@ -47,19 +46,18 @@ const statusData = [
 
 
 export type Props = {
-   title:string;
-   ticketID:string;
+    serviceData:ServiceDataTypes,
+    handelUpdateServiceData:(name:string,value:string | number | object)=>void;
 };
 
 const EditServiceRequestsView = (props: Props) => {
+  
     const [department, setDepartment] = useState<string>('');
     const [requestType, setRequestType] = useState<string>('');
     const [priority, setPriority] = useState<string>('');
     const [currentStatus, setCurrentStatus] = useState<string>('');
-
-
-
     const [isFocus, setIsFocus] = useState(false);
+    
 
     return (
         <SafeAreaView>
@@ -79,12 +77,14 @@ const EditServiceRequestsView = (props: Props) => {
                         value={department}
                         onFocus={() => setIsFocus(true)}
                         onBlur={() => setIsFocus(false)}
-                        onChange={(item:any) => {
-                            setDepartment(item.value.toString());
+                        onChange={item => {
+                            setDepartment(item.value);
                             setIsFocus(false);
                         }}
 
                     />
+
+                 
                 </View>
                 <View>
                     <RNText style={styles.requestTypeText}>{stringText.RequestType}
@@ -96,7 +96,7 @@ const EditServiceRequestsView = (props: Props) => {
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
-                        placeholder={stringText.SelectDepartment}
+                        placeholder='Select Department'
                         value={requestType}
                         onFocus={() => setIsFocus(true)}
                         onBlur={() => setIsFocus(false)}
@@ -105,6 +105,7 @@ const EditServiceRequestsView = (props: Props) => {
                             setIsFocus(false);
                         }}
                     />
+
                 </View>
                 <View>
                     <RNText style={styles.titleText}>{stringText.Title}
@@ -167,7 +168,7 @@ const EditServiceRequestsView = (props: Props) => {
                     />
                 </View>
                 <View style={styles.buttonContainer}>
-                    <TouchableOpacity style={styles.createButton}><Text style={styles.createText}>CREATE</Text></TouchableOpacity>
+                    <TouchableOpacity style={styles.createButton}><Text style={styles.createText}>SAVE</Text></TouchableOpacity>
                 </View>
              </View>
             </ScrollView>

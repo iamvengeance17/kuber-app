@@ -17,53 +17,14 @@ import { color } from '../../../utils/constants/color';
 import { stringText } from '../../../utils/constants/stringsText';
 import RNText from '../../../component/RNText';
 import RNImage from '../../../component/RNImage';
+import ServiceData from "../../../utils/constants/ServiceRequestsData.json"
 
 export type Props = {
-    GoToEditServiceRequests: () => void;
+    GoToEditServiceRequests: (ticketID?:string) => void;
+    GoToAddServiceRequests:() => void
 };
-
-//remove it after api intigartion
-const items = [
-    {
-        key: 1,
-        TicketNo: 'TSR #111111',
-        Title: 'Kuber App Front End Repository Acce',
-        Department: 'Infrastructure Team',
-        ISSUEType: 'Other',
-        PRIORITY: 'Immediate',
-        STATUS: 'Closed',
-        RAISEDBy: 'Jaydip Vidhate',
-        RAISEDOn: '14/02/2024',
-        DUEBy: '14/02/2024	'
-    },
-    {
-        key: 2,
-        TicketNo: 'TSR #111111',
-        Title: 'Kuber App Front End Repository Acce',
-        Department: 'Infrastructure Team',
-        ISSUEType: 'Other',
-        PRIORITY: 'Immediate',
-        STATUS: 'Closed',
-        RAISEDBy: 'Jaydip Vidhate',
-        RAISEDOn: '14/02/2024',
-        DUEBy: '14/02/2024	'
-    },
-    {
-        key: 3,
-        TicketNo: 'TSR #111111',
-        Title: 'Kuber App Front End Repository Acce',
-        Department: 'Infrastructure Team',
-        ISSUEType: 'Other',
-        PRIORITY: 'Immediate',
-        STATUS: 'Closed',
-        RAISEDBy: 'Jaydip Vidhate',
-        RAISEDOn: '14/02/2024',
-        DUEBy: '14/02/2024	'
-    }
-];
-
 const ServiceRequestsView = (props: Props) => {
-    const { GoToEditServiceRequests } = props;
+    const { GoToEditServiceRequests,GoToAddServiceRequests } = props;
 
     return (
         <SafeAreaView style={styles.mainSafeAreaView}>
@@ -78,19 +39,21 @@ const ServiceRequestsView = (props: Props) => {
 
             <View style={{ width: '100%' }}>
                 <View style={styles.tableTitleWrapper}>
-                    <RNText style={[styles.tableTitleText]}>Ticket No</RNText>
+                    <RNText style={[styles.tableTitleText,{
+                                            width: 100
+                                        }]}>Ticket No</RNText>
                     <RNText style={styles.tableTitleText}>Title</RNText>
                 </View>
                 <DataTable style={{ width: '100%' }}>
                     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-                        {items.map((item) => (
+                        {ServiceData.data.data.map((item) => (
                             <TouchableOpacity
-                                key={item.key}
+                                key={item.id}
                                 style={{
                                     flexDirection: 'row',
                                     paddingHorizontal: 10
                                 }}
-                                onPress={() => GoToEditServiceRequests()}
+                                onPress={() => GoToEditServiceRequests(item.srId)}
                             >
                                 <View
                                     style={[
@@ -101,12 +64,12 @@ const ServiceRequestsView = (props: Props) => {
                                     ]}
                                 >
                                     <RNText style={[styles.tableValueText]}>
-                                        {item.TicketNo}
+                                        {item.srId}
                                     </RNText>
                                 </View>
                                 <View style={[styles.tableValueTextWrapper]}>
                                     <RNText style={[styles.tableValueText]}>
-                                        {item.Title}
+                                        {item.title}
                                     </RNText>
                                 </View>
                             </TouchableOpacity>
@@ -116,7 +79,7 @@ const ServiceRequestsView = (props: Props) => {
             </View>
             <TouchableOpacity
                 style={styles.ButtonView}
-                onPress={() => GoToEditServiceRequests()}
+                onPress={() => GoToAddServiceRequests()}
             >
                 <Ionicons name="add" size={24} color={color.WHITE} />
             </TouchableOpacity>

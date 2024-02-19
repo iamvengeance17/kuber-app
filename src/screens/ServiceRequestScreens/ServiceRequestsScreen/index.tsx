@@ -27,10 +27,14 @@ const ServiceRequestsScreen = (props: Props) => {
     const GoToEditServiceRequests = (ticketID?:string) => {
         navigation.navigate('Edit Service Requests',{ticketID:ticketID});
     };
+    const GoToAddServiceRequests = (ticketID?:string) => {
+        navigation.navigate('Add Service Requests');
+    };
 
     return (
         <ServiceRequestsView
         GoToEditServiceRequests={GoToEditServiceRequests}
+        GoToAddServiceRequests={GoToAddServiceRequests}
         />
     );
 };

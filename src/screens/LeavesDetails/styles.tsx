@@ -27,11 +27,12 @@ const styles = StyleSheet.create({
     },
     tableWrapper: {
         width: '100%',
-        marginVertical: 10,
-        marginBottom: 40,
+        // marginVertical: 10,
+        paddingBottom: 20,
         backgroundColor: color.WHITE,
         padding: 10,
-        borderRadius: 8,
+        // borderBottomLeftRadius: 8,
+        // borderBottomRightRadius: 8,
         elevation: 4
     },
     tableValuesWrapper: {

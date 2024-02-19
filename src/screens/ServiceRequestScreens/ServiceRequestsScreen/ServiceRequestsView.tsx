@@ -18,53 +18,17 @@ import { color } from '../../../utils/constants/color';
 import { stringText } from '../../../utils/constants/stringsText';
 import RNText from '../../../component/RNText';
 import RNImage from '../../../component/RNImage';
+import ServisesData from "../../../utils/constants/ServiceRequestsData.json"
 
 export type Props = {
     GoToEditServiceRequests: (ticketID?:string) => void;
+    GoToAddServiceRequests:() => void
 };
 
 //remove it after api intigartion
-const items = [
-    {
-        key: 1,
-        TicketNo: 'TSR #111111',
-        Title: 'Kuber App Front End Repository Acce',
-        Department: 'Infrastructure Team',
-        ISSUEType: 'Other',
-        PRIORITY: 'Immediate',
-        STATUS: 'Closed',
-        RAISEDBy: 'Jaydip Vidhate',
-        RAISEDOn: '14/02/2024',
-        DUEBy: '14/02/2024	'
-    },
-    {
-        key: 2,
-        TicketNo: 'TSR #111111',
-        Title: 'Kuber App Front End Repository Acce',
-        Department: 'Infrastructure Team',
-        ISSUEType: 'Other',
-        PRIORITY: 'Immediate',
-        STATUS: 'Closed',
-        RAISEDBy: 'Jaydip Vidhate',
-        RAISEDOn: '14/02/2024',
-        DUEBy: '14/02/2024	'
-    },
-    {
-        key: 3,
-        TicketNo: 'TSR #111111',
-        Title: 'Kuber App Front End Repository Acce',
-        Department: 'Infrastructure Team',
-        ISSUEType: 'Other',
-        PRIORITY: 'Immediate',
-        STATUS: 'Closed',
-        RAISEDBy: 'Jaydip Vidhate',
-        RAISEDOn: '14/02/2024',
-        DUEBy: '14/02/2024	'
-    }
-];
 
 const ServiceRequestsView = (props: Props) => {
-    const { GoToEditServiceRequests } = props;
+    const { GoToEditServiceRequests,GoToAddServiceRequests } = props;
 
     const TableRow: React.FC<{ title: string }> = ({ title }) => {
         return (
@@ -108,20 +72,20 @@ const ServiceRequestsView = (props: Props) => {
                         <TableRow title="DUE BY" />
                     </DataTable.Header>
                     <ScrollView>
-                        {items.map((item) => (
-                            <TouchableOpacity key={item.key}
-                                onPress={() => GoToEditServiceRequests(item.TicketNo)}
+                        {ServisesData.data.data.map((item) => (
+                            <TouchableOpacity key={item.id}
+                                onPress={() => GoToEditServiceRequests(item.srId)}
                             >
-                                <DataTable.Row key={item.key}>
-                                    <TableValueRow title={item.TicketNo} />
-                                    <TableValueRow title={item.Title} />
-                                    <TableValueRow title={item.Department} />
-                                    <TableValueRow title={item.ISSUEType} />
-                                    <TableValueRow title={item.PRIORITY} />
-                                    <TableValueRow title={item.STATUS} />
-                                    <TableValueRow title={item.RAISEDBy} />
-                                    <TableValueRow title={item.RAISEDOn} />
-                                    <TableValueRow title={item.DUEBy} />
+                                <DataTable.Row key={item.id}>
+                                    <TableValueRow title={item.srId} />
+                                    <TableValueRow title={item.title} />
+                                    <TableValueRow title={item.department.dept_name} />
+                                    <TableValueRow title={item.issues.title} />
+                                    <TableValueRow title={item.priority.toString()} />
+                                    <TableValueRow title={item.status.toString()} />
+                                    <TableValueRow title={item.created_by.toString()} />
+                                    <TableValueRow title={item.created_at} />
+                                    <TableValueRow title={item.dueBy} />
                                 </DataTable.Row>
                             </TouchableOpacity>
                         ))}
@@ -130,7 +94,7 @@ const ServiceRequestsView = (props: Props) => {
             </ScrollView>
             <TouchableOpacity
                 style={styles.ButtonView}
-                onPress={() => GoToEditServiceRequests()}
+                onPress={() => GoToAddServiceRequests()}
             >
                 <Ionicons name="add" size={24} color={color.WHITE} />
             </TouchableOpacity>

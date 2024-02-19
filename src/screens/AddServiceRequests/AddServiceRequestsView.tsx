@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, Text,TextInput,TouchableOpacity,ScrollView } from 'react-native';
+import {  View, Text,TextInput,TouchableOpacity,ScrollView } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
-import AntDesign from "react-native-vector-icons/AntDesign"
 import styles from './style';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Value, color } from 'react-native-reanimated';
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
 import DeparmentData from "../../utils/constants/DepartmentsData.json"

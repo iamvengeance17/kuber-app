@@ -36,6 +36,7 @@ import ViewAttendanceLogsScreen from '../screens/ViewAttendanceLogScreen/index';
 import EditServiceRequests from '../screens/EditServiceRequests';
 import ServiceRequestsScreen2 from '../screens/ServiceRequestScreens/ServiceRequestScreen2';
 import LeavesDetailsScreen from '../screens/LeavesDetails';
+import AddServiceRequests from '../screens/AddServiceRequests';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -591,6 +592,34 @@ const ServiceRequestsNavigation = (props: any) => {
                     ),
                 }}
             />
+            <Stack.Screen
+                name="Add Service Requests"
+                component={AddServiceRequests}
+                options={{
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate('Service Requests Screen')}
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>Add Service Requests</RNText>
+                        </View>
+                    ),
+                }}
+            />
         </Stack.Navigator>
     );
 };
@@ -620,6 +649,62 @@ const ServiceRequestsNavigation2 = (props: any) => {
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
                             <RNText style={styles.headerStyles}>Service Requests</RNText>
+                        </View>
+                    ),
+                }}
+            />
+              <Stack.Screen
+                name="Edit Service Requests"
+                component={EditServiceRequests}
+                options={{
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate('Service Requests Screen')}
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>Edit Service Requests</RNText>
+                        </View>
+                    ),
+                }}
+            />
+            <Stack.Screen
+                name="Add Service Requests"
+                component={AddServiceRequests}
+                options={{
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate('Service Requests Screen')}
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>Add Service Requests</RNText>
                         </View>
                     ),
                 }}
