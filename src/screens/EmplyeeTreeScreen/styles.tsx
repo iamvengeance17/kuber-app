@@ -17,14 +17,14 @@ const styles = StyleSheet.create({
     treeView: {
         height: '100%',
         width: 4,
-        backgroundColor: color.BLACK + 10,
-        marginTop: -70,
+        backgroundColor: color.BLACK + 30,
+        marginTop: -92,
     },
     cardsWrapper: { flex: 1, position: 'relative', zIndex: 10 },
     bottomLine: {
         width: 4,
         height: 40,
-        backgroundColor: color.BLACK + 10,
+        backgroundColor: color.BLACK + 30,
         position: 'absolute',
         bottom: -20,
         left: '50%'
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     leftLine: {
         width: 40,
         height: 4,
-        backgroundColor: color.BLACK + 10,
+        backgroundColor: color.BLACK + 30,
         position: 'absolute',
         bottom: '50%',
         left: -20,
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
         marginBottom: 20,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 10,
+        gap: 20,
         elevation: 2,
         padding: 20,
         borderRadius: 6,
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     },
     proileImg: {
         width: '100%',
-        height: '100%'
+        height: '100%',
     },
     nameText: {
         fontSize: 18,
@@ -71,6 +71,11 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: color.BLACK,
         fontStyle: 'italic'
+    },
+    iconDetailsWrapper:{
+        flexDirection:'row',
+        alignItems:'center',
+        gap:6
     }
 });
 

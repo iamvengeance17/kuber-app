@@ -8,8 +8,11 @@ const styles = StyleSheet.create({
     },
     textHead: {
         color: color.GREY_COLOR,
-        fontSize: 16,
-        fontFamily: 'Poppins-Regular'
+        fontSize: 22,
+        fontWeight:"600",
+        fontFamily: 'Poppins-Regular',
+        textAlign:"center",
+        marginVertical:10
     },
     tableTopTitleTextWrapper: {
         flexDirection: 'row',

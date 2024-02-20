@@ -9,28 +9,28 @@
     "designation": "Director",
     "email": "admin@tudip.com",
     "phone": "2222222222",
-    "imagePath": "https://kuber.tudip.com/images/profile_images/default.png",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/mam.JPG",
     "workStation": "NA"
     },
     "userDetails": {
     "userId": 440,
     "employeeId": "14",
-    "employeeName": "Nirmal Behera",
-    "designation": "Senior Software Engineer",
+    "employeeName": "Jaydip Vidhate",
+    "designation": "Software Engineer",
     "email": "nirmalchandra.behera@tudip.com",
     "phone": "1111111111",
-    "imagePath": "https://kuber.tudip.com/images/profile_images/profile.jpeg",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/photo (5).jpg",
     "workStation": "WS-01"
     },
     "DRs": [
     {
     "userId": 457,
     "employeeId": "103",
-    "employeeName": "Vaibhav Vanawala",
-    "designation": "Senior Software Engineer",
+    "employeeName": "Roshan Kumar",
+    "designation": "Software Engineer",
     "email": "457@tudip.com",
     "phone": "1111111111",
-    "imagePath": "https://kuber.tudip.com/images/profile_images/default.png",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/1 (1).jpg",
     "workStation": "WS-42"
     },
     {

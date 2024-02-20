@@ -5,7 +5,8 @@ import { Dropdown } from "react-native-element-dropdown";
 
 const styles = StyleSheet.create({
     parentContainer:{
-        justifyContent:'center'
+        justifyContent:'center',
+        paddingVertical:16
     },
     headerText:{
         textAlign:'center',

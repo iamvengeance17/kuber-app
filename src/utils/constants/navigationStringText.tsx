@@ -1,0 +1,23 @@
+export const navigationStringText = {
+    Dashboard:"Dashboard",
+    Attendance:"Attendance",
+    Food:"Food",
+    ServiceRequests:"Service Requests",
+    ServiceRequests2:"Service Requests 2",
+    EmployeeTreeDetails:"Employee Tree Details",
+    Login:"Login",
+    NavigationDrawer:"NavigationDrawer",
+    FoodMenu:"Food Menu",
+    History:"History",
+    DinnerOrder:"Dinner Order",
+    DailyAttendance:"Daily Attendance",
+    AttendanceHistory:"Attendance History",
+    AttendanceLogs:"Attendance Logs",
+    ServiceRequestsScreen:"Service Requests Screen",
+    EditServiceRequests:"Edit Service Requests",
+    AddServiceRequests:"Add Service Requests",
+    EmployeeTreeDetailsScreen:"Employee Tree Details Screen",
+    LeavesDetails:"Leaves Details",
+    LeavesDetailsof:"Leaves Details of",
+    DRsOnLeave:"DRs On Leave"
+}

@@ -38,6 +38,8 @@ import ServiceRequestsScreen2 from '../screens/ServiceRequestScreens/ServiceRequ
 import LeavesDetailsScreen from '../screens/LeavesDetails';
 import AddServiceRequests from '../screens/AddServiceRequests';
 import EmplyeeTreeScreen from '../screens/EmplyeeTreeScreen';
+import { navigationStringText } from '../utils/constants/navigationStringText';
+import DRsOnLeaveScreen from '../screens/DRsOnLeaveScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -186,7 +188,7 @@ const NavigationDrawer = (props: any) => {
         >
 
             <Drawer.Screen
-                name="Dashboard"
+                name={navigationStringText.Dashboard}
                 component={DashBoard}
                 options={{
                     drawerIcon: ({ }) => (
@@ -207,7 +209,7 @@ const NavigationDrawer = (props: any) => {
             />
 
             <Drawer.Screen
-                name="Attendance"
+                name={navigationStringText.Attendance}
                 component={AttendanceNavigation}
                 options={{
                     drawerIcon: ({ }) => (
@@ -229,7 +231,7 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
             <Drawer.Screen
-                name="Food"
+                name={navigationStringText.Food}
                 component={FoodNavigation}
                 options={{
                     drawerIcon: ({ }) => (
@@ -250,10 +252,11 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
             <Drawer.Screen
-                name="Service Requests"
+                name={navigationStringText.ServiceRequests}
                 component={ServiceRequestsNavigation}
                 options={{
                     drawerIcon: ({ }) => (
+                        // Add Icon Image from UI designer as required png
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}
                         />
@@ -271,31 +274,11 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
             <Drawer.Screen
-                name="Service Requests 2"
+                name={navigationStringText.ServiceRequests2}
                 component={ServiceRequestsNavigation2}
                 options={{
                     drawerIcon: ({ }) => (
-                        <RNDrawer
-                            source={require('../assets/Images/fork.png')}
-                        />
-                    ),
-                    headerShown: false,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [{
-                        fontSize: 14,
-                        fontFamily: 'Poppins-Regular'
-                    }, Platform.OS === 'ios' && { fontWeight: '400' }]
-                }}
-            />
-            <Drawer.Screen
-                name="Leaves Details"
-                component={LeavesDetails}
-                options={{
-                    drawerIcon: ({ }) => (
+                        // Add Icon Image from UI designer as required png
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}
                         />
@@ -313,10 +296,33 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
              <Drawer.Screen
-                name="Employee Tree Details"
+                name={navigationStringText.EmployeeTreeDetails}
                 component={EmployeeTreeDetails}
                 options={{
                     drawerIcon: ({ }) => (
+                        // Add Icon Image from UI designer as required png
+                        <RNDrawer
+                            source={require('../assets/Images/fork.png')}
+                        />
+                    ),
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [{
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular'
+                    }, Platform.OS === 'ios' && { fontWeight: '400' }]
+                }}
+            />
+             <Drawer.Screen
+                name={navigationStringText.DRsOnLeave}
+                component={DRsOnLeave}
+                options={{
+                    drawerIcon: ({ }) => (
+                        // Add Icon Image from UI designer as required png
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}
                         />
@@ -340,20 +346,20 @@ const NavigationDrawer = (props: any) => {
 const Navigation = (navigation: any) => {
     return (
         <NavigationContainer independent={true} ref={navigationRef}>
-            <Stack.Navigator initialRouteName="Login"
+            <Stack.Navigator initialRouteName={navigationStringText.Login}
                 screenOptions={{
                     orientation: 'portrait'
                 }}
             >
                 <Stack.Screen
-                    name="Login"
+                    name={navigationStringText.Login}
                     component={Login}
                     options={{
                         headerShown: false
                     }}
                 />
                 <Stack.Screen
-                    name="NavigationDrawer"
+                    name={navigationStringText.NavigationDrawer}
                     component={NavigationDrawer}
                     options={{ headerShown: false }}
                 />
@@ -369,12 +375,12 @@ const FoodNavigation = (props: any) => {
     return (
         <Stack.Navigator>
             <Stack.Screen
-                name="Food Menu"
+                name={navigationStringText.FoodMenu}
                 component={Food}
                 options={{
                     headerRight: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('History')}
+                            onPress={() => navigation.navigate(navigationStringText.History)}
                         >
                             <MaterialCommunityIcons
                                 name="history"
@@ -397,19 +403,19 @@ const FoodNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Food Menu</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.FoodMenu}</RNText>
                         </View>
                     ),
                 }}
             />
             <Stack.Screen
-                name="History"
+                name={navigationStringText.History}
                 component={History}
                 options={{
                     headerShown: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Food Menu')}
+                            onPress={() => navigation.navigate(navigationStringText.FoodMenu)}
                             style={{ marginVertical: 10, marginRight: 20 }}
                         >
                             <Entypo
@@ -425,19 +431,19 @@ const FoodNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>History</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.History}</RNText>
                         </View>
                     ),
                 }}
             />
             <Stack.Screen
-                name="Dinner Order"
+                name={navigationStringText.DinnerOrder}
                 component={PlaceOrder}
                 options={{
                     headerShown: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Food Menu')}
+                            onPress={() => navigation.navigate(navigationStringText.FoodMenu)}
                             style={{ marginVertical: 10, marginRight: 20 }}
                         >
                             <Entypo
@@ -453,7 +459,7 @@ const FoodNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Dinner Order</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.DinnerOrder}</RNText>
                         </View>
                     ),
                 }}
@@ -466,15 +472,15 @@ const AttendanceNavigation = (props: any) => {
     const { navigation } = props;
     return (
         <Stack.Navigator
-            initialRouteName='Attendance'
+            initialRouteName={navigationStringText.Attendance}
         >
             <Stack.Screen
-                name='Daily Attendance'
+                name={navigationStringText.DailyAttendance}
                 component={Attendance}
                 options={{
                     headerRight: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Attendance History')}
+                            onPress={() => navigation.navigate(navigationStringText.AttendanceHistory)}
                         >
                             <MaterialCommunityIcons
                                 name="history"
@@ -496,18 +502,18 @@ const AttendanceNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Daily Attendance</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.DailyAttendance}</RNText>
                         </View>
                     ),
                 }}
             />
             <Stack.Screen
-                name='Attendance History'
+                name={navigationStringText.AttendanceHistory}
                 component={AttendanceHistoryScreen}
                 options={{
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Daily Attendance')}
+                            onPress={() => navigation.navigate(navigationStringText.DailyAttendance)}
                             style={{ marginRight: 24 }}
                         >
                             <Entypo
@@ -522,18 +528,18 @@ const AttendanceNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Attendance History</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.AttendanceHistory}</RNText>
                         </View>
                     ),
                 }}
             />
             <Stack.Screen
-                name='Attendance Logs'
+                name={navigationStringText.AttendanceLogs}
                 component={ViewAttendanceLogsScreen}
                 options={{
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Attendance History')}
+                            onPress={() => navigation.navigate(navigationStringText.AttendanceHistory)}
                             style={{ marginRight: 24 }}
                         >
                             <Entypo
@@ -548,7 +554,7 @@ const AttendanceNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Attendance Logs</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.AttendanceLogs}</RNText>
                         </View>
                     ),
                 }}
@@ -564,7 +570,7 @@ const ServiceRequestsNavigation = (props: any) => {
     return (
         <Stack.Navigator>
             <Stack.Screen
-                name="Service Requests Screen"
+                name={navigationStringText.ServiceRequestsScreen}
                 component={ServiceRequests}
                 options={{
                     headerTitleAlign: 'left',
@@ -581,19 +587,19 @@ const ServiceRequestsNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Service Requests</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.ServiceRequests}</RNText>
                         </View>
                     ),
                 }}
             />
             <Stack.Screen
-                name="Edit Service Requests"
+                name={navigationStringText.EditServiceRequests}
                 component={EditServiceRequests}
                 options={{
                     headerShown: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Service Requests Screen')}
+                            onPress={() => navigation.navigate(navigationStringText.ServiceRequestsScreen)}
                             style={{ marginVertical: 10, marginRight: 20 }}
                         >
                             <Entypo
@@ -609,19 +615,19 @@ const ServiceRequestsNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Edit Service Requests</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.EditServiceRequests}</RNText>
                         </View>
                     ),
                 }}
             />
             <Stack.Screen
-                name="Add Service Requests"
+                name={navigationStringText.AddServiceRequests}
                 component={AddServiceRequests}
                 options={{
                     headerShown: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Service Requests Screen')}
+                            onPress={() => navigation.navigate(navigationStringText.ServiceRequestsScreen)}
                             style={{ marginVertical: 10, marginRight: 20 }}
                         >
                             <Entypo
@@ -637,7 +643,7 @@ const ServiceRequestsNavigation = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Add Service Requests</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.AddServiceRequests}</RNText>
                         </View>
                     ),
                 }}
@@ -653,7 +659,7 @@ const ServiceRequestsNavigation2 = (props: any) => {
     return (
         <Stack.Navigator>
             <Stack.Screen
-                name="Service Requests Screen"
+                name={navigationStringText.ServiceRequestsScreen}
                 component={ServiceRequestsScreen2}
                 options={{
                     headerTitleAlign: 'left',
@@ -670,19 +676,19 @@ const ServiceRequestsNavigation2 = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Service Requests</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.ServiceRequests}</RNText>
                         </View>
                     ),
                 }}
             />
               <Stack.Screen
-                name="Edit Service Requests"
+                name={navigationStringText.EditServiceRequests}
                 component={EditServiceRequests}
                 options={{
                     headerShown: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Service Requests Screen')}
+                            onPress={() => navigation.navigate(navigationStringText.ServiceRequestsScreen)}
                             style={{ marginVertical: 10, marginRight: 20 }}
                         >
                             <Entypo
@@ -698,19 +704,19 @@ const ServiceRequestsNavigation2 = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Edit Service Requests</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.EditServiceRequests}</RNText>
                         </View>
                     ),
                 }}
             />
             <Stack.Screen
-                name="Add Service Requests"
+                name={navigationStringText.AddServiceRequests}
                 component={AddServiceRequests}
                 options={{
                     headerShown: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('Service Requests Screen')}
+                            onPress={() => navigation.navigate(navigationStringText.ServiceRequestsScreen)}
                             style={{ marginVertical: 10, marginRight: 20 }}
                         >
                             <Entypo
@@ -726,38 +732,7 @@ const ServiceRequestsNavigation2 = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Add Service Requests</RNText>
-                        </View>
-                    ),
-                }}
-            />
-        </Stack.Navigator>
-    );
-};
-const LeavesDetails = (props: any) => {
-    const { navigation } = props;
-
-    return (
-        <Stack.Navigator>
-            <Stack.Screen
-                name="Leaves Details"
-                component={LeavesDetailsScreen}
-                options={{
-                    headerTitleAlign: 'left',
-                    headerShadowVisible: true,
-                    headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => navigation.openDrawer()}
-                            style={{ marginRight: 24 }}
-                        >
-                            <Entypo name="menu" color={color.DARK_BLUE} size={24} />
-                        </TouchableOpacity>
-                    ),
-                    headerTitleStyle: styles.headerStyles,
-                    headerBackVisible: false,
-                    headerTitle: props => (
-                        <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Leaves Details</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.AddServiceRequests}</RNText>
                         </View>
                     ),
                 }}
@@ -771,7 +746,7 @@ const EmployeeTreeDetails = (props: any) => {
     return (
         <Stack.Navigator>
             <Stack.Screen
-                name="Employee Tree Details"
+                name={navigationStringText.EmployeeTreeDetailsScreen}
                 component={EmplyeeTreeScreen}
                 options={{
                     headerTitleAlign: 'left',
@@ -788,11 +763,74 @@ const EmployeeTreeDetails = (props: any) => {
                     headerBackVisible: false,
                     headerTitle: props => (
                         <View style={{ flex: 1, flexDirection: "row" }}>
-                            <RNText style={styles.headerStyles}>Employee Tree Details</RNText>
+                            <RNText style={styles.headerStyles}>{navigationStringText.EmployeeTreeDetails}</RNText>
                         </View>
                     ),
                 }}
             />
+             <Stack.Screen
+                name={navigationStringText.LeavesDetails}
+                component={LeavesDetailsScreen}
+                initialParams={{userId:"",name:""}}
+                options={({ route}) => ({
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.navigate(navigationStringText.EmployeeTreeDetailsScreen)}
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: () => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>{route.params?.name}</RNText>
+                        </View>
+                    ),
+                })}
+            />
+            
+        </Stack.Navigator>
+    );
+};
+
+const DRsOnLeave = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name={navigationStringText.EmployeeTreeDetailsScreen}
+                component={DRsOnLeaveScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => navigation.openDrawer()}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo name="menu" color={color.DARK_BLUE} size={24} />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: props => (
+                        <View style={{ flex: 1, flexDirection: "row" }}>
+                            <RNText style={styles.headerStyles}>{navigationStringText.DRsOnLeave}</RNText>
+                        </View>
+                    ),
+                }}
+            />
+            
         </Stack.Navigator>
     );
 };

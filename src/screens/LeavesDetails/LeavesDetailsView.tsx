@@ -23,6 +23,9 @@ const LeavesDetailsView = (props: Props) => {
             .replace(/^./, (str) => str.toUpperCase());
     };
 
+    const [isVisible, setIsVisible] = useState<string>('');
+    const handelToggal = (year:string) => setIsVisible(isVisible ===  year  ?  "" :year);
+
     const LeavedDetailsTable: React.FC<{
         LeavedDetails: [];
         title: string;
@@ -82,7 +85,7 @@ const LeavesDetailsView = (props: Props) => {
                                             .slice(0, 5)
                                             .map(([key, value]) => (
                                                 <View
-                                                key={key}
+                                                    key={key}
                                                     style={
                                                         styles.tableValueTextWrapper
                                                     }
@@ -98,7 +101,11 @@ const LeavesDetailsView = (props: Props) => {
                                                               ).toLocaleDateString(
                                                                   'en-GB'
                                                               )
-                                                            : index > 2 ? value.toString():  truncateText(value.toString())}
+                                                            : index > 2
+                                                            ? value.toString()
+                                                            : truncateText(
+                                                                  value.toString()
+                                                              )}
                                                     </RNText>
                                                 </View>
                                             ))}
@@ -122,22 +129,22 @@ const LeavesDetailsView = (props: Props) => {
             totalDeductibleLeaves: number;
             totalNonDeductibleLeavesAvailed: number;
         };
-    }> = ({ leaveAccrualListData }) => {
-        const [isVisible, setIsVisible] = useState<boolean>(false);
-        const handelToggal = () => setIsVisible(!isVisible);
+        handelToggal: (year:string) => void;
+        isVisible: string;
+    }> = ({ leaveAccrualListData, handelToggal, isVisible }) => {
         return (
             <View style={{ marginVertical: 10 }}>
                 <TouchableOpacity
                     activeOpacity={0.5}
-                    onPress={() => handelToggal()}
+                    onPress={() => handelToggal(leaveAccrualListData.financialYear.toString())}
                     style={[
                         styles.tableTopTitleTextWrapper,
                         {
-                            backgroundColor: isVisible
+                            backgroundColor: isVisible == leaveAccrualListData.financialYear
                                 ? color.WHITE
                                 : color.WHITE,
-                            borderRadius:isVisible? 0: 6,
-                            borderTopEndRadius:6,
+                            borderRadius: isVisible == leaveAccrualListData.financialYear ? 0 : 6,
+                            borderTopEndRadius: 6,
                             elevation: 2
                         }
                     ]}
@@ -147,19 +154,19 @@ const LeavesDetailsView = (props: Props) => {
                         {leaveAccrualListData.financialYear}
                     </RNText>
                     <Ionicons
-                        name={isVisible ? 'chevron-up' : 'chevron-down'}
+                        name={isVisible == leaveAccrualListData.financialYear ? 'chevron-up' : 'chevron-down'}
                         size={20}
                         color={color.BLACK}
                     />
                 </TouchableOpacity>
-                {isVisible && (
+                {isVisible == leaveAccrualListData.financialYear && (
                     <LeavedDetailsTable
                         LeavedDetails={leaveAccrualListData.allocatedLeaves}
                         title="Allocated Leaves"
                         total={leaveAccrualListData.totalDeductibleLeaves}
                     />
                 )}
-                {isVisible && (
+                {isVisible == leaveAccrualListData.financialYear && (
                     <LeavedDetailsTable
                         LeavedDetails={
                             leaveAccrualListData.deductibleLeavesAvailed
@@ -168,7 +175,7 @@ const LeavesDetailsView = (props: Props) => {
                         total={leaveAccrualListData.totalDeductibleLeaves}
                     />
                 )}
-                {isVisible && (
+                {isVisible == leaveAccrualListData.financialYear && (
                     <LeavedDetailsTable
                         LeavedDetails={
                             leaveAccrualListData.nonDeductibleLeavesAvailed
@@ -188,7 +195,12 @@ const LeavesDetailsView = (props: Props) => {
                     {stringText.LeaveAccrualReport}
                 </RNText>
 
-                <View style={[styles.tableWrapper,{borderRadius:6,marginVertical:10}]}>
+                <View
+                    style={[
+                        styles.tableWrapper,
+                        { borderRadius: 6, marginVertical: 10 }
+                    ]}
+                >
                     <DataTable style={{ width: '100%' }}>
                         {Object.entries(LeavesData.data)
                             .slice(0, 11)
@@ -223,7 +235,10 @@ const LeavesDetailsView = (props: Props) => {
 
                 {LeavesData.data.leaveAccrualList?.map(
                     (leaveAccrualListData, index) => (
-                        <YearlyLeavedDetails key={index}
+                        <YearlyLeavedDetails
+                            key={index}
+                            handelToggal={handelToggal}
+                            isVisible={isVisible}
                             leaveAccrualListData={leaveAccrualListData}
                         />
                     )

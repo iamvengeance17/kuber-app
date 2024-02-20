@@ -8,13 +8,13 @@ export type Props = {
 const EmplyeeTreeScreen = (props: Props) => {
     const { navigation } = props;
 
-    const GoToEditServiceRequests = () => {
-        navigation.navigate('Edit Service Requests');
+    const GoToLeavesScreen = (userId:string,name:string) => {
+        navigation.navigate('Leaves Details',{userId:userId,name:name});
     };
 
     return (
         <EmployeeTreeView
-        GoToEditServiceRequests={GoToEditServiceRequests}
+        GoToLeavesScreen={GoToLeavesScreen}
         />
     );
 };

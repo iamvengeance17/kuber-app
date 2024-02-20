@@ -3,22 +3,17 @@ import {
     SafeAreaView,
     ScrollView,
     View,
-    TouchableOpacity,
     TextInput,
-    ImageBackground
+    TouchableOpacity
 } from 'react-native';
 import { DataTable } from 'react-native-paper';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import Spinner from '../../../component/Loader';
-import { FlatList } from 'react-native-gesture-handler';
-import ErrorHandlerPopup from '../../../component/ErrorHandlerPopup';
 import styles from './styles';
 import { color } from '../../../utils/constants/color';
 import { stringText } from '../../../utils/constants/stringsText';
-import RNText from '../../../component/RNText';
-import RNImage from '../../../component/RNImage';
 import ServisesData from "../../../utils/constants/ServiceRequestsData.json"
+import TableValueRow from './TableValueRow';
+import TableRow from './TableTitleRow';
 
 export type Props = {
     GoToEditServiceRequests: (ticketID?:string) => void;
@@ -30,22 +25,8 @@ export type Props = {
 const ServiceRequestsView = (props: Props) => {
     const { GoToEditServiceRequests,GoToAddServiceRequests } = props;
 
-    const TableRow: React.FC<{ title: string }> = ({ title }) => {
-        return (
-            <DataTable.Title style={styles.tableTitleWrapper}>
-                <RNText style={styles.tableTitleText}>{title}</RNText>
-            </DataTable.Title>
-        );
-    };
 
-    const TableValueRow: React.FC<{ title: string }> = ({ title }) => {
-        return (
-            <DataTable.Cell style={styles.tableValueTextWrapper}>
-                <RNText style={styles.tableValueText}>{title}</RNText>
-            </DataTable.Cell>
-        );
-    };
-
+ 
     return (
         <SafeAreaView style={styles.mainSafeAreaView}>
             <View style={styles.SearchServiceRequestButtonText}>

@@ -6,7 +6,7 @@ export type Props = {
     navigation: any
 }
 
-const LeavesDetailsScreen = (props: Props) => {
+const LeavesDetailsScreen = (props: Props,route:any) => {
     const { navigation } = props;
 
     const GoToEditServiceRequests = () => {
