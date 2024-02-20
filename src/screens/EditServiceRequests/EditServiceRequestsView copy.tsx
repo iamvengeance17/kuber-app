@@ -7,6 +7,7 @@ import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
 import DeparmentData from "../../utils/constants/DepartmentsData.json"
 import { ServiceDataTypes } from '.';
+import RNButton from '../../component/RNButton';
 
 const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
     label: item.dept_name,
@@ -60,7 +61,7 @@ const EditServiceRequestsView = (props: Props) => {
     
 
     return (
-        <SafeAreaView>
+        <SafeAreaView style={{flex: 1}}>
             <ScrollView contentContainerStyle={{flexGrow:1}}>
             <View style={styles.parentContainer}>
                 <View>
@@ -68,15 +69,14 @@ const EditServiceRequestsView = (props: Props) => {
                     <RNText style={styles.importantSign}>*</RNText>
                     </RNText>
                     <Dropdown
-                        style={styles.departmentdropDown}
+                        style={styles.dropDown}
                         data={DeparmentDropDownData}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
-                        placeholder='Select Department'
+                        placeholder= {stringText.SelectDepartment}
                         value={department}
                         onFocus={() => setIsFocus(true)}
-                        onBlur={() => setIsFocus(false)}
                         onChange={item => {
                             setDepartment(item.value);
                             setIsFocus(false);
@@ -91,15 +91,14 @@ const EditServiceRequestsView = (props: Props) => {
                     <RNText style={styles.importantSign}>*</RNText>
                     </RNText>
                     <Dropdown
-                        style={styles.requestTypeDropDown}
+                        style={styles.dropDown}
                         data={requestTypeData}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
-                        placeholder='Select Department'
+                        placeholder= {stringText.SelectType}
                         value={requestType}
                         onFocus={() => setIsFocus(true)}
-                        onBlur={() => setIsFocus(false)}
                         onChange={(item: any) => {
                             setRequestType(item.value);
                             setIsFocus(false);
@@ -113,7 +112,7 @@ const EditServiceRequestsView = (props: Props) => {
                     </RNText>
                     <TextInput
                     style={styles.titleTextInput}
-                    placeholder='Enter title'
+                    placeholder={stringText.EnterTitle}
                     numberOfLines={1}
                     />
                 </View>
@@ -123,7 +122,7 @@ const EditServiceRequestsView = (props: Props) => {
                     </RNText>
                     <TextInput
                     style={styles.descriptionTextInput}
-                    placeholder='enter short escription'
+                    placeholder={stringText.EnterShortDescription}
                     multiline={true}/>
                 </View>
                 <View>
@@ -131,15 +130,13 @@ const EditServiceRequestsView = (props: Props) => {
                         <RNText style={styles.importantSign}>*</RNText>
                     </RNText>
                     <Dropdown
-                        style={styles.priorityDropDown}
+                        style={styles.dropDown}
                         data={priorityData}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
-                        placeholder='Select Priority'
+                        placeholder={stringText.Priority}
                         value={requestType}
-                        onFocus={() => setIsFocus(true)}
-                        onBlur={() => setIsFocus(false)}
                         onChange={(item: any) => {
                             setPriority(item.value);
                             setIsFocus(false);
@@ -151,24 +148,26 @@ const EditServiceRequestsView = (props: Props) => {
                         <RNText style={styles.importantSign}>*</RNText>
                     </RNText>
                     <Dropdown
-                        style={styles.statusDropDown}
+                        style={styles.dropDown}
                         data={statusData}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
-                        placeholder='Status'
+                        
+                        placeholder={stringText.Status}
                         value={requestType}
                         disable={true}
                         onFocus={() => setIsFocus(true)}
                         onBlur={() => setIsFocus(false)}
                         onChange={(item: any) => {
                             setCurrentStatus(item.value);
-                            setIsFocus(false);
                         }}
                     />
                 </View>
                 <View style={styles.buttonContainer}>
-                    <TouchableOpacity style={styles.createButton}><Text style={styles.createText}>SAVE</Text></TouchableOpacity>
+                    <RNButton style={styles.createButton}>
+                        <RNText style={styles.createText}>{stringText.Save}</RNText>
+                    </RNButton>
                 </View>
              </View>
             </ScrollView>

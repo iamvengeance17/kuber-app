@@ -56,6 +56,7 @@ export const stringText = {
     SelectDepartment:"Select Department",
     DRsOnLeaveInSelectedMonth:"DRs On Leave In Selected Month",
     Search:"Search",
+    SelectStatus:"Select Status",
     SelectMonth:"Select Month",
     EmployeeID : "Employee ID",
     EmployeeName : "Employee Name",
@@ -65,5 +66,12 @@ export const stringText = {
     AreYouSureWantToReject:"Are You Sure Want To Reject",
     Leave:"Leave",
     Cancel:"Cancel",
-    Ok:"Ok"
+    Ok:"Ok",
+    SelectType:"Select Type",
+    EnterTitle:"Enter Title",
+    EnterShortDescription:"Enter Short Description",
+    SelectPriority:"Select Priority",
+    Save:"SAVE",
+    
+
 }

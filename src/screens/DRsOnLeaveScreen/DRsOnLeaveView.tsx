@@ -134,7 +134,7 @@ const DrsOnLeaveView = (props: Props) => {
                             maxHeight={600}
                             labelField="label"
                             valueField="value"
-                            placeholder={stringText.SelectDepartment}
+                            placeholder={stringText.SelectStatus}
                             value={status}
                             onChange={item => {
                                 setStatus(item.value);

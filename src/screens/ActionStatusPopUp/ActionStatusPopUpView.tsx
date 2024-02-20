@@ -3,6 +3,7 @@ import { Modal, View, Text, TouchableOpacity } from 'react-native';
 import { Card, Icon } from '@rneui/themed';
 import { stringText } from '../../utils/constants/stringsText';
 import styles from '../../component/Styles';
+import RNText from '../../component/RNText';
 
 
 export type Props = {
@@ -21,24 +22,23 @@ const ActionStatusPopUpView: FC<Props> = (props) => {
         <Modal transparent={visible} visible={visible} animationType="fade">
             <View style={styles.LogOutPopup}>
                  <Card wrapperStyle={{alignItems:'center'}} containerStyle={[styles.LogOutPopUpCardView, { elevation:4,padding:0,borderRadius:4,margin:0 }]}>
-                    <Text
+                    <RNText
                         style={styles.LogOutTextPopup}
                     >
                         {stringText.AreYouSureWantToReject} {employeeName} {stringText.Leave}
-                    </Text>
+                    </RNText>
                     <View style={styles.LogOutPopUpButtonView}>
                         <TouchableOpacity
                             onPress={() => (
                                 setActionPopupVisibility(!visible)
-                                // navigation.goBack();
     )}
                             style={styles.NoTextView}
                         >
-                            <Text
+                            <RNText
                                 style={styles.NoTextStyles}
                             >
                                 {stringText.Cancel}
-                            </Text>
+                            </RNText>
                         </TouchableOpacity>
                         <TouchableOpacity
                             onPress={() => {
@@ -46,11 +46,11 @@ const ActionStatusPopUpView: FC<Props> = (props) => {
                             }}
                             style={styles.LogOutPopUpYesView}
                         >
-                            <Text
+                            <RNText
                                 style={styles.LogOutTextStyles}
                             >
                                 {stringText.Ok}
-                            </Text>
+                            </RNText>
                         </TouchableOpacity>
                     </View>
                 </Card>
