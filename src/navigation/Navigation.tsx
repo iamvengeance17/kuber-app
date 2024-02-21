@@ -70,8 +70,11 @@ const NavigationDrawer = (props: any) => {
 
     useEffect(() => {
         httpGet('api/user')
-            .then(async (response: any) => {
-                if (response !== null) {
+        .then(async (response: any) => {
+            
+            if (response !== null) {
+                    // dispatch action for storing the user data in redux user slice store
+                    
                     setNamedisplay(JSON.parse(response).first_name);
                     setSurnamedisplay(JSON.parse(response).last_name);
                     setEmpisplay(JSON.parse(response).employee_id);

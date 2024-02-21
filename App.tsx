@@ -8,9 +8,9 @@ import {
 } from 'react-native';
 import Navigation from './src/navigation/Navigation';
 import SplashScreen from 'react-native-splash-screen';
-import EditServiceRequests from './src/screens/EditServiceRequests';
-import EditServiceRequestsView from './src/screens/EditServiceRequests/EditServiceRequestsView copy';
-import DRsOnLeaveScreen from './src/screens/DRsOnLeaveScreen';
+import { Provider } from 'react-redux';
+import { store } from './src/services/createStore';
+
 
 const App = () => {
 
@@ -23,8 +23,9 @@ const App = () => {
     <SafeAreaView
       style={styles.mainView}
     >
+       <Provider store={store}>
       <Navigation />
-      
+      </Provider>
     </SafeAreaView>
   );
 }

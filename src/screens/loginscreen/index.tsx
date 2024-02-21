@@ -6,27 +6,35 @@ import validate from '../../utils/validation';
 import LoginView from './view';
 import { stringText } from '../../utils/constants/stringsText';
 
+import {useDispatch,useSelector} from 'react-redux'
+import { fetchData, selectUser } from '../../services/slice/loginSlice';
+
+
 const Login = (props: any) => {
+
+    const dispatch = useDispatch();
+    const { isLoading, error, userData } = useSelector(selectUser);
+
 
     const { navigation } = props;
 
     const [userName, setUserName] = useState<string>('');
     const [password, setPassword] = useState<string>('');
     const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
-    const [loader, setLoader] = useState(false);
+    // const [loader, setLoader] = useState(false);
     const [emailError, setEmailError] = useState<string>('');
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [showPassword, setShowPassword] = useState(false);
 
     const stayLogin = async () => {
-        setLoader(true);
+        // setLoader(true);
         const usertoken = await AsyncStorage.getItem('AuthToken');
         if (usertoken !== null) {
-            setLoader(false);
+            // setLoader(false);
             navigation.dispatch(StackActions.replace('NavigationDrawer'));
         } else {
-            setLoader(false);
+            // setLoader(false);
         }
     };
 
@@ -42,6 +50,11 @@ const Login = (props: any) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
+    useEffect(() => {
+        // This effect will run whenever userData changes
+        console.log("userData updated:", userData);
+    }, [userData]);
+
     const loggedIn = () => {
         const userNameErrorMessage = validate('Email', userName);
         if (userNameErrorMessage) {
@@ -51,43 +64,45 @@ const Login = (props: any) => {
         } else if (password.length < 1) {
             setPasswordErrorMessage(`${stringText.PasswordErrorMessage}`);
         } else {
-            setLoader(true);
+            // setLoader(true);
+            console.log(isLoading);
             const payload = {
                 username: userName,
                 password: password
             };
-            httpPost('/api/login', payload)
-                .then(async (response: any) => {
-                    const AuthToken = await JSON.parse(response).data.token;
+            dispatch(fetchData(payload) as any);
+            // httpPost('/api/login', payload)
+            //     .then(async (response: any) => {                    
+            //         const AuthToken = await JSON.parse(response).data.token;
 
-                    if (AuthToken) {
-                        AsyncStorage.setItem('AuthToken', AuthToken)
-                            .then(() => {
-                                setLoader(false);
-                                navigation.dispatch(
-                                    StackActions.replace('NavigationDrawer')
-                                );
-                            })
-                            .catch((err) => {
-                                setLoader(false);
-                            });
-                    }
-                })
-                .catch((err: any) => {
-                    setLoader(false);
-                    if (
-                        err?.response?.data?.message !== undefined &&
-                        err?.response?.data?.message !== null &&
-                        err?.response?.data?.message !== ''
-                    ) {
-                        errorHandlerClicked(true, err?.response?.data?.message);
-                    } else {
-                        errorHandlerClicked(
-                            true,
-                            `${stringText.SomethingWentwrong}`
-                        );
-                    }
-                });
+            //         if (AuthToken) {
+            //             AsyncStorage.setItem('AuthToken', AuthToken)
+            //                 .then(() => {
+            //                     setLoader(false);
+            //                     navigation.dispatch(
+            //                         StackActions.replace('NavigationDrawer')
+            //                     );
+            //                 })
+            //                 .catch((err) => {
+            //                     setLoader(false);
+            //                 });
+            //         }
+            //     })
+            //     .catch((err: any) => {
+            //         setLoader(false);
+            //         if (
+            //             err?.response?.data?.message !== undefined &&
+            //             err?.response?.data?.message !== null &&
+            //             err?.response?.data?.message !== ''
+            //         ) {
+            //             errorHandlerClicked(true, err?.response?.data?.message);
+            //         } else {
+            //             errorHandlerClicked(
+            //                 true,
+            //                 `${stringText.SomethingWentwrong}`
+            //             );
+            //         }
+            //     });
         }
     };
 
@@ -110,7 +125,7 @@ const Login = (props: any) => {
     return (
         <LoginView
             passwordErrorMessage={passwordErrorMessage}
-            loader={loader}
+            loader={isLoading}
             emailError={emailError}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
@@ -125,3 +140,4 @@ const Login = (props: any) => {
 };
 
 export default Login;
+
