@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
 import DeparmentData from "../../utils/constants/DepartmentsData.json"
+import { color } from '../../utils/constants/color';
 
 const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
     label: item.dept_name,
@@ -68,6 +69,9 @@ const AddServiceRequestsView = (props: Props) => {
                     <Dropdown
                         style={styles.dropDown}
                         data={DeparmentDropDownData}
+                        placeholderStyle={{ color: color.BLACK }}
+                        itemTextStyle={{ color: color.BLACK }}
+                        selectedTextStyle={{ color: color.BLACK }}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
@@ -86,6 +90,9 @@ const AddServiceRequestsView = (props: Props) => {
                     <Dropdown
                         style={styles.dropDown}
                         data={requestTypeData}
+                        placeholderStyle={{ color: color.BLACK }}
+                        itemTextStyle={{ color: color.BLACK }}
+                        selectedTextStyle={{ color: color.BLACK }}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
@@ -122,6 +129,9 @@ const AddServiceRequestsView = (props: Props) => {
                     <Dropdown
                         style={styles.dropDown}
                         data={priorityData}
+                        placeholderStyle={{ color: color.BLACK }}
+                        itemTextStyle={{ color: color.BLACK }}
+                        selectedTextStyle={{ color: color.BLACK }}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"
@@ -140,6 +150,9 @@ const AddServiceRequestsView = (props: Props) => {
                     <Dropdown
                         style={styles.dropDown}
                         data={statusData}
+                        placeholderStyle={{ color: color.BLACK }}
+                        itemTextStyle={{ color: color.BLACK }}
+                        selectedTextStyle={{ color: color.BLACK }}
                         maxHeight={600}
                         labelField="label"
                         valueField="value"

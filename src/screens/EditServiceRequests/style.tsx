@@ -1,105 +1,145 @@
-import { StyleSheet } from "react-native";
-import { color } from "../../utils/constants/color";
-
+import { StyleSheet } from 'react-native';
+import { color } from '../../utils/constants/color';
 
 const styles = StyleSheet.create({
-    parentContainer:{
-        // flex: 1,
-        backgroundColor:color.WHITE,
-        padding:16,
-        justifyContent: 'space-between',   
+    scrollContainer: {
+        backgroundColor: color.WHITE,
+        flexGrow: 1,
+        padding: 16
+    },
+    parentContainer: {
+        justifyContent: 'space-between'
     },
     homeWrapper: {},
-    importantSign:{
-        color:'red',letterSpacing:8
+    importantSign: {
+        color: 'red',
+        letterSpacing: 8
     },
-    departmentTxt:{
-        fontSize:18,
-        fontWeight:'bold',
-        color:color.BLACK
+    departmentTxt: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
     },
-    dropDown:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        justifyContent:'center',
-        paddingLeft:10,
-        paddingRight:10,
-        borderRadius:5,
-        height:40,
-        color:color.ACCENT_BLUE
+    dropDown: {
+        marginTop: 5,
+        borderWidth: 1,
+        borderColor: color.BLACK,
+        justifyContent: 'center',
+        paddingLeft: 10,
+        paddingRight: 10,
+        borderRadius: 5,
+        height: 40
     },
-    requestTypeText:{
-        marginTop:5,
-        fontSize:18,
-        fontWeight:'bold',
-        color:color.BLACK
+    requestTypeText: {
+        marginTop: 5,
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
     },
-    titleText:{
-        marginTop:5,
-        fontSize:18,
-        fontWeight:'bold',
-        color:color.BLACK
+    titleText: {
+        marginTop: 5,
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
     },
-    titleTextInput:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        borderRadius:5,
-        height:40,
-        paddingLeft:10,
-        paddingRight:10,
+    titleTextInput: {
+        marginTop: 5,
+        borderWidth: 1,
+        borderColor: color.BLACK,
+        borderRadius: 5,
+        height: 40,
+        paddingLeft: 10,
+        paddingRight: 10
     },
-    descriptionText:{
-        marginTop:5,
-        fontSize:18,
-        fontWeight:'bold',
-        color:color.BLACK
+    descriptionText: {
+        marginTop: 5,
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
     },
-    descriptionTextInput:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        borderRadius:5,
-        height:60,
-        paddingLeft:10,
-        paddingRight:10,
+    descriptionTextInput: {
+        marginTop: 5,
+        borderWidth: 1,
+        borderColor: color.BLACK,
+        borderRadius: 5,
+        height: 60,
+        paddingLeft: 10,
+        paddingRight: 10
     },
-    priorityText:{
-        marginTop:5,
-        fontSize:18,
-        fontWeight:'bold',
-        color:color.BLACK
+    priorityText: {
+        marginTop: 5,
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
     },
-    statusText:{
-        marginTop:5,
-        fontSize:18,
-        fontWeight:'bold',
-        color:color.BLACK
+    statusText: {
+        marginTop: 5,
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
     },
-    buttonContainer:{
-        flexDirection:'row',
-        justifyContent:'center',
-        alignItems:'center'
+    buttonContainer: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center'
     },
-    createButton:{
-        marginTop:50,
-        borderWidth:1,
-        backgroundColor:color.DARK_BLUE,
+    createButton: {
+        marginTop: 50,
+        borderWidth: 1,
+        backgroundColor: color.DARK_BLUE,
         width: 160,
         height: 48,
         borderRadius: 10,
-        borderColor: color.DARK_BLUE ,
-        marginBottom:214,    
+        borderColor: color.DARK_BLUE
     },
-    createText:{
+    createText: {
         textAlign: 'center',
         fontSize: 15,
         padding: 12,
-        color:color.WHITE,
-        
+        color: color.WHITE
     },
-    
-})
 
-export default styles
+    // Service Requests comments Card style
+
+    commentsWrapper: {
+        marginVertical: 40
+    },
+
+    commentsTitle: {
+        textAlign: 'center',
+        color: color.BLACK,
+        marginVertical: 20,
+        fontSize: 22
+    },
+
+    serviceRequestCommentCard: {
+        gap: 16,
+        marginVertical: 10,
+        backgroundColor: color.WHITE,
+        padding: 16,
+        elevation: 6,
+        shadowColor: color.BLACK + 40,
+        borderRadius: 8,
+        borderWidth: 2,
+        borderColor: color.BLACK + 10
+    },
+    commentDayAndCommenterName: {
+        fontSize: 16,
+        color: color.DARK_RED
+    },
+    commentText: {
+        width: '100%',
+        borderWidth: 1,
+        borderTopRightRadius: 10,
+        borderBottomLeftRadius: 10,
+        borderBottomRightRadius: 10,
+        borderColor: color.BLACK + 20,
+        fontSize: 16,
+        color: color.BLACK,
+        padding: 10,
+        elevation: 1,
+        backgroundColor: color.WHITE
+    }
+});
+
+export default styles;

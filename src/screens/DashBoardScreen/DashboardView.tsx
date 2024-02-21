@@ -112,7 +112,7 @@ const DashBoardView = (props: Props) => {
                             />
                         </>
                     )}
-                    <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
+                    {/* <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
                         {stringText.HolidaysText}
                     </RNText>
                     <View style={styles.mainViewHolidayStyles}>
@@ -137,7 +137,7 @@ const DashBoardView = (props: Props) => {
                                 </RNText>
                             </View>
                         </ImageBackground>
-                    </View>
+                    </View> */}
                 </ScrollView>
             </SafeAreaView>
             <Spinner animating={fetching} />

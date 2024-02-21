@@ -14,10 +14,13 @@ export const navigationStringText = {
     AttendanceHistory:"Attendance History",
     AttendanceLogs:"Attendance Logs",
     ServiceRequestsScreen:"Service Requests Screen",
+    ServiceRequestsScreenCards:"Service Requests Screen Cards",
     EditServiceRequests:"Edit Service Requests",
     AddServiceRequests:"Add Service Requests",
     EmployeeTreeDetailsScreen:"Employee Tree Details Screen",
     LeavesDetails:"Leaves Details",
     LeavesDetailsof:"Leaves Details of",
-    DRsOnLeave:"DRs On Leave"
+    DRsOnLeave:"DRs On Leave",
+    DRsOnLeaveCards:"DRs On Leave Cards",
+    ServiceRequestsScreenCardsDrawer:"ServiceRequestsScreenCardsDrawer"
 }

@@ -4,13 +4,15 @@ import {
   SafeAreaView,
   StyleSheet,
   YellowBox,
-  LogBox
+  LogBox,
+  StatusBar
 } from 'react-native';
 import Navigation from './src/navigation/Navigation';
 import SplashScreen from 'react-native-splash-screen';
 import EditServiceRequests from './src/screens/EditServiceRequests';
-import EditServiceRequestsView from './src/screens/EditServiceRequests/EditServiceRequestsView copy';
+import EditServiceRequestsView from './src/screens/EditServiceRequests/EditServiceRequestsView';
 import DRsOnLeaveScreen from './src/screens/DRsOnLeaveScreen';
+import { color } from './src/utils/constants/color';
 
 const App = () => {
 
@@ -23,6 +25,7 @@ const App = () => {
     <SafeAreaView
       style={styles.mainView}
     >
+      <StatusBar backgroundColor={color.WHITE} barStyle="dark-content"/>
       <Navigation />
       
     </SafeAreaView>

@@ -1,0 +1,134 @@
+import { StyleSheet } from 'react-native';
+import { color } from '../../../utils/constants/color';
+
+const styles = StyleSheet.create({
+    mainSafeAreaView: {
+        flex: 1,
+        padding: 16
+    },
+
+    filterWrapper: {
+        flexDirection: 'row',
+        marginVertical:8,
+        gap:20
+    },
+
+    dropDown: {
+        flex:1,
+        marginTop: 5,
+        borderWidth: 1,
+        borderColor: color.BLACK,
+        justifyContent: 'center',
+        paddingLeft: 10,
+        paddingRight: 10,
+        borderRadius: 5,
+        height: 40
+    },
+    serviceRequestsCardWrapper: {
+        marginVertical: 10
+    },
+    ButtonView: {
+        position: 'absolute',
+        right: 20,
+        bottom: 20,
+        height: 56,
+        width: 56,
+        resizeMode: 'cover',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: color.ACCENT_BLUE,
+        borderRadius: 100
+    },
+
+    // Service Requests Card style
+
+    serviceRequestsCard: {
+        backgroundColor: color.WHITE,
+        marginVertical: 6,
+        elevation: 4,
+        borderRadius: 6,
+        paddingVertical: 16,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        position: 'relative'
+    },
+    flexCenter: {
+        alignItems: 'center',
+        gap: 10
+    },
+    serviceRequestsCardLeftContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 20,
+        paddingHorizontal: 12,
+        maxWidth: '70%',
+    },
+    srIdWrapper: {
+        padding: 10,
+        borderRadius: 6,
+        backgroundColor: color.LIGHT_BLUE
+    },
+    srIdText: {
+        fontSize: 16,
+        fontWeight: '600',
+        letterSpacing: 2,
+        color: color.WHITE
+    },
+    priorityWrapper: {
+        padding: 4,
+        borderRadius: 6,
+        borderWidth: 1,
+        elevation: 1,
+        backgroundColor: color.WHITE,
+        borderColor: color.BLACK + 10,
+        width: '100%',
+        alignItems: 'center'
+    },
+    priorityText: {
+        fontSize: 14,
+        fontWeight: '500',
+        color: color.BLACK
+    },
+    srTitleWrapper: {
+        flex: 1,
+        gap:6
+    },
+    titleText: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: color.BLACK,
+        flexWrap: 'wrap'
+    },
+    departmentText: {
+        fontSize: 14,
+        fontWeight: '400',
+        color: color.BLACK
+    },
+    srTypeText: {
+        fontSize: 12,
+        fontWeight: '400',
+        color: color.BLACK
+    },
+    serviceRequestsCardRightContent: {
+        borderLeftColor: color.BLACK + 20,
+        borderLeftWidth: 1,
+        alignItems: 'center',
+        gap: 6,
+        flex: 1,
+        paddingHorizontal: 12
+    },
+    createdByText: {
+        fontSize: 12,
+        fontWeight: '400',
+        color: color.BLACK
+    },
+    createdAtText: {
+        fontSize: 12,
+        fontWeight: '400',
+        color: color.BLACK,
+        textAlign: 'center'
+    }
+});
+
+export default styles;

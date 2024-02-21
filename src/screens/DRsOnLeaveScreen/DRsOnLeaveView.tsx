@@ -132,6 +132,9 @@ const DrsOnLeaveView = (props: Props) => {
                             style={styles.dropdown}
                             data={statusDropDownData}
                             maxHeight={600}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.SelectStatus}
@@ -144,6 +147,9 @@ const DrsOnLeaveView = (props: Props) => {
                             style={styles.dropdown}
                             data={monthDropDownData}
                             maxHeight={600}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.SelectMonth}

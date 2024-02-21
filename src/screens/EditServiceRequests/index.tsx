@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import EditServiceRequestsView from './EditServiceRequestsView copy';
+import EditServiceRequestsView from './EditServiceRequestsView';
 import ServiceData from "../../utils/constants/ServiceRequestsData.json";
 
 export type Props = {
@@ -14,7 +14,7 @@ export type ServiceDataTypes= {
     description: string;
     priority: number;
     status: number;
-    project_group: string;
+    project_group: string | null;
     id_issue_type: number;
     amount: number | null;
     file_paths: string[] | null;
@@ -105,13 +105,48 @@ const EditServiceRequests = (props: Props) => {
 
     const handelUpdateServiceData = (name: string, value: string | number | object) => {
         setServiceData({...serviceData, [name]: value});
-        console.log(name,value);
+        // console.log(name,value);
         
     };
+
+    function timeAgo(date: Date): string {
+      const currentDate = new Date();
+      const millisecondsDiff = currentDate.getTime() - date.getTime();
+      const secondsDiff = millisecondsDiff / 1000;
+      const minutesDiff = secondsDiff / 60;
+      const hoursDiff = minutesDiff / 60;
+      const daysDiff = hoursDiff / 24;
+      const weeksDiff = daysDiff / 7;
+      const monthsDiff = currentDate.getMonth() - date.getMonth() + (12 * (currentDate.getFullYear() - date.getFullYear()));
+      const yearsDiff = currentDate.getFullYear() - date.getFullYear();
+  
+      if (yearsDiff > 1) {
+          return `${yearsDiff} years ago`;
+      } else if (monthsDiff >= 12) {
+          return "1 year ago";
+      } else if (monthsDiff >= 1) {
+          return `${monthsDiff} ${monthsDiff === 1 ? "month" : "months"} ago`;
+      } else if (weeksDiff >= 1) {
+          return `${Math.floor(weeksDiff)} ${Math.floor(weeksDiff) === 1 ? "week" : "weeks"} ago`;
+      } else if (daysDiff >= 1) {
+          return `${Math.floor(daysDiff)} ${Math.floor(daysDiff) === 1 ? "day" : "days"} ago`;
+      } else if (hoursDiff >= 1) {
+          return `${Math.floor(hoursDiff)} ${Math.floor(hoursDiff) === 1 ? "hour" : "hours"} ago`;
+      } else if (minutesDiff >= 1) {
+          return `${Math.floor(minutesDiff)} ${Math.floor(minutesDiff) === 1 ? "minute" : "minutes"} ago`;
+      } else {
+          return "Just now";
+      }
+  }
+  
+  // Example usage:
+  // const pastDate = new Date("2023-01-15T12:00:00Z");
+  // console.log(timeAgo(pastDate)); // Output: 1 year ago
+  
     
     
     return (
-        <EditServiceRequestsView serviceData={serviceData} handelUpdateServiceData={handelUpdateServiceData} />
+        <EditServiceRequestsView serviceData={serviceData} handelUpdateServiceData={handelUpdateServiceData} timeAgo={timeAgo} />
     );
 };
 

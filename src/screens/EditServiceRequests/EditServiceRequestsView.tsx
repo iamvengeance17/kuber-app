@@ -1,0 +1,218 @@
+import React, { useState } from 'react';
+import {
+    View,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    ScrollView
+} from 'react-native';
+import { Dropdown } from 'react-native-element-dropdown';
+import styles from './style';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import RNText from '../../component/RNText';
+import { stringText } from '../../utils/constants/stringsText';
+import DeparmentData from '../../utils/constants/DepartmentsData.json';
+import { ServiceDataTypes } from '.';
+import RNButton from '../../component/RNButton';
+import ServiceRequetsCommentsCard from './ServiceRequetsCommentsCard';
+import { color } from '../../utils/constants/color';
+
+const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
+    label: item.dept_name,
+    value: item
+}));
+
+const requestTypeData = [
+    { label: 'Coffee', Value: '1' },
+    { label: 'Dustbin Stinks', value: '2' },
+    { label: 'Electric', value: '3' },
+    { label: 'Floor Cleaning', value: '4' },
+    { label: 'Food issue', value: '5' },
+    { label: 'Furniture', value: '6' },
+    { label: 'Leakage', value: '7' },
+    { label: 'No Drinking Water', value: '8' },
+    { label: 'No Water in Washroom', value: '9' },
+    { label: 'Other', value: '10' },
+    { label: 'Request For Cab', value: '11' },
+    { label: 'Stationary and other requirements', value: '12' },
+    { label: 'Tasks For Management', value: '13' },
+    { label: 'Washroom Stinks', value: '14' },
+    { label: 'Water Bottle', value: '15' }
+];
+
+const priorityData = [
+    { label: 'Low', value: '1' },
+    { label: 'Normal', value: '2' },
+    { label: 'High', value: '3' },
+    { label: 'Urgent', value: '4' },
+    { label: 'Immediate', value: '5' }
+];
+
+const statusData = [
+    { label: 'Open', value: '1' },
+    { label: 'Close', value: '2' }
+];
+
+export type Props = {
+    serviceData: ServiceDataTypes;
+    handelUpdateServiceData: (
+        name: string,
+        value: string | number | object
+    ) => void;
+    timeAgo: (date: Date) => string;
+};
+
+const EditServiceRequestsView = (props: Props) => {
+    const { serviceData, handelUpdateServiceData, timeAgo } = props;
+
+    const [department, setDepartment] = useState<string>('');
+    const [requestType, setRequestType] = useState<string>('');
+    const [priority, setPriority] = useState<string>('');
+    const [currentStatus, setCurrentStatus] = useState<string>('');
+    const [isFocus, setIsFocus] = useState(false);
+
+    return (
+        <SafeAreaView style={{ flex: 1 }}>
+            <ScrollView contentContainerStyle={styles.scrollContainer}>
+                <View style={styles.parentContainer}>
+                    <View>
+                        <RNText style={styles.departmentTxt}>
+                            {stringText.Department}
+                            <RNText style={styles.importantSign}>*</RNText>
+                        </RNText>
+                        <Dropdown
+                            style={styles.dropDown}
+                            data={DeparmentDropDownData}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
+                            maxHeight={600}
+                            labelField="label"
+                            valueField="value"
+                            placeholder={stringText.SelectDepartment}
+                            value={department}
+                            onFocus={() => setIsFocus(true)}
+                            onChange={(item) => {
+                                setDepartment(item.value);
+                                setIsFocus(false);
+                            }}
+                        />
+                    </View>
+                    <View>
+                        <RNText style={styles.requestTypeText}>
+                            {stringText.RequestType}
+                            <RNText style={styles.importantSign}>*</RNText>
+                        </RNText>
+                        <Dropdown
+                            style={styles.dropDown}
+                            data={requestTypeData}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
+                            maxHeight={600}
+                            labelField="label"
+                            valueField="value"
+                            placeholder={stringText.SelectType}
+                            value={requestType}
+                            onFocus={() => setIsFocus(true)}
+                            onChange={(item: any) => {
+                                setRequestType(item.value);
+                                setIsFocus(false);
+                            }}
+                        />
+                    </View>
+                    <View>
+                        <RNText style={styles.titleText}>
+                            {stringText.Title}
+                            <RNText style={styles.importantSign}>*</RNText>
+                        </RNText>
+                        <TextInput
+                            style={styles.titleTextInput}
+                            placeholder={stringText.EnterTitle}
+                            numberOfLines={1}
+                        />
+                    </View>
+                    <View>
+                        <RNText style={styles.descriptionText}>
+                            {' '}
+                            {stringText.Description}
+                            <RNText style={styles.importantSign}>*</RNText>
+                        </RNText>
+                        <TextInput
+                            style={styles.descriptionTextInput}
+                            placeholder={stringText.EnterShortDescription}
+                            multiline={true}
+                        />
+                    </View>
+                    <View>
+                        <RNText style={styles.priorityText}>
+                            {stringText.Priority}
+                            <RNText style={styles.importantSign}>*</RNText>
+                        </RNText>
+                        <Dropdown
+                            style={styles.dropDown}
+                            data={priorityData}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
+                            maxHeight={600}
+                            labelField="label"
+                            valueField="value"
+                            placeholder={stringText.Priority}
+                            value={requestType}
+                            onChange={(item: any) => {
+                                setPriority(item.value);
+                                setIsFocus(false);
+                            }}
+                        />
+                    </View>
+                    <View>
+                        <RNText style={styles.statusText}>
+                            {stringText.Status}
+                            <RNText style={styles.importantSign}>*</RNText>
+                        </RNText>
+                        <Dropdown
+                            style={styles.dropDown}
+                            data={statusData}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
+                            maxHeight={600}
+                            labelField="label"
+                            valueField="value"
+                            placeholder={stringText.Status}
+                            value={requestType}
+                            disable={true}
+                            onFocus={() => setIsFocus(true)}
+                            onBlur={() => setIsFocus(false)}
+                            onChange={(item: any) => {
+                                setCurrentStatus(item.value);
+                            }}
+                        />
+                    </View>
+                    <View style={styles.buttonContainer}>
+                        <RNButton style={styles.createButton}>
+                            <RNText style={styles.createText}>
+                                {stringText.Save}
+                            </RNText>
+                        </RNButton>
+                    </View>
+                </View>
+                {serviceData.comments.length > 0 && (
+                    <View style={styles.commentsWrapper}>
+                        <RNText style={styles.commentsTitle}>Comments</RNText>
+                        {serviceData.comments.map((comment) => (
+                            <ServiceRequetsCommentsCard
+                                key={comment.id}
+                                commentData={comment}
+                                timeAgo={timeAgo}
+                            />
+                        ))}
+                    </View>
+                )}
+            </ScrollView>
+        </SafeAreaView>
+    );
+};
+
+export default EditServiceRequestsView;

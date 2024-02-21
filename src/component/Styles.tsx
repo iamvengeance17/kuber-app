@@ -260,7 +260,25 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         fontSize: 15,
         fontFamily: 'Poppins-Regular',
-    }
+    },
+
+    // Search bar styles
+    SearchServiceRequestSearchBar: {
+        borderWidth: 1,
+        paddingHorizontal: 10,
+        borderRadius: 5,
+        borderColor: color.DARK_BLUE,
+        flexDirection: 'row',
+        alignItems: 'center',
+        columnGap: 10
+    },
+    ServiceRequestSearchText: {
+        textAlign: 'left',
+        fontSize: 15,
+        fontFamily: 'Poppins-Regular',
+        flex: 1,
+        color: color.BLACK
+    },
 });
 
 export default styles;
