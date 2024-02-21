@@ -4,7 +4,7 @@ import { color } from "../../utils/constants/color";
 
 const styles = StyleSheet.create({
     parentContainer:{
-        flex: 1,
+        // flex: 1,
         backgroundColor:color.WHITE,
         padding:16,
         justifyContent: 'space-between',   
@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
         fontWeight:'bold',
         color:color.BLACK
     },
-    departmentdropDown:{
+    dropDown:{
         marginTop:5,
         borderWidth:1,
         borderColor:color.BLACK,
@@ -26,23 +26,14 @@ const styles = StyleSheet.create({
         paddingLeft:10,
         paddingRight:10,
         borderRadius:5,
-        height:40
+        height:40,
+        color:color.ACCENT_BLUE
     },
     requestTypeText:{
         marginTop:5,
         fontSize:18,
         fontWeight:'bold',
         color:color.BLACK
-    },
-    requestTypeDropDown:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        justifyContent:'center',
-        paddingLeft:10,
-        paddingRight:10,
-        borderRadius:5,
-        height:40
     },
     titleText:{
         marginTop:5,
@@ -80,52 +71,33 @@ const styles = StyleSheet.create({
         fontWeight:'bold',
         color:color.BLACK
     },
-    priorityDropDown:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        justifyContent:'center',
-        paddingLeft:10,
-        paddingRight:10,
-        borderRadius:5,
-        height:50
-    },
     statusText:{
         marginTop:5,
         fontSize:18,
         fontWeight:'bold',
         color:color.BLACK
     },
-    statusDropDown:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        justifyContent:'center',
-        paddingLeft:10,
-        paddingRight:10,
-        borderRadius:5,
-        height:50
-    },
     buttonContainer:{
         flexDirection:'row',
         justifyContent:'center',
-        alignItems:'center' 
+        alignItems:'center'
     },
     createButton:{
         marginTop:50,
-        height:40,
-        width:'40%',
         borderWidth:1,
-        borderRadius:5,
         backgroundColor:color.DARK_BLUE,
-        
+        width: 160,
+        height: 48,
+        borderRadius: 10,
+        borderColor: color.DARK_BLUE ,
+        marginBottom:214,    
     },
     createText:{
         textAlign: 'center',
         fontSize: 15,
-        padding: 10,
-        fontFamily:'Poppins-Regular',
-        color:color.WHITE
+        padding: 12,
+        color:color.WHITE,
+        
     },
     
 })

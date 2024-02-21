@@ -8,6 +8,9 @@ import {
 } from 'react-native';
 import Navigation from './src/navigation/Navigation';
 import SplashScreen from 'react-native-splash-screen';
+import EditServiceRequests from './src/screens/EditServiceRequests';
+import EditServiceRequestsView from './src/screens/EditServiceRequests/EditServiceRequestsView copy';
+import DRsOnLeaveScreen from './src/screens/DRsOnLeaveScreen';
 
 const App = () => {
 
@@ -21,6 +24,7 @@ const App = () => {
       style={styles.mainView}
     >
       <Navigation />
+      
     </SafeAreaView>
   );
 }

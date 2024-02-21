@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
         fontWeight:'bold',
         color:color.BLACK
     },
-    departmentdropDown:{
+   dropDown:{
         marginTop:5,
         borderWidth:1,
         borderColor:color.BLACK,
@@ -33,16 +33,6 @@ const styles = StyleSheet.create({
         fontSize:18,
         fontWeight:'bold',
         color:color.BLACK
-    },
-    requestTypeDropDown:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        justifyContent:'center',
-        paddingLeft:10,
-        paddingRight:10,
-        borderRadius:5,
-        height:40
     },
     titleText:{
         marginTop:5,
@@ -80,31 +70,11 @@ const styles = StyleSheet.create({
         fontWeight:'bold',
         color:color.BLACK
     },
-    priorityDropDown:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        justifyContent:'center',
-        paddingLeft:10,
-        paddingRight:10,
-        borderRadius:5,
-        height:50
-    },
     statusText:{
         marginTop:5,
         fontSize:18,
         fontWeight:'bold',
         color:color.BLACK
-    },
-    statusDropDown:{
-        marginTop:5,
-        borderWidth:1,
-        borderColor:color.BLACK,
-        justifyContent:'center',
-        paddingLeft:10,
-        paddingRight:10,
-        borderRadius:5,
-        height:50
     },
     buttonContainer:{
         flexDirection:'row',
@@ -113,17 +83,18 @@ const styles = StyleSheet.create({
     },
     createButton:{
         marginTop:50,
-        height:40,
-        width:'40%',
         borderWidth:1,
-        borderRadius:5,
         backgroundColor:color.DARK_BLUE,
-        
+        width: 160,
+        height: 48,
+        borderRadius: 10,
+        borderColor: color.DARK_BLUE ,
+        marginBottom:214,  
     },
     createText:{
         textAlign: 'center',
         fontSize: 15,
-        padding: 10,
+        padding: 12,
         fontFamily:'Poppins-Regular',
         color:color.WHITE
     },
