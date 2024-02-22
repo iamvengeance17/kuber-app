@@ -34,11 +34,12 @@ const FoodScreen = (props: Props) => {
         setFetching(true);
         if (dateArray !== undefined) {
             httpGet(
-                `/api/food_menu?from_date=${moment(dateArray).format(
+                `/food_menu?from_date=${moment(dateArray).format(
                     'YYYY-MM-DD'
                 )}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`
             )
                 .then((response: any) => {
+                    console.log("response1", response)
                     const LunchData =
                         JSON.parse(response)?.data?.[0]?.menu_launch.split(',');
 

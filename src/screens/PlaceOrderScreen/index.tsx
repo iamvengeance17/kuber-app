@@ -49,7 +49,7 @@ const PlaceOrder = (props: Props) => {
                     latitude: `${location?.latitude}`,
                     longitude: `${location?.longitude}`
                 };
-                httpPost('/api/generate_food_qr', payload)
+                httpPost('/generate_food_qr', payload)
                     .then(async (response: any) => {
                         setFood(JSON.parse(response)?.data?.file_name);
                         setOrderstatusCompleted(

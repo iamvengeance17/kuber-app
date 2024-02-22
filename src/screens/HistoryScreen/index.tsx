@@ -36,7 +36,7 @@ const History = () => {
         } else {
             setFetching(true);
             httpGet(
-                `/api/food_order_history?order_type=2&from_date=${moment(
+                `/food_order_history?order_type=2&from_date=${moment(
                     datesearch
                 ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
                     'YYYY-MM-DD'
@@ -47,10 +47,11 @@ const History = () => {
                     if (JSON.parse(response)?.data?.length > 0){
                     JSON.parse(response)?.data?.map(
                         (item: any, index: number) => {
-                            const tempDate = item?.order_date
+                            const tempDate = item?.date
                                 ?.split(' ')?.[0]
                                 ?.split('-');
-                            const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
+                            // const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
+                            const date = item?.date
                             const innerItem = [
                                 date,
                                 getOrderIdViewCell(
@@ -157,7 +158,7 @@ const History = () => {
                     const payload = {
                         food_order_id: id
                     };
-                    httpPost('/api/cancel_food_order/', payload)
+                    httpPost('/cancel_food_order/', payload)
                         .then(async (res: any) => {
                             setFetching(false);
                             const response = JSON.parse(res);

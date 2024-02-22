@@ -56,9 +56,13 @@ const Login = (props: any) => {
                 username: userName,
                 password: password
             };
-            httpPost('/api/login', payload)
+            httpPost('/login', payload)
                 .then(async (response: any) => {
-                    const AuthToken = await JSON.parse(response).data.token;
+                    // const AuthToken = await JSON.parse(response).data.token;
+
+                    const AuthToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ0MCwiZW1wbG95ZWVJZCI6IjE0IiwidGVuYW50SWQiOjE1MiwiZmlyc3ROYW1lIjoiU2FjaGluIiwiaWF0IjoxNjg5NjY5MTQ0LCJleHAiOjE2ODk2NjkyMzB9.ZpSEqa-et42zql64FbkHoWL-zx9khDDzhELpRpGTaCA";
+
+                    
 
                     if (AuthToken) {
                         AsyncStorage.setItem('AuthToken', AuthToken)

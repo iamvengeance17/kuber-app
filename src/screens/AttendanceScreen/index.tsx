@@ -39,7 +39,7 @@ const AttendanceScreen = () => {
                     latitude: `${location?.latitude}`,
                     longitude: `${location?.longitude}`
                 };
-                httpPost('/api/generate_attendance_qr', payload)
+                httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {
                         setAttendanceInButtonClicked(
                             JSON.parse(response)?.data?.file_name
@@ -90,7 +90,7 @@ const AttendanceScreen = () => {
                     latitude: `${location?.latitude}`,
                     longitude: `${location?.longitude}`
                 };
-                httpPost('/api/generate_attendance_qr', payload)
+                httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {
                         setAttendanceOutButtonClicked(
                             JSON.parse(response)?.data?.file_name
