@@ -1,5 +1,11 @@
 import React from 'react';
-import { SafeAreaView, TextInput, TouchableOpacity, View, Linking } from 'react-native';
+import {
+    SafeAreaView,
+    TextInput,
+    TouchableOpacity,
+    View,
+    Linking
+} from 'react-native';
 import styles from './styles';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Spinner from '../../component/Loader';
@@ -8,7 +14,7 @@ import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
-import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export type Props = {
     passwordErrorMessage: String;
@@ -23,15 +29,25 @@ export type Props = {
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
     ) => void;
-    showPassword: any,
-    toggleShowPassword: any
+    showPassword: any;
+    toggleShowPassword: any;
+    onGoogleButtonPress:()=>void;
 };
 
 const LoginView = (props: Props) => {
-
-    const { passwordErrorMessage, loader, emailError, getUserName, getPassWord,
-        loggedIn, errorHandlerVisibility, errorHandlerMessage, errorHandlerClicked,
-        showPassword, toggleShowPassword } = props;
+    const {
+        passwordErrorMessage,
+        loader,
+        emailError,
+        getUserName,
+        getPassWord,
+        loggedIn,
+        errorHandlerVisibility,
+        errorHandlerMessage,
+        errorHandlerClicked,
+        showPassword,
+        toggleShowPassword,onGoogleButtonPress
+    } = props;
 
     const CopyRightString = stringText.CopyRightString;
     const CopyRightStringArray = CopyRightString.split(' ');
@@ -46,7 +62,9 @@ const LoginView = (props: Props) => {
                         style={styles.imageView}
                     />
                     <View style={styles.otherLogo}>
-                        <RNText style={styles.textHead}>{stringText.EmailText}</RNText>
+                        <RNText style={styles.textHead}>
+                            {stringText.EmailText}
+                        </RNText>
                         <View
                             style={[
                                 styles.EmailInput,
@@ -67,14 +85,18 @@ const LoginView = (props: Props) => {
                                 onChangeText={(text: string) =>
                                     getUserName(text)
                                 }
-                                autoCapitalize='none'
+                                autoCapitalize="none"
                             />
                         </View>
                         {emailError && (
-                            <RNText style={styles.textPass}>{emailError}</RNText>
+                            <RNText style={styles.textPass}>
+                                {emailError}
+                            </RNText>
                         )}
                         <View style={styles.MarginView}>
-                            <RNText style={styles.textHead}>{stringText.PasswordText}</RNText>
+                            <RNText style={styles.textHead}>
+                                {stringText.PasswordText}
+                            </RNText>
                             <View
                                 style={[
                                     styles.EmailInput,
@@ -100,7 +122,9 @@ const LoginView = (props: Props) => {
                                     // secureTextEntry={true}
                                     returnKeyType="go"
                                     placeholderTextColor={color.GREY_COLOR}
-                                    onSubmitEditing={() => { loggedIn() }}
+                                    onSubmitEditing={() => {
+                                        loggedIn();
+                                    }}
                                 />
                                 <MaterialCommunityIcons
                                     name={showPassword ? 'eye-off' : 'eye'}
@@ -108,7 +132,6 @@ const LoginView = (props: Props) => {
                                     color="#aaa"
                                     style={styles.icon}
                                     onPress={toggleShowPassword}
-
                                 />
                             </View>
                             <View>
@@ -124,23 +147,69 @@ const LoginView = (props: Props) => {
                                 style={styles.Button}
                                 onPress={() => loggedIn()}
                             >
-                                <RNText style={styles.textButton}>{stringText.LoginText}</RNText>
+                                <RNText style={styles.textButton}>
+                                    {stringText.LoginText}
+                                </RNText>
                             </TouchableOpacity>
                         </View>
-                        <RNText style={[styles.copyRightText, { textAlign: 'center', marginTop: 10 }]}>
+                        <View style={styles.logInWithGoogleButton}>
+                            <TouchableOpacity
+                                style={styles.Button}
+                                onPress={() => onGoogleButtonPress()}
+                            >
+                                <RNText style={styles.textButton}>
+                                    {stringText.LoginInWithGoogleText}
+                                </RNText>
+                            </TouchableOpacity>
+                        </View>
+                        <RNText
+                            style={[
+                                styles.copyRightText,
+                                { textAlign: 'center', marginTop: 10 }
+                            ]}
+                        >
                             {CopyRightStringArray?.map((text: string) => {
                                 if (text === 'XXXXX.') {
                                     return (
-                                        <RNText onPress={() => { Linking.openURL('https://tudip.com/') }} style={[styles.copyRightText, { color: '#C11728' }]}>{stringText.TudipTechnologies}{` `}</RNText>
+                                        <RNText
+                                            onPress={() => {
+                                                Linking.openURL(
+                                                    'https://tudip.com/'
+                                                );
+                                            }}
+                                            style={[
+                                                styles.copyRightText,
+                                                { color: '#C11728' }
+                                            ]}
+                                        >
+                                            {stringText.TudipTechnologies}
+                                            {` `}
+                                        </RNText>
                                     );
                                 }
                                 if (text === 'YYYYY.') {
                                     return (
-                                        <RNText onPress={() => { Linking.openURL('https://tudip.com/privacy-policy/') }} style={[styles.copyRightText, { color: '#C11728' }]}>{stringText.PrivacyPolicy}{` `}</RNText>
+                                        <RNText
+                                            onPress={() => {
+                                                Linking.openURL(
+                                                    'https://tudip.com/privacy-policy/'
+                                                );
+                                            }}
+                                            style={[
+                                                styles.copyRightText,
+                                                { color: '#C11728' }
+                                            ]}
+                                        >
+                                            {stringText.PrivacyPolicy}
+                                            {` `}
+                                        </RNText>
                                     );
                                 }
                                 return (
-                                    <RNText style={styles.copyRightText}>{text}{` `}</RNText>
+                                    <RNText style={styles.copyRightText}>
+                                        {text}
+                                        {` `}
+                                    </RNText>
                                 );
                             })}
                         </RNText>

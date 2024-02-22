@@ -5,6 +5,8 @@ import { httpPost } from '../../utils/http';
 import validate from '../../utils/validation';
 import LoginView from './view';
 import { stringText } from '../../utils/constants/stringsText';
+import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+
 
 const Login = (props: any) => {
 
@@ -29,6 +31,24 @@ const Login = (props: any) => {
             setLoader(false);
         }
     };
+    useEffect(
+        ()=>{
+            GoogleSignin.configure();
+        }
+    )
+    
+
+    const signInWithGoogle = async () => {
+        try {
+        //   await GoogleSignin.hasPlayServices();
+          const userInfo = await GoogleSignin.signIn();
+          const googleCredential= await GoogleSignin.getTokens();
+          console.log(userInfo);
+          // Handle successful sign-in
+        } catch (error) {
+            console.error('Google sign-in error:', error);
+        }
+      };
 
     useEffect(() => {
         stayLogin();
@@ -120,6 +140,7 @@ const Login = (props: any) => {
             loggedIn={loggedIn}
             showPassword={showPassword}
         toggleShowPassword={toggleShowPassword}
+        onGoogleButtonPress={signInWithGoogle}
         />
     );
 };

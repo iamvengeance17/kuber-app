@@ -72,6 +72,7 @@ export const stringText = {
     EnterShortDescription:"Enter Short Description",
     SelectPriority:"Select Priority",
     Save:"SAVE",
-    FilterStatus:"Filter Status"
+    FilterStatus:"Filter Status",
+    LoginInWithGoogleText:"Log in with Google"
 
 }
