@@ -40,6 +40,8 @@ import AddServiceRequests from '../screens/AddServiceRequests';
 import EmplyeeTreeScreen from '../screens/EmplyeeTreeScreen';
 import { navigationStringText } from '../utils/constants/navigationStringText';
 import DRsOnLeaveScreen from '../screens/DRsOnLeaveScreen';
+import { removeUser } from '../services/slice/loginSlice';
+import { useDispatch} from 'react-redux'
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -47,6 +49,8 @@ export const navigationRef = createNavigationContainerRef();
 
 const NavigationDrawer = (props: any) => {
     const { navigation } = props;
+
+    const dispatch = useDispatch()
 
     const [namedisplay, setNamedisplay] = useState<string | null>('');
     const [surnamedisplay, setSurnamedisplay] = useState<string | null>();
@@ -107,6 +111,7 @@ const NavigationDrawer = (props: any) => {
 
         const removeData = async () => {
             try {
+                await dispatch(removeUser())
                 await AsyncStorage.removeItem('AuthToken');
                 navigation.reset({
                     index: 0,

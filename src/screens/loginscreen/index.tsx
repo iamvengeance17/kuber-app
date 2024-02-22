@@ -6,7 +6,7 @@ import validate from '../../utils/validation';
 import LoginView from './view';
 import { stringText } from '../../utils/constants/stringsText';
 
-import {useDispatch,useSelector} from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { fetchData, selectUser } from '../../services/slice/loginSlice';
 
 
@@ -21,7 +21,7 @@ const Login = (props: any) => {
     const [userName, setUserName] = useState<string>('');
     const [password, setPassword] = useState<string>('');
     const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
-    // const [loader, setLoader] = useState(false);
+    const [loader, setLoader] = useState(false);
     const [emailError, setEmailError] = useState<string>('');
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
@@ -51,9 +51,27 @@ const Login = (props: any) => {
     };
 
     useEffect(() => {
-        // This effect will run whenever userData changes
-        console.log("userData updated:", userData);
-    }, [userData]);
+        const AuthToken = userData?.token;
+        
+        if (error) {
+            
+            return errorHandlerClicked(true, error)
+        }
+        if (AuthToken) {
+            AsyncStorage.setItem('AuthToken', AuthToken)
+                .then(() => {
+                    setLoader(false);
+                    navigation.dispatch(
+                        StackActions.replace('NavigationDrawer')
+                    );
+                })
+                .catch((err) => {
+                    setLoader(false);
+                });
+        }
+    }, [userData?.token,error]);
+
+    
 
     const loggedIn = () => {
         const userNameErrorMessage = validate('Email', userName);
@@ -65,7 +83,6 @@ const Login = (props: any) => {
             setPasswordErrorMessage(`${stringText.PasswordErrorMessage}`);
         } else {
             // setLoader(true);
-            console.log(isLoading);
             const payload = {
                 username: userName,
                 password: password
@@ -125,7 +142,7 @@ const Login = (props: any) => {
     return (
         <LoginView
             passwordErrorMessage={passwordErrorMessage}
-            loader={isLoading}
+            loader={isLoading ? isLoading : loader}
             emailError={emailError}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
@@ -134,7 +151,7 @@ const Login = (props: any) => {
             getPassWord={getPassWord}
             loggedIn={loggedIn}
             showPassword={showPassword}
-        toggleShowPassword={toggleShowPassword}
+            toggleShowPassword={toggleShowPassword}
         />
     );
 };

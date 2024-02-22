@@ -8,12 +8,21 @@ import { color } from '../../utils/constants/color';
 import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import { AttendanceHistoryResponse } from '../../interfaces';
+import { useDispatch,useSelector } from "react-redux";
+import { fetchUserAttendanceHistory,userAttendanceHistory } from '../../services/slice/attendanceHistorySlice';
+
+
+
+
 
 export type Props = {
     navigation: any
 }
 
 const AttendanceHistoryScreen = (props: Props) => {
+
+    const dispatch = useDispatch();
+    const { isLoading,error,attendanceHistoryData} = useSelector(userAttendanceHistory);
 
     const { navigation } = props;
 
@@ -34,14 +43,19 @@ const AttendanceHistoryScreen = (props: Props) => {
         LoadHistory();
     }, [datesearch, datelast]);
 
+    
+
     const LoadHistory = () => {
+
+        
         if (datesearch?.valueOf() > datelast?.valueOf()) {
             errorHandlerClicked(
                 true,
                 `${stringText.SelectCorrectDate}`
-            );
-        } else {
-            setFetching(true);
+                );
+            } else {
+                setFetching(true);
+                // dispatch(fetchUserAttendanceHistory(`/api/attendance_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`) as any)
             httpGet(
                 `/api/attendance_history?order_type=2&from_date=${moment(
                     datesearch
@@ -52,6 +66,8 @@ const AttendanceHistoryScreen = (props: Props) => {
                 .then((response: any) => {
                     const tableColumn: Array<any> = [];
                     if (JSON.parse(response)?.data?.length > 0){
+                        console.log(response?.data);
+                        
                         JSON.parse(response)?.data?.map(
                             (item: any, index: number) => {
                                 const date = item?.date

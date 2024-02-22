@@ -105,7 +105,7 @@ const EditServiceRequests = (props: Props) => {
 
     const handelUpdateServiceData = (name: string, value: string | number | object) => {
         setServiceData({...serviceData, [name]: value});
-        console.log(name,value);
+        // console.log(name,value);
         
     };
     

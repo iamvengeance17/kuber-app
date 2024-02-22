@@ -36,7 +36,11 @@ export const fetchData = createAsyncThunk(
 const userSlice = createSlice({
   name: 'user',
   initialState,
-  reducers: {},
+  reducers: {
+    removeUser:(state)=>{
+      state.userData = null
+    }
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchData.pending, (state) => {
@@ -50,12 +54,13 @@ const userSlice = createSlice({
       })
       .addCase(fetchData.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload;
+        state.error = action.payload?.data.error;
       });
   },
 });
 
 // Export the selector
+export const {removeUser} = userSlice.actions
 export const selectUser = (state: { user: LoginState }) => state.user;
 
 // Export the reducer

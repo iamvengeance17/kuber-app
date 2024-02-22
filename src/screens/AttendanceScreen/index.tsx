@@ -4,8 +4,17 @@ import { httpPost } from '../../utils/http';
 import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
+import { useDispatch, useSelector } from "react-redux";
+import { fetchUserQrCode,userAttendanceQrCode } from '../../services/slice/attendance';
+
+
+
 
 const AttendanceScreen = () => {
+
+    const dispatch = useDispatch();
+    const { isLoading, error, userQrCode } = useSelector(userAttendanceQrCode);
+
     const [selectedButton, setSelectedButton] = useState<number>(0);
     const [attendanceInButtonClicked, setAttendanceInButtonClicked] = useState<string>('');
     const [attendanceOutButtonClicked, setAttendanceOutButtonClicked] = useState<string>('');

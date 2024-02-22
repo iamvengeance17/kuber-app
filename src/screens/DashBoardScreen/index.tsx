@@ -4,16 +4,21 @@ import moment from 'moment';
 import DashBoardView from './DashboardView';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
+import { useDispatch, useSelector } from "react-redux";
+import { fetchUserDashBoardData, dashboardUser } from '../../services/slice/dashBoardSlice';
 
 const DashBoardScreen = () => {
+
+    const dispatch = useDispatch();
+    const { isLoading, error, userData } = useSelector(dashboardUser);
+
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
     const [fetching, setFetching] = useState<boolean>(false);
     const [startmonthdata, setStartonthdata] = useState(new Date());
     const [lastmonthdata, setLastmonthdata] = useState(new Date());
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [refreshing, setRefreshing] = useState<boolean>(false);
     const [expandedCards, setExpandedCards] = useState(Array(datamonthbirth.length).fill(false));
 
@@ -28,33 +33,44 @@ const DashBoardScreen = () => {
         getBirthDate();
     }, []);
 
+
+    useEffect(() => {
+        if (userData) {
+            setDatamonthbirth(userData);
+            setFetching(false);
+        
+        }
+    }, [userData])
+
+
     const getBirthDate = () => {
-        httpGet(
-            `/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(
-                startmonthdata
-            ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
-                'YYYY-MM-' + moment().daysInMonth()
-            )}&orderby=name&is_active=1&happy=0`
-        )
-            .then((response: any) => {
-                setDatamonthbirth(JSON.parse(response)?.data);
-                setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
-                } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            });
+        dispatch(fetchUserDashBoardData(`/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
+        // httpGet(
+        //     `/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(
+        //         startmonthdata
+        //     ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
+        //         'YYYY-MM-' + moment().daysInMonth()
+        //     )}&orderby=name&is_active=1&happy=0`
+        // )
+        //     .then((response: any) => {
+        //         setDatamonthbirth(JSON.parse(response)?.data);
+        //         setFetching(false);
+        //     })
+        //     .catch((err) => {
+        //         setFetching(false);
+        //         if (
+        //             err?.response?.data?.message !== undefined &&
+        //             err?.response?.data?.message !== null &&
+        //             err?.response?.data?.message !== ''
+        //         ) {
+        //             errorHandlerClicked(true, err?.response?.data?.message);
+        //         } else {
+        //             errorHandlerClicked(
+        //                 true,
+        //                 `${stringText.SomethingWentwrong}`
+        //             );
+        //         }
+        //     });
     };
 
     const getAnniversary = () => {
