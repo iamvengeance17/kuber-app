@@ -1,22 +1,25 @@
-import { DataTable } from 'react-native-paper';
 import RNText from '../../../component/RNText';
 import styles from './styles';
 import { ServiceDataTypes } from '../../EditServiceRequests';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { View } from 'react-native';
 import { color } from '../../../utils/constants/color';
+import Ionic from 'react-native-vector-icons/Ionicons';
 
 const ServiceRequestCard: React.FC<{
     serviceRequestData: ServiceDataTypes;
-    GoToEditServiceRequests: (ticketID: string) => void;
+    GoToEditServiceRequests: (srData: {}) => void;
 }> = ({ serviceRequestData, GoToEditServiceRequests }) => {
     return (
+
         <TouchableOpacity
             activeOpacity={0.8}
             key={serviceRequestData.id}
-            style={styles.serviceRequestsCard}
-            onPress={() => GoToEditServiceRequests(serviceRequestData.srId)}
+            style={{paddingHorizontal:16}}
+            onPress={() => GoToEditServiceRequests(serviceRequestData)}
         >
+        <View style={styles.serviceRequestsCard}>
+
             <View style={styles.serviceRequestsCardLeftContent}>
                 <View style={styles.flexCenter}>
                     <View style={styles.srIdWrapper}>
@@ -27,7 +30,6 @@ const ServiceRequestCard: React.FC<{
                     <View
                         style={[
                             styles.priorityWrapper
-                            // {backgroundColor:serviceRequestData.priority == 0 ? color.LIGHT_BLUE+20:serviceRequestData.priority == 1 ?color.LIGHT_BLUE+60:serviceRequestData.priority == 2 ? color.LIGHT_RED+20 : serviceRequestData.priority == 3 ? color.LIGHT_RED + 60 : serviceRequestData.priority == 4 ? color.LIGHT_RED :color.LIGHT_GREEN + 60}
                         ]}
                     >
                         <RNText style={styles.priorityText}>
@@ -59,16 +61,15 @@ const ServiceRequestCard: React.FC<{
             </View>
 
             <View style={styles.serviceRequestsCardRightContent}>
-                <RNText style={styles.createdByText}>
-                    {/* {serviceRequestData.created_by} */}
+                {/* <RNText style={styles.createdByText}>
                     Jaydip Vidhate
                 </RNText>
                 <RNText style={styles.createdAtText}>
                     {serviceRequestData.created_at
                         .slice(0, 10)
                         .replace(/-/g, '/')}
-                </RNText>
-                <View style={[styles.priorityWrapper]}>
+                </RNText> */}
+                <View style={[styles.priorityWrapper,{opacity:serviceRequestData.status == 1 ? 0.4:1}]}>
                     <RNText style={styles.priorityText}>
                         {serviceRequestData.status == 1
                             ? 'Closed'
@@ -77,7 +78,13 @@ const ServiceRequestCard: React.FC<{
                             : 'NA'}
                     </RNText>
                 </View>
+                <View style={styles.flexRow}>
+                    <RNText style={styles.createdAtText}>View More</RNText>
+                    <Ionic name="chevron-forward" color={color.BLACK} />
+                </View>
             </View>
+        </View>
+
         </TouchableOpacity>
     );
 };

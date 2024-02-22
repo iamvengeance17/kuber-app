@@ -59,10 +59,9 @@ const styles = StyleSheet.create({
     },
     serviceRequestsCardLeftContent: {
         flexDirection: 'row',
-        alignItems: 'center',
         gap: 20,
         paddingHorizontal: 12,
-        maxWidth: '70%',
+        maxWidth: '80%',
     },
     srIdWrapper: {
         padding: 10,
@@ -76,13 +75,7 @@ const styles = StyleSheet.create({
         color: color.WHITE
     },
     priorityWrapper: {
-        width:40,height:40,
         padding: 4,
-        borderRadius: 6,
-        borderWidth: 1,
-        elevation: 1,
-        backgroundColor: color.WHITE,
-        borderColor: color.BLACK + 10,
         alignItems: 'center',
         flex:1,
         justifyContent:'center'
@@ -94,7 +87,7 @@ const styles = StyleSheet.create({
     },
     srTitleWrapper: {
         flex: 1,
-        gap:6
+        gap:6,
     },
     titleText: {
         fontSize: 16,

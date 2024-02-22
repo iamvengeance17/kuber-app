@@ -60,21 +60,50 @@ export type Props = {
         value: string | number | object
     ) => void;
     timeAgo: (date: Date) => string;
+    setServiceData:({})=>void;
 };
 
 const EditServiceRequestsView = (props: Props) => {
-    const { serviceData, handelUpdateServiceData, timeAgo } = props;
+    const { serviceData, handelUpdateServiceData, setServiceData,timeAgo } = props;
 
-    const [department, setDepartment] = useState<string>('');
-    const [requestType, setRequestType] = useState<string>('');
-    const [priority, setPriority] = useState<string>('');
-    const [currentStatus, setCurrentStatus] = useState<string>('');
+    const [department, setDepartment] = useState<{ lable: string; value: any }>(
+        {
+            lable: serviceData.department.dept_name,
+            value: serviceData.department
+        }
+    );
+    const [requestType, setRequestType] = useState<{
+        lable: string;
+        value: any;
+    }>({ lable: '', value: '' });
+    const [priority, setPriority] = useState<{ lable: string; value: any }>({
+        lable: serviceData.department.dept_name,
+        value: serviceData.department
+    });
+    const [currentStatus, setCurrentStatus] = useState<{
+        lable: string;
+        value: any;
+    }>({ lable: '', value: serviceData.priority });
     const [isFocus, setIsFocus] = useState(false);
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <View style={styles.parentContainer}>
+                    <RNText
+                        style={[
+                            styles.titleText,
+                            {
+                                textAlign: 'center',
+                                marginTop: 20,
+                                marginBottom: 20
+                            }
+                        ]}
+                    >
+                        {serviceData?.srId
+                            ? serviceData?.srId
+                            : 'Create new Service Request'}
+                    </RNText>
                     <View>
                         <RNText style={styles.departmentTxt}>
                             {stringText.Department}
@@ -130,11 +159,12 @@ const EditServiceRequestsView = (props: Props) => {
                             style={styles.titleTextInput}
                             placeholder={stringText.EnterTitle}
                             numberOfLines={1}
+                            value={serviceData.title}
+                            onChangeText={(e)=>setServiceData({...serviceData,title:e})}
                         />
                     </View>
                     <View>
                         <RNText style={styles.descriptionText}>
-                            {' '}
                             {stringText.Description}
                             <RNText style={styles.importantSign}>*</RNText>
                         </RNText>
@@ -142,6 +172,8 @@ const EditServiceRequestsView = (props: Props) => {
                             style={styles.descriptionTextInput}
                             placeholder={stringText.EnterShortDescription}
                             multiline={true}
+                            onChangeText={(e)=>setServiceData({...serviceData,description:e})}
+                            value={serviceData.description}
                         />
                     </View>
                     <View>
@@ -159,7 +191,7 @@ const EditServiceRequestsView = (props: Props) => {
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.Priority}
-                            value={requestType}
+                            value={priority}
                             onChange={(item: any) => {
                                 setPriority(item.value);
                                 setIsFocus(false);

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { stringText } from '../../../utils/constants/stringsText';
 import ServiceRequestsView from './ServiceRequestsView';
 import { httpGet } from '../../../utils/http';
+import { navigationStringText } from '../../../utils/constants/navigationStringText';
 
 export type Props = {
     navigation: any
@@ -23,12 +24,11 @@ const ServiceRequestsScreen = (props: Props) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
-
-    const GoToEditServiceRequests = (ticketID?:string) => {
-        navigation.navigate('Edit Service Requests',{ticketID:ticketID});
+    const GoToEditServiceRequests = (srData?: {}) => {
+        navigation.navigate(navigationStringText.EditServiceRequests, { srData: srData });
     };
-    const GoToAddServiceRequests = (ticketID?:string) => {
-        navigation.navigate('Add Service Requests');
+    const GoToAddServiceRequests = () => {
+        navigation.navigate(navigationStringText.EditServiceRequests);
     };
 
     return (

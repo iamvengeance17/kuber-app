@@ -20,7 +20,7 @@ import RNImage from '../../../component/RNImage';
 import ServiceData from "../../../utils/constants/ServiceRequestsData.json"
 
 export type Props = {
-    GoToEditServiceRequests: (ticketID?:string) => void;
+    GoToEditServiceRequests: (srData?:{}) => void;
     GoToAddServiceRequests:() => void
 };
 const ServiceRequestsView = (props: Props) => {
@@ -53,7 +53,7 @@ const ServiceRequestsView = (props: Props) => {
                                     flexDirection: 'row',
                                     paddingHorizontal: 10
                                 }}
-                                onPress={() => GoToEditServiceRequests(item.srId)}
+                                onPress={() => GoToEditServiceRequests(item)}
                             >
                                 <View
                                     style={[

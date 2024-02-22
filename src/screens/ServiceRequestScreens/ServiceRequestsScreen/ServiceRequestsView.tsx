@@ -16,7 +16,7 @@ import TableValueRow from './TableValueRow';
 import TableRow from './TableTitleRow';
 
 export type Props = {
-    GoToEditServiceRequests: (ticketID?:string) => void;
+    GoToEditServiceRequests: (srData?:{}) => void;
     GoToAddServiceRequests:() => void
 };
 
@@ -55,7 +55,7 @@ const ServiceRequestsView = (props: Props) => {
                     <ScrollView>
                         {ServisesData.data.data.map((item) => (
                             <TouchableOpacity key={item.id}
-                                onPress={() => GoToEditServiceRequests(item.srId)}
+                                onPress={() => GoToEditServiceRequests(item)}
                             >
                                 <DataTable.Row key={item.id}>
                                     <TableValueRow title={item.srId} />

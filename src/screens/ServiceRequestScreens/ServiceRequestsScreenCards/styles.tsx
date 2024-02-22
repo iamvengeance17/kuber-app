@@ -4,13 +4,12 @@ import { color } from '../../../utils/constants/color';
 const styles = StyleSheet.create({
     mainSafeAreaView: {
         flex: 1,
-        padding: 16
     },
 
     filterWrapper: {
         flexDirection: 'row',
         marginVertical:8,
-        gap:20
+        gap:20,
     },
 
     dropDown: {
@@ -25,7 +24,7 @@ const styles = StyleSheet.create({
         height: 40
     },
     serviceRequestsCardWrapper: {
-        marginVertical: 10
+        marginVertical: 10,
     },
     ButtonView: {
         position: 'absolute',
@@ -57,9 +56,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: 10
     },
+    flexRow:{
+        flexDirection:'row',
+        alignItems:'center',
+        gap:4
+    },
     serviceRequestsCardLeftContent: {
         flexDirection: 'row',
-        alignItems: 'center',
         gap: 20,
         paddingHorizontal: 12,
         maxWidth: '70%',
@@ -67,13 +70,16 @@ const styles = StyleSheet.create({
     srIdWrapper: {
         padding: 10,
         borderRadius: 6,
-        backgroundColor: color.LIGHT_BLUE
+        backgroundColor: color.LIGHT_BLUE,
+        maxWidth:120,
     },
     srIdText: {
         fontSize: 16,
         fontWeight: '600',
         letterSpacing: 2,
-        color: color.WHITE
+        color: color.WHITE,
+        flexWrap:'wrap',
+        textAlign:'center'
     },
     priorityWrapper: {
         padding: 4,
@@ -113,10 +119,10 @@ const styles = StyleSheet.create({
     serviceRequestsCardRightContent: {
         borderLeftColor: color.BLACK + 20,
         borderLeftWidth: 1,
-        alignItems: 'center',
-        gap: 6,
+        gap: 10,
         flex: 1,
-        paddingHorizontal: 12
+        paddingHorizontal: 12,
+        alignItems:'center'
     },
     createdByText: {
         fontSize: 12,

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import ServiceRequestsView from './ServiceRequestsView';
 import serviceResData from '../../../utils/constants/ServiceRequestsData.json';
+import { navigationStringText } from '../../../utils/constants/navigationStringText';
 
 export type Props = {
     navigation: any;
@@ -9,11 +10,11 @@ export type Props = {
 const ServiceRequestsScreenCards = (props: Props) => {
     const { navigation } = props;
 
-    const GoToEditServiceRequests = (ticketID?: string) => {
-        navigation.navigate('Edit Service Requests', { ticketID: ticketID });
+    const GoToEditServiceRequests = (srData?: {}) => {
+        navigation.navigate(navigationStringText.EditServiceRequests, { srData: srData });
     };
     const GoToAddServiceRequests = () => {
-        navigation.navigate('Add Service Requests');
+        navigation.navigate(navigationStringText.EditServiceRequests);
     };
 
     const [serviceData, setServiceData] = useState(serviceResData.data.data);

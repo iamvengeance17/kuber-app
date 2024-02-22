@@ -14,6 +14,7 @@ export const navigationStringText = {
     AttendanceHistory:"Attendance History",
     AttendanceLogs:"Attendance Logs",
     ServiceRequestsScreen:"Service Requests Screen",
+    ServiceRequestsScreen2:"Service Requests Screen 2",
     ServiceRequestsScreenCards:"Service Requests Screen Cards",
     EditServiceRequests:"Edit Service Requests",
     AddServiceRequests:"Add Service Requests",

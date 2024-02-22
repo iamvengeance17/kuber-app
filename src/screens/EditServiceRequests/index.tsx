@@ -46,9 +46,10 @@ export type ServiceDataTypes= {
 const EditServiceRequests = (props: Props) => {
     const { navigation, route } = props;
 
-    const { ticketID } = route.params;
+    const { srData } = route.params;
 
-    const [serviceData, setServiceData] = useState<ServiceDataTypes>({
+    
+    const [serviceData, setServiceData] = useState<ServiceDataTypes>(srData?srData:{
         id: null,
         id_department: null,
         title: '',
@@ -85,19 +86,15 @@ const EditServiceRequests = (props: Props) => {
     });
 
     useEffect(() => {
-        searchByticketID(ticketID);
-    }, [ticketID]);
+        searchByticketID(srData?.srId);
+    }, [srData&&srData?.srId]);
 
     const searchByticketID = (ticketID: any) => {
-        // Iterate over the array
         for (const obj of ServiceData.data.data) {
-          // Check if the current object's ID matches the desired ID
           if (obj.srId === ticketID) {
-            // Return the matching object if found
             return  setServiceData(obj);; 
           }
         }
-        // Return null if no matching object is found
         return null;
     };
     
@@ -146,7 +143,7 @@ const EditServiceRequests = (props: Props) => {
     
     
     return (
-        <EditServiceRequestsView serviceData={serviceData} handelUpdateServiceData={handelUpdateServiceData} timeAgo={timeAgo} />
+        <EditServiceRequestsView setServiceData={setServiceData} serviceData={serviceData} handelUpdateServiceData={handelUpdateServiceData} timeAgo={timeAgo} />
     );
 };
 

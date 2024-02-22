@@ -47,6 +47,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: color.BLACK,
         borderRadius: 5,
+        color:color.BLACK,
         height: 40,
         paddingLeft: 10,
         paddingRight: 10
@@ -61,10 +62,11 @@ const styles = StyleSheet.create({
         marginTop: 5,
         borderWidth: 1,
         borderColor: color.BLACK,
+        color:color.BLACK,
         borderRadius: 5,
-        height: 60,
         paddingLeft: 10,
-        paddingRight: 10
+        paddingRight: 10,
+        paddingVertical:4
     },
     priorityText: {
         marginTop: 5,

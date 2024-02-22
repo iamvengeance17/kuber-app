@@ -25,7 +25,7 @@ const priorityTypeData = [
 ];
 
 export type Props = {
-    GoToEditServiceRequests: (ticketID?: string) => void;
+    GoToEditServiceRequests: (srData?: {}) => void;
     GoToAddServiceRequests: () => void;
     serviceData: [ServiceDataTypes];
     queryStr: string;
@@ -49,39 +49,42 @@ const ServiceRequestsView = (props: Props) => {
 
     return (
         <SafeAreaView style={styles.mainSafeAreaView}>
-            <SearchBar handelOnChange={handelOnChange} value={queryStr} />
-            <View style={styles.filterWrapper}>
-                <Dropdown
-                    style={styles.dropDown}
-                    data={statusTypeData}
-                    placeholderStyle={{ color: color.BLACK }}
-                    itemTextStyle={{ color: color.BLACK }}
-                    selectedTextStyle={{ color: color.BLACK }}
-                    maxHeight={600}
-                    value={status}
-                    labelField="label"
-                    valueField="value"
-                    placeholder={stringText.FilterStatus}
-                    onChange={(item) => (
-                        handelOnChangeStatus(Number(item.value))
-                    )}
-                />
-                <Dropdown
-                    style={styles.dropDown}
-                    data={priorityTypeData}
-                    placeholderStyle={{ color: color.BLACK }}
-                    itemTextStyle={{ color: color.BLACK }}
-                    selectedTextStyle={{ color: color.BLACK }}
-                    maxHeight={600}
-                    value={priority}
-                    labelField="label"
-                    valueField="value"
-                    placeholder={stringText.FilterStatus}
-                    onChange={(item) => (
-                        handelOnChangePriority(Number(item.value))
-                    )}
-                />
+            <View style={{ paddingTop: 16, paddingHorizontal: 16 }}>
+                <SearchBar handelOnChange={handelOnChange} value={queryStr} />
+                <View style={styles.filterWrapper}>
+                    <Dropdown
+                        style={styles.dropDown}
+                        data={statusTypeData}
+                        placeholderStyle={{ color: color.BLACK }}
+                        itemTextStyle={{ color: color.BLACK }}
+                        selectedTextStyle={{ color: color.BLACK }}
+                        maxHeight={600}
+                        value={status}
+                        labelField="label"
+                        valueField="value"
+                        placeholder={stringText.FilterStatus}
+                        onChange={(item) =>
+                            handelOnChangeStatus(Number(item.value))
+                        }
+                    />
+                    <Dropdown
+                        style={styles.dropDown}
+                        data={priorityTypeData}
+                        placeholderStyle={{ color: color.BLACK }}
+                        itemTextStyle={{ color: color.BLACK }}
+                        selectedTextStyle={{ color: color.BLACK }}
+                        maxHeight={600}
+                        value={priority}
+                        labelField="label"
+                        valueField="value"
+                        placeholder={stringText.FilterStatus}
+                        onChange={(item) =>
+                            handelOnChangePriority(Number(item.value))
+                        }
+                    />
+                </View>
             </View>
+
             <ScrollView
                 style={styles.serviceRequestsCardWrapper}
                 showsVerticalScrollIndicator={false}
