@@ -70,12 +70,12 @@ const styles = StyleSheet.create({
     srIdWrapper: {
         padding: 10,
         borderRadius: 6,
-        backgroundColor: color.LIGHT_BLUE,
+        backgroundColor: color.DARK_BLUE,
         maxWidth:120,
     },
     srIdText: {
-        fontSize: 16,
-        fontWeight: '600',
+        fontSize: 14,
+        fontWeight: '500',
         letterSpacing: 2,
         color: color.WHITE,
         flexWrap:'wrap',
@@ -98,11 +98,12 @@ const styles = StyleSheet.create({
     },
     srTitleWrapper: {
         flex: 1,
-        gap:6
+        gap:6,
+        justifyContent:'center'
     },
     titleText: {
-        fontSize: 16,
-        fontWeight: '600',
+        fontSize: 18,
+        fontWeight: '500',
         color: color.BLACK,
         flexWrap: 'wrap'
     },
@@ -116,13 +117,16 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: color.BLACK
     },
+    lineBreak:{
+        width:1,
+        height:'100%',
+        backgroundColor:color.BLACK+20
+    },
     serviceRequestsCardRightContent: {
-        borderLeftColor: color.BLACK + 20,
-        borderLeftWidth: 1,
         gap: 10,
         flex: 1,
         paddingHorizontal: 12,
-        alignItems:'center'
+        alignItems:'center',
     },
     createdByText: {
         fontSize: 12,

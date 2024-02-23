@@ -107,7 +107,7 @@ const NavigationDrawer = (props: any) => {
                 await AsyncStorage.removeItem('AuthToken');
                 navigation.reset({
                     index: 0,
-                    routes: [{ name: 'Login' }]
+                    routes: [{ name: navigationStringText.Login }]
                 });
             } catch (error) {
                 return false;

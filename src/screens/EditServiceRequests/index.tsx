@@ -143,7 +143,7 @@ const EditServiceRequests = (props: Props) => {
     
     
     return (
-        <EditServiceRequestsView setServiceData={setServiceData} serviceData={serviceData} handelUpdateServiceData={handelUpdateServiceData} timeAgo={timeAgo} />
+        <EditServiceRequestsView navigation={navigation} setServiceData={setServiceData} serviceData={serviceData} handelUpdateServiceData={handelUpdateServiceData} timeAgo={timeAgo} />
     );
 };
 

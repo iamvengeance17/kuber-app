@@ -270,14 +270,15 @@ const styles = StyleSheet.create({
         borderColor: color.DARK_BLUE,
         flexDirection: 'row',
         alignItems: 'center',
-        columnGap: 10
+        columnGap: 10,
     },
     ServiceRequestSearchText: {
         textAlign: 'left',
         fontSize: 15,
         fontFamily: 'Poppins-Regular',
         flex: 1,
-        color: color.BLACK
+        color: color.BLACK,
+        paddingVertical:6
     },
 });
 

@@ -4,6 +4,7 @@ import { Modal, View, Text, TouchableOpacity } from 'react-native';
 import { Card, Icon } from '@rneui/themed';
 import { stringText } from '../utils/constants/stringsText';
 import styles from './Styles';
+import { navigationStringText } from '../utils/constants/navigationStringText';
 
 type Props = {
     visible?: boolean;
@@ -29,7 +30,7 @@ const LogoutPopup: FC<Props> = (props) => {
                         <TouchableOpacity
                             onPress={() => {
                                 setLogoutPopupVisibility(!visible);
-                                navigation.goBack('Dashboard');
+                                navigation.goBack(navigationStringText.Dashboard);
                             }}
                             style={styles.NoTextView}
                         >

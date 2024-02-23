@@ -13,6 +13,7 @@ const DRsOnLeaveScreenCards = (props:Props) => {
     const [status, setStatus] = useState<string>('');
     const [month, setMonth] = useState<string>('');
 
+    const [searchText,setSearchText] = useState<string>('')
     
     const [actionPopupVisibility, setActionPopupVisibility] = useState<boolean>(false);
 
@@ -30,6 +31,8 @@ const DRsOnLeaveScreenCards = (props:Props) => {
         actionButtonClicked={actionButtonClicked}
         navigation={navigation}
         setActionPopupVisibility={setActionPopupVisibility}
+        setSearchText={setSearchText}
+        searchText={searchText}
         />
     );
 };

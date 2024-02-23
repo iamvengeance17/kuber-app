@@ -58,33 +58,18 @@ const DRsOnLeavesCard = (props: Props) => {
                                 <RNText style={{ color: color.BLACK }}>
                                     Pending
                                 </RNText>
-                                {/* <Entypo
-                                    name="icloud"
-                                    style={{ color: color.BLACK }}
-                                    size={20}
-                                /> */}
                             </>
                         ) : data.status == 1 ? (
                             <>
                                 <RNText style={{ color: color.DARK_GREEN }}>
                                     Accepted
                                 </RNText>
-                                {/* <Entypo
-                                    name="check"
-                                    style={{ color: color.DARK_GREEN }}
-                                    size={20}
-                                /> */}
                             </>
                         ) : (
                             <>
                                 <RNText style={{ color: color.DARK_RED }}>
                                     Rejected
                                 </RNText>
-                                {/* <Entypo
-                                    name="cross"
-                                    style={{ color: color.DARK_RED }}
-                                    size={20}
-                                /> */}
                             </>
                         )}
                     </View>
@@ -99,7 +84,7 @@ const DRsOnLeavesCard = (props: Props) => {
                     </RNText>
                 </View>
             </View>
-
+            <View style={styles.lineBreak}/>
             <View style={styles.serviceRequestsCardRightContent}>
                 <TouchableOpacity
                     onPress={() => (

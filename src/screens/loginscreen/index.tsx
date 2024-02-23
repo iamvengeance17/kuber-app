@@ -6,6 +6,7 @@ import validate from '../../utils/validation';
 import LoginView from './view';
 import { stringText } from '../../utils/constants/stringsText';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { navigationStringText } from '../../utils/constants/navigationStringText';
 
 const Login = (props: any) => {
     const { navigation } = props;
@@ -26,7 +27,7 @@ const Login = (props: any) => {
         const usertoken = await AsyncStorage.getItem('AuthToken');
         if (usertoken !== null) {
             setLoader(false);
-            navigation.dispatch(StackActions.replace('NavigationDrawer'));
+            navigation.dispatch(StackActions.replace(navigationStringText.NavigationDrawer));
         } else {
             setLoader(false);
         }
@@ -52,7 +53,7 @@ const Login = (props: any) => {
 
             //     // UserTokenAPI(googleCredential.accessToken);
 
-            //     // navigation.navigate('Home')
+                // navigation.navigate('Home')
             //     // setIsAuthenticated(true);
             //     // setRes(JSON.stringify(userInfo));
             // }
@@ -118,7 +119,7 @@ const Login = (props: any) => {
                             .then(() => {
                                 setLoader(false);
                                 navigation.dispatch(
-                                    StackActions.replace('NavigationDrawer')
+                                    StackActions.replace(navigationStringText.NavigationDrawer)
                                 );
                             })
                             .catch((err) => {

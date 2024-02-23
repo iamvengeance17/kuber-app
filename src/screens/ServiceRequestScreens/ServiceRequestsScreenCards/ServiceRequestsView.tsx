@@ -77,7 +77,7 @@ const ServiceRequestsView = (props: Props) => {
                         value={priority}
                         labelField="label"
                         valueField="value"
-                        placeholder={stringText.FilterStatus}
+                        placeholder={stringText.FilterPriority}
                         onChange={(item) =>
                             handelOnChangePriority(Number(item.value))
                         }

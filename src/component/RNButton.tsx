@@ -5,17 +5,18 @@ export type Props = {
   children: any,
   style?: any,
   numberOfLines?: number,
+  handelOnPress?:()=>void;
 }
 
 const RNButton: React.FC<Props> = (props) => {
   const {
     children,
     numberOfLines,
-    style
+    style,handelOnPress
   } = props;
 
   return (
-    <TouchableOpacity  {...props} style={style}>
+    <TouchableOpacity onPress={handelOnPress} {...props} style={style}>
       {children}
     </TouchableOpacity>
   );

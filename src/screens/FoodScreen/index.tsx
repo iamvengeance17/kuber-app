@@ -3,6 +3,7 @@ import { httpGet } from '../../utils/http';
 import moment from 'moment';
 import FoodView from './FoodView';
 import { stringText } from '../../utils/constants/stringsText';
+import { navigationStringText } from '../../utils/constants/navigationStringText';
 
 export type Props = {
     navigation: any
@@ -78,7 +79,7 @@ const FoodScreen = (props: Props) => {
     }, [dateArray]);
 
     const GoToOrder = () => {
-        navigation.navigate('Dinner Order');
+        navigation.navigate(navigationStringText.DinnerOrder);
     };
 
     const dayIncreament = () => {

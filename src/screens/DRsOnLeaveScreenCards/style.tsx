@@ -88,10 +88,11 @@ const styles = StyleSheet.create({
     srTitleWrapper: {
         flex: 1,
         gap:6,
+        justifyContent:'center'
     },
     titleText: {
-        fontSize: 16,
-        fontWeight: '600',
+        fontSize: 18,
+        fontWeight: '500',
         color: color.BLACK,
         flexWrap: 'wrap'
     },
@@ -105,10 +106,13 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: color.BLACK
     },
+    lineBreak:{
+        width:1,
+        height:'100%',
+        backgroundColor:color.BLACK+20
+    },
     serviceRequestsCardRightContent: {
         flexDirection:'row',
-        borderLeftColor: color.BLACK + 20,
-        borderLeftWidth: 1,
         alignItems: 'center',
         gap: 6,
         flex: 1,

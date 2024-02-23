@@ -11,80 +11,73 @@ const ServiceRequestCard: React.FC<{
     GoToEditServiceRequests: (srData: {}) => void;
 }> = ({ serviceRequestData, GoToEditServiceRequests }) => {
     return (
-
         <TouchableOpacity
             activeOpacity={0.8}
             key={serviceRequestData.id}
-            style={{paddingHorizontal:16}}
+            style={{ paddingHorizontal: 16 }}
             onPress={() => GoToEditServiceRequests(serviceRequestData)}
         >
-        <View style={styles.serviceRequestsCard}>
-
-            <View style={styles.serviceRequestsCardLeftContent}>
-                <View style={styles.flexCenter}>
-                    <View style={styles.srIdWrapper}>
-                        <RNText style={styles.srIdText}>
-                            {serviceRequestData.srId}
+            <View style={styles.serviceRequestsCard}>
+                <View style={styles.serviceRequestsCardLeftContent}>
+                    <View style={styles.flexCenter}>
+                        <View style={styles.srIdWrapper}>
+                            <RNText style={styles.srIdText}>
+                                {serviceRequestData.srId}
+                            </RNText>
+                        </View>
+                        <View style={[styles.priorityWrapper]}>
+                            <RNText style={styles.priorityText}>
+                                {serviceRequestData.priority == 0
+                                    ? 'Low'
+                                    : serviceRequestData.priority == 1
+                                    ? 'Normal'
+                                    : serviceRequestData.priority == 2
+                                    ? 'High'
+                                    : serviceRequestData.priority == 3
+                                    ? 'Urgent'
+                                    : serviceRequestData.priority == 4
+                                    ? 'Immediate'
+                                    : 'NA'}
+                            </RNText>
+                        </View>
+                    </View>
+                    <View style={styles.srTitleWrapper}>
+                        <RNText style={styles.titleText}>
+                            {serviceRequestData.title}
+                        </RNText>
+                        <RNText style={styles.departmentText}>
+                            {serviceRequestData.department.dept_name}
+                        </RNText>
+                        <RNText style={styles.srTypeText}>
+                            {serviceRequestData.issues.title}
                         </RNText>
                     </View>
+                </View>
+                <View style={styles.lineBreak}/>
+                <View style={styles.serviceRequestsCardRightContent}>
                     <View
                         style={[
-                            styles.priorityWrapper
+                            styles.priorityWrapper,
+                            {
+                                opacity:
+                                    serviceRequestData.status == 1 ? 0.4 : 1
+                            }
                         ]}
                     >
                         <RNText style={styles.priorityText}>
-                            {serviceRequestData.priority == 0
-                                ? 'Low'
-                                : serviceRequestData.priority == 1
-                                ? 'Normal'
-                                : serviceRequestData.priority == 2
-                                ? 'High'
-                                : serviceRequestData.priority == 3
-                                ? 'Urgent'
-                                : serviceRequestData.priority == 4
-                                ? 'Immediate'
+                            {serviceRequestData.status == 1
+                                ? 'Closed'
+                                : serviceRequestData.status == 0
+                                ? 'Open'
                                 : 'NA'}
                         </RNText>
                     </View>
-                </View>
-                <View style={styles.srTitleWrapper}>
-                    <RNText style={styles.titleText}>
-                        {serviceRequestData.title}
-                    </RNText>
-                    <RNText style={styles.departmentText}>
-                        {serviceRequestData.department.dept_name}
-                    </RNText>
-                    <RNText style={styles.srTypeText}>
-                        {serviceRequestData.issues.title}
-                    </RNText>
+                    <View style={styles.flexRow}>
+                        <RNText style={styles.createdAtText}>View More</RNText>
+                        <Ionic name="chevron-forward" color={color.BLACK} />
+                    </View>
                 </View>
             </View>
-
-            <View style={styles.serviceRequestsCardRightContent}>
-                {/* <RNText style={styles.createdByText}>
-                    Jaydip Vidhate
-                </RNText>
-                <RNText style={styles.createdAtText}>
-                    {serviceRequestData.created_at
-                        .slice(0, 10)
-                        .replace(/-/g, '/')}
-                </RNText> */}
-                <View style={[styles.priorityWrapper,{opacity:serviceRequestData.status == 1 ? 0.4:1}]}>
-                    <RNText style={styles.priorityText}>
-                        {serviceRequestData.status == 1
-                            ? 'Closed'
-                            : serviceRequestData.status == 0
-                            ? 'Open'
-                            : 'NA'}
-                    </RNText>
-                </View>
-                <View style={styles.flexRow}>
-                    <RNText style={styles.createdAtText}>View More</RNText>
-                    <Ionic name="chevron-forward" color={color.BLACK} />
-                </View>
-            </View>
-        </View>
-
         </TouchableOpacity>
     );
 };

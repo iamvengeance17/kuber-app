@@ -8,6 +8,7 @@ import { color } from '../../utils/constants/color';
 import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import { AttendanceHistoryResponse } from '../../interfaces';
+import { navigationStringText } from '../../utils/constants/navigationStringText';
 
 export type Props = {
     navigation: any
@@ -92,7 +93,7 @@ const AttendanceHistoryScreen = (props: Props) => {
     const getLogs = (userId: any) => {
         return (
             <View style={styles.viewLogsView}>
-                <TouchableOpacity onPress={() => navigation.navigate("Attendance Logs", { "userId": userId })}>
+                <TouchableOpacity onPress={() => navigation.navigate(navigationStringText.AttendanceLogs, { "userId": userId })}>
                     <EvilIcons
                         name="exclamation"
                         color={color.DARK_BLUE}

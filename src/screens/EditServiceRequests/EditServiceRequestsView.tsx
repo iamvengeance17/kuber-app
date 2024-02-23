@@ -56,6 +56,7 @@ const statusData = [
 ];
 
 export type Props = {
+    navigation:any;
     serviceData: ServiceDataTypes;
     handelUpdateServiceData: (
         name: string,
@@ -66,7 +67,7 @@ export type Props = {
 };
 
 const EditServiceRequestsView = (props: Props) => {
-    const { serviceData, handelUpdateServiceData, setServiceData, timeAgo } =
+    const { serviceData, handelUpdateServiceData, setServiceData, timeAgo,navigation } =
         props;
 
     const [department, setDepartment] = useState<{ lable: string; value: any }>(
@@ -79,8 +80,8 @@ const EditServiceRequestsView = (props: Props) => {
         value: any;
     }>();
     const [priority, setPriority] = useState<{ lable: string; value: any }>({
-        lable: serviceData.department.dept_name,
-        value: serviceData.department
+        lable: '',
+        value: serviceData.priority
     });
     const [currentStatus, setCurrentStatus] = useState<{
         lable: string;
@@ -95,9 +96,6 @@ const EditServiceRequestsView = (props: Props) => {
     const [endDateOpen, setEndDateOpen] = useState<boolean>(false);
     const [startDate, setStartDate] = useState<Date>(new Date());
     const [endDate, setEndDate] = useState<Date>(new Date());
-
-    console.log(department);
-    
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -181,7 +179,8 @@ const EditServiceRequestsView = (props: Props) => {
                             }
                         />
                     </View>
-                    {requestType == 3 && department.dept_name ==  "Human Resource" ? (
+                    {requestType == 3 &&
+                    department.dept_name == 'Human Resource' ? (
                         <>
                             <View>
                                 <RNText style={styles.descriptionText}>
@@ -295,7 +294,7 @@ const EditServiceRequestsView = (props: Props) => {
                             <RNText style={styles.importantSign}>*</RNText>
                         </RNText>
                         <Dropdown
-                            style={styles.dropDown}
+                            style={[styles.dropDown, { opacity: 0.5 }]}
                             data={statusData}
                             placeholderStyle={{ color: color.BLACK }}
                             itemTextStyle={{ color: color.BLACK }}
@@ -304,7 +303,11 @@ const EditServiceRequestsView = (props: Props) => {
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.Status}
-                            value={requestType}
+                            value={
+                                currentStatus.lable
+                                    ? currentStatus
+                                    : { lable: 'Open', value: '1' }
+                            }
                             disable={true}
                             onFocus={() => setIsFocus(true)}
                             onBlur={() => setIsFocus(false)}
@@ -313,14 +316,23 @@ const EditServiceRequestsView = (props: Props) => {
                             }}
                         />
                     </View>
+                </View>
+                <View style={styles.buttonContainer}>
+                    <RNButton handelOnPress={()=>serviceData.srId ? navigation.goBack() : console.log("Handel Save")} style={styles.createButton}>
+                        <RNText style={styles.createText}>
+                        {serviceData.srId ? stringText.Cancel : stringText.Save}
+                        </RNText>
+                    </RNButton>
+                </View>
+                {serviceData.srId && (
                     <View style={styles.buttonContainer}>
                         <RNButton style={styles.createButton}>
                             <RNText style={styles.createText}>
-                                {stringText.Save}
+                                {stringText.AddComment}
                             </RNText>
                         </RNButton>
                     </View>
-                </View>
+                )}
                 {serviceData.comments.length > 0 && (
                     <View style={styles.commentsWrapper}>
                         <RNText style={styles.commentsTitle}>Comments</RNText>

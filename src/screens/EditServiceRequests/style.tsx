@@ -8,7 +8,8 @@ const styles = StyleSheet.create({
         padding: 16
     },
     parentContainer: {
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
+        marginBottom:20
     },
     homeWrapper: {},
     importantSign: {
@@ -86,7 +87,7 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     createButton: {
-        marginTop: 50,
+        marginTop: 10,
         borderWidth: 1,
         backgroundColor: color.DARK_BLUE,
         width: 160,
