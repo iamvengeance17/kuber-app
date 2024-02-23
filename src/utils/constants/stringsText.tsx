@@ -73,6 +73,8 @@ export const stringText = {
     SelectPriority:"Select Priority",
     Save:"SAVE",
     FilterStatus:"Filter Status",
-    LoginInWithGoogleText:"Log in with Google"
+    LoginInWithGoogleText:"Log in with Google",
+    LeaveFor:"Leave For",
+    StartDateAndEndDate:"Start Date And End Date"
 
 }

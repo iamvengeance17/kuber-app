@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     dropDown: {
         marginTop: 5,
         borderWidth: 1,
-        borderColor: color.BLACK,
+        borderColor: color.BLACK+40,
         justifyContent: 'center',
         paddingLeft: 10,
         paddingRight: 10,
@@ -45,9 +45,9 @@ const styles = StyleSheet.create({
     titleTextInput: {
         marginTop: 5,
         borderWidth: 1,
-        borderColor: color.BLACK,
+        borderColor: color.BLACK +40,
         borderRadius: 5,
-        color:color.BLACK,
+        color: color.BLACK,
         height: 40,
         paddingLeft: 10,
         paddingRight: 10
@@ -61,12 +61,12 @@ const styles = StyleSheet.create({
     descriptionTextInput: {
         marginTop: 5,
         borderWidth: 1,
-        borderColor: color.BLACK,
-        color:color.BLACK,
+        borderColor: color.BLACK +40,
+        color: color.BLACK,
         borderRadius: 5,
         paddingLeft: 10,
         paddingRight: 10,
-        paddingVertical:4
+        paddingVertical: 4
     },
     priorityText: {
         marginTop: 5,
@@ -99,6 +99,26 @@ const styles = StyleSheet.create({
         fontSize: 15,
         padding: 12,
         color: color.WHITE
+    },
+    radioBtn:{
+        padding:2,
+        marginTop:20
+    },
+    datePickerWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 10,
+        gap: 20,
+        marginVertical:10
+    },
+    dateCard: {
+        padding: 8,
+        flex: 1,
+        // borderWidth: 1,
+        borderColor: color.BLACK + 40,
+        alignItems: 'center',
+        borderRadius: 6,
+        backgroundColor: color.DARK_BLUE + 40,
     },
 
     // Service Requests comments Card style

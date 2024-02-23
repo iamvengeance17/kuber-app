@@ -16,6 +16,8 @@ import { ServiceDataTypes } from '.';
 import RNButton from '../../component/RNButton';
 import ServiceRequetsCommentsCard from './ServiceRequetsCommentsCard';
 import { color } from '../../utils/constants/color';
+import { ButtonGroup } from '@rneui/themed';
+import DatePicker from 'react-native-date-picker';
 
 const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
     label: item.dept_name,
@@ -25,9 +27,9 @@ const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
 const requestTypeData = [
     { label: 'Coffee', Value: '1' },
     { label: 'Dustbin Stinks', value: '2' },
-    { label: 'Electric', value: '3' },
-    { label: 'Floor Cleaning', value: '4' },
-    { label: 'Food issue', value: '5' },
+    { label: 'Leave Request', value: '3' },
+    { label: 'Electric', value: '4' },
+    { label: 'Floor Cleaning', value: '5' },
     { label: 'Furniture', value: '6' },
     { label: 'Leakage', value: '7' },
     { label: 'No Drinking Water', value: '8' },
@@ -60,11 +62,12 @@ export type Props = {
         value: string | number | object
     ) => void;
     timeAgo: (date: Date) => string;
-    setServiceData:({})=>void;
+    setServiceData: ({}) => void;
 };
 
 const EditServiceRequestsView = (props: Props) => {
-    const { serviceData, handelUpdateServiceData, setServiceData,timeAgo } = props;
+    const { serviceData, handelUpdateServiceData, setServiceData, timeAgo } =
+        props;
 
     const [department, setDepartment] = useState<{ lable: string; value: any }>(
         {
@@ -73,9 +76,8 @@ const EditServiceRequestsView = (props: Props) => {
         }
     );
     const [requestType, setRequestType] = useState<{
-        lable: string;
         value: any;
-    }>({ lable: '', value: '' });
+    }>();
     const [priority, setPriority] = useState<{ lable: string; value: any }>({
         lable: serviceData.department.dept_name,
         value: serviceData.department
@@ -85,6 +87,17 @@ const EditServiceRequestsView = (props: Props) => {
         value: any;
     }>({ lable: '', value: serviceData.priority });
     const [isFocus, setIsFocus] = useState(false);
+
+    const buttons = ['Self', 'DRs'];
+    const [selectedIndex, setSelectedIndex] = useState(0);
+
+    const [startDateOpen, setStartDateOpen] = useState<boolean>(false);
+    const [endDateOpen, setEndDateOpen] = useState<boolean>(false);
+    const [startDate, setStartDate] = useState<Date>(new Date());
+    const [endDate, setEndDate] = useState<Date>(new Date());
+
+    console.log(department);
+    
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -160,9 +173,82 @@ const EditServiceRequestsView = (props: Props) => {
                             placeholder={stringText.EnterTitle}
                             numberOfLines={1}
                             value={serviceData.title}
-                            onChangeText={(e)=>setServiceData({...serviceData,title:e})}
+                            onChangeText={(e) =>
+                                setServiceData({
+                                    ...serviceData,
+                                    title: e
+                                })
+                            }
                         />
                     </View>
+                    {requestType == 3 && department.dept_name ==  "Human Resource" ? (
+                        <>
+                            <View>
+                                <RNText style={styles.descriptionText}>
+                                    {stringText.LeaveFor}
+                                    <RNText style={styles.importantSign}>
+                                        *
+                                    </RNText>
+                                </RNText>
+                                <View>
+                                    <ButtonGroup
+                                        onPress={(e) => setSelectedIndex(e)}
+                                        selectedIndex={selectedIndex}
+                                        buttons={buttons}
+                                        containerStyle={styles.radioBtn}
+                                    />
+                                </View>
+                            </View>
+                            <RNText style={styles.descriptionText}>
+                                {stringText.StartDateAndEndDate}
+                                <RNText style={styles.importantSign}>*</RNText>
+                            </RNText>
+                            <View style={styles.datePickerWrapper}>
+                                <TouchableOpacity
+                                    style={styles.dateCard}
+                                    onPress={() => setStartDateOpen(true)}
+                                >
+                                    <RNText>
+                                        {startDate.toLocaleDateString()}
+                                    </RNText>
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                    style={styles.dateCard}
+                                    onPress={() => setEndDateOpen(true)}
+                                >
+                                    <RNText>
+                                        {endDate.toLocaleDateString()}
+                                    </RNText>
+                                </TouchableOpacity>
+                            </View>
+                            <DatePicker
+                                modal
+                                open={startDateOpen}
+                                date={startDate}
+                                onConfirm={(date) => {
+                                    setStartDateOpen(false);
+                                    setStartDate(date);
+                                }}
+                                onCancel={() => {
+                                    setStartDateOpen(false);
+                                }}
+                                mode="date"
+                            />
+                            <DatePicker
+                                modal
+                                open={endDateOpen}
+                                date={endDate}
+                                onConfirm={(date) => {
+                                    setStartDateOpen(false);
+                                    setEndDate(date);
+                                }}
+                                onCancel={() => {
+                                    setStartDateOpen(false);
+                                }}
+                                mode="date"
+                            />
+                        </>
+                    ) : null}
                     <View>
                         <RNText style={styles.descriptionText}>
                             {stringText.Description}
@@ -172,7 +258,12 @@ const EditServiceRequestsView = (props: Props) => {
                             style={styles.descriptionTextInput}
                             placeholder={stringText.EnterShortDescription}
                             multiline={true}
-                            onChangeText={(e)=>setServiceData({...serviceData,description:e})}
+                            onChangeText={(e) =>
+                                setServiceData({
+                                    ...serviceData,
+                                    description: e
+                                })
+                            }
                             value={serviceData.description}
                         />
                     </View>
