@@ -5,13 +5,15 @@ import DashBoardView from './DashboardView';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import { useDispatch, useSelector } from "react-redux";
-import { fetchUserDashBoardData, dashboardUser } from '../../services/slice/dashBoardSlice';
+import { fetchtudipversaryData, dashboardTudipversaryData } from '../../services/slice/dashBoardTudipversarySlice';
+import { fetchtudipBirthdayData, dashboardTudipBirthData } from '../../services/slice/dashBoardTudipianBirthdaySlice';
 
 const DashBoardScreen = () => {
 
     const dispatch = useDispatch();
-    const { isLoading, error, userData } = useSelector(dashboardUser);
-
+    const { tudipversaryData } = useSelector(dashboardTudipversaryData);
+    const { tudipBirthdayData } = useSelector(dashboardTudipBirthData);
+    
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
     const [fetching, setFetching] = useState<boolean>(false);
@@ -33,18 +35,22 @@ const DashBoardScreen = () => {
         getBirthDate();
     }, []);
 
+    useEffect(() => {
+        if (tudipversaryData) {
+            setDatamonth(tudipversaryData);
+            setFetching(false);
+        }
+    }, [tudipversaryData])
 
     useEffect(() => {
-        if (userData) {
-            setDatamonthbirth(userData);
+        if (tudipBirthdayData) {
+            setDatamonthbirth(tudipBirthdayData);
             setFetching(false);
-        
         }
-    }, [userData])
-
+    }, [tudipBirthdayData])
 
     const getBirthDate = () => {
-        dispatch(fetchUserDashBoardData(`/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
+        dispatch(fetchtudipBirthdayData(`/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
         // httpGet(
         //     `/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(
         //         startmonthdata
@@ -74,32 +80,38 @@ const DashBoardScreen = () => {
     };
 
     const getAnniversary = () => {
-        httpGet(
-            `/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
-                startmonthdata
-            ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
-                'YYYY-MM-' + moment().daysInMonth()
-            )}&orderby=name&is_active=1&happy=0`
-        )
-            .then((response: any) => {
-                setDatamonth(JSON.parse(response)?.data);
-                setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
-                } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            });
+        dispatch(fetchtudipversaryData(`/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
+            startmonthdata
+        ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
+            'YYYY-MM-' + moment().daysInMonth()
+        )}&orderby=name&is_active=1&happy=0`) as any)
+
+        // httpGet(
+        //     `/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
+        //         startmonthdata
+        //     ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
+        //         'YYYY-MM-' + moment().daysInMonth()
+        //     )}&orderby=name&is_active=1&happy=0`
+        // )
+        //     .then((response: any) => {
+        //         setDatamonth(JSON.parse(response)?.data);
+        //         setFetching(false);
+        //     })
+        //     .catch((err) => {
+        //         setFetching(false);
+        //         if (
+        //             err?.response?.data?.message !== undefined &&
+        //             err?.response?.data?.message !== null &&
+        //             err?.response?.data?.message !== ''
+        //         ) {
+        //             errorHandlerClicked(true, err?.response?.data?.message);
+        //         } else {
+        //             errorHandlerClicked(
+        //                 true,
+        //                 `${stringText.SomethingWentwrong}`
+        //             );
+        //         }
+        //     });
     };
 
     const onRefresh = useCallback(() => {

@@ -14,10 +14,10 @@ const initialState: foodDataState = {
 };
 
 export const fetchFoodMenuData = createAsyncThunk(
-  'user/fetchData',
+  'user/foodMenuData',
   async (url:string, { rejectWithValue }) => {
     try {
-      const response = await httpGet(url);
+      const response : any = await httpGet(url);
       return JSON.parse(response).data;
     } catch (error: any) {
       if (error.response && error.response.data) {
@@ -30,7 +30,7 @@ export const fetchFoodMenuData = createAsyncThunk(
 );
 
 const foodMenuSlice = createSlice({
-  name: 'user',
+  name: 'userFoodMenu',
   initialState,
   reducers: {},
   extraReducers: (builder) => {
@@ -40,20 +40,19 @@ const foodMenuSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchFoodMenuData.fulfilled, (state, action) => {
-        console.log(action.payload);
-        
+        console.log(action.payload,)
         state.isLoading = false;
         state.error = null;
         state.foodMenu = action.payload;
       })
       .addCase(fetchFoodMenuData.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload?.data.error;
+        state.error = action.payload
       });
   },
 });
 
 
-export const foodMenuData = (state: { user: foodDataState }) => state.user;
+export const foodMenuData = (state: { userFood: foodDataState }) => state.userFood;
 
 export default foodMenuSlice.reducer;

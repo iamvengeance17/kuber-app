@@ -1,15 +1,19 @@
 import { configureStore } from '@reduxjs/toolkit'
 import userSlice from './slice/loginSlice'
-import dashBoardSlice from './slice/dashBoardSlice'
 import attendanceHistorySlice from './slice/attendanceHistorySlice'
-import  foodMenuData  from './slice/foodslice'
+import dashBoardTudipversarySlice from './slice/dashBoardTudipversarySlice'
+import dashBoardTudipianBirthdaySlice from './slice/dashBoardTudipianBirthdaySlice'
+import foodMenuSlice from './slice/foodslice'
+
 
 export const store = configureStore({
   reducer: {
     user : userSlice,
-    dashboard: dashBoardSlice,
+    tudipversary: dashBoardTudipversarySlice,
+    tudipians : dashBoardTudipianBirthdaySlice,
     attendanceHistory: attendanceHistorySlice,
-    food:foodMenuData
+    userFood:foodMenuSlice,
+    attendanHistory:attendanceHistorySlice
 
   },
 })

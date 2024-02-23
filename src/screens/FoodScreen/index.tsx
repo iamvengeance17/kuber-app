@@ -35,72 +35,63 @@ const FoodScreen = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-
-    // console.log(foodMenu);
+    useEffect(() => {
+        if (foodMenu) {
+            const LunchData =foodMenu[0]?.menu_launch.split(',');
+            const trimedLunchData = LunchData?.map((strLunch: string) => strLunch.trim() );
+            const DinnerData = foodMenu[0]?.menu_dinner?.split(',');
+            const trimedDinnerData = DinnerData?.map((strDinner: string) => strDinner.trim());
+            console.log(trimedDinnerData, trimedLunchData)
+            setDataLunch(trimedLunchData);
+            setDataDinner(trimedDinnerData);        
+            setFetching(false);
+        }
+    }, [foodMenu]);
     
-    // useEffect(() => {
-    //     const LunchData =
-    //         JSON.parse(foodMenu)?.data?.[0]?.menu_launch.split(',');
-
-    //     const trimedLunchData = LunchData?.map((strLunch: string) =>
-    //         strLunch.trim()
-    //     );
-    //     const DinnerData =
-    //         JSON.parse(foodMenu)?.data?.[0]?.menu_dinner?.split(',');
-
-    //     setDataLunch(trimedLunchData);
-    //     setFetching(false);
-    // }, [foodMenuData]);
-
-
-    // dispatch(fetchFoodMenuData(`/api/food_menu?from_date=${moment(dateArray).format('YYYY-MM-DD')}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`) as any)
-
-
-
     useEffect(() => {
         setFetching(true);
         if (dateArray !== undefined) {
             dispatch(fetchFoodMenuData(`/api/food_menu?from_date=${moment(dateArray).format('YYYY-MM-DD')}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`) as any)
-            httpGet(
-                `/api/food_menu?from_date=${moment(dateArray).format(
-                    'YYYY-MM-DD'
-                )}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`
-            )
-                .then((response: any) => {
-                    const LunchData =
-                        JSON.parse(response)?.data?.[0]?.menu_launch.split(',');
+            // httpGet(
+            //     `/api/food_menu?from_date=${moment(dateArray).format(
+            //         'YYYY-MM-DD'
+            //     )}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`
+            // )
+            //     .then((response: any) => {
+            //         const LunchData =
+            //             JSON.parse(response)?.data?.[0]?.menu_launch.split(',');
 
-                    const trimedLunchData = LunchData?.map((strLunch: string) =>
-                        strLunch.trim()
-                    );
+            //         const trimedLunchData = LunchData?.map((strLunch: string) =>
+            //             strLunch.trim()
+            //         );
 
-                 const DinnerData = JSON.parse(response)?.data?.[0]?.menu_dinner?.split(',');
+            //      const DinnerData = JSON.parse(response)?.data?.[0]?.menu_dinner?.split(',');
 
-                 const trimedDinnerData = DinnerData?.map(
-                     (strDinner: string) => strDinner.trim()
-                                 );
+            //      const trimedDinnerData = DinnerData?.map(
+            //          (strDinner: string) => strDinner.trim()
+            //                      );
 
-                    setDataLunch(trimedLunchData);
-                    setDataDinner(trimedDinnerData);
-                    setFetching(false);
-                })
-                .catch((err) => {
-                    setFetching(false);
-                    if (
-                        err?.response?.data?.message !== undefined &&
-                        err?.response?.data?.message !== null &&
-                        err?.response?.data?.message !== ''
-                    ) {
-                        errorHandlerClicked(true, err?.response?.data?.message);
-                    } else {
-                        errorHandlerClicked(
-                            true,
-                            `${stringText.SomethingWentwrong}`
-                        );
-                        }
-                    });
-            }
-        }, [dateArray]);
+            //         setDataLunch(trimedLunchData);
+            //         setDataDinner(trimedDinnerData);
+            //         setFetching(false);
+            //     })
+            //     .catch((err) => {
+            //         setFetching(false);
+            //         if (
+            //             err?.response?.data?.message !== undefined &&
+            //             err?.response?.data?.message !== null &&
+            //             err?.response?.data?.message !== ''
+            //         ) {
+            //             errorHandlerClicked(true, err?.response?.data?.message);
+            //         } else {
+            //             errorHandlerClicked(
+            //                 true,
+            //                 `${stringText.SomethingWentwrong}`
+            //             );
+            //             }
+            //         });
+        }
+    }, [dateArray]);
 
     const GoToOrder = () => {
         navigation.navigate('Dinner Order');

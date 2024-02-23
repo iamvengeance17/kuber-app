@@ -14,10 +14,10 @@ const initialState: AttendanceHistoryState = {
 };
 
 export const fetchUserAttendanceHistory = createAsyncThunk(
-  'user/fetchData',
+  'user/attendanceHistoryData',
   async (url:string, { rejectWithValue }) => {
     try {
-      const response = await httpGet(url);
+      const response : any  = await httpGet(url);
       return JSON.parse(response).data;
     } catch (error: any) {
       if (error.response && error.response.data) {
@@ -30,7 +30,7 @@ export const fetchUserAttendanceHistory = createAsyncThunk(
 );
 
 const attendanceHistorySlice = createSlice({
-  name: 'user',
+  name: 'userAttendanceHistory',
   initialState,
   reducers: {},
   extraReducers: (builder) => {
@@ -40,18 +40,19 @@ const attendanceHistorySlice = createSlice({
         state.error = null;
       })
       .addCase(fetchUserAttendanceHistory.fulfilled, (state, action) => {
+        console.log(action.payload,"data new container");
         state.isLoading = false;
         state.error = null;
         state.attendanceHistoryData = action.payload;
       })
       .addCase(fetchUserAttendanceHistory.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload?.data.error;
+        state.error = action.payload
       });
   },
 });
 
 
-export const userAttendanceHistory = (state: { user: AttendanceHistoryState }) => state.user;
+export const userAttendanceHistory = (state: { attendanHistory: AttendanceHistoryState }) => state.attendanHistory;
 
 export default attendanceHistorySlice.reducer;
