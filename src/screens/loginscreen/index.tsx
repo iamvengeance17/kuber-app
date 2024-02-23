@@ -5,20 +5,20 @@ import { httpPost } from '../../utils/http';
 import validate from '../../utils/validation';
 import LoginView from './view';
 import { stringText } from '../../utils/constants/stringsText';
-// import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
-
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 const Login = (props: any) => {
-
     const { navigation } = props;
 
     const [userName, setUserName] = useState<string>('');
     const [password, setPassword] = useState<string>('');
-    const [passwordErrorMessage, setPasswordErrorMessage] = useState<String>('');
+    const [passwordErrorMessage, setPasswordErrorMessage] =
+        useState<String>('');
     const [loader, setLoader] = useState(false);
     const [emailError, setEmailError] = useState<string>('');
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
     const [showPassword, setShowPassword] = useState(false);
 
     const stayLogin = async () => {
@@ -31,26 +31,59 @@ const Login = (props: any) => {
             setLoader(false);
         }
     };
-    // useEffect(
-    //     ()=>{
-    //         GoogleSignin.configure();
-    //     }
-    // )
-    
 
-    const signInWithGoogle = async () => {
-        // try {
-        // //   await GoogleSignin.hasPlayServices();
-        //   const userInfo = await GoogleSignin.signIn();
-        //   const googleCredential= await GoogleSignin.getTokens();
-        //   console.log(userInfo);
-        //   // Handle successful sign-in
-        // } catch (error) {
-        //     console.error('Google sign-in error:', error);
-        // }
-      };
+    const handleGoogleSignIn = async () => {
+        try {
+            const userInfo = await GoogleSignin.signIn();
+            console.log(userInfo);
+            // const googleCredential = await GoogleSignin.getTokens();
+            // if (userInfo && googleCredential) {
+            //     const tudipEmailRegex = /@tudip\.com$/;
+
+            //     const email = userInfo.user.email;
+
+            //     if (tudipEmailRegex.test(email)) {
+            //         UserTokenAPI(googleCredential.accessToken);
+            //     } else {
+            //         GoogleSignin.revokeAccess();
+            //         GoogleSignin.signOut();
+            //         errorHandlerClicked(true, "Please use tudip email only")
+            //     }
+
+            //     // UserTokenAPI(googleCredential.accessToken);
+
+            //     // navigation.navigate('Home')
+            //     // setIsAuthenticated(true);
+            //     // setRes(JSON.stringify(userInfo));
+            // }
+        } catch (error) {
+            console.log(error);
+            // setErrorMsg(JSON.stringify(error));
+            console.error('Google Sign-In Error:', error);
+        }
+    };
+
+    const UserTokenAPI = (token) => {
+        httpPost(`google-authentication`, { token })
+            .then(async (response: any) => {
+                const responseData = JSON.parse(response).data;
+
+                AsyncStorage.setItem(
+                    'AuthToken',
+                    responseData.access_token
+                ).finally(navigation.dispatch(StackActions.replace('Home')));
+
+                // setAllEmployees(responseData);
+                // setData(responseData);
+            })
+            .catch((err: any) => {
+                errorHandlerClicked(true, `${err}`);
+                //   AsyncStorage.clear();
+            });
+    };
 
     useEffect(() => {
+        GoogleSignin.configure();
         stayLogin();
     }, []);
 
@@ -139,8 +172,8 @@ const Login = (props: any) => {
             getPassWord={getPassWord}
             loggedIn={loggedIn}
             showPassword={showPassword}
-        toggleShowPassword={toggleShowPassword}
-        onGoogleButtonPress={signInWithGoogle}
+            toggleShowPassword={toggleShowPassword}
+            onGoogleButtonPress={handleGoogleSignIn}
         />
     );
 };
