@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         gap: 20,
         paddingHorizontal: 12,
-        maxWidth: '80%'
+        maxWidth: '72%',
     },
     srIdWrapper: {
         padding: 10,
@@ -73,10 +73,11 @@ const styles = StyleSheet.create({
         color: color.WHITE
     },
     priorityWrapper: {
+        width:'100%',
         padding: 4,
         alignItems: 'center',
         flex: 1,
-        justifyContent: 'center'
+        flexDirection:'row',
     },
     priorityText: {
         fontSize: 14,
@@ -104,17 +105,15 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: color.BLACK
     },
-    lineBreak: {
-        width: 1,
-        height: '100%',
-        backgroundColor: color.BLACK + 20
-    },
+    // lineBreak: {
+    //     width: 1,
+    //     height: '100%',
+    //     backgroundColor: color.BLACK + 20
+    // },
     serviceRequestsCardRightContent: {
-        flexDirection: 'row',
+        flexDirection: 'column',
         alignItems: 'center',
-        gap: 6,
         flex: 1,
-        paddingHorizontal: 12
     },
     createdByText: {
         fontSize: 12,

@@ -11,11 +11,17 @@ export type Props = {
     navigation: any;
     setActionPopupVisibility: (visible: boolean) => void;
     employeeName: string;
+    message: string;
 };
 
 const ActionStatusPopUpView: FC<Props> = (props) => {
-    const { visible, navigation, setActionPopupVisibility, employeeName } =
-        props;
+    const {
+        visible,
+        navigation,
+        setActionPopupVisibility,
+        employeeName,
+        message
+    } = props;
 
     return (
         <Modal transparent={visible} visible={visible} animationType="fade">
@@ -42,8 +48,8 @@ const ActionStatusPopUpView: FC<Props> = (props) => {
                         ]}
                     >
                         <RNText style={styles.LogOutTextPopup}>
-                            {stringText.AreYouSureWantToReject} {employeeName}{' '}
-                            {stringText.Leave}
+                            {message}
+                            {employeeName} {stringText.Leave}
                         </RNText>
                         <View style={styles.LogOutPopUpButtonView}>
                             <TouchableOpacity
