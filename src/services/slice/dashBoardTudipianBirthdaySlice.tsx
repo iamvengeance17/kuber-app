@@ -17,7 +17,7 @@ export const fetchtudipBirthdayData = createAsyncThunk(
   'user/fetchBirthdayData',
   async (url: string, { rejectWithValue }) => {
     try {
-      const response = await httpGet(url);
+      const response:any = await httpGet(url);
       return JSON.parse(response)?.data;
     } catch (error: any) {
       if (error.response && error.response.data) {

@@ -40,7 +40,6 @@ const foodMenuSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchFoodMenuData.fulfilled, (state, action) => {
-        console.log(action.payload,)
         state.isLoading = false;
         state.error = null;
         state.foodMenu = action.payload;

@@ -4,7 +4,10 @@ import attendanceHistorySlice from './slice/attendanceHistorySlice'
 import dashBoardTudipversarySlice from './slice/dashBoardTudipversarySlice'
 import dashBoardTudipianBirthdaySlice from './slice/dashBoardTudipianBirthdaySlice'
 import foodMenuSlice from './slice/foodslice'
-
+import userAttendanceSlice from './slice/attendanceSlice'
+import attendanceOutSlice from './slice/attendanceOutSlice'
+import foodHistorySlice from './slice/foodHistorySlice'
+import foodOrderSlice from './slice/foodOrderSlice'
 
 export const store = configureStore({
   reducer: {
@@ -13,8 +16,11 @@ export const store = configureStore({
     tudipians : dashBoardTudipianBirthdaySlice,
     attendanceHistory: attendanceHistorySlice,
     userFood:foodMenuSlice,
-    attendanHistory:attendanceHistorySlice
-
+    attendanHistory:attendanceHistorySlice,
+    userAttendanceIn:userAttendanceSlice,
+    userAttendanceOut:attendanceOutSlice,
+    foodHistory:foodHistorySlice,
+    userFoodOrder:foodOrderSlice
   },
 })
 

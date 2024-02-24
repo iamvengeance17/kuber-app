@@ -12,9 +12,6 @@ import { useDispatch,useSelector } from "react-redux";
 import { fetchUserAttendanceHistory,userAttendanceHistory } from '../../services/slice/attendanceHistorySlice';
 
 
-
-
-
 export type Props = {
     navigation: any
 }
@@ -47,7 +44,7 @@ const AttendanceHistoryScreen = (props: Props) => {
         if (attendanceHistoryData){
             const tableColumn: Array<any> = [];
                         if (attendanceHistoryData?.length > 0){
-                            console.log(attendanceHistoryData);
+                            // console.log(attendanceHistoryData);
                             
                             attendanceHistoryData?.map(
                                 (item: any, index: number) => {

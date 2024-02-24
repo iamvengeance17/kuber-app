@@ -5,15 +5,17 @@ import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
 import { useDispatch, useSelector } from "react-redux";
-// import { fetchUserQrCode,userAttendanceQrCode } from '../../services/slice/attendance';
-
+import { postAttendanceData,userAttendanceData } from '../../services/slice/attendanceSlice';
+import { postAttendanceOutData,userAttendanceOutData } from '../../services/slice/attendanceOutSlice';
+import apiConstant from '../../utils/constants/apiConstant';
 
 
 
 const AttendanceScreen = () => {
 
     const dispatch = useDispatch();
-    // const { isLoading, error, userQrCode } = useSelector(userAttendanceQrCode);
+    const {isLoading,error,attendanceData} = useSelector(userAttendanceData)
+    const {attendanceOutData} = useSelector(userAttendanceOutData)
 
     const [selectedButton, setSelectedButton] = useState<number>(0);
     const [attendanceInButtonClicked, setAttendanceInButtonClicked] = useState<string>('');
@@ -31,9 +33,32 @@ const AttendanceScreen = () => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
+    
+
     useEffect(() =>{
         InAttedanceGenerate();
     }, []);
+    
+    useEffect(()=>{
+        if (attendanceData) {
+            setAttendanceInButtonClicked(
+                attendanceData.file_name
+            );
+            setLoader(false);
+        }
+    },[attendanceData])
+
+    useEffect(()=>{
+        if (attendanceOutData) {
+            setAttendanceOutButtonClicked(
+                attendanceOutData.file_name
+            );
+            setLoader(false);
+        }
+    },[attendanceOutData])
+
+
+
 
     const InAttedanceGenerate = () => {
         setLoader(true);
@@ -48,41 +73,43 @@ const AttendanceScreen = () => {
                     latitude: `${location?.latitude}`,
                     longitude: `${location?.longitude}`
                 };
-                httpPost('/api/generate_attendance_qr', payload)
-                    .then(async (response: any) => {
-                        setAttendanceInButtonClicked(
-                            JSON.parse(response)?.data?.file_name
-                        );
-                        console.log("response harshada attendance",JSON.parse(response)?.data);
+                
+                dispatch(postAttendanceData(payload) as any)
+            //     httpPost('/api/generate_attendance_qr', payload)
+            //         .then(async (response: any) => {
+            //             setAttendanceInButtonClicked(
+            //                 JSON.parse(response)?.data?.file_name
+            //             );
+            //             console.log("response harshada attendance",JSON.parse(response)?.data);
                         
-                        setLoader(false);
-                    })
-                    .catch((err) => {
-                        setLoader(false);
-                        if (
-                            err?.response?.data?.message !== undefined &&
-                            err?.response?.data?.message !== null &&
-                            err?.response?.data?.message !== ''
-                        ) {
-                            errorHandlerClicked(
-                                true,
-                                err?.response?.data?.message
-                            );
-                        } else {
-                            errorHandlerClicked(
-                                true,
-                                `${stringText.SomethingWentwrong}`
-                            );
-                        }
-                    });
-                return location;
-            })
-            .catch((error) => {
-                setLoader(false);
-                errorHandlerClicked(
-                    true,
-                    `${stringText.ConfirmLocation}`
-                );
+            //             setLoader(false);
+            //         })
+            //         .catch((err) => {
+            //             setLoader(false);
+            //             if (
+            //                 err?.response?.data?.message !== undefined &&
+            //                 err?.response?.data?.message !== null &&
+            //                 err?.response?.data?.message !== ''
+            //             ) {
+            //                 errorHandlerClicked(
+            //                     true,
+            //                     err?.response?.data?.message
+            //                 );
+            //             } else {
+            //                 errorHandlerClicked(
+            //                     true,
+            //                     `${stringText.SomethingWentwrong}`
+            //                 );
+            //             }
+            //         });
+            //     return location;
+            // })
+            // .catch((error) => {
+            //     setLoader(false);
+            //     errorHandlerClicked(
+            //         true,
+            //         `${stringText.ConfirmLocation}`
+            //     );
             });
     };
 
@@ -99,39 +126,40 @@ const AttendanceScreen = () => {
                     latitude: `${location?.latitude}`,
                     longitude: `${location?.longitude}`
                 };
-                httpPost('/api/generate_attendance_qr', payload)
-                    .then(async (response: any) => {
-                        setAttendanceOutButtonClicked(
-                            JSON.parse(response)?.data?.file_name
-                        );
-                        setLoader(false);
-                    })
-                    .catch((err) => {
-                        setLoader(false);
-                        if (
-                            err?.response?.data?.message !== undefined &&
-                            err?.response?.data?.message !== null &&
-                            err?.response?.data?.message !== ''
-                        ) {
-                            errorHandlerClicked(
-                                true,
-                                err?.response?.data?.message
-                            );
-                        } else {
-                            errorHandlerClicked(
-                                true,
-                                `${stringText.SomethingWentwrong}`
-                            );
-                        }
-                    });
-                return location;
-            })
-            .catch(() => {
-                setLoader(false);
-                errorHandlerClicked(
-                    true,
-                    `${stringText.ConfirmLocation}`
-                );
+                dispatch(postAttendanceOutData(payload)as any)
+            //     httpPost('/api/generate_attendance_qr', payload)
+            //         .then(async (response: any) => {
+            //             setAttendanceOutButtonClicked(
+            //                 JSON.parse(response)?.data?.file_name
+            //             );
+            //             setLoader(false);
+            //         })
+            //         .catch((err) => {
+            //             setLoader(false);
+            //             if (
+            //                 err?.response?.data?.message !== undefined &&
+            //                 err?.response?.data?.message !== null &&
+            //                 err?.response?.data?.message !== ''
+            //             ) {
+            //                 errorHandlerClicked(
+            //                     true,
+            //                     err?.response?.data?.message
+            //                 );
+            //             } else {
+            //                 errorHandlerClicked(
+            //                     true,
+            //                     `${stringText.SomethingWentwrong}`
+            //                 );
+            //             }
+            //         });
+            //     return location;
+            // })
+            // .catch(() => {
+                // setLoader(false);
+                // errorHandlerClicked(
+                //     true,
+                //     `${stringText.ConfirmLocation}`
+                // );
             });
     };
 

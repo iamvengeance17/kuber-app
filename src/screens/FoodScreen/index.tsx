@@ -41,7 +41,7 @@ const FoodScreen = (props: Props) => {
             const trimedLunchData = LunchData?.map((strLunch: string) => strLunch.trim() );
             const DinnerData = foodMenu[0]?.menu_dinner?.split(',');
             const trimedDinnerData = DinnerData?.map((strDinner: string) => strDinner.trim());
-            console.log(trimedDinnerData, trimedLunchData)
+            // console.log(trimedDinnerData, trimedLunchData)
             setDataLunch(trimedLunchData);
             setDataDinner(trimedDinnerData);        
             setFetching(false);

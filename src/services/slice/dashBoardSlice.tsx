@@ -17,7 +17,7 @@ export const fetchUserDashBoardData = createAsyncThunk(
   'user/fetchData',
   async (url:string, { rejectWithValue }) => {
     try {
-      const response = await httpGet(url);
+      const response:any = await httpGet(url);
       return JSON.parse(response).data;
     } catch (error: any) {
       if (error.response && error.response.data) {
@@ -48,7 +48,7 @@ const dashboardSlice = createSlice({
       })
       .addCase(fetchUserDashBoardData.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload?.data.error;
+        state.error = action.payload
       });
   },
 });

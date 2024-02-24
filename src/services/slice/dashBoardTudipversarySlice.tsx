@@ -17,7 +17,7 @@ export const fetchtudipversaryData = createAsyncThunk(
   'user/fetchAnnversaryData',
   async (url: string, { rejectWithValue }) => {
     try {
-      const response = await httpGet(url);
+      const response:any = await httpGet(url);
       
       return JSON.parse(response)?.data;
     } catch (error: any) {
@@ -53,6 +53,5 @@ const tudipversarySlice = createSlice({
 });
 
 export const dashboardTudipversaryData = (state: { tudipversary: TupipversayState }) => state.tudipversary;
-
 
 export default tudipversarySlice.reducer;
