@@ -72,7 +72,7 @@ const ServiceRequestCard: React.FC<{
                                 : 'NA'}
                         </RNText>
                     </View>
-                    <View style={styles.flexRow}>
+                    <View style={[styles.flexRow,{opacity:0.6}]}>
                         <RNText style={styles.createdAtText}>View More</RNText>
                         <Ionic name="chevron-forward" color={color.BLACK} />
                     </View>

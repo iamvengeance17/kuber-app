@@ -1,22 +1,21 @@
-import { StyleSheet } from "react-native";
-import DrsOnLeaveView from "./DRsOnLeaveView";
-import { color } from "../../utils/constants/color";
-import { Dropdown } from "react-native-element-dropdown";
+import { StyleSheet } from 'react-native';
+import DrsOnLeaveView from './DRsOnLeaveView';
+import { color } from '../../utils/constants/color';
+import { Dropdown } from 'react-native-element-dropdown';
 
 const styles = StyleSheet.create({
-    scrollContainer:{
-        padding:16
+    scrollContainer: {},
+    parentContainer: {
+        justifyContent: 'center'
     },
-    parentContainer:{
-        justifyContent:'center',
+    headerText: {
+        textAlign: 'center',
+        color: color.BLACK,
+        fontWeight: 'bold',
+        fontSize: 18,
+        paddingTop: 16
     },
-    headerText:{
-        textAlign:'center',
-        color:color.BLACK,
-        fontWeight:'bold',
-        fontSize:18
-    },
-    searchService:{
+    searchService: {
         borderWidth: 1,
         paddingHorizontal: 10,
         borderRadius: 5,
@@ -24,25 +23,24 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 10,
-        marginVertical:10
+        marginVertical: 10
     },
-    dropDownContainer:{
-        flexDirection:'row',
-        justifyContent:'space-around',
-        gap:10
+    dropDownContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        gap: 10
     },
-    dropdown:{
-        borderWidth:1,
-        flex:1,
-        borderRadius:5,
-        padding:5,
-        marginBottom:20
-
+    dropdown: {
+        borderWidth: 1,
+        flex: 1,
+        borderRadius: 5,
+        padding: 5,
+        marginBottom: 20
     },
 
-     // Service Requests Card style
+    // Service Requests Card style
 
-     serviceRequestsCard: {
+    serviceRequestsCard: {
         backgroundColor: color.WHITE,
         marginVertical: 6,
         elevation: 4,
@@ -61,12 +59,12 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         gap: 20,
         paddingHorizontal: 12,
-        maxWidth: '80%',
+        maxWidth: '80%'
     },
     srIdWrapper: {
         padding: 10,
         borderRadius: 6,
-        backgroundColor: color.LIGHT_BLUE
+        backgroundColor: color.DARK_BLUE
     },
     srIdText: {
         fontSize: 16,
@@ -77,8 +75,8 @@ const styles = StyleSheet.create({
     priorityWrapper: {
         padding: 4,
         alignItems: 'center',
-        flex:1,
-        justifyContent:'center'
+        flex: 1,
+        justifyContent: 'center'
     },
     priorityText: {
         fontSize: 14,
@@ -87,8 +85,8 @@ const styles = StyleSheet.create({
     },
     srTitleWrapper: {
         flex: 1,
-        gap:6,
-        justifyContent:'center'
+        gap: 6,
+        justifyContent: 'center'
     },
     titleText: {
         fontSize: 18,
@@ -106,13 +104,13 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: color.BLACK
     },
-    lineBreak:{
-        width:1,
-        height:'100%',
-        backgroundColor:color.BLACK+20
+    lineBreak: {
+        width: 1,
+        height: '100%',
+        backgroundColor: color.BLACK + 20
     },
     serviceRequestsCardRightContent: {
-        flexDirection:'row',
+        flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
         flex: 1,
@@ -129,6 +127,6 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         textAlign: 'center'
     }
-})
+});
 
 export default styles;

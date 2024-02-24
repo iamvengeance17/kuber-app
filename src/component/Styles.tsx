@@ -280,6 +280,18 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         paddingVertical:6
     },
+
+    //inputWrapper styles
+    inputWrapper:{
+        borderWidth: 1,
+        paddingHorizontal: 10,
+        borderRadius: 5,
+        borderColor: color.DARK_BLUE,
+        flexDirection: 'row',
+        alignItems: 'center',
+        color:color.BLACK,
+        columnGap: 10,
+    }
 });
 
 export default styles;

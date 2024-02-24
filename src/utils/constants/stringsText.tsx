@@ -77,5 +77,6 @@ export const stringText = {
     LeaveFor:"Leave For",
     StartDateAndEndDate:"Start Date And End Date",
     FilterStatus:"Status" ,
-    FilterPriority:"Priority"
+    FilterPriority:"Priority",
+    Post:"Post"
 }

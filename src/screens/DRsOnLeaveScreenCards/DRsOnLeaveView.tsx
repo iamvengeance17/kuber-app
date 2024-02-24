@@ -108,7 +108,7 @@ const DrsOnLeaveView = (props: Props) => {
         <SafeAreaView>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <View style={styles.parentContainer}>
-                    <View style={{gap:16}}>
+                    <View style={{gap:16,paddingHorizontal:16}}>
                         <RNText style={styles.headerText}>
                             {stringText.DRsOnLeaveInSelectedMonth}
                         </RNText>
@@ -153,7 +153,7 @@ const DrsOnLeaveView = (props: Props) => {
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
                         {items.map((item) => (
-                            <DRsOnLeavesCard data={item} />
+                            <DRsOnLeavesCard key={item.id} data={item} />
                         ))}
                     </ScrollView>
                 </View>

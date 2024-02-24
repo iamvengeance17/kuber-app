@@ -17,25 +17,28 @@ const styles = StyleSheet.create({
     treeView: {
         height: '100%',
         width: 4,
-        backgroundColor: color.BLACK + 30,
+        backgroundColor: color.BLACK,
         marginTop: -92,
+        opacity:0.2
     },
     cardsWrapper: { flex: 1, position: 'relative', zIndex: 10 },
     bottomLine: {
         width: 4,
         height: 40,
-        backgroundColor: color.BLACK + 30,
+        backgroundColor: color.BLACK ,
         position: 'absolute',
         bottom: -20,
-        left: '50%'
+        left: '50%',
+        opacity:0.2
     },
     leftLine: {
         width: 40,
         height: 4,
-        backgroundColor: color.BLACK + 30,
+        backgroundColor: color.BLACK ,
         position: 'absolute',
         bottom: '50%',
-        left: -20,
+        left: -24,
+        opacity:0.2
     },
     empCardWrapper: {
         zIndex: 10,

@@ -1,0 +1,79 @@
+import React, { FC } from 'react';
+import { Modal, View, TouchableOpacity } from 'react-native';
+import { Card } from '@rneui/themed';
+import { stringText } from '../../utils/constants/stringsText';
+import styles from './style';
+import RNText from '../../component/RNText';
+import { color } from '../../utils/constants/color';
+import RNTextInput from '../../component/RNTextInput';
+
+export type Props = {
+    visible?: boolean;
+    navigation: any;
+    setActionPopupVisibility: (visible: boolean) => void;
+    comment: string;
+    setComment: (value: string) => void;
+};
+
+const AddCommentModel: FC<Props> = (props) => {
+    const {
+        visible,
+        navigation,
+        setActionPopupVisibility,
+        comment,
+        setComment
+    } = props;
+
+    return (
+        <Modal transparent={visible} visible={visible} animationType="fade">
+            <View style={styles.backdropLight}>
+                <Card
+                    wrapperStyle={{ alignItems: 'center' }}
+                    containerStyle={[
+                        styles.modelView,
+                        {
+                            elevation: 4,
+                            borderRadius: 6,
+                            margin: 0
+                        }
+                    ]}
+                >
+                    <RNText style={styles.commentTitle}>Add comment</RNText>
+                    <RNTextInput
+                        isMultiline={true}
+                        style={{ width: '100%' }}
+                        handelOnChange={setComment}
+                        inputValue={comment}
+                        placeHolder="Enter comment"
+                    />
+                    <View style={styles.modelButtonView}>
+                        <TouchableOpacity
+                            onPress={() => setActionPopupVisibility(!visible)}
+                            style={styles.addCommentButton}
+                        >
+                            <RNText style={styles.addCommentText}>
+                                {stringText.Cancel}
+                            </RNText>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                            onPress={() => {
+                                comment.length &&
+                                    setActionPopupVisibility(!visible);
+                            }}
+                            style={[
+                                styles.createButton,
+                                { opacity: comment.length > 0 ? 1 : 0.4 }
+                            ]}
+                        >
+                            <RNText style={styles.createText}>
+                                {stringText.Post}
+                            </RNText>
+                        </TouchableOpacity>
+                    </View>
+                </Card>
+            </View>
+        </Modal>
+    );
+};
+
+export default AddCommentModel;

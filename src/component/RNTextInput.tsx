@@ -1,23 +1,29 @@
 import React from 'react';
 import { TextInput } from 'react-native';
+import styles from './Styles';
+import { color } from '../utils/constants/color';
 
 export type Props = {
-  children: any,
   style?: any,
   numberOfLines?: number,
-  multiline?: any
+  isMultiline?: boolean,
+  placeHolder:string,
+  inputValue:string,
+  handelOnChange:(value:string)=>void,
 }
 
 const RNTextInput: React.FC<Props> = (props) => {
   const {
-    children,
     numberOfLines,
-    multiline,
+    isMultiline,
+    placeHolder,
+    inputValue,
+    handelOnChange,
     style
   } = props;
 
   return (
-    <TextInput  {...props} style={style}
+    <TextInput placeholderTextColor={color.BLACK} placeholder={placeHolder} value={inputValue} onChangeText={handelOnChange} multiline={isMultiline} {...props} style={[styles.inputWrapper,style]}
     />
   );
 };

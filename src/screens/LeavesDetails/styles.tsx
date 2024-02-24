@@ -3,29 +3,31 @@ import { color } from '../../utils/constants/color';
 
 const styles = StyleSheet.create({
     mainSafeAreaView: {
-        padding: 10,
+        // padding: 10,
         flex: 1
     },
     textHead: {
         color: color.GREY_COLOR,
         fontSize: 22,
-        fontWeight:"600",
+        fontWeight:"700",
         fontFamily: 'Poppins-Regular',
         textAlign:"center",
-        marginVertical:10
+        marginVertical:10,
     },
     tableTopTitleTextWrapper: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         padding: 6,
+        alignItems:'center',
         flexWrap: 'wrap',
-        columnGap: 10
+        columnGap: 10,
+        paddingHorizontal:16
     },
     tableTopTitleText: {
         color: color.GREY_COLOR,
         fontSize: 16,
         fontFamily: 'Poppins-Regular',
-        width: '92%',
+        // width: '90%',
      
     },
     tableWrapper: {
@@ -54,7 +56,7 @@ const styles = StyleSheet.create({
     },
     tableTitleText: {
         color: color.WHITE,
-        fontSize: 15,
+        fontSize: 14,
         fontWeight: '900',
         fontFamily: 'Poppins-Regular',
         width: 140
@@ -64,7 +66,7 @@ const styles = StyleSheet.create({
     },
     tableValueText: {
         color: color.GREY_COLOR,
-        fontSize: 15,
+        fontSize: 14,
         fontFamily: 'Poppins-Regular',
         flexWrap: 'wrap',
         width: 140

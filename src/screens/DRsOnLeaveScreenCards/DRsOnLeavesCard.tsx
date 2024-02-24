@@ -44,6 +44,8 @@ const DRsOnLeavesCard = (props: Props) => {
     const [empName, setEmpName] = useState<string>('');
 
     return (
+        <View style={{paddingHorizontal:16}}>
+
         <View style={styles.serviceRequestsCard}>
             <View style={styles.serviceRequestsCardLeftContent}>
                 <View style={styles.flexCenter}>
@@ -108,6 +110,8 @@ const DRsOnLeavesCard = (props: Props) => {
                 employeeName={empName}
             />
         </View>
+        </View>
+
     );
 };
 export default DRsOnLeavesCard;

@@ -18,6 +18,7 @@ import ServiceRequetsCommentsCard from './ServiceRequetsCommentsCard';
 import { color } from '../../utils/constants/color';
 import { ButtonGroup } from '@rneui/themed';
 import DatePicker from 'react-native-date-picker';
+import AddCommentModel from './AddCommentModel';
 
 const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
     label: item.dept_name,
@@ -56,7 +57,7 @@ const statusData = [
 ];
 
 export type Props = {
-    navigation:any;
+    navigation: any;
     serviceData: ServiceDataTypes;
     handelUpdateServiceData: (
         name: string,
@@ -67,8 +68,13 @@ export type Props = {
 };
 
 const EditServiceRequestsView = (props: Props) => {
-    const { serviceData, handelUpdateServiceData, setServiceData, timeAgo,navigation } =
-        props;
+    const {
+        serviceData,
+        handelUpdateServiceData,
+        setServiceData,
+        timeAgo,
+        navigation
+    } = props;
 
     const [department, setDepartment] = useState<{ lable: string; value: any }>(
         {
@@ -97,6 +103,9 @@ const EditServiceRequestsView = (props: Props) => {
     const [startDate, setStartDate] = useState<Date>(new Date());
     const [endDate, setEndDate] = useState<Date>(new Date());
 
+    const [isAddCommentOpen, setIsAddCommentOpen] = useState<boolean>(false);
+    const [comment, setComment] = useState('');
+
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -106,8 +115,7 @@ const EditServiceRequestsView = (props: Props) => {
                             styles.titleText,
                             {
                                 textAlign: 'center',
-                                marginTop: 20,
-                                marginBottom: 20
+                                marginVertical:10
                             }
                         ]}
                     >
@@ -115,7 +123,7 @@ const EditServiceRequestsView = (props: Props) => {
                             ? serviceData?.srId
                             : 'Create new Service Request'}
                     </RNText>
-                    <View>
+                    <View style={{gap:4}}>
                         <RNText style={styles.departmentTxt}>
                             {stringText.Department}
                             <RNText style={styles.importantSign}>*</RNText>
@@ -138,7 +146,7 @@ const EditServiceRequestsView = (props: Props) => {
                             }}
                         />
                     </View>
-                    <View>
+                    <View style={{gap:4}}>
                         <RNText style={styles.requestTypeText}>
                             {stringText.RequestType}
                             <RNText style={styles.importantSign}>*</RNText>
@@ -161,7 +169,7 @@ const EditServiceRequestsView = (props: Props) => {
                             }}
                         />
                     </View>
-                    <View>
+                    <View style={{gap:4}}>
                         <RNText style={styles.titleText}>
                             {stringText.Title}
                             <RNText style={styles.importantSign}>*</RNText>
@@ -182,7 +190,7 @@ const EditServiceRequestsView = (props: Props) => {
                     {requestType == 3 &&
                     department.dept_name == 'Human Resource' ? (
                         <>
-                            <View>
+                            <View style={{gap:4}}>
                                 <RNText style={styles.descriptionText}>
                                     {stringText.LeaveFor}
                                     <RNText style={styles.importantSign}>
@@ -248,7 +256,7 @@ const EditServiceRequestsView = (props: Props) => {
                             />
                         </>
                     ) : null}
-                    <View>
+                    <View style={{gap:4}}>
                         <RNText style={styles.descriptionText}>
                             {stringText.Description}
                             <RNText style={styles.importantSign}>*</RNText>
@@ -266,7 +274,7 @@ const EditServiceRequestsView = (props: Props) => {
                             value={serviceData.description}
                         />
                     </View>
-                    <View>
+                    <View style={{gap:4}}>
                         <RNText style={styles.priorityText}>
                             {stringText.Priority}
                             <RNText style={styles.importantSign}>*</RNText>
@@ -288,7 +296,7 @@ const EditServiceRequestsView = (props: Props) => {
                             }}
                         />
                     </View>
-                    <View>
+                    <View style={{gap:4}}>
                         <RNText style={styles.statusText}>
                             {stringText.Status}
                             <RNText style={styles.importantSign}>*</RNText>
@@ -318,16 +326,26 @@ const EditServiceRequestsView = (props: Props) => {
                     </View>
                 </View>
                 <View style={styles.buttonContainer}>
-                    <RNButton handelOnPress={()=>serviceData.srId ? navigation.goBack() : console.log("Handel Save")} style={styles.createButton}>
+                    <RNButton
+                        handelOnPress={() =>
+                            serviceData.srId
+                                ? navigation.goBack()
+                                : console.log('Handel Save')
+                        }
+                        style={styles.createButton}
+                    >
                         <RNText style={styles.createText}>
-                        {serviceData.srId ? stringText.Cancel : stringText.Save}
+                            {stringText.Save}
                         </RNText>
                     </RNButton>
                 </View>
                 {serviceData.srId && (
                     <View style={styles.buttonContainer}>
-                        <RNButton style={styles.createButton}>
-                            <RNText style={styles.createText}>
+                        <RNButton
+                            handelOnPress={() => setIsAddCommentOpen(true)}
+                            style={styles.addCommentButton}
+                        >
+                            <RNText style={styles.addCommentText}>
                                 {stringText.AddComment}
                             </RNText>
                         </RNButton>
@@ -346,6 +364,13 @@ const EditServiceRequestsView = (props: Props) => {
                     </View>
                 )}
             </ScrollView>
+            <AddCommentModel
+                navigation={navigation}
+                setActionPopupVisibility={setIsAddCommentOpen}
+                visible={isAddCommentOpen}
+                comment={comment}
+                setComment={setComment}
+            />
         </SafeAreaView>
     );
 };

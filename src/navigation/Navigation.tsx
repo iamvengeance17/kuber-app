@@ -944,7 +944,7 @@ const EmployeeTreeDetails = (props: any) => {
                     headerTitle: () => (
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
-                                {route.params?.name}
+                                {stringText.LeaveAccrualReport}
                             </RNText>
                         </View>
                     )

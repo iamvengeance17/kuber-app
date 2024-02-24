@@ -9,7 +9,8 @@ const styles = StyleSheet.create({
     },
     parentContainer: {
         justifyContent: 'space-between',
-        marginBottom:20
+        marginBottom: 20,
+        gap:10
     },
     homeWrapper: {},
     importantSign: {
@@ -24,7 +25,7 @@ const styles = StyleSheet.create({
     dropDown: {
         marginTop: 5,
         borderWidth: 1,
-        borderColor: color.BLACK+40,
+        borderColor: color.BLACK + 40,
         justifyContent: 'center',
         paddingLeft: 10,
         paddingRight: 10,
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
     titleTextInput: {
         marginTop: 5,
         borderWidth: 1,
-        borderColor: color.BLACK +40,
+        borderColor: color.BLACK + 40,
         borderRadius: 5,
         color: color.BLACK,
         height: 40,
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
     descriptionTextInput: {
         marginTop: 5,
         borderWidth: 1,
-        borderColor: color.BLACK +40,
+        borderColor: color.BLACK + 40,
         color: color.BLACK,
         borderRadius: 5,
         paddingLeft: 10,
@@ -101,16 +102,31 @@ const styles = StyleSheet.create({
         padding: 12,
         color: color.WHITE
     },
-    radioBtn:{
-        padding:2,
-        marginTop:20
+    addCommentButton:{
+        marginTop: 10,
+        borderWidth: 2,
+        backgroundColor: color.WHITE,
+        width: 160,
+        height: 48,
+        borderRadius: 10,
+        borderColor: color.DARK_BLUE
+    },
+    addCommentText:{
+        textAlign: 'center',
+        fontSize: 15,
+        padding: 12,
+        color: color.DARK_BLUE
+    },
+    radioBtn: {
+        padding: 2,
+        marginTop: 20
     },
     datePickerWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
         padding: 10,
         gap: 20,
-        marginVertical:10
+        marginVertical: 10
     },
     dateCard: {
         padding: 8,
@@ -119,7 +135,7 @@ const styles = StyleSheet.create({
         borderColor: color.BLACK + 40,
         alignItems: 'center',
         borderRadius: 6,
-        backgroundColor: color.DARK_BLUE + 40,
+        backgroundColor: color.DARK_BLUE + 40
     },
 
     // Service Requests comments Card style
@@ -162,6 +178,32 @@ const styles = StyleSheet.create({
         padding: 10,
         elevation: 1,
         backgroundColor: color.WHITE
+    },
+
+    // comment text inputmodel
+    backdropLight: {
+        width: '100%',
+        height: '100%',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: color.BLACK + 90
+    },
+    modelView: {
+        width: '90%',
+        padding:16,
+        gap:20,
+    },
+    commentTitle:{
+        marginVertical:20,
+        fontSize:18,
+        fontWeight:'600',
+        color:color.BLACK
+    },
+    modelButtonView:{
+        flexDirection:"row",
+        alignItems:'center',
+        gap:20,
+        marginVertical:20
     }
 });
 
