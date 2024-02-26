@@ -30,7 +30,7 @@ const DashBoardScreen = () => {
 
     const getBirthDate = () => {
         httpGet(
-            `/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(
+            `/users/birthday_anniversary?fetch_type=birthday&from_date=${moment(
                 startmonthdata
             ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
                 'YYYY-MM-' + moment().daysInMonth()
@@ -59,7 +59,7 @@ const DashBoardScreen = () => {
 
     const getAnniversary = () => {
         httpGet(
-            `/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
+            `/users/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
                 startmonthdata
             ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
                 'YYYY-MM-' + moment().daysInMonth()

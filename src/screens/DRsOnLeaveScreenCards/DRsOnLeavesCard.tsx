@@ -8,7 +8,7 @@ import ActionStatusPopUpView from '../ActionStatusPopUp/ActionStatusPopUpView';
 import { stringText } from '../../utils/constants/stringsText';
 
 export type Props = {
-    navigation: any;
+    navigation:any;
     setStatus: Dispatch<SetStateAction<string>>;
     status: string;
     setMonth: Dispatch<SetStateAction<string>>;
@@ -31,7 +31,6 @@ export type Props = {
 
 const DRsOnLeavesCard = (props: Props) => {
     const {
-        navigation,
         isVisible,
         status,
         setStatus,
@@ -39,6 +38,7 @@ const DRsOnLeavesCard = (props: Props) => {
         setMonth,
         actionButtonClicked,
         setActionPopupVisibility,
+        navigation,
         data
     } = props;
     const [popupVisibility, setPopupVisibility] = useState<boolean>(false);

@@ -28,7 +28,8 @@ const styles = StyleSheet.create({
     dropDownContainer: {
         flexDirection: 'row',
         justifyContent: 'space-around',
-        gap: 10
+        gap: 10,
+        padding:16
     },
     dropdown: {
         borderWidth: 1,

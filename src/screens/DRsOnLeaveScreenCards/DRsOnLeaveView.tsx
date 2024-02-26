@@ -40,41 +40,41 @@ const monthDropDownData = [
     { label: 'December 2024', value: '12' }
 ];
 
-const items = [
-    {
-        id: 12783,
-        id_employee: '510',
-        id_leave_type: 246,
-        leave_start_date: '2023-10-06T00:00:00.000Z',
-        leave_end_date: '2023-10-07T00:00:00.000Z',
-        desc: 'test',
-        service_request_id: 766,
-        status: 0,
-        name: 'Deepak Kumar'
-    },
-    {
-        id: 12781,
-        id_employee: '676',
-        id_leave_type: 246,
-        leave_start_date: '2023-10-04T00:00:00.000Z',
-        leave_end_date: '2023-10-05T00:00:00.000Z',
-        desc: 'Test leave request',
-        service_request_id: 762,
-        status: 1,
-        name: 'Jhon '
-    },
-    {
-        id: 12767,
-        id_employee: '676',
-        id_leave_type: 246,
-        leave_start_date: '2023-10-04T00:00:00.000Z',
-        leave_end_date: '2023-10-05T00:00:00.000Z',
-        desc: 'Test leave request',
-        service_request_id: 762,
-        status: 2,
-        name: 'Sayali Kuchekar '
-    }
-];
+// const items = [
+//     {
+//         "id": 12783,
+//         "id_employee": "510",
+//         "id_leave_type": 246,
+//         "leave_start_date": "2023-10-06T00:00:00.000Z",
+//         "leave_end_date": "2023-10-07T00:00:00.000Z",
+//         "desc": "test",
+//         "service_request_id": 766,
+//         "status": 0,
+//         "name": "Deepak Kumar"
+//     },
+//     {
+//         "id": 12781,
+//         "id_employee": "676",
+//         "id_leave_type": 246,
+//         "leave_start_date": "2023-10-04T00:00:00.000Z",
+//         "leave_end_date": "2023-10-05T00:00:00.000Z",
+//         "desc": "Test leave request",
+//         "service_request_id": 762,
+//         "status": 1,
+//         "name": "Jhon "
+//     },
+//     {
+//         "id": 12767,
+//         "id_employee": "676",
+//         "id_leave_type": 246,
+//         "leave_start_date": "2023-10-04T00:00:00.000Z",
+//         "leave_end_date": "2023-10-05T00:00:00.000Z",
+//         "desc": "Test leave request",
+//         "service_request_id": 762,
+//         "status": 2,
+//         "name": "Sayali Kuchekar "
+//     }
+// ]
 
 export type Props = {
     navigation: any;
@@ -85,8 +85,9 @@ export type Props = {
     month: string;
     actionButtonClicked: (isVisible: boolean) => void;
     isVisible: boolean;
-    searchText:string;
-    setSearchText:(searchText:string)=>void;
+    searchText: string;
+    setSearchText: (searchText: string) => void;
+    leavdata: any;
 };
 
 const DrsOnLeaveView = (props: Props) => {
@@ -95,65 +96,76 @@ const DrsOnLeaveView = (props: Props) => {
         isVisible,
         status,
         setStatus,
+        leavdata,
         month,
         setMonth,
         actionButtonClicked,
         setActionPopupVisibility,
-        searchText,setSearchText
+        setSearchText,
+        searchText
     } = props;
-    const [popupVisibility, setPopupVisibility] = useState<boolean>(false);
-    const [empName, setEmpName] = useState<string>('');
+
 
     return (
         <SafeAreaView>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <View style={styles.parentContainer}>
-                    <View style={{gap:16,paddingHorizontal:16}}>
+                    <View style={{ gap: 16, paddingHorizontal: 16 }}>
                         <RNText style={styles.headerText}>
                             {stringText.DRsOnLeaveInSelectedMonth}
                         </RNText>
                         <SearchBar
-                            handelOnChange={(e) =>
-                                setSearchText(e)
-                            }
+                            handelOnChange={(e) => setSearchText(e)}
                             value={searchText}
+                        ></SearchBar>
+                    </View>
+                    <View style={styles.dropDownContainer}>
+                        <Dropdown
+                            style={styles.dropdown}
+                            data={statusDropDownData}
+                            maxHeight={600}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
+                            labelField="label"
+                            valueField="value"
+                            placeholder={stringText.SelectStatus}
+                            value={status}
+                            onChange={(item) => {
+                                setStatus(item.value);
+                            }}
                         />
-                        <View style={styles.dropDownContainer}>
-                            <Dropdown
-                                style={styles.dropdown}
-                                data={statusDropDownData}
-                                maxHeight={600}
-                                placeholderStyle={{ color: color.BLACK }}
-                                itemTextStyle={{ color: color.BLACK }}
-                                selectedTextStyle={{ color: color.BLACK }}
-                                labelField="label"
-                                valueField="value"
-                                placeholder={stringText.SelectStatus}
-                                value={status}
-                                onChange={(item) => {
-                                    setStatus(item.value);
-                                }}
-                            />
-                            <Dropdown
-                                style={styles.dropdown}
-                                data={monthDropDownData}
-                                maxHeight={600}
-                                placeholderStyle={{ color: color.BLACK }}
-                                itemTextStyle={{ color: color.BLACK }}
-                                selectedTextStyle={{ color: color.BLACK }}
-                                labelField="label"
-                                valueField="value"
-                                placeholder={stringText.SelectMonth}
-                                value={month}
-                                onChange={(item) => {
-                                    setMonth(item.value);
-                                }}
-                            />
-                        </View>
+                        <Dropdown
+                            style={styles.dropdown}
+                            data={monthDropDownData}
+                            maxHeight={600}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
+                            labelField="label"
+                            valueField="value"
+                            placeholder={stringText.SelectMonth}
+                            value={month}
+                            onChange={(item) => {
+                                setMonth(item.value);
+                            }}
+                        />
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
-                        {items.map((item) => (
-                            <DRsOnLeavesCard key={item.id} data={item} />
+                        {leavdata?.data?.map((item: any) => (
+                            <DRsOnLeavesCard
+                                navigation={navigation}
+                                actionButtonClicked={actionButtonClicked}
+                                isVisible={isVisible}
+                                month={month}
+                                setActionPopupVisibility={
+                                    setActionPopupVisibility
+                                }
+                                setMonth={setMonth}
+                                setStatus={setStatus}
+                                status={status}
+                                data={item}
+                            />
                         ))}
                     </ScrollView>
                 </View>

@@ -72,14 +72,15 @@ const NavigationDrawer = (props: any) => {
     };
 
     useEffect(() => {
-        httpGet('api/user')
+        httpGet('/users/user')
             .then(async (response: any) => {
                 if (response !== null) {
-                    setNamedisplay(JSON.parse(response).first_name);
-                    setSurnamedisplay(JSON.parse(response).last_name);
-                    setEmpisplay(JSON.parse(response).employee_id);
-                    if (JSON.parse(response).profile_path !== null) {
-                        setEmpImg(JSON.parse(response).profile_path);
+                    console.log(JSON.parse(response));
+                    setNamedisplay(JSON.parse(response).data.first_name);
+                    setSurnamedisplay(JSON.parse(response).data.last_name);
+                    setEmpisplay(JSON.parse(response).data.employee_id);
+                    if (JSON.parse(response).data.profile_path !== null) {
+                        setEmpImg(JSON.parse(response).data.profile_path);
                     }
                 }
             })
