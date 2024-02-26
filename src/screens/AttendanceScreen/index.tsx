@@ -4,8 +4,19 @@ import { httpPost } from '../../utils/http';
 import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
+import { useDispatch, useSelector } from "react-redux";
+import { postAttendanceData, userAttendanceData } from '../../services/slice/attendanceSlice';
+import { postAttendanceOutData, userAttendanceOutData } from '../../services/slice/attendanceOutSlice';
+import apiConstant from '../../utils/constants/apiConstant';
+
+
 
 const AttendanceScreen = () => {
+
+    const dispatch = useDispatch();
+    const { isLoading, error, attendanceData } = useSelector(userAttendanceData)
+    const { isOutLoading, outError, attendanceOutData } = useSelector(userAttendanceOutData)
+
     const [selectedButton, setSelectedButton] = useState<number>(0);
     const [attendanceInButtonClicked, setAttendanceInButtonClicked] = useState<string>('');
     const [attendanceOutButtonClicked, setAttendanceOutButtonClicked] = useState<string>('');
@@ -13,6 +24,18 @@ const AttendanceScreen = () => {
     const [loader, setLoader] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+
+
+    useEffect(() => {
+        if (error) {
+            errorHandlerClicked(true, error?.message)
+        }
+    }, [error])
+    useEffect(() => {
+        if (error) {
+            errorHandlerClicked(true, error?.message)
+        }
+    }, [outError])
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -22,12 +45,30 @@ const AttendanceScreen = () => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    useEffect(() =>{
+    useEffect(() => {
         InAttedanceGenerate();
     }, []);
 
+    useEffect(() => {
+        if (attendanceData) {
+            setAttendanceInButtonClicked(
+                attendanceData.file_name
+            );
+        }
+        setLoader(isLoading)
+    }, [attendanceData, isLoading])
+
+    useEffect(() => {
+        if (attendanceOutData) {
+            setAttendanceOutButtonClicked(
+                attendanceOutData.file_name
+            );
+        }
+        setLoader(isOutLoading)
+    }, [attendanceOutData, isOutLoading])
+
     const InAttedanceGenerate = () => {
-        setLoader(true);
+        // setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
             timeout: 60000
@@ -39,46 +80,48 @@ const AttendanceScreen = () => {
                     latitude: `${location?.latitude}`,
                     longitude: `${location?.longitude}`
                 };
-                httpPost('/api/generate_attendance_qr', payload)
-                    .then(async (response: any) => {
-                        setAttendanceInButtonClicked(
-                            JSON.parse(response)?.data?.file_name
-                        );
-                        console.log("response harshada attendance",JSON.parse(response)?.data);
-                        
-                        setLoader(false);
-                    })
-                    .catch((err) => {
-                        setLoader(false);
-                        if (
-                            err?.response?.data?.message !== undefined &&
-                            err?.response?.data?.message !== null &&
-                            err?.response?.data?.message !== ''
-                        ) {
-                            errorHandlerClicked(
-                                true,
-                                err?.response?.data?.message
-                            );
-                        } else {
-                            errorHandlerClicked(
-                                true,
-                                `${stringText.SomethingWentwrong}`
-                            );
-                        }
-                    });
-                return location;
-            })
-            .catch((error) => {
-                setLoader(false);
-                errorHandlerClicked(
-                    true,
-                    `${stringText.ConfirmLocation}`
-                );
+
+                dispatch(postAttendanceData(payload) as any)
+                //     httpPost('/api/generate_attendance_qr', payload)
+                //         .then(async (response: any) => {
+                //             setAttendanceInButtonClicked(
+                //                 JSON.parse(response)?.data?.file_name
+                //             );
+                //             console.log("response harshada attendance",JSON.parse(response)?.data);
+
+                //             setLoader(false);
+                //         })
+                //         .catch((err) => {
+                //             setLoader(false);
+                //             if (
+                //                 err?.response?.data?.message !== undefined &&
+                //                 err?.response?.data?.message !== null &&
+                //                 err?.response?.data?.message !== ''
+                //             ) {
+                //                 errorHandlerClicked(
+                //                     true,
+                //                     err?.response?.data?.message
+                //                 );
+                //             } else {
+                //                 errorHandlerClicked(
+                //                     true,
+                //                     `${stringText.SomethingWentwrong}`
+                //                 );
+                //             }
+                //         });
+                //     return location;
+                // })
+                // .catch((error) => {
+                //     setLoader(false);
+                //     errorHandlerClicked(
+                //         true,
+                //         `${stringText.ConfirmLocation}`
+                //     );
             });
     };
 
     const OutAttedanceGenerate = () => {
-        setLoader(true);
+        // setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
             timeout: 60000
@@ -90,39 +133,40 @@ const AttendanceScreen = () => {
                     latitude: `${location?.latitude}`,
                     longitude: `${location?.longitude}`
                 };
-                httpPost('/api/generate_attendance_qr', payload)
-                    .then(async (response: any) => {
-                        setAttendanceOutButtonClicked(
-                            JSON.parse(response)?.data?.file_name
-                        );
-                        setLoader(false);
-                    })
-                    .catch((err) => {
-                        setLoader(false);
-                        if (
-                            err?.response?.data?.message !== undefined &&
-                            err?.response?.data?.message !== null &&
-                            err?.response?.data?.message !== ''
-                        ) {
-                            errorHandlerClicked(
-                                true,
-                                err?.response?.data?.message
-                            );
-                        } else {
-                            errorHandlerClicked(
-                                true,
-                                `${stringText.SomethingWentwrong}`
-                            );
-                        }
-                    });
-                return location;
-            })
-            .catch(() => {
-                setLoader(false);
-                errorHandlerClicked(
-                    true,
-                    `${stringText.ConfirmLocation}`
-                );
+                dispatch(postAttendanceOutData(payload) as any)
+                //     httpPost('/api/generate_attendance_qr', payload)
+                //         .then(async (response: any) => {
+                //             setAttendanceOutButtonClicked(
+                //                 JSON.parse(response)?.data?.file_name
+                //             );
+                //             setLoader(false);
+                //         })
+                //         .catch((err) => {
+                //             setLoader(false);
+                //             if (
+                //                 err?.response?.data?.message !== undefined &&
+                //                 err?.response?.data?.message !== null &&
+                //                 err?.response?.data?.message !== ''
+                //             ) {
+                //                 errorHandlerClicked(
+                //                     true,
+                //                     err?.response?.data?.message
+                //                 );
+                //             } else {
+                //                 errorHandlerClicked(
+                //                     true,
+                //                     `${stringText.SomethingWentwrong}`
+                //                 );
+                //             }
+                //         });
+                //     return location;
+                // })
+                // .catch(() => {
+                // setLoader(false);
+                // errorHandlerClicked(
+                //     true,
+                //     `${stringText.ConfirmLocation}`
+                // );
             });
     };
 
@@ -132,11 +176,11 @@ const AttendanceScreen = () => {
             selectedButton={selectedButton}
             InAttedanceGenerate={InAttedanceGenerate}
             attendanceInButtonClicked={attendanceInButtonClicked}
-            OutAttedanceGenerate ={OutAttedanceGenerate}
+            OutAttedanceGenerate={OutAttedanceGenerate}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
             errorHandlerClicked={errorHandlerClicked}
-            attendanceOutButtonClicked = {attendanceOutButtonClicked}
+            attendanceOutButtonClicked={attendanceOutButtonClicked}
             loader={loader}
         />
     );

@@ -52,6 +52,8 @@ const LoginView = (props: Props) => {
     const CopyRightString = stringText.CopyRightString;
     const CopyRightStringArray = CopyRightString.split(' ');
 
+    
+
     return (
         <>
             <KeyboardAwareScrollView style={styles.mainView}>

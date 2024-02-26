@@ -41,6 +41,8 @@ import EmplyeeTreeScreen from '../screens/EmplyeeTreeScreen';
 import { navigationStringText } from '../utils/constants/navigationStringText';
 import DRsOnLeaveScreen from '../screens/DRsOnLeaveScreen';
 import DRsOnLeaveScreenCards from '../screens/DRsOnLeaveScreenCards';
+import { removeUser } from '../services/slice/loginSlice';
+import { useDispatch} from 'react-redux'
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -48,6 +50,8 @@ export const navigationRef = createNavigationContainerRef();
 
 const NavigationDrawer = (props: any) => {
     const { navigation } = props;
+
+    const dispatch = useDispatch()
 
     const [namedisplay, setNamedisplay] = useState<string | null>('');
     const [surnamedisplay, setSurnamedisplay] = useState<string | null>();
@@ -72,15 +76,17 @@ const NavigationDrawer = (props: any) => {
     };
 
     useEffect(() => {
-        httpGet('/users/user')
-            .then(async (response: any) => {
-                if (response !== null) {
-                    console.log(JSON.parse(response));
-                    setNamedisplay(JSON.parse(response).data.first_name);
-                    setSurnamedisplay(JSON.parse(response).data.last_name);
-                    setEmpisplay(JSON.parse(response).data.employee_id);
-                    if (JSON.parse(response).data.profile_path !== null) {
-                        setEmpImg(JSON.parse(response).data.profile_path);
+        httpGet('api/user')
+        .then(async (response: any) => {
+            
+            if (response !== null) {
+                    // dispatch action for storing the user data in redux user slice store
+                    
+                    setNamedisplay(JSON.parse(response).first_name);
+                    setSurnamedisplay(JSON.parse(response).last_name);
+                    setEmpisplay(JSON.parse(response).employee_id);
+                    if (JSON.parse(response).profile_path !== null) {
+                        setEmpImg(JSON.parse(response).profile_path);
                     }
                 }
             })
@@ -105,6 +111,7 @@ const NavigationDrawer = (props: any) => {
 
         const removeData = async () => {
             try {
+                await dispatch(removeUser())
                 await AsyncStorage.removeItem('AuthToken');
                 navigation.reset({
                     index: 0,

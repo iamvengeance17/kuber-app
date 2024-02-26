@@ -9,6 +9,9 @@ import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import { AttendanceHistoryResponse } from '../../interfaces';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
+import { useDispatch, useSelector } from "react-redux";
+import { fetchUserAttendanceHistory, userAttendanceHistory } from '../../services/slice/attendanceHistorySlice';
+
 
 export type Props = {
     navigation: any
@@ -16,8 +19,10 @@ export type Props = {
 
 const AttendanceHistoryScreen = (props: Props) => {
 
-    const { navigation } = props;
+    const dispatch = useDispatch();
+    const { isLoading, error, attendanceHistoryData } = useSelector(userAttendanceHistory);
 
+    const { navigation } = props;
     const [datesearch, setDateSearch] = useState(new Date());
     const [datelast, setDateLast] = useState(new Date());
     const [opensearch, setOpenSearch] = useState<boolean>(false);
@@ -35,7 +40,39 @@ const AttendanceHistoryScreen = (props: Props) => {
         LoadHistory();
     }, [datesearch, datelast]);
 
+    useEffect(() => {
+        if (attendanceHistoryData) {
+            const tableColumn: Array<any> = [];
+            if (attendanceHistoryData?.length > 0) {
+                attendanceHistoryData?.map(
+                    (item: any, index: number) => {
+                        const date = item?.date
+                        const inTime = item?.in_time
+                        const outTime = item?.out_time
+                        const totalHrs = item?.total_hours
+                        const innerItem = [date, inTime, outTime, totalHrs, getLogs(item?.id)];
+                        tableColumn?.push(innerItem);
+                    }
+                );
+            }
+            const tableData: any = {
+                tableHead: [`${stringText.DateText}`, `${stringText.InTime}`, `${stringText.OutTime}`,
+                `${stringText.TotalHrs}`, `${stringText.ViewLogs}`],
+                tableData: tableColumn
+            };
+            setTableData(tableData);
+            setFetching(isLoading);
+        }
+    }, [attendanceHistoryData, isLoading])
+
+    useEffect(() => {
+        if(error){
+            errorHandlerClicked(true,error?.message)
+        }
+    }, [error])
+
     const LoadHistory = () => {
+
         if (datesearch?.valueOf() > datelast?.valueOf()) {
             errorHandlerClicked(
                 true,
@@ -43,50 +80,53 @@ const AttendanceHistoryScreen = (props: Props) => {
             );
         } else {
             setFetching(true);
-            httpGet(
-                `/api/attendance_history?order_type=2&from_date=${moment(
-                    datesearch
-                ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
-                    'YYYY-MM-DD'
-                )}`
-            )
-                .then((response: any) => {
-                    const tableColumn: Array<any> = [];
-                    if (JSON.parse(response)?.data?.length > 0){
-                        JSON.parse(response)?.data?.map(
-                            (item: any, index: number) => {
-                                const date = item?.date
-                                const inTime = item?.in_time
-                                const outTime = item?.out_time
-                                const totalHrs = item?.total_hours
-                                const innerItem = [date, inTime, outTime, totalHrs, getLogs(item?.id)];
-                                tableColumn?.push(innerItem);
-                            }
-                        );
-                    }
-                    const tableData: any = {
-                        tableHead: [`${stringText.DateText}`, `${stringText.InTime}`, `${stringText.OutTime}`,
-                        `${stringText.TotalHrs}`, `${stringText.ViewLogs}`],
-                        tableData: tableColumn
-                    };
-                    setTableData(tableData);
-                    setFetching(false);
-                })
-                .catch((err) => {
-                    setFetching(false);
-                    if (
-                        err?.response?.data?.message !== undefined &&
-                        err?.response?.data?.message !== null &&
-                        err?.response?.data?.message !== ''
-                    ) {
-                        errorHandlerClicked(true, err?.response?.data?.message);
-                    } else {
-                        errorHandlerClicked(
-                            true,
-                            `${stringText.SomethingWentwrong}`
-                        );
-                    }
-                });
+            dispatch(fetchUserAttendanceHistory(`/api/attendance_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`) as any)
+            //     httpGet(
+            //         `/api/attendance_history?order_type=2&from_date=${moment(
+            //             datesearch
+            //         ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
+            //             'YYYY-MM-DD'
+            //         )}`
+            //     )
+            //         .then((response: any) => {
+            //             const tableColumn: Array<any> = [];
+            //             if (JSON.parse(response)?.data?.length > 0){
+            //                 console.log(response?.data);
+
+            //                 JSON.parse(response)?.data?.map(
+            //                     (item: any, index: number) => {
+            //                         const date = item?.date
+            //                         const inTime = item?.in_time
+            //                         const outTime = item?.out_time
+            //                         const totalHrs = item?.total_hours
+            //                         const innerItem = [date, inTime, outTime, totalHrs, getLogs(item?.id)];
+            //                         tableColumn?.push(innerItem);
+            //                     }
+            //                 );
+            //             }
+            //             const tableData: any = {
+            //                 tableHead: [`${stringText.DateText}`, `${stringText.InTime}`, `${stringText.OutTime}`,
+            //                 `${stringText.TotalHrs}`, `${stringText.ViewLogs}`],
+            //                 tableData: tableColumn
+            //             };
+            //             setTableData(tableData);
+            //             setFetching(false);
+            //         })
+            //         .catch((err) => {
+            //             setFetching(false);
+            //             if (
+            //                 err?.response?.data?.message !== undefined &&
+            //                 err?.response?.data?.message !== null &&
+            //                 err?.response?.data?.message !== ''
+            //             ) {
+            //                 errorHandlerClicked(true, err?.response?.data?.message);
+            //             } else {
+            //                 errorHandlerClicked(
+            //                     true,
+            //                     `${stringText.SomethingWentwrong}`
+            //                 );
+            //             }
+            //         });
         }
     };
 

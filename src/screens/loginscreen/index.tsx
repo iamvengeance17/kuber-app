@@ -8,7 +8,16 @@ import { stringText } from '../../utils/constants/stringsText';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchData, selectUser } from '../../services/slice/loginSlice';
+
+
 const Login = (props: any) => {
+
+    const dispatch = useDispatch();
+    const { isLoading, error, userData } = useSelector(selectUser);
+
+
     const { navigation } = props;
 
     const [userName, setUserName] = useState<string>('');
@@ -23,13 +32,13 @@ const Login = (props: any) => {
     const [showPassword, setShowPassword] = useState(false);
 
     const stayLogin = async () => {
-        setLoader(true);
+        // setLoader(true);
         const usertoken = await AsyncStorage.getItem('AuthToken');
         if (usertoken !== null) {
             setLoader(false);
             navigation.dispatch(StackActions.replace(navigationStringText.NavigationDrawer));
         } else {
-            setLoader(false);
+            // setLoader(false);
         }
     };
 
@@ -96,6 +105,29 @@ const Login = (props: any) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
+    useEffect(() => {
+        const AuthToken = userData?.token;
+        
+        if (error) {
+            
+            return errorHandlerClicked(true, error)
+        }
+        if (AuthToken) {
+            AsyncStorage.setItem('AuthToken', AuthToken)
+                .then(() => {
+                    setLoader(isLoading);
+                    navigation.dispatch(
+                        StackActions.replace('NavigationDrawer')
+                    );
+                })
+                .catch((err) => {
+                    setLoader(isLoading);
+                });
+        }
+    }, [userData?.token,isLoading,error]);
+
+    
+
     const loggedIn = () => {
         const userNameErrorMessage = validate('Email', userName);
         if (userNameErrorMessage) {
@@ -105,43 +137,44 @@ const Login = (props: any) => {
         } else if (password.length < 1) {
             setPasswordErrorMessage(`${stringText.PasswordErrorMessage}`);
         } else {
-            setLoader(true);
+            // setLoader(true);
             const payload = {
                 username: userName,
                 password: password
             };
-            httpPost('/api/login', payload)
-                .then(async (response: any) => {
-                    const AuthToken = await JSON.parse(response).data.token;
+            dispatch(fetchData(payload) as any);
+            // httpPost('/api/login', payload)
+            //     .then(async (response: any) => {                    
+            //         const AuthToken = await JSON.parse(response).data.token;
 
-                    if (AuthToken) {
-                        AsyncStorage.setItem('AuthToken', AuthToken)
-                            .then(() => {
-                                setLoader(false);
-                                navigation.dispatch(
-                                    StackActions.replace(navigationStringText.NavigationDrawer)
-                                );
-                            })
-                            .catch((err) => {
-                                setLoader(false);
-                            });
-                    }
-                })
-                .catch((err: any) => {
-                    setLoader(false);
-                    if (
-                        err?.response?.data?.message !== undefined &&
-                        err?.response?.data?.message !== null &&
-                        err?.response?.data?.message !== ''
-                    ) {
-                        errorHandlerClicked(true, err?.response?.data?.message);
-                    } else {
-                        errorHandlerClicked(
-                            true,
-                            `${stringText.SomethingWentwrong}`
-                        );
-                    }
-                });
+            //         if (AuthToken) {
+            //             AsyncStorage.setItem('AuthToken', AuthToken)
+            //                 .then(() => {
+            //                     setLoader(false);
+            //                     navigation.dispatch(
+            //                         StackActions.replace('NavigationDrawer')
+            //                     );
+            //                 })
+            //                 .catch((err) => {
+            //                     setLoader(false);
+            //                 });
+            //         }
+            //     })
+            //     .catch((err: any) => {
+            //         setLoader(false);
+            //         if (
+            //             err?.response?.data?.message !== undefined &&
+            //             err?.response?.data?.message !== null &&
+            //             err?.response?.data?.message !== ''
+            //         ) {
+            //             errorHandlerClicked(true, err?.response?.data?.message);
+            //         } else {
+            //             errorHandlerClicked(
+            //                 true,
+            //                 `${stringText.SomethingWentwrong}`
+            //             );
+            //         }
+            //     });
         }
     };
 
@@ -164,7 +197,7 @@ const Login = (props: any) => {
     return (
         <LoginView
             passwordErrorMessage={passwordErrorMessage}
-            loader={loader}
+            loader={isLoading ? isLoading : loader}
             emailError={emailError}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
@@ -180,3 +213,4 @@ const Login = (props: any) => {
 };
 
 export default Login;
+

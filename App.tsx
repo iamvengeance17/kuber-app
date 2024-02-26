@@ -13,6 +13,9 @@ import EditServiceRequests from './src/screens/EditServiceRequests';
 import EditServiceRequestsView from './src/screens/EditServiceRequests/EditServiceRequestsView';
 import DRsOnLeaveScreen from './src/screens/DRsOnLeaveScreen';
 import { color } from './src/utils/constants/color';
+import { Provider } from 'react-redux';
+import { store } from './src/services/createStore';
+
 
 const App = () => {
 
@@ -26,8 +29,9 @@ const App = () => {
       style={styles.mainView}
     >
       <StatusBar backgroundColor={color.WHITE} barStyle="dark-content"/>
+       <Provider store={store}>
       <Navigation />
-      
+      </Provider>
     </SafeAreaView>
   );
 }
