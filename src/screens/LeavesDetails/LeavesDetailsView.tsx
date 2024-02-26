@@ -10,13 +10,30 @@ import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import LeavesData from '../../utils/constants/LeavedTestData.json';
 import YearlyLeavedDetails from './YearlyLeavedDetails';
-
+import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
+import Spinner from '../../component/Loader';
+import { userLeavesDetailsType } from '.';
 export type Props = {
     GoToEditServiceRequests: () => void;
+    userLeavesDetails:userLeavesDetailsType;
+    fetching: boolean;
+    errorHandlerVisibility: boolean;
+    errorHandlerMessage: string;
+    errorHandlerClicked: (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => void;
 };
 
 const LeavesDetailsView = (props: Props) => {
-    const { GoToEditServiceRequests } = props;
+    const {
+        GoToEditServiceRequests,
+        fetching,
+        errorHandlerVisibility,
+        errorHandlerMessage,
+        errorHandlerClicked,
+        userLeavesDetails
+    } = props;
 
     const formatKey = (key: string) => {
         return key
@@ -25,9 +42,8 @@ const LeavesDetailsView = (props: Props) => {
     };
 
     const [isVisible, setIsVisible] = useState<string>('');
-    const handelToggal = (year:string) => setIsVisible(isVisible ===  year  ?  "" :year);
-
-
+    const handelToggal = (year: string) =>
+        setIsVisible(isVisible === year ? '' : year);
 
     return (
         <SafeAreaView style={styles.mainSafeAreaView}>
@@ -36,42 +52,57 @@ const LeavesDetailsView = (props: Props) => {
                     
                 </RNText> */}
 
-                <View
-                    style={{padding:10}}
-                >
-                    <DataTable style={[styles.tableWrapper,{ width: '100%', borderRadius: 6, marginVertical: 10  }]}>
-                        {Object.entries(LeavesData.data)
-                            .slice(0, 11)
-                            .map(([key, value]) => (
-                                <View
-                                    key={key}
-                                    style={styles.tableValuesWrapper}
-                                >
+                {userLeavesDetails && (
+                    <View style={{ padding: 10 }}>
+                        <DataTable
+                            style={[
+                                styles.tableWrapper,
+                                {
+                                    width: '100%',
+                                    borderRadius: 6,
+                                    marginVertical: 10
+                                }
+                            ]}
+                        >
+                            {Object?.entries(userLeavesDetails)
+                                .slice(0, 11)
+                                .map(([key, value]) => (
                                     <View
-                                        style={[
-                                            styles.tableValueTextWrapper,
-                                            {
-                                                width: '50%'
-                                            }
-                                        ]}
+                                        key={key}
+                                        style={styles.tableValuesWrapper}
                                     >
-                                        <RNText style={[styles.tableValueText]}>
-                                            {formatKey(key)}
-                                        </RNText>
+                                        <View
+                                            style={[
+                                                styles.tableValueTextWrapper,
+                                                {
+                                                    width: '50%'
+                                                }
+                                            ]}
+                                        >
+                                            <RNText
+                                                style={[styles.tableValueText]}
+                                            >
+                                                {formatKey(key)}
+                                            </RNText>
+                                        </View>
+                                        <View
+                                            style={[
+                                                styles.tableValueTextWrapper
+                                            ]}
+                                        >
+                                            <RNText
+                                                style={[styles.tableValueText]}
+                                            >
+                                                {value}
+                                            </RNText>
+                                        </View>
                                     </View>
-                                    <View
-                                        style={[styles.tableValueTextWrapper]}
-                                    >
-                                        <RNText style={[styles.tableValueText]}>
-                                            {value}
-                                        </RNText>
-                                    </View>
-                                </View>
-                            ))}
-                    </DataTable>
-                </View>
+                                ))}
+                        </DataTable>
+                    </View>
+                )}
 
-                {LeavesData.data.leaveAccrualList?.map(
+                {userLeavesDetails?.leaveAccrualList?.map(
                     (leaveAccrualListData, index) => (
                         <YearlyLeavedDetails
                             key={index}
@@ -82,6 +113,12 @@ const LeavesDetailsView = (props: Props) => {
                     )
                 )}
             </ScrollView>
+            <Spinner animating={fetching} />
+            <ErrorHandlerPopup
+                visible={errorHandlerVisibility}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerClicked={errorHandlerClicked}
+            />
         </SafeAreaView>
     );
 };

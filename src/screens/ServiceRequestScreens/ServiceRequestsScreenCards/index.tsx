@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ServiceRequestsView from './ServiceRequestsView';
 import serviceResData from '../../../utils/constants/ServiceRequestsData.json';
 import { navigationStringText } from '../../../utils/constants/navigationStringText';
+import { httpGet } from '../../../utils/http';
+import { stringText } from '../../../utils/constants/stringsText';
 
 export type Props = {
     navigation: any;
@@ -17,10 +19,27 @@ const ServiceRequestsScreenCards = (props: Props) => {
         navigation.navigate(navigationStringText.EditServiceRequests);
     };
 
-    const [serviceData, setServiceData] = useState(serviceResData.data.data);
+    const [fetching, setFetching] = useState<boolean>(false);
+    const [serviceData, setServiceData] = useState([]);
+    const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
+    const [dateArray, setDateArray] = useState<Date>(new Date());
+
+    // Filter States
     const [queryStr, setQueryStr] = useState<string>('');
     const [statusCode, setStatusCode] = useState<number>(-1);
     const [priorityCode, setPriorityCode] = useState<number>(-1);
+
+
+
+    const errorHandlerClicked = (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => {
+        setErrorHandlerVisibility(errorHandlerVisibility);
+        setErrorHandlerMessage(errorHandlerMessage);
+    };
 
     const searchByQuery = (query: string, status: number, priority: number) => {
         const filteredData = serviceResData.data.data.filter((item) => {
@@ -42,6 +61,39 @@ const ServiceRequestsScreenCards = (props: Props) => {
         setServiceData(filteredData);
     };
 
+    useEffect(() => {
+        setFetching(true);
+        if (dateArray !== undefined) {
+            httpGet(
+                `/service-requests?page=0&pageSize=100`
+            )
+                .then((response: any) => {
+                    const srData =
+                        JSON.parse(response)?.data?.data;
+
+             
+
+                    setServiceData(srData)
+                    setFetching(false);
+                })
+                .catch((err) => {
+                    setFetching(false);
+                    if (
+                        err?.response?.data?.message !== undefined &&
+                        err?.response?.data?.message !== null &&
+                        err?.response?.data?.message !== ''
+                    ) {
+                        errorHandlerClicked(true, err?.response?.data?.message);
+                    } else {
+                        errorHandlerClicked(
+                            true,
+                            `${stringText.SomethingWentwrong}`
+                        );
+                    }
+                });
+        }
+    }, [dateArray]);
+
     
 
     const handelOnChange = (searchStr: string) => {
@@ -58,18 +110,23 @@ const ServiceRequestsScreenCards = (props: Props) => {
         setPriorityCode(priorityStr);
         searchByQuery(queryStr, Number(statusCode), Number(priorityStr));
     };
+    
 
     return (
         <ServiceRequestsView
             GoToEditServiceRequests={GoToEditServiceRequests}
             GoToAddServiceRequests={GoToAddServiceRequests}
             serviceData={serviceData}
+            fetching={fetching}
             setQueryStr={setQueryStr}
             queryStr={queryStr}
             handelOnChange={handelOnChange}
             searchByQuery={searchByQuery}
             handelOnChangeStatus={handelOnChangeStatus}
             handelOnChangePriority={handelOnChangePriority}
+            errorHandlerVisibility={errorHandlerVisibility}
+            errorHandlerMessage={errorHandlerMessage}
+            errorHandlerClicked={errorHandlerClicked}
         />
     );
 };

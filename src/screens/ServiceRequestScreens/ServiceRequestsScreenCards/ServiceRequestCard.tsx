@@ -5,11 +5,13 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { View } from 'react-native';
 import { color } from '../../../utils/constants/color';
 import Ionic from 'react-native-vector-icons/Ionicons';
+import { httpGet } from '../../../utils/http';
 
 const ServiceRequestCard: React.FC<{
     serviceRequestData: ServiceDataTypes;
     GoToEditServiceRequests: (srData: {}) => void;
 }> = ({ serviceRequestData, GoToEditServiceRequests }) => {
+
     return (
         <TouchableOpacity
             activeOpacity={0.8}
@@ -45,7 +47,7 @@ const ServiceRequestCard: React.FC<{
                         <RNText style={styles.titleText}>
                             {serviceRequestData.title}
                         </RNText>
-                        <RNText style={styles.departmentText}>
+                        <RNText style={styles.srTypeText}>
                             {serviceRequestData.department.dept_name}
                         </RNText>
                         <RNText style={styles.srTypeText}>
@@ -53,7 +55,7 @@ const ServiceRequestCard: React.FC<{
                         </RNText>
                     </View>
                 </View>
-                <View style={styles.lineBreak}/>
+                <View style={styles.lineBreak} />
                 <View style={styles.serviceRequestsCardRightContent}>
                     <View
                         style={[
@@ -65,14 +67,10 @@ const ServiceRequestCard: React.FC<{
                         ]}
                     >
                         <RNText style={styles.priorityText}>
-                            {serviceRequestData.status == 1
-                                ? 'Closed'
-                                : serviceRequestData.status == 0
-                                ? 'Open'
-                                : 'NA'}
+                            {serviceRequestData.status == 0 ? 'Open' : 'Closed'}
                         </RNText>
                     </View>
-                    <View style={[styles.flexRow,{opacity:0.6}]}>
+                    <View style={[styles.flexRow, { opacity: 0.6 }]}>
                         <RNText style={styles.createdAtText}>View More</RNText>
                         <Ionic name="chevron-forward" color={color.BLACK} />
                     </View>

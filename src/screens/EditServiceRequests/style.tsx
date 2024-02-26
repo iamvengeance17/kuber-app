@@ -121,12 +121,36 @@ const styles = StyleSheet.create({
         padding: 2,
         marginTop: 20
     },
+    ButtonImg: {
+        flexDirection: 'row',
+        justifyContent: 'space-around'
+    },
+    calenderView: {
+        flex: 1,
+        alignSelf: 'center',
+        justifyContent: 'center',
+        padding: 10,
+        height: 18,
+        width: 20,
+        resizeMode: 'contain'
+    },
     datePickerWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
         padding: 10,
         gap: 20,
         marginVertical: 10
+    },
+    inputText: {
+        borderWidth: 1,
+        borderColor: color.DARK_BLUE,
+        borderRadius: 5,
+        backgroundColor: color.WHITE,
+        fontSize: 12,
+        color: color.GREY_COLOR,
+        fontFamily: 'Poppins-Regular',
+        padding:10,
+        paddingHorizontal:16
     },
     dateCard: {
         padding: 8,

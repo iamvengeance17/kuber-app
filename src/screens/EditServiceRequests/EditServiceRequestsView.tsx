@@ -11,100 +11,108 @@ import styles from './style';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
-import DeparmentData from '../../utils/constants/DepartmentsData.json';
-import { ServiceDataTypes } from '.';
+import { RadioButton } from 'react-native-paper';
+import {
+    ServiceDataTypes,
+    currentStatusType,
+    departmentDropDownType,
+    departmentType,
+    priorityType,
+    requestDropDownType,
+    requestType
+} from '.';
 import RNButton from '../../component/RNButton';
 import ServiceRequetsCommentsCard from './ServiceRequetsCommentsCard';
 import { color } from '../../utils/constants/color';
 import { ButtonGroup } from '@rneui/themed';
 import DatePicker from 'react-native-date-picker';
 import AddCommentModel from './AddCommentModel';
-
-const DeparmentDropDownData = DeparmentData.data.map((item, index) => ({
-    label: item.dept_name,
-    value: item
-}));
-
-const requestTypeData = [
-    { label: 'Coffee', Value: '1' },
-    { label: 'Dustbin Stinks', value: '2' },
-    { label: 'Leave Request', value: '3' },
-    { label: 'Electric', value: '4' },
-    { label: 'Floor Cleaning', value: '5' },
-    { label: 'Furniture', value: '6' },
-    { label: 'Leakage', value: '7' },
-    { label: 'No Drinking Water', value: '8' },
-    { label: 'No Water in Washroom', value: '9' },
-    { label: 'Other', value: '10' },
-    { label: 'Request For Cab', value: '11' },
-    { label: 'Stationary and other requirements', value: '12' },
-    { label: 'Tasks For Management', value: '13' },
-    { label: 'Washroom Stinks', value: '14' },
-    { label: 'Water Bottle', value: '15' }
-];
-
-const priorityData = [
-    { label: 'Low', value: '1' },
-    { label: 'Normal', value: '2' },
-    { label: 'High', value: '3' },
-    { label: 'Urgent', value: '4' },
-    { label: 'Immediate', value: '5' }
-];
-
-const statusData = [
-    { label: 'Open', value: '1' },
-    { label: 'Close', value: '2' }
-];
+import RNImage from '../../component/RNImage';
+import moment from 'moment';
 
 export type Props = {
     navigation: any;
     serviceData: ServiceDataTypes;
+    departmentData: departmentType[];
+    requestTypeData: requestType[];
     handelUpdateServiceData: (
         name: string,
         value: string | number | object
     ) => void;
     timeAgo: (date: Date) => string;
-    setServiceData: ({}) => void;
+    setServiceData: (value: ServiceDataTypes) => void;
+    DeparmentDropDownData: departmentDropDownType[];
+    getDepartmentById: (departmentId: string | number) => void;
+    department: departmentDropDownType;
+    setDepartment: (value: departmentDropDownType) => void;
+    requestType: requestDropDownType;
+    setRequestType: (value: requestDropDownType) => void;
+    requestTypeDataFromDB: requestDropDownType[];
+    priority: priorityType;
+    priorityData: priorityType[];
+    setPriority: (value: priorityType) => void;
+    currentStatus: currentStatusType;
+    setCurrentStatus: (value: currentStatusType) => void;
+    buttons: string[];
+    selectedIndex: number;
+    setSelectedIndex: (value: number) => void;
+    startDateOpen: boolean;
+    setStartDateOpen: (value: boolean) => void;
+    endDateOpen: boolean;
+    setEndDateOpen: (value: boolean) => void;
+    startDate: Date;
+    setStartDate: (value: Date) => void;
+    endDate: Date;
+    setEndDate: (value: Date) => void;
+    statusData: currentStatusType[];
+    isAddCommentOpen: boolean;
+    setIsAddCommentOpen: (value: boolean) => void;
+    comment: string;
+    setComment: (value: string) => void;
 };
 
 const EditServiceRequestsView = (props: Props) => {
     const {
         serviceData,
+        navigation,
+        departmentData,
+        DeparmentDropDownData,
+        requestTypeData,
+        getDepartmentById,
         handelUpdateServiceData,
+        setDepartment,
+        setRequestType,
+        requestTypeDataFromDB,
         setServiceData,
         timeAgo,
-        navigation
+        department,
+        requestType,
+        priority,
+        priorityData,
+        setPriority,
+        buttons,
+        selectedIndex,
+        currentStatus,
+        setCurrentStatus,
+        setSelectedIndex,
+        startDateOpen,
+        setStartDateOpen,
+        endDateOpen,
+        setEndDateOpen,
+        startDate,
+        setStartDate,
+        endDate,
+        setEndDate,
+        statusData,
+        isAddCommentOpen,
+        setIsAddCommentOpen,
+        comment,
+        setComment
     } = props;
 
-    const [department, setDepartment] = useState<{ lable: string; value: any }>(
-        {
-            lable: serviceData.department.dept_name,
-            value: serviceData.department
-        }
-    );
-    const [requestType, setRequestType] = useState<{
-        value: any;
-    }>();
-    const [priority, setPriority] = useState<{ lable: string; value: any }>({
-        lable: '',
-        value: serviceData.priority
-    });
-    const [currentStatus, setCurrentStatus] = useState<{
-        lable: string;
-        value: any;
-    }>({ lable: '', value: serviceData.priority });
-    const [isFocus, setIsFocus] = useState(false);
+    const [checked, setChecked] = React.useState(serviceData.id?serviceData.leaveFor==1?'self':"drs":"self");
 
-    const buttons = ['Self', 'DRs'];
-    const [selectedIndex, setSelectedIndex] = useState(0);
-
-    const [startDateOpen, setStartDateOpen] = useState<boolean>(false);
-    const [endDateOpen, setEndDateOpen] = useState<boolean>(false);
-    const [startDate, setStartDate] = useState<Date>(new Date());
-    const [endDate, setEndDate] = useState<Date>(new Date());
-
-    const [isAddCommentOpen, setIsAddCommentOpen] = useState<boolean>(false);
-    const [comment, setComment] = useState('');
+    
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -115,7 +123,7 @@ const EditServiceRequestsView = (props: Props) => {
                             styles.titleText,
                             {
                                 textAlign: 'center',
-                                marginVertical:10
+                                marginVertical: 10
                             }
                         ]}
                     >
@@ -123,13 +131,16 @@ const EditServiceRequestsView = (props: Props) => {
                             ? serviceData?.srId
                             : 'Create new Service Request'}
                     </RNText>
-                    <View style={{gap:4}}>
+                    <View style={{ gap: 4 }}>
                         <RNText style={styles.departmentTxt}>
                             {stringText.Department}
                             <RNText style={styles.importantSign}>*</RNText>
                         </RNText>
                         <Dropdown
-                            style={styles.dropDown}
+                            style={[
+                                styles.dropDown,
+                                { opacity: serviceData.id ? 0.5 : 1 }
+                            ]}
                             data={DeparmentDropDownData}
                             placeholderStyle={{ color: color.BLACK }}
                             itemTextStyle={{ color: color.BLACK }}
@@ -138,22 +149,33 @@ const EditServiceRequestsView = (props: Props) => {
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.SelectDepartment}
-                            value={department}
-                            onFocus={() => setIsFocus(true)}
+                            value={{
+                                label: department.label,
+                                value: department.value
+                            }}
+                            disable={serviceData.id ? true : false}
+                            // onFocus={() => setIsFocus(true)}
                             onChange={(item) => {
-                                setDepartment(item.value);
-                                setIsFocus(false);
+                                setDepartment(item);
+                                getDepartmentById(item.value.id);
+                                setServiceData({
+                                    ...serviceData,
+                                    department: item.value
+                                });
                             }}
                         />
                     </View>
-                    <View style={{gap:4}}>
+                    <View style={{ gap: 4 }}>
                         <RNText style={styles.requestTypeText}>
                             {stringText.RequestType}
                             <RNText style={styles.importantSign}>*</RNText>
                         </RNText>
                         <Dropdown
-                            style={styles.dropDown}
-                            data={requestTypeData}
+                            style={[
+                                styles.dropDown,
+                                { opacity: serviceData.id ? 0.5 : 1 }
+                            ]}
+                            data={requestTypeDataFromDB}
                             placeholderStyle={{ color: color.BLACK }}
                             itemTextStyle={{ color: color.BLACK }}
                             selectedTextStyle={{ color: color.BLACK }}
@@ -161,73 +183,119 @@ const EditServiceRequestsView = (props: Props) => {
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.SelectType}
-                            value={requestType}
-                            onFocus={() => setIsFocus(true)}
+                            value={{
+                                label: requestType?.label,
+                                value: requestType?.value
+                            }}
+                            disable={serviceData.id ? true : false}
+                            // onFocus={() => setIsFocus(true)}
                             onChange={(item: any) => {
-                                setRequestType(item.value);
-                                setIsFocus(false);
+                                setRequestType(item);
+                                setServiceData({
+                                    ...serviceData,
+                                    issues: item.value
+                                });
                             }}
                         />
                     </View>
-                    <View style={{gap:4}}>
-                        <RNText style={styles.titleText}>
-                            {stringText.Title}
-                            <RNText style={styles.importantSign}>*</RNText>
-                        </RNText>
-                        <TextInput
-                            style={styles.titleTextInput}
-                            placeholder={stringText.EnterTitle}
-                            numberOfLines={1}
-                            value={serviceData.title}
-                            onChangeText={(e) =>
-                                setServiceData({
-                                    ...serviceData,
-                                    title: e
-                                })
-                            }
-                        />
-                    </View>
-                    {requestType == 3 &&
-                    department.dept_name == 'Human Resource' ? (
+
+                    {requestType?.value.id == '80' &&
+                    department?.value.id == '3' ? (
                         <>
-                            <View style={{gap:4}}>
+                            <View
+                                style={{
+                                    flexDirection: 'row',
+                                    gap: 4
+                                }}
+                            >
                                 <RNText style={styles.descriptionText}>
                                     {stringText.LeaveFor}
                                     <RNText style={styles.importantSign}>
                                         *
                                     </RNText>
                                 </RNText>
-                                <View>
-                                    <ButtonGroup
-                                        onPress={(e) => setSelectedIndex(e)}
-                                        selectedIndex={selectedIndex}
-                                        buttons={buttons}
-                                        containerStyle={styles.radioBtn}
-                                    />
+                                <View style={{ flexDirection: 'column' }}>
+                                    <TouchableOpacity
+                                        style={{
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            opacity:serviceData.id ? 0.4:1
+                                        }}
+                                        onPress={() =>serviceData.id ? "" : setChecked('self')}
+                                    >
+                                        <RadioButton
+                                            color={color.BLACK}
+                                            value="self"
+                                            onPress={() =>serviceData.id ? "" : setChecked('self')}
+                                            status={
+                                                checked === 'self'
+                                                    ? 'checked'
+                                                    : 'unchecked'
+                                            }
+                                        />
+                                        <RNText>Self</RNText>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        onPress={() =>serviceData.id ? "" : setChecked('drs')}
+                                        style={{
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            opacity:serviceData.id ? 0.4:1
+
+                                        }}
+                                    >
+                                        <RadioButton
+                                            color={color.BLACK}
+                                            value="drs"
+                                            onPress={() =>serviceData.id ? "" : setChecked('drs')}
+                                            status={
+                                                checked === 'drs'
+                                                    ? 'checked'
+                                                    : 'unchecked'
+                                            }
+                                        />
+                                        <RNText>DRs</RNText>
+                                    </TouchableOpacity>
                                 </View>
                             </View>
+
                             <RNText style={styles.descriptionText}>
                                 {stringText.StartDateAndEndDate}
                                 <RNText style={styles.importantSign}>*</RNText>
                             </RNText>
-                            <View style={styles.datePickerWrapper}>
+                            <View style={styles.ButtonImg}>
                                 <TouchableOpacity
-                                    style={styles.dateCard}
-                                    onPress={() => setStartDateOpen(true)}
+                                    onPress={() => serviceData.id ? "" : setStartDateOpen(true)}
+                                    style={[styles.datePickerWrapper,{opacity:serviceData.id ? 0.4:1}]}
                                 >
-                                    <RNText>
-                                        {startDate.toLocaleDateString()}
-                                    </RNText>
+                                    <RNText
+                                        children={`${moment(serviceData.leaveDates?.leave_start_date?serviceData.leaveDates?.leave_start_date:startDate).format(
+                                            'DD/MM/YYYY'
+                                        )}`}
+                                        style={styles.inputText}
+                                    />
+                                    <RNImage
+                                        source={require('../../assets/Images/calender.png')}
+                                        style={styles.calenderView}
+                                    />
                                 </TouchableOpacity>
                                 <TouchableOpacity
-                                    style={styles.dateCard}
-                                    onPress={() => setEndDateOpen(true)}
+                                    onPress={() =>  serviceData.id ? "" :setEndDateOpen(true)}
+                                    style={[styles.datePickerWrapper,{opacity:serviceData.id ? 0.4:1}]}
                                 >
-                                    <RNText>
-                                        {endDate.toLocaleDateString()}
-                                    </RNText>
+                                    <RNText
+                                        children={`${moment(serviceData.leaveDates?.leave_end_date?serviceData.leaveDates?.leave_end_date:endDate).format(
+                                            'DD/MM/YYYY'
+                                        )}`}
+                                        style={styles.inputText}
+                                    />
+                                    <RNImage
+                                        source={require('../../assets/Images/calender.png')}
+                                        style={styles.calenderView}
+                                    />
                                 </TouchableOpacity>
                             </View>
+
                             <DatePicker
                                 modal
                                 open={startDateOpen}
@@ -246,23 +314,52 @@ const EditServiceRequestsView = (props: Props) => {
                                 open={endDateOpen}
                                 date={endDate}
                                 onConfirm={(date) => {
-                                    setStartDateOpen(false);
+                                    setEndDateOpen(false);
                                     setEndDate(date);
                                 }}
                                 onCancel={() => {
-                                    setStartDateOpen(false);
+                                    setEndDateOpen(false);
                                 }}
                                 mode="date"
                             />
                         </>
                     ) : null}
-                    <View style={{gap:4}}>
+                    <View style={{ gap: 4 }}>
+                        <RNText style={styles.titleText}>
+                            {stringText.Title}
+                            <RNText style={styles.importantSign}>*</RNText>
+                        </RNText>
+                        <TextInput
+                            style={[
+                                styles.titleTextInput,
+                                { opacity: serviceData.title ? 0.5 : 1 }
+                            ]}
+                            placeholder={stringText.EnterTitle}
+                            numberOfLines={1}
+                            editable={serviceData.title ? false : true}
+                            value={
+                                serviceData.title
+                                    ? serviceData.title
+                                    : serviceData.title
+                            }
+                            onChangeText={(e) =>
+                                setServiceData({
+                                    ...serviceData,
+                                    title: e
+                                })
+                            }
+                        />
+                    </View>
+                    <View style={{ gap: 4 }}>
                         <RNText style={styles.descriptionText}>
                             {stringText.Description}
                             <RNText style={styles.importantSign}>*</RNText>
                         </RNText>
                         <TextInput
-                            style={styles.descriptionTextInput}
+                            style={[
+                                styles.descriptionTextInput,
+                                { opacity: serviceData.description ? 0.5 : 1 }
+                            ]}
                             placeholder={stringText.EnterShortDescription}
                             multiline={true}
                             onChangeText={(e) =>
@@ -271,16 +368,21 @@ const EditServiceRequestsView = (props: Props) => {
                                     description: e
                                 })
                             }
-                            value={serviceData.description}
+                            editable={serviceData.description ? false : true}
+                            value={
+                                serviceData.description
+                                    ? serviceData.description
+                                    : serviceData.description
+                            }
                         />
                     </View>
-                    <View style={{gap:4}}>
+                    <View style={{ gap: 4 }}>
                         <RNText style={styles.priorityText}>
                             {stringText.Priority}
                             <RNText style={styles.importantSign}>*</RNText>
                         </RNText>
                         <Dropdown
-                            style={styles.dropDown}
+                            style={[styles.dropDown,{opacity:serviceData.id?0.4:1}]}
                             data={priorityData}
                             placeholderStyle={{ color: color.BLACK }}
                             itemTextStyle={{ color: color.BLACK }}
@@ -288,15 +390,16 @@ const EditServiceRequestsView = (props: Props) => {
                             maxHeight={600}
                             labelField="label"
                             valueField="value"
+                            disable={serviceData.id? true: false}
                             placeholder={stringText.Priority}
-                            value={priority}
+                            value={{label:priority.label,value:priority.value}}
                             onChange={(item: any) => {
                                 setPriority(item.value);
-                                setIsFocus(false);
+                                // setIsFocus(false);
                             }}
                         />
                     </View>
-                    <View style={{gap:4}}>
+                    <View style={{ gap: 4 }}>
                         <RNText style={styles.statusText}>
                             {stringText.Status}
                             <RNText style={styles.importantSign}>*</RNText>
@@ -312,13 +415,13 @@ const EditServiceRequestsView = (props: Props) => {
                             valueField="value"
                             placeholder={stringText.Status}
                             value={
-                                currentStatus.lable
+                                currentStatus.label
                                     ? currentStatus
-                                    : { lable: 'Open', value: '1' }
+                                    : { label: 'Open', value: '1' }
                             }
                             disable={true}
-                            onFocus={() => setIsFocus(true)}
-                            onBlur={() => setIsFocus(false)}
+                            // onFocus={() => setIsFocus(true)}
+                            // onBlur={() => setIsFocus(false)}
                             onChange={(item: any) => {
                                 setCurrentStatus(item.value);
                             }}
@@ -335,7 +438,7 @@ const EditServiceRequestsView = (props: Props) => {
                         style={styles.createButton}
                     >
                         <RNText style={styles.createText}>
-                            {stringText.Save}
+                            { serviceData.srId ? stringText.Cancel :stringText.Save}
                         </RNText>
                     </RNButton>
                 </View>

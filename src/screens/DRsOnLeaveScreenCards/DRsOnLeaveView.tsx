@@ -157,12 +157,6 @@ const DrsOnLeaveView = (props: Props) => {
                         ))}
                     </ScrollView>
                 </View>
-                <ActionStatusPopUpView
-                    setActionPopupVisibility={setPopupVisibility}
-                    visible={popupVisibility}
-                    navigation={navigation}
-                    employeeName={empName}
-                />
             </ScrollView>
         </SafeAreaView>
     );

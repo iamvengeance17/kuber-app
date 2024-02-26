@@ -21,6 +21,7 @@ const DRsOnLeaveScreenCards = (props:Props) => {
         setActionPopupVisibility(!isVisible);
     };
 
+
     return(
         <DrsOnLeaveView
         setStatus={setStatus}

@@ -8,6 +8,8 @@ import { ServiceDataTypes } from '../../EditServiceRequests';
 import SearchBar from '../../../component/SearchBar';
 import { Dropdown } from 'react-native-element-dropdown';
 import { stringText } from '../../../utils/constants/stringsText';
+import Spinner from '../../../component/Loader';
+import ErrorHandlerPopup from '../../../component/ErrorHandlerPopup';
 
 const statusTypeData = [
     { label: 'All', value: -1 },
@@ -32,6 +34,10 @@ export type Props = {
     handelOnChange: (value: string) => void;
     handelOnChangeStatus: (value: number) => void;
     handelOnChangePriority: (value: number) => void;
+    fetching:boolean;
+    errorHandlerVisibility: boolean;
+    errorHandlerMessage: string;
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void;
 };
 
 const ServiceRequestsView = (props: Props) => {
@@ -44,7 +50,9 @@ const ServiceRequestsView = (props: Props) => {
         handelOnChange,
         queryStr,
         handelOnChangeStatus,
-        handelOnChangePriority
+        handelOnChangePriority,
+        fetching, errorHandlerVisibility,
+        errorHandlerMessage, errorHandlerClicked
     } = props;
 
     return (
@@ -103,6 +111,12 @@ const ServiceRequestsView = (props: Props) => {
             >
                 <Ionicons name="add" size={24} color={color.WHITE} />
             </TouchableOpacity>
+            <Spinner animating={fetching} />
+            <ErrorHandlerPopup
+                visible={errorHandlerVisibility}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerClicked={errorHandlerClicked}
+            />
         </SafeAreaView>
     );
 };
