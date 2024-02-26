@@ -74,7 +74,7 @@ export const stringText = {
     SelectPriority:"Select Priority",
     Save:"SAVE",
     AddComment:"Add Comment",
-    LoginInWithGoogleText:"Log in with Google",
+    LoginInWithGoogleText:"Log with Tudip Gmail",
     LeaveFor:"Leave For",
     StartDateAndEndDate:"Start Date And End Date",
     FilterStatus:"Status" ,

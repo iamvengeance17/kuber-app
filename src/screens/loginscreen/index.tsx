@@ -8,15 +8,12 @@ import { stringText } from '../../utils/constants/stringsText';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux';
 import { fetchData, selectUser } from '../../services/slice/loginSlice';
 
-
 const Login = (props: any) => {
-
     const dispatch = useDispatch();
     const { isLoading, error, userData } = useSelector(selectUser);
-
 
     const { navigation } = props;
 
@@ -36,7 +33,9 @@ const Login = (props: any) => {
         const usertoken = await AsyncStorage.getItem('AuthToken');
         if (usertoken !== null) {
             setLoader(false);
-            navigation.dispatch(StackActions.replace(navigationStringText.NavigationDrawer));
+            navigation.dispatch(
+                StackActions.replace(navigationStringText.NavigationDrawer)
+            );
         } else {
             // setLoader(false);
         }
@@ -46,26 +45,20 @@ const Login = (props: any) => {
         try {
             const userInfo = await GoogleSignin.signIn();
             console.log(userInfo);
-            // const googleCredential = await GoogleSignin.getTokens();
-            // if (userInfo && googleCredential) {
-            //     const tudipEmailRegex = /@tudip\.com$/;
+            const googleCredential = await GoogleSignin.getTokens();
+            if (userInfo && googleCredential) {
+                const tudipEmailRegex = /@tudip\.com$/;
 
-            //     const email = userInfo.user.email;
+                const email = userInfo.user.email;
 
-            //     if (tudipEmailRegex.test(email)) {
-            //         UserTokenAPI(googleCredential.accessToken);
-            //     } else {
-            //         GoogleSignin.revokeAccess();
-            //         GoogleSignin.signOut();
-            //         errorHandlerClicked(true, "Please use tudip email only")
-            //     }
-
-            //     // UserTokenAPI(googleCredential.accessToken);
-
-                // navigation.navigate('Home')
-            //     // setIsAuthenticated(true);
-            //     // setRes(JSON.stringify(userInfo));
-            // }
+                if (tudipEmailRegex.test(email)) {
+                    UserTokenAPI(googleCredential.accessToken);
+                } else {
+                    GoogleSignin.revokeAccess();
+                    GoogleSignin.signOut();
+                    errorHandlerClicked(true, 'Please use tudip email only');
+                }
+            }
         } catch (error) {
             console.log(error);
             // setErrorMsg(JSON.stringify(error));
@@ -74,14 +67,15 @@ const Login = (props: any) => {
     };
 
     const UserTokenAPI = (token) => {
-        httpPost(`google-authentication`, { token })
+        httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
+                console.log('response',response);
                 const responseData = JSON.parse(response).data;
 
                 AsyncStorage.setItem(
                     'AuthToken',
                     responseData.access_token
-                ).finally(navigation.dispatch(StackActions.replace('Home')));
+                ).finally(navigation.dispatch(StackActions.replace(navigationStringText.NavigationDrawer)));
 
                 // setAllEmployees(responseData);
                 // setData(responseData);
@@ -107,10 +101,8 @@ const Login = (props: any) => {
 
     useEffect(() => {
         const AuthToken = userData?.token;
-        
         if (error) {
-            
-            return errorHandlerClicked(true, error)
+            return errorHandlerClicked(true, error);
         }
         if (AuthToken) {
             AsyncStorage.setItem('AuthToken', AuthToken)
@@ -124,9 +116,7 @@ const Login = (props: any) => {
                     setLoader(isLoading);
                 });
         }
-    }, [userData?.token,isLoading,error]);
-
-    
+    }, [userData?.token, isLoading, error]);
 
     const loggedIn = () => {
         const userNameErrorMessage = validate('Email', userName);
@@ -142,9 +132,11 @@ const Login = (props: any) => {
                 username: userName,
                 password: password
             };
+
+            
             dispatch(fetchData(payload) as any);
-            // httpPost('/api/login', payload)
-            //     .then(async (response: any) => {                    
+            // httpPost('/login', payload)
+            //     .then(async (response: any) => {
             //         const AuthToken = await JSON.parse(response).data.token;
 
             //         if (AuthToken) {
@@ -213,4 +205,3 @@ const Login = (props: any) => {
 };
 
 export default Login;
-

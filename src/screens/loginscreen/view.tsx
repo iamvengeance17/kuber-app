@@ -154,7 +154,7 @@ const LoginView = (props: Props) => {
                                 </RNText>
                             </TouchableOpacity>
                         </View>
-                        {/* <View style={styles.logInWithGoogleButton}>
+                        <View style={styles.logInWithGoogleButton}>
                             <TouchableOpacity
                                 style={styles.Button}
                                 onPress={() => onGoogleButtonPress()}
@@ -163,7 +163,7 @@ const LoginView = (props: Props) => {
                                     {stringText.LoginInWithGoogleText}
                                 </RNText>
                             </TouchableOpacity>
-                        </View> */}
+                        </View>
                         <RNText
                             style={[
                                 styles.copyRightText,
@@ -185,7 +185,6 @@ const LoginView = (props: Props) => {
                                             ]}
                                         >
                                             {stringText.TudipTechnologies}
-                                            {` `}
                                         </RNText>
                                     );
                                 }
@@ -203,14 +202,12 @@ const LoginView = (props: Props) => {
                                             ]}
                                         >
                                             {stringText.PrivacyPolicy}
-                                            {` `}
                                         </RNText>
                                     );
                                 }
                                 return (
                                     <RNText style={styles.copyRightText}>
                                         {text}
-                                        {` `}
                                     </RNText>
                                 );
                             })}

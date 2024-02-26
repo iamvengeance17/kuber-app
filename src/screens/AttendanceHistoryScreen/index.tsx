@@ -80,9 +80,9 @@ const AttendanceHistoryScreen = (props: Props) => {
             );
         } else {
             setFetching(true);
-            dispatch(fetchUserAttendanceHistory(`/api/attendance_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`) as any)
+            dispatch(fetchUserAttendanceHistory(`/attendance_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`) as any)
             //     httpGet(
-            //         `/api/attendance_history?order_type=2&from_date=${moment(
+            //         `/attendance_history?order_type=2&from_date=${moment(
             //             datesearch
             //         ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
             //             'YYYY-MM-DD'

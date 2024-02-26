@@ -64,9 +64,9 @@ const DashBoardScreen = () => {
     },[errorBirthday])
 
     const getBirthDate = () => {
-        dispatch(fetchtudipBirthdayData(`/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
+        dispatch(fetchtudipBirthdayData(`/users/birthday_anniversary?fetch_type=birthday&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
         // httpGet(
-        //     `/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(
+        //     `/birthday_anniversary?fetch_type=birthday&from_date=${moment(
         //         startmonthdata
         //     ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
         //         'YYYY-MM-' + moment().daysInMonth()
@@ -94,10 +94,10 @@ const DashBoardScreen = () => {
     };
 
     const getAnniversary = () => {
-        dispatch(fetchtudipversaryData(`/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
+        dispatch(fetchtudipversaryData(`/users/birthday_anniversary?fetch_type=anniversary&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
 
         // httpGet(
-        //     `/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
+        //     `/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
         //         startmonthdata
         //     ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
         //         'YYYY-MM-' + moment().daysInMonth()

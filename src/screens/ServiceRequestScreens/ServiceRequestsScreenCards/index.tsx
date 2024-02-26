@@ -65,7 +65,7 @@ const ServiceRequestsScreenCards = (props: Props) => {
         setFetching(true);
         if (dateArray !== undefined) {
             httpGet(
-                `/service-requests?page=0&pageSize=100`
+                `/service-requests?page=0&pageSize=30`
             )
                 .then((response: any) => {
                     const srData =

@@ -78,9 +78,9 @@ const History = () => {
             );
         } else {
             setFetching(true);
-            dispatch(fetchUserFoodHistory(`/api/food_order_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`) as any)
+            dispatch(fetchUserFoodHistory(`/food_order_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`) as any)
             // httpGet(
-            //     `/api/food_order_history?order_type=2&from_date=${moment(
+            //     `/food_order_history?order_type=2&from_date=${moment(
             //         datesearch
             //     ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
             //         'YYYY-MM-DD'
@@ -201,7 +201,7 @@ const History = () => {
         const payload = {
             food_order_id: id
         };
-        httpPost('/api/cancel_food_order/', payload)
+        httpPost('/cancel_food_order/', payload)
             .then(async (res: any) => {
                 setFetching(false);
                 const response = JSON.parse(res);

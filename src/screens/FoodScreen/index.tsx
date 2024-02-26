@@ -54,9 +54,9 @@ const FoodScreen = (props: Props) => {
     useEffect(() => {
         // setFetching(true);
         if (dateArray !== undefined) {
-            dispatch(fetchFoodMenuData(`/api/food_menu?from_date=${moment(dateArray).format('YYYY-MM-DD')}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`) as any)
+            dispatch(fetchFoodMenuData(`/food_menu?from_date=${moment(dateArray).format('YYYY-MM-DD')}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`) as any)
             // httpGet(
-            //     `/api/food_menu?from_date=${moment(dateArray).format(
+            //     `/food_menu?from_date=${moment(dateArray).format(
             //         'YYYY-MM-DD'
             //     )}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`
             // )
