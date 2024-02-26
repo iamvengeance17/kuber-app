@@ -2,14 +2,14 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { httpGet } from '../../utils/http';
 
 interface TupipversayState {
-  isLoading: boolean;
-  error: any | null;
+  isAnniversaryLoading: boolean;
+  errorAnniversary: any | null;
   tudipversaryData: any | null;
 }
 
 const initialState: TupipversayState = {
-  isLoading: false,
-  error: null,
+  isAnniversaryLoading: false,
+  errorAnniversary: null,
   tudipversaryData: null,
 };
 
@@ -31,23 +31,23 @@ export const fetchtudipversaryData = createAsyncThunk(
 );
 
 const tudipversarySlice = createSlice({
-  name: 'user',
+  name: 'userAnniversary',
   initialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
     .addCase(fetchtudipversaryData.pending, (state) => {
-        state.isLoading = true;
-        state.error = null;
+        state.isAnniversaryLoading = true;
+        state.errorAnniversary = null;
       })
       .addCase(fetchtudipversaryData.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.error = null;
+        state.isAnniversaryLoading = false;
+        state.errorAnniversary = null;
         state.tudipversaryData = action.payload;
       })
       .addCase(fetchtudipversaryData.rejected, (state, action) => {
-        state.isLoading = false;
-        state.error = action.payload;
+        state.isAnniversaryLoading = false;
+        state.errorAnniversary = action.payload;
       });
   },
 });

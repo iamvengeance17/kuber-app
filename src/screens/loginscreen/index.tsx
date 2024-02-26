@@ -60,16 +60,16 @@ const Login = (props: any) => {
         if (AuthToken) {
             AsyncStorage.setItem('AuthToken', AuthToken)
                 .then(() => {
-                    setLoader(false);
+                    setLoader(isLoading);
                     navigation.dispatch(
                         StackActions.replace('NavigationDrawer')
                     );
                 })
                 .catch((err) => {
-                    setLoader(false);
+                    setLoader(isLoading);
                 });
         }
-    }, [userData?.token,error]);
+    }, [userData?.token,isLoading,error]);
 
     
 

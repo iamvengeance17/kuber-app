@@ -56,16 +56,19 @@ const History = () => {
                 }
             );
         }
-
         const tableData = {
             tableHead: [`${stringText.DateText}`, `${stringText.OrderIDText}`, `${stringText.Status}`],
             tableData: tableColumn
         };
         setTableData(tableData);
-        setFetching(false);
-    },[foodHistoryData])
+        setFetching(isLoading);
+    }, [foodHistoryData,error ,isLoading])
 
-
+    useEffect(() => {
+        if (error) {
+            errorHandlerClicked(true, error?.message)
+        }
+    }, [error])
 
     const LoadHistory = () => {
         if (datesearch?.valueOf() > datelast?.valueOf()) {
@@ -76,59 +79,59 @@ const History = () => {
         } else {
             setFetching(true);
             dispatch(fetchUserFoodHistory(`/api/food_order_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`) as any)
-                // httpGet(
-                //     `/api/food_order_history?order_type=2&from_date=${moment(
-                //         datesearch
-                //     ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
-                //         'YYYY-MM-DD'
-                //     )}`
-                // )
-                // .then((response: any) => {
-                //     const tableColumn: Array<any> = [];
-                //     if (JSON.parse(response)?.data?.length > 0) {
-                //         JSON.parse(response)?.data?.map(
-                //             (item: any, index: number) => {
-                //                 const tempDate = item?.order_date
-                //                     ?.split(' ')?.[0]
-                //                     ?.split('-');
-                //                 const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
-                //                 const innerItem = [
-                //                     date,
-                //                     getOrderIdViewCell(
-                //                         todaydate,
-                //                         date,
-                //                         item?.id,
-                //                         item?.status
-                //                     ),
-                //                     getOrderStatusViewCell(item?.status)
-                //                 ];
-                //                 tableColumn?.push(innerItem);
-                //             }
-                //         );
-                //     }
+            // httpGet(
+            //     `/api/food_order_history?order_type=2&from_date=${moment(
+            //         datesearch
+            //     ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
+            //         'YYYY-MM-DD'
+            //     )}`
+            // )
+            // .then((response: any) => {
+            //     const tableColumn: Array<any> = [];
+            //     if (JSON.parse(response)?.data?.length > 0) {
+            //         JSON.parse(response)?.data?.map(
+            //             (item: any, index: number) => {
+            //                 const tempDate = item?.order_date
+            //                     ?.split(' ')?.[0]
+            //                     ?.split('-');
+            //                 const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
+            //                 const innerItem = [
+            //                     date,
+            //                     getOrderIdViewCell(
+            //                         todaydate,
+            //                         date,
+            //                         item?.id,
+            //                         item?.status
+            //                     ),
+            //                     getOrderStatusViewCell(item?.status)
+            //                 ];
+            //                 tableColumn?.push(innerItem);
+            //             }
+            //         );
+            //     }
 
-                //     const tableData = {
-                //         tableHead: [`${stringText.DateText}`, `${stringText.OrderIDText}`, `${stringText.Status}`],
-                //         tableData: tableColumn
-                //     };
-                //     setTableData(tableData);
-                //     setFetching(false);
-                // })
-                // .catch((err) => {
-                //     setFetching(false);
-                //     if (
-                //         err?.response?.data?.message !== undefined &&
-                //         err?.response?.data?.message !== null &&
-                //         err?.response?.data?.message !== ''
-                //     ) {
-                //         errorHandlerClicked(true, err?.response?.data?.message);
-                //     } else {
-                //         errorHandlerClicked(
-                //             true,
-                //             `${stringText.SomethingWentwrong}`
-                //         );
-                //     }
-                // });
+            //     const tableData = {
+            //         tableHead: [`${stringText.DateText}`, `${stringText.OrderIDText}`, `${stringText.Status}`],
+            //         tableData: tableColumn
+            //     };
+            //     setTableData(tableData);
+            //     setFetching(false);
+            // })
+            // .catch((err) => {
+            //     setFetching(false);
+            //     if (
+            //         err?.response?.data?.message !== undefined &&
+            //         err?.response?.data?.message !== null &&
+            //         err?.response?.data?.message !== ''
+            //     ) {
+            //         errorHandlerClicked(true, err?.response?.data?.message);
+            //     } else {
+            //         errorHandlerClicked(
+            //             true,
+            //             `${stringText.SomethingWentwrong}`
+            //         );
+            //     }
+            // });
         }
     };
 

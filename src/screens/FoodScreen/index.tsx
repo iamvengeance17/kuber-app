@@ -16,13 +16,11 @@ const FoodScreen = (props: Props) => {
     const { isLoading, error, foodMenu } = useSelector(foodMenuData)
 
     const { navigation } = props;
-
     const [fetching, setFetching] = useState<boolean>(false);
     const [datalunch, setDataLunch] = useState<Array<any>>([]);
     const [dataDinner, setDataDinner] = useState<Array<any>>([]);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [dateArray, setDateArray] = useState<Date>(new Date());
 
     let ListviewRef;
@@ -41,15 +39,19 @@ const FoodScreen = (props: Props) => {
             const trimedLunchData = LunchData?.map((strLunch: string) => strLunch.trim() );
             const DinnerData = foodMenu[0]?.menu_dinner?.split(',');
             const trimedDinnerData = DinnerData?.map((strDinner: string) => strDinner.trim());
-            // console.log(trimedDinnerData, trimedLunchData)
             setDataLunch(trimedLunchData);
             setDataDinner(trimedDinnerData);        
-            setFetching(false);
+            setFetching(isLoading);
         }
-    }, [foodMenu]);
+    }, [foodMenu,isLoading]);
+    useEffect(()=>{
+        if (error){
+            errorHandlerClicked(true,error?.message)
+        }
+    },[error])
     
     useEffect(() => {
-        setFetching(true);
+        // setFetching(true);
         if (dateArray !== undefined) {
             dispatch(fetchFoodMenuData(`/api/food_menu?from_date=${moment(dateArray).format('YYYY-MM-DD')}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`) as any)
             // httpGet(

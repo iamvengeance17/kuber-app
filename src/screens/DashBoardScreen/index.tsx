@@ -11,8 +11,8 @@ import { fetchtudipBirthdayData, dashboardTudipBirthData } from '../../services/
 const DashBoardScreen = () => {
 
     const dispatch = useDispatch();
-    const { tudipversaryData } = useSelector(dashboardTudipversaryData);
-    const { tudipBirthdayData } = useSelector(dashboardTudipBirthData);
+    const {isAnniversaryLoading,errorAnniversary, tudipversaryData } = useSelector(dashboardTudipversaryData);
+    const {isBirthdayLoading,errorBirthday, tudipBirthdayData } = useSelector(dashboardTudipBirthData);
     
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
@@ -26,28 +26,42 @@ const DashBoardScreen = () => {
 
 
     useEffect(() => {
-        setFetching(true);
+        // setFetching(true);
         getAnniversary();
     }, []);
 
     useEffect(() => {
-        setFetching(true);
+        // setFetching(true);
         getBirthDate();
     }, []);
 
     useEffect(() => {
         if (tudipversaryData) {
             setDatamonth(tudipversaryData);
-            setFetching(false);
+            setFetching(isAnniversaryLoading);
         }
-    }, [tudipversaryData])
+    }, [tudipversaryData,isAnniversaryLoading])
+
+    useEffect(()=>{
+        if(errorAnniversary){
+
+            errorHandlerClicked(true,errorAnniversary?.message)
+        }
+    },[errorAnniversary])
 
     useEffect(() => {
         if (tudipBirthdayData) {
             setDatamonthbirth(tudipBirthdayData);
-            setFetching(false);
+            setFetching(isBirthdayLoading);
         }
-    }, [tudipBirthdayData])
+    }, [tudipBirthdayData,isBirthdayLoading])
+
+    useEffect(()=>{
+        if (errorBirthday){
+
+            errorHandlerClicked(true,errorBirthday?.message)
+        }
+    },[errorBirthday])
 
     const getBirthDate = () => {
         dispatch(fetchtudipBirthdayData(`/api/birthday_anniversary?fetch_type=birthday&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
@@ -80,11 +94,7 @@ const DashBoardScreen = () => {
     };
 
     const getAnniversary = () => {
-        dispatch(fetchtudipversaryData(`/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
-            startmonthdata
-        ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
-            'YYYY-MM-' + moment().daysInMonth()
-        )}&orderby=name&is_active=1&happy=0`) as any)
+        dispatch(fetchtudipversaryData(`/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
 
         // httpGet(
         //     `/api/birthday_anniversary?fetch_type=anniversary&from_date=${moment(

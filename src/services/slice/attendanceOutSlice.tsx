@@ -3,14 +3,14 @@ import { httpPost } from '../../utils/http';
 import apiConstant from '../../utils/constants/apiConstant';
 
 interface AttendanceOutState {
-  isLoading: boolean;
-  error: any | null;
+  isOutLoading: boolean;
+  outError: any | null;
   attendanceOutData: any | null;
 }
 
 const initialState: AttendanceOutState = {
-  isLoading: false,
-  error: null,
+  isOutLoading: false,
+  outError: null,
   attendanceOutData: null,
 };
 
@@ -41,17 +41,17 @@ const userAttendanceOutSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(postAttendanceOutData.pending, (state) => {
-        state.isLoading = true;
-        state.error = null;
+        state.isOutLoading = true;
+        state.outError = null;
       })
       .addCase(postAttendanceOutData.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.error = null;
+        state.isOutLoading = false;
+        state.outError = null;
         state.attendanceOutData = action.payload;
       })
       .addCase(postAttendanceOutData.rejected, (state, action) => {
-        state.isLoading = false;
-        state.error = action.payload
+        state.isOutLoading = false;
+        state.outError = action.payload
       });
   },
 });

@@ -45,8 +45,14 @@ const PlaceOrder = (props: Props) => {
         setOrderstatusCompleted(
             foodOrderData?.status
         );
-        setLoader(false);
-    }, [foodOrderData])
+        setLoader(isLoading);
+    }, [foodOrderData,isLoading])
+
+    useEffect(()=>{
+        if (error){
+            errorHandlerClicked(true,error?.message)
+        }
+    },[error])
 
     const GoToOrder = () => {
         setLoader(true);

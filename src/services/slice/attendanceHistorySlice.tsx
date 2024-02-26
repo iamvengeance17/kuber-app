@@ -40,7 +40,6 @@ const attendanceHistorySlice = createSlice({
         state.error = null;
       })
       .addCase(fetchUserAttendanceHistory.fulfilled, (state, action) => {
-        console.log(action.payload,"data new container");
         state.isLoading = false;
         state.error = null;
         state.attendanceHistoryData = action.payload;
