@@ -35,41 +35,41 @@ const monthDropDownData = [
 
 ]
 
-const items = [
-    {
-        "id": 12783,
-        "id_employee": "510",
-        "id_leave_type": 246,
-        "leave_start_date": "2023-10-06T00:00:00.000Z",
-        "leave_end_date": "2023-10-07T00:00:00.000Z",
-        "desc": "test",
-        "service_request_id": 766,
-        "status": 0,
-        "name": "Deepak Kumar"
-    },
-    {
-        "id": 12781,
-        "id_employee": "676",
-        "id_leave_type": 246,
-        "leave_start_date": "2023-10-04T00:00:00.000Z",
-        "leave_end_date": "2023-10-05T00:00:00.000Z",
-        "desc": "Test leave request",
-        "service_request_id": 762,
-        "status": 1,
-        "name": "Jhon "
-    },
-    {
-        "id": 12767,
-        "id_employee": "676",
-        "id_leave_type": 246,
-        "leave_start_date": "2023-10-04T00:00:00.000Z",
-        "leave_end_date": "2023-10-05T00:00:00.000Z",
-        "desc": "Test leave request",
-        "service_request_id": 762,
-        "status": 2,
-        "name": "Sayali Kuchekar "
-    }
-]
+// const items = [
+//     {
+//         "id": 12783,
+//         "id_employee": "510",
+//         "id_leave_type": 246,
+//         "leave_start_date": "2023-10-06T00:00:00.000Z",
+//         "leave_end_date": "2023-10-07T00:00:00.000Z",
+//         "desc": "test",
+//         "service_request_id": 766,
+//         "status": 0,
+//         "name": "Deepak Kumar"
+//     },
+//     {
+//         "id": 12781,
+//         "id_employee": "676",
+//         "id_leave_type": 246,
+//         "leave_start_date": "2023-10-04T00:00:00.000Z",
+//         "leave_end_date": "2023-10-05T00:00:00.000Z",
+//         "desc": "Test leave request",
+//         "service_request_id": 762,
+//         "status": 1,
+//         "name": "Jhon "
+//     },
+//     {
+//         "id": 12767,
+//         "id_employee": "676",
+//         "id_leave_type": 246,
+//         "leave_start_date": "2023-10-04T00:00:00.000Z",
+//         "leave_end_date": "2023-10-05T00:00:00.000Z",
+//         "desc": "Test leave request",
+//         "service_request_id": 762,
+//         "status": 2,
+//         "name": "Sayali Kuchekar "
+//     }
+// ]
 
 export type Props = {
     navigation: any;
@@ -80,36 +80,26 @@ export type Props = {
     month: string;
     actionButtonClicked: (isVisible: boolean) => void;
     isVisible: boolean;
+    leavdata: any
 };
 
 
 const DrsOnLeaveView = (props: Props) => {
 
-    const { navigation, isVisible, status, setStatus, month, setMonth, actionButtonClicked, setActionPopupVisibility } = props;
+    const { 
+        navigation, 
+        isVisible, 
+        status, 
+        setStatus, 
+        leavdata, 
+        month, 
+        setMonth, 
+        actionButtonClicked, 
+        setActionPopupVisibility 
+    } = props;
+
     const [popupVisibility, setPopupVisibility] = useState<boolean>(false);
     const [empName, setEmpName] = useState<string>("")
-
-    const TableRow: React.FC<{ title: string }> = ({ title }) => {
-        return (
-            <DataTable.Title style={styles.tableTitleWrapper}>
-                <RNText style={styles.tableTitleText}>{title}</RNText>
-            </DataTable.Title>
-        );
-    };
-
-    const TableValueRow: React.FC<{ title?: string, iconName?: string,status?:number,isCross?:boolean }> = ({ title, iconName,status,isCross }) => {
-        return (
-            <DataTable.Cell style={styles.tableValueTextWrapper}>
-                {
-                    iconName !== "" ?
-                        <Entypo name={iconName} style={[styles.tableValueText,{color:isCross ? color.DARK_RED:status==0?color.BLACK : status == 1 ? color.DARK_GREEN:color.DARK_RED}]} />
-                        :
-                        <RNText style={styles.tableValueText}>{title}</RNText>
-                }
-                <RNText style={styles.tableValueText}>{title}</RNText>
-            </DataTable.Cell>
-        );
-    };
 
 
     return (
@@ -156,17 +146,31 @@ const DrsOnLeaveView = (props: Props) => {
                             placeholder={stringText.SelectMonth}
                             value={month}
                             onChange={item => {
-                                setMonth(item.value);
+                            setMonth(item.value);
                             }}
                         />
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
-                                {items.map((item) => (
-                                   <DRsOnLeavesCard data={item} />
-                                ))}
+                        {leavdata?.data?.map((item: any) => (
+                            <DRsOnLeavesCard
+                                navigation={navigation}
+                                actionButtonClicked={actionButtonClicked}
+                                isVisible={isVisible}
+                                month={month}
+                                setActionPopupVisibility={setActionPopupVisibility}
+                                setMonth={setMonth}
+                                setStatus={setStatus}
+                                status={status}
+                                data={item} />
+                        ))}
                     </ScrollView>
                 </View>
-                <ActionStatusPopUpView setActionPopupVisibility={setPopupVisibility} visible={popupVisibility} navigation={navigation} employeeName={empName} />
+                <ActionStatusPopUpView 
+                    setActionPopupVisibility={setPopupVisibility} 
+                    visible={popupVisibility} 
+                    navigation={navigation} 
+                    employeeName={empName} 
+                />
             </ScrollView>
         </SafeAreaView>
     )

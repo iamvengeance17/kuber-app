@@ -9,10 +9,11 @@ const instance = axios.create({
     }
 });
 
+const testToken="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ0MCwiZW1wbG95ZWVJZCI6IjE0IiwidGVuYW50SWQiOjE1MiwiZmlyc3ROYW1lIjoiTmlybWFsIiwiaWF0IjoxNzA4OTQ2ODEwLCJleHAiOjE3MDg5NDY4OTZ9.MMsn4qK8P4WEAWehKycxa4G_QHnnG5C7tBEFR1Sh8KA"
 
 instance.interceptors.request.use(
     async (config: any) => {
-        config.headers.authorization = `Bearer ${await AsyncStorage.getItem('AuthToken')}`;
+        config.headers.authorization = `Bearer ${testToken}`;
         return config;
     }
     , (error) =>

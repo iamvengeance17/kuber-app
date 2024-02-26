@@ -11,7 +11,7 @@ const EmplyeeTreeScreen = (props: Props) => {
     const GoToLeavesScreen = (userId:string,name:string) => {
         navigation.navigate('Leaves Details',{userId:userId,name:name});
     };
-
+    
     return (
         <EmployeeTreeView
         GoToLeavesScreen={GoToLeavesScreen}
