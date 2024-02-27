@@ -4,17 +4,24 @@ import serviceResData from '../../../utils/constants/ServiceRequestsData.json';
 import { navigationStringText } from '../../../utils/constants/navigationStringText';
 import { httpGet } from '../../../utils/http';
 import { stringText } from '../../../utils/constants/stringsText';
+import apiConstant from '../../../utils/constants/apiConstant';
+import { useDispatch,useSelector } from "react-redux";
+import { fetchUserServiceRequestData,userServiceRequestData } from '../../../services/slice/serviceRequestCardSlice';
 
 export type Props = {
     navigation: any;
 };
 
 const ServiceRequestsScreenCards = (props: Props) => {
-    const { navigation } = props;
 
+    const dispatch = useDispatch()
+    const {isLoading,error,serviceRequestData}= useSelector(userServiceRequestData)
+    
+    const { navigation } = props;
     const GoToEditServiceRequests = (srData?: {}) => {
         navigation.navigate(navigationStringText.EditServiceRequests, { srData: srData });
     };
+
     const GoToAddServiceRequests = () => {
         navigation.navigate(navigationStringText.EditServiceRequests);
     };
@@ -22,8 +29,7 @@ const ServiceRequestsScreenCards = (props: Props) => {
     const [fetching, setFetching] = useState<boolean>(false);
     const [serviceData, setServiceData] = useState([]);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [dateArray, setDateArray] = useState<Date>(new Date());
 
     // Filter States
@@ -61,36 +67,43 @@ const ServiceRequestsScreenCards = (props: Props) => {
         setServiceData(filteredData);
     };
 
+    useEffect(()=>{
+        if (error) {
+            errorHandlerClicked(true,error?.message)
+        };
+        if (serviceRequestData) {
+            const srData =serviceRequestData?.data;
+            setServiceData(srData)
+            setFetching(isLoading);
+        };
+    },[isLoading,serviceRequestData,error])
+
     useEffect(() => {
         setFetching(true);
         if (dateArray !== undefined) {
-            httpGet(
-                `/service-requests?page=0&pageSize=30`
-            )
-                .then((response: any) => {
-                    const srData =
-                        JSON.parse(response)?.data?.data;
-
-             
-
-                    setServiceData(srData)
-                    setFetching(false);
-                })
-                .catch((err) => {
-                    setFetching(false);
-                    if (
-                        err?.response?.data?.message !== undefined &&
-                        err?.response?.data?.message !== null &&
-                        err?.response?.data?.message !== ''
-                    ) {
-                        errorHandlerClicked(true, err?.response?.data?.message);
-                    } else {
-                        errorHandlerClicked(
-                            true,
-                            `${stringText.SomethingWentwrong}`
-                        );
-                    }
-                });
+            dispatch(fetchUserServiceRequestData(apiConstant.SERVICEREQUESTCARD) as any)
+            // httpGet(apiConstant.SERVICEREQUESTCARD)
+            //     .then((response: any) => {
+            //         const srData =
+            //             JSON.parse(response)?.data?.data;
+            //         setServiceData(srData)
+            //         setFetching(false);
+            //     })
+            //     .catch((err) => {
+            //         setFetching(false);
+            //         if (
+            //             err?.response?.data?.message !== undefined &&
+            //             err?.response?.data?.message !== null &&
+            //             err?.response?.data?.message !== ''
+            //         ) {
+            //             errorHandlerClicked(true, err?.response?.data?.message);
+            //         } else {
+            //             errorHandlerClicked(
+            //                 true,
+            //                 `${stringText.SomethingWentwrong}`
+            //             );
+            //         }
+            //     });
         }
     }, [dateArray]);
 

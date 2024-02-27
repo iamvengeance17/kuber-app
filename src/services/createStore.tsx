@@ -8,6 +8,10 @@ import userAttendanceSlice from './slice/attendanceSlice'
 import attendanceOutSlice from './slice/attendanceOutSlice'
 import foodHistorySlice from './slice/foodHistorySlice'
 import foodOrderSlice from './slice/foodOrderSlice'
+import serviceRequestCardSlice from './slice/serviceRequestCardSlice'
+import departmentSlice from './slice/deparmentSlice'
+import requestSlice from './slice/requestSlice'
+
 
 export const store = configureStore({
   reducer: {
@@ -20,7 +24,10 @@ export const store = configureStore({
     userAttendanceIn:userAttendanceSlice,
     userAttendanceOut:attendanceOutSlice,
     foodHistory:foodHistorySlice,
-    userFoodOrder:foodOrderSlice
+    userFoodOrder:foodOrderSlice,
+    serviceRequestData:serviceRequestCardSlice,
+    department:departmentSlice,
+    request:requestSlice
   },
 })
 
