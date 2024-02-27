@@ -76,7 +76,8 @@ export const stringText = {
     AddComment:"Add Comment",
     LoginInWithGoogleText:"Log with Tudip Gmail",
     LeaveFor:"Leave For",
-    StartDateAndEndDate:"Start Date And End Date",
+    StartDate:"Start Date",
+    EndDate:"End Date",
     FilterStatus:"Status" ,
     FilterPriority:"Priority",
     Post:"Post"

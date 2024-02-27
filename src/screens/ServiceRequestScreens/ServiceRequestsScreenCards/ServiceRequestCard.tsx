@@ -15,7 +15,7 @@ const ServiceRequestCard: React.FC<{
     return (
         <TouchableOpacity
             activeOpacity={0.8}
-            key={serviceRequestData.id}
+            key={serviceRequestData?.id}
             style={{ paddingHorizontal: 16 }}
             onPress={() => GoToEditServiceRequests(serviceRequestData)}
         >
@@ -24,20 +24,20 @@ const ServiceRequestCard: React.FC<{
                     <View style={styles.flexCenter}>
                         <View style={styles.srIdWrapper}>
                             <RNText style={styles.srIdText}>
-                                {serviceRequestData.srId}
+                                {serviceRequestData?.srId}
                             </RNText>
                         </View>
                         <View style={[styles.priorityWrapper]}>
                             <RNText style={styles.priorityText}>
-                                {serviceRequestData.priority == 0
+                                {serviceRequestData?.priority == 0
                                     ? 'Low'
-                                    : serviceRequestData.priority == 1
+                                    : serviceRequestData?.priority == 1
                                     ? 'Normal'
-                                    : serviceRequestData.priority == 2
+                                    : serviceRequestData?.priority == 2
                                     ? 'High'
-                                    : serviceRequestData.priority == 3
+                                    : serviceRequestData?.priority == 3
                                     ? 'Urgent'
-                                    : serviceRequestData.priority == 4
+                                    : serviceRequestData?.priority == 4
                                     ? 'Immediate'
                                     : 'NA'}
                             </RNText>
@@ -45,13 +45,13 @@ const ServiceRequestCard: React.FC<{
                     </View>
                     <View style={styles.srTitleWrapper}>
                         <RNText style={styles.titleText}>
-                            {serviceRequestData.title}
+                            {serviceRequestData?.title}
                         </RNText>
                         <RNText style={styles.srTypeText}>
-                            {serviceRequestData.department.dept_name}
+                            {serviceRequestData?.department?.dept_name}
                         </RNText>
                         <RNText style={styles.srTypeText}>
-                            {serviceRequestData.issues.title}
+                            {serviceRequestData?.issues?.title}
                         </RNText>
                     </View>
                 </View>
@@ -62,12 +62,12 @@ const ServiceRequestCard: React.FC<{
                             styles.priorityWrapper,
                             {
                                 opacity:
-                                    serviceRequestData.status == 1 ? 0.4 : 1
+                                    serviceRequestData?.status == 1 ? 0.4 : 1
                             }
                         ]}
                     >
                         <RNText style={styles.priorityText}>
-                            {serviceRequestData.status == 0 ? 'Open' : 'Closed'}
+                            {serviceRequestData?.status == 0 ? 'Open' : 'Closed'}
                         </RNText>
                     </View>
                     <View style={[styles.flexRow, { opacity: 0.6 }]}>

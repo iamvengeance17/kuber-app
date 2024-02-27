@@ -110,9 +110,9 @@ const EditServiceRequestsView = (props: Props) => {
         setComment
     } = props;
 
-    const [checked, setChecked] = React.useState(serviceData.id?serviceData.leaveFor==1?'self':"drs":"self");
-
-    
+    const [checked, setChecked] = React.useState(
+        serviceData.id ? (serviceData.leaveFor == 1 ? 'self' : 'drs') : 'self'
+    );
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -149,10 +149,10 @@ const EditServiceRequestsView = (props: Props) => {
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.SelectDepartment}
-                            value={{
+                            value={department.label ? {
                                 label: department.label,
                                 value: department.value
-                            }}
+                            } :DeparmentDropDownData[0]}
                             disable={serviceData.id ? true : false}
                             // onFocus={() => setIsFocus(true)}
                             onChange={(item) => {
@@ -204,7 +204,6 @@ const EditServiceRequestsView = (props: Props) => {
                         <>
                             <View
                                 style={{
-                                    flexDirection: 'row',
                                     gap: 4
                                 }}
                             >
@@ -219,14 +218,22 @@ const EditServiceRequestsView = (props: Props) => {
                                         style={{
                                             flexDirection: 'row',
                                             alignItems: 'center',
-                                            opacity:serviceData.id ? 0.4:1
+                                            opacity: serviceData.id ? 0.4 : 1
                                         }}
-                                        onPress={() =>serviceData.id ? "" : setChecked('self')}
+                                        onPress={() =>
+                                            serviceData.id
+                                                ? ''
+                                                : setChecked('self')
+                                        }
                                     >
                                         <RadioButton
                                             color={color.BLACK}
                                             value="self"
-                                            onPress={() =>serviceData.id ? "" : setChecked('self')}
+                                            onPress={() =>
+                                                serviceData.id
+                                                    ? ''
+                                                    : setChecked('self')
+                                            }
                                             status={
                                                 checked === 'self'
                                                     ? 'checked'
@@ -236,18 +243,25 @@ const EditServiceRequestsView = (props: Props) => {
                                         <RNText>Self</RNText>
                                     </TouchableOpacity>
                                     <TouchableOpacity
-                                        onPress={() =>serviceData.id ? "" : setChecked('drs')}
+                                        onPress={() =>
+                                            serviceData.id
+                                                ? ''
+                                                : setChecked('drs')
+                                        }
                                         style={{
                                             flexDirection: 'row',
                                             alignItems: 'center',
-                                            opacity:serviceData.id ? 0.4:1
-
+                                            opacity: serviceData.id ? 0.4 : 1
                                         }}
                                     >
                                         <RadioButton
                                             color={color.BLACK}
                                             value="drs"
-                                            onPress={() =>serviceData.id ? "" : setChecked('drs')}
+                                            onPress={() =>
+                                                serviceData.id
+                                                    ? ''
+                                                    : setChecked('drs')
+                                            }
                                             status={
                                                 checked === 'drs'
                                                     ? 'checked'
@@ -259,41 +273,83 @@ const EditServiceRequestsView = (props: Props) => {
                                 </View>
                             </View>
 
-                            <RNText style={styles.descriptionText}>
-                                {stringText.StartDateAndEndDate}
-                                <RNText style={styles.importantSign}>*</RNText>
-                            </RNText>
                             <View style={styles.ButtonImg}>
-                                <TouchableOpacity
-                                    onPress={() => serviceData.id ? "" : setStartDateOpen(true)}
-                                    style={[styles.datePickerWrapper,{opacity:serviceData.id ? 0.4:1}]}
-                                >
-                                    <RNText
-                                        children={`${moment(serviceData.leaveDates?.leave_start_date?serviceData.leaveDates?.leave_start_date:startDate).format(
-                                            'DD/MM/YYYY'
-                                        )}`}
-                                        style={styles.inputText}
-                                    />
-                                    <RNImage
-                                        source={require('../../assets/Images/calender.png')}
-                                        style={styles.calenderView}
-                                    />
-                                </TouchableOpacity>
-                                <TouchableOpacity
-                                    onPress={() =>  serviceData.id ? "" :setEndDateOpen(true)}
-                                    style={[styles.datePickerWrapper,{opacity:serviceData.id ? 0.4:1}]}
-                                >
-                                    <RNText
-                                        children={`${moment(serviceData.leaveDates?.leave_end_date?serviceData.leaveDates?.leave_end_date:endDate).format(
-                                            'DD/MM/YYYY'
-                                        )}`}
-                                        style={styles.inputText}
-                                    />
-                                    <RNImage
-                                        source={require('../../assets/Images/calender.png')}
-                                        style={styles.calenderView}
-                                    />
-                                </TouchableOpacity>
+                                <View style={styles.datePickerLableWrapper}>
+                                    <RNText style={styles.datePickerLable}>
+                                        {stringText.StartDate}
+                                        <RNText style={styles.importantSign}>
+                                            *
+                                        </RNText>
+                                    </RNText>
+                                    <TouchableOpacity
+                                        onPress={() =>
+                                            serviceData.id
+                                                ? ''
+                                                : setStartDateOpen(true)
+                                        }
+                                        style={[
+                                            styles.datePickerWrapper,
+                                            {
+                                                opacity: serviceData.id
+                                                    ? 0.4
+                                                    : 1
+                                            }
+                                        ]}
+                                    >
+                                        <RNText
+                                            children={`${moment(
+                                                serviceData.leaveDates
+                                                    ?.leave_start_date
+                                                    ? serviceData.leaveDates
+                                                          ?.leave_start_date
+                                                    : startDate
+                                            ).format('DD/MM/YYYY')}`}
+                                            style={styles.inputText}
+                                        />
+                                        <RNImage
+                                            source={require('../../assets/Images/calender.png')}
+                                            style={styles.calenderView}
+                                        />
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={styles.datePickerLableWrapper}>
+                                    <RNText style={styles.datePickerLable}>
+                                        {stringText.EndDate}
+                                        <RNText style={styles.importantSign}>
+                                            *
+                                        </RNText>
+                                    </RNText>
+                                    <TouchableOpacity
+                                        onPress={() =>
+                                            serviceData.id
+                                                ? ''
+                                                : setEndDateOpen(true)
+                                        }
+                                        style={[
+                                            styles.datePickerWrapper,
+                                            {
+                                                opacity: serviceData.id
+                                                    ? 0.4
+                                                    : 1
+                                            }
+                                        ]}
+                                    >
+                                        <RNText
+                                            children={`${moment(
+                                                serviceData.leaveDates
+                                                    ?.leave_end_date
+                                                    ? serviceData.leaveDates
+                                                          ?.leave_end_date
+                                                    : endDate
+                                            ).format('DD/MM/YYYY')}`}
+                                            style={styles.inputText}
+                                        />
+                                        <RNImage
+                                            source={require('../../assets/Images/calender.png')}
+                                            style={styles.calenderView}
+                                        />
+                                    </TouchableOpacity>
+                                </View>
                             </View>
 
                             <DatePicker
@@ -382,7 +438,10 @@ const EditServiceRequestsView = (props: Props) => {
                             <RNText style={styles.importantSign}>*</RNText>
                         </RNText>
                         <Dropdown
-                            style={[styles.dropDown,{opacity:serviceData.id?0.4:1}]}
+                            style={[
+                                styles.dropDown,
+                                { opacity: serviceData.id ? 0.4 : 1 }
+                            ]}
                             data={priorityData}
                             placeholderStyle={{ color: color.BLACK }}
                             itemTextStyle={{ color: color.BLACK }}
@@ -390,9 +449,12 @@ const EditServiceRequestsView = (props: Props) => {
                             maxHeight={600}
                             labelField="label"
                             valueField="value"
-                            disable={serviceData.id? true: false}
+                            disable={serviceData.id ? true : false}
                             placeholder={stringText.Priority}
-                            value={{label:priority.label,value:priority.value}}
+                            value={{
+                                label: priority.label,
+                                value: priority.value
+                            }}
                             onChange={(item: any) => {
                                 setPriority(item.value);
                                 // setIsFocus(false);
@@ -438,7 +500,9 @@ const EditServiceRequestsView = (props: Props) => {
                         style={styles.createButton}
                     >
                         <RNText style={styles.createText}>
-                            { serviceData.srId ? stringText.Cancel :stringText.Save}
+                            {serviceData.srId
+                                ? stringText.Cancel
+                                : stringText.Save}
                         </RNText>
                     </RNButton>
                 </View>
