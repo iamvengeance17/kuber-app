@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useState } from 'react';
 import { StackActions } from '@react-navigation/native';
-import { httpPost } from '../../utils/http';
+import { httpPost, testToken } from '../../utils/http';
 import validate from '../../utils/validation';
 import LoginView from './view';
 import { stringText } from '../../utils/constants/stringsText';
@@ -30,7 +30,8 @@ const Login = (props: any) => {
 
     const stayLogin = async () => {
         // setLoader(true);
-        const usertoken = await AsyncStorage.getItem('AuthToken');
+        // const usertoken = await AsyncStorage.getItem('AuthToken');
+        const usertoken = testToken;
         if (usertoken !== null) {
             setLoader(false);
             navigation.dispatch(

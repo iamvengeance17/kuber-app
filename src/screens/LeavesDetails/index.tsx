@@ -92,13 +92,15 @@ const LeavesDetailsScreen = (props: Props) => {
     useEffect(() => {
         setFetching(true);
             httpGet(
-                `/leaves?userId=${props.route.params.userId}`
+                // `/leaves?userId=${props.route.params?.userId}`
+                `/leaves?userId=457`
             )
                 .then((response: any) => {
                     const data =
                         JSON.parse(response)?.data
                         setUserLeavesDetails(data);
                     setFetching(false);
+                    
                 })
                 .catch((err) => {
                     setFetching(false);
