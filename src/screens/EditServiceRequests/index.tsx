@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import EditServiceRequestsView from './EditServiceRequestsView';
 import ServiceData from '../../utils/constants/ServiceRequestsData.json';
-import { httpGet } from '../../utils/http';
+import { httpGet, httpPost } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
+import { navigationStringText } from '../../utils/constants/navigationStringText';
+import { Alert } from 'react-native';
 
 export type Props = {
     navigation: any;
@@ -69,11 +71,11 @@ export type ServiceDataTypes = {
 };
 
 const priorityData = [
-    { label: 'Low', value: '1' },
-    { label: 'Normal', value: '2' },
-    { label: 'High', value: '3' },
-    { label: 'Urgent', value: '4' },
-    { label: 'Immediate', value: '5' }
+    { label: 'Low', value: '0' },
+    { label: 'Normal', value: '1' },
+    { label: 'High', value: '2' },
+    { label: 'Urgent', value: '3' },
+    { label: 'Immediate', value: '4' }
 ];
 
 const statusData = [
@@ -125,6 +127,41 @@ const EditServiceRequests = (props: Props) => {
         leaveFor: 0,
         userId: 0
     });
+    const [serviceDataInput, setServiceDataInput] = useState<ServiceDataTypes>({
+        id: null,
+        id_department: null,
+        title: '',
+        description: '',
+        priority: 0,
+        status: 0,
+        project_group: '',
+        id_issue_type: 0,
+        amount: null,
+        file_paths: null,
+        created_at: '',
+        created_by: 0,
+        srId: '',
+        dueBy: '',
+        issues: {
+            id: 0,
+            title: ''
+        },
+        department: {
+            id: 0,
+            dept_code: '',
+            dept_name: ''
+        },
+        employeeId: '',
+        employeeName: '',
+        comments: [],
+        leaveDates: {
+            id_employee: 0,
+            leave_start_date: '',
+            leave_end_date: ''
+        },
+        leaveFor: 0,
+        userId: 0
+    });
     const [departmentData, setDepartmentData] = useState<departmentType[]>([]);
     const [requestTypeData, setRequestTypeData] = useState<requestType[]>([]);
 
@@ -132,12 +169,10 @@ const EditServiceRequests = (props: Props) => {
         label: serviceData.department.dept_name,
         value: serviceData.department
     });
-    const [requestType, setRequestType] = useState<requestDropDownType>(
-        {
-            label: serviceData.issues.title,
-            value: serviceData.issues
-        }
-    );
+    const [requestType, setRequestType] = useState<requestDropDownType>({
+        label: serviceData.issues.title,
+        value: serviceData.issues
+    });
 
     const [priority, setPriority] = useState<priorityType>({
         label: '',
@@ -202,7 +237,7 @@ const EditServiceRequests = (props: Props) => {
                 setDepartmentData(departments);
                 if (srData) {
                     getDepartmentById(srData.department.id);
-                }else{
+                } else {
                     getDepartmentById(departments[0].id);
                 }
                 setFetching(false);
@@ -310,6 +345,61 @@ const EditServiceRequests = (props: Props) => {
         }
     }
 
+    const isFormValid = (data: any) => {
+        const requiredFields = ['department','issues','priority', 'title', 'description'];
+        for (const field of requiredFields) {
+          if (!data[field]) {
+            Alert.alert('Error', `Please fill in ${field}`);
+            return false;
+          }
+        }
+        return true;
+      };    
+
+    const handelSave = () => {
+        if (isFormValid(serviceDataInput)) {
+            // All required fields are filled, proceed with HTTP request
+            httpPost(`/service-requests`, {
+              id_department: serviceDataInput.department.id,
+              priority: serviceDataInput.priority,
+              status: serviceDataInput.status,
+              title: serviceDataInput.title,
+              id_issue_type: serviceDataInput.issues.id,
+              leave_for: serviceDataInput.leaveFor,
+              employeeId: serviceDataInput.employeeId,
+              description: serviceDataInput.description,
+              leave_start_date: '',
+              leave_end_date: '',
+              project_group: serviceDataInput.project_group
+            })
+              .then((res) => {
+                navigation.navigate(navigationStringText.ServiceRequestsScreenCards);
+                console.log('Added successfully');
+              })
+              .catch((err) => console.log(err));
+          }
+    };
+
+    const handelPostComment = () => {
+        setIsAddCommentOpen(!isAddCommentOpen);
+        httpPost(`/comments`, {
+            id_service_request: serviceData.id,
+            comment: comment,
+            created_by: serviceData.employeeName,
+            id_user: serviceData.userId,
+            request_status: serviceData.status
+        })
+            .then(
+                (res) => (
+                    console.log('added the comment'),
+                    navigation.navigate(
+                        navigationStringText.ServiceRequestsScreenCards
+                    )
+                )
+            )
+            .catch((err) => console.log(err));
+    };
+
     return (
         <EditServiceRequestsView
             navigation={navigation}
@@ -347,6 +437,10 @@ const EditServiceRequests = (props: Props) => {
             setIsAddCommentOpen={setIsAddCommentOpen}
             comment={comment}
             setComment={setComment}
+            handelSave={handelSave}
+            serviceDataInput={serviceDataInput}
+            setServiceDataInput={setServiceDataInput}
+            handelPostComment={handelPostComment}
         />
     );
 };

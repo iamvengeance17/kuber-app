@@ -50,9 +50,7 @@ export const navigationRef = createNavigationContainerRef();
 
 const NavigationDrawer = (props: any) => {
     const { navigation } = props;
-
     const dispatch = useDispatch()
-
     const [namedisplay, setNamedisplay] = useState<string | null>('');
     const [surnamedisplay, setSurnamedisplay] = useState<string | null>();
     const [empdisplay, setEmpisplay] = useState<string | null>();
@@ -66,7 +64,6 @@ const NavigationDrawer = (props: any) => {
     const logoutButtonClicked = (isVisible: boolean) => {
         setLogoutPopupVisibility(!isVisible);
     };
-
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -74,20 +71,16 @@ const NavigationDrawer = (props: any) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
-
     useEffect(() => {
         httpGet('/users/user')
         .then(async (response: any) => {
-            
             if (response !== null) {
-                    // dispatch action for storing the user data in redux user slice store
-                    
-                    // setNamedisplay(JSON.parse(response).data.first_name);
-                    // setSurnamedisplay(JSON.parse(response).data.last_name);
-                    // setEmpisplay(JSON.parse(response).data.employee_id);
-                    // if (JSON.parse(response).data.profile_path !== null) {
-                    //     setEmpImg(JSON.parse(response).data.profile_path);
-                    // }
+                    setNamedisplay(JSON.parse(response).data.first_name);
+                    setSurnamedisplay(JSON.parse(response).data.last_name);
+                    setEmpisplay(JSON.parse(response).data.employee_id);
+                    if (JSON.parse(response).data.profile_path !== null) {
+                        setEmpImg(JSON.parse(response).data.profile_path);
+                    }
                 }
             })
             .catch((err) => {

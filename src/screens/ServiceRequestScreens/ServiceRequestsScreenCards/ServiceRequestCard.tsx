@@ -13,11 +13,9 @@ const ServiceRequestCard: React.FC<{
 }> = ({ serviceRequestData, GoToEditServiceRequests }) => {
 
     return (
-        <TouchableOpacity
-            activeOpacity={0.8}
+        <View
             key={serviceRequestData?.id}
             style={{ paddingHorizontal: 16 }}
-            onPress={() => GoToEditServiceRequests(serviceRequestData)}
         >
             <View style={styles.serviceRequestsCard}>
                 <View style={styles.serviceRequestsCardLeftContent}>
@@ -57,6 +55,10 @@ const ServiceRequestCard: React.FC<{
                 </View>
                 <View style={styles.lineBreak} />
                 <View style={styles.serviceRequestsCardRightContent}>
+                    <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={{gap:10,paddingHorizontal:12}}
+                    onPress={() => GoToEditServiceRequests(serviceRequestData)}>
                     <View
                         style={[
                             styles.priorityWrapper,
@@ -74,9 +76,10 @@ const ServiceRequestCard: React.FC<{
                         <RNText style={styles.createdAtText}>View More</RNText>
                         <Ionic name="chevron-forward" color={color.BLACK} />
                     </View>
+                    </TouchableOpacity>
                 </View>
             </View>
-        </TouchableOpacity>
+        </View>
     );
 };
 export default ServiceRequestCard;

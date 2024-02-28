@@ -13,6 +13,7 @@ export type Props = {
     setActionPopupVisibility: (visible: boolean) => void;
     comment: string;
     setComment: (value: string) => void;
+    handelPostComment:()=>void;
 };
 
 const AddCommentModel: FC<Props> = (props) => {
@@ -21,7 +22,7 @@ const AddCommentModel: FC<Props> = (props) => {
         navigation,
         setActionPopupVisibility,
         comment,
-        setComment
+        setComment,handelPostComment
     } = props;
 
     return (
@@ -58,7 +59,7 @@ const AddCommentModel: FC<Props> = (props) => {
                         <TouchableOpacity
                             onPress={() => {
                                 comment.length &&
-                                    setActionPopupVisibility(!visible);
+                                    handelPostComment()
                             }}
                             style={[
                                 styles.createButton,

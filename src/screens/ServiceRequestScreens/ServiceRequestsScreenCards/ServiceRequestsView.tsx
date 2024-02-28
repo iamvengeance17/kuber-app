@@ -48,6 +48,8 @@ export type Props = {
         errorHandlerMessage: string
     ) => void;
     handelOnScrollEnd: () => void;
+    handleRefresh: () => void;
+    isRefreshing:boolean;
 };
 
 const ServiceRequestsView = (props: Props) => {
@@ -65,14 +67,18 @@ const ServiceRequestsView = (props: Props) => {
         errorHandlerVisibility,
         errorHandlerMessage,
         errorHandlerClicked,
-        handelOnScrollEnd
+        handelOnScrollEnd,
+        handleRefresh,isRefreshing
     } = props;
 
-    const renderItem = ({ item }) => (
-        <ServiceRequestCard
-            serviceRequestData={item}
-            GoToEditServiceRequests={GoToEditServiceRequests}
-        />
+
+    const MemoizedServiceRequestCard = React.memo(ServiceRequestCard);
+
+    const renderItem = ({ item }: any) => (
+      <MemoizedServiceRequestCard
+        serviceRequestData={item}
+        GoToEditServiceRequests={GoToEditServiceRequests}
+      />
     );
 
     return (
@@ -120,6 +126,10 @@ const ServiceRequestsView = (props: Props) => {
                 onScrollEndDrag={handelOnScrollEnd}
                 style={styles.serviceRequestsCardWrapper}
                 showsVerticalScrollIndicator={false}
+                refreshing={isRefreshing}
+
+                onRefresh={handleRefresh}
+
             />
             <TouchableOpacity
                 style={styles.ButtonView}

@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
         backgroundColor:color.BLACK+20
     },
     serviceRequestsCardRightContent: {
-        gap: 10,
+        
         flex: 1,
         paddingHorizontal: 12,
         alignItems:'center',
