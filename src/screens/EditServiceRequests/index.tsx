@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import EditServiceRequestsView from './EditServiceRequestsView';
 import ServiceData from '../../utils/constants/ServiceRequestsData.json';
-import { httpGet, httpPost } from '../../utils/http';
+import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
-import { useDispatch, useSelector } from "react-redux";
-import { fetchDepartment, userDepartment } from '../../services/slice/deparmentSlice';
-import { fetchRequest, userRequest } from '../../services/slice/requestSlice';
 
 export type Props = {
     navigation: any;
@@ -85,16 +82,14 @@ const statusData = [
 ];
 
 const EditServiceRequests = (props: Props) => {
-
-    const dispatch = useDispatch()
-    const { isLoading, error, departmentListData } = useSelector(userDepartment)
-    const { isRequestLoading, err, requestList } = useSelector(userRequest)
-
     const { navigation, route } = props;
+
     const { srData } = route.params;
+
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
     const [serviceData, setServiceData] = useState<ServiceDataTypes>({
         id: null,
         id_department: null,
@@ -172,7 +167,7 @@ const EditServiceRequests = (props: Props) => {
         })
     );
 
-    const requestTypeDataFromDB = requestTypeData?.map((item: requestType) => ({
+    const requestTypeDataFromDB = requestTypeData.map((item: requestType) => ({
         label: item.title,
         value: item
     }));
@@ -197,83 +192,39 @@ const EditServiceRequests = (props: Props) => {
     }, [serviceData.id]);
 
     useEffect(() => {
-        if (departmentListData) {
-            console.log("departmentListData",departmentListData);
-            setDepartmentData(departmentListData);
-            // if (srData) {
-            //     getDepartmentById(srData?.department.id);
-            // } else {
-                
-            //     getDepartmentById(departmentListData[0]?.id);
-            // }
-            setFetching(isLoading);
-        }
-        if (error) {
-            errorHandlerClicked(true, error?.message)
-        }
-
-        setFetching(isLoading)
-
-    }, [departmentListData])
-
-    
-
-    // useEffect(()=>{
-    //     if (requestList) {
-    //         const requestTypeByID = requestList;
-    //         setRequestTypeData(requestTypeByID);
-    //         setFetching(isRequestLoading);
-    //     }
-    //     if (err) {
-    //         errorHandlerClicked(true,err?.message)
-    //     }
-
-    //     setFetching(isRequestLoading)
-
-    // },[isRequestLoading,requestList,err])
-
-    useEffect(()=>{
-        getDepartmentById(srData?.department.id);
-    },[department])
-
-    useEffect(() => {
-
+        setFetching(true);
         if (srData) {
             setServiceData(srData);
-            setDepartment(srData?.department.id);            
         }
-        dispatch(fetchDepartment(`/department`) as any)
-        // httpGet(`/department`)
-        //     .then((response: any) => {
-        //         const departments = JSON.parse(response)?.data;
-        //         setDepartmentData(departments);
-        //         if (srData) {
-        //             getDepartmentById(srData.department.id);
-        //         } else {
-        //             getDepartmentById(departments[0].id);
-        //         }
-        //         setFetching(false);
-        //     })
-        //     .catch((err) => {
-        //         setFetching(false);
-        //         if (
-        //             err?.response?.data?.message !== undefined &&
-        //             err?.response?.data?.message !== null &&
-        //             err?.response?.data?.message !== ''
-        //         ) {
-        //             errorHandlerClicked(true, err?.response?.data?.message);
-        //         } else {
-        //             errorHandlerClicked(
-        //                 true,
-        //                 `${stringText.SomethingWentwrong}`
-        //             );
-        //         }
-        //     });
+        httpGet(`/department`)
+            .then((response: any) => {
+                const departments = JSON.parse(response)?.data;
+                setDepartmentData(departments);
+                if (srData) {
+                    getDepartmentById(srData.department.id);
+                }else{
+                    getDepartmentById(departments[0].id);
+                }
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
     }, []);
 
-
     const getDepartmentById = (departmentId: string | number) => {
-        // dispatch(fetchRequest(`/type?dept_id=${departmentId}`)as any)
         httpGet(`/type?dept_id=${departmentId}`)
             .then((response: any) => {
                 const requestTypeByID = JSON.parse(response)?.data;
@@ -296,7 +247,6 @@ const EditServiceRequests = (props: Props) => {
                 }
             });
     };
-
 
     useEffect(() => {
         searchByticketID(srData?.srId);
@@ -340,17 +290,21 @@ const EditServiceRequests = (props: Props) => {
         } else if (monthsDiff >= 1) {
             return `${monthsDiff} ${monthsDiff === 1 ? 'month' : 'months'} ago`;
         } else if (weeksDiff >= 1) {
-            return `${Math.floor(weeksDiff)} ${Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
-                } ago`;
+            return `${Math.floor(weeksDiff)} ${
+                Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
+            } ago`;
         } else if (daysDiff >= 1) {
-            return `${Math.floor(daysDiff)} ${Math.floor(daysDiff) === 1 ? 'day' : 'days'
-                } ago`;
+            return `${Math.floor(daysDiff)} ${
+                Math.floor(daysDiff) === 1 ? 'day' : 'days'
+            } ago`;
         } else if (hoursDiff >= 1) {
-            return `${Math.floor(hoursDiff)} ${Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
-                } ago`;
+            return `${Math.floor(hoursDiff)} ${
+                Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
+            } ago`;
         } else if (minutesDiff >= 1) {
-            return `${Math.floor(minutesDiff)} ${Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
-                } ago`;
+            return `${Math.floor(minutesDiff)} ${
+                Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
+            } ago`;
         } else {
             return 'Just now';
         }
@@ -364,7 +318,7 @@ const EditServiceRequests = (props: Props) => {
             DeparmentDropDownData={DeparmentDropDownData}
             requestTypeDataFromDB={requestTypeDataFromDB}
             requestTypeData={requestTypeData}
-            departmentData={departmentListData}
+            departmentData={departmentData}
             serviceData={serviceData}
             handelUpdateServiceData={handelUpdateServiceData}
             timeAgo={timeAgo}

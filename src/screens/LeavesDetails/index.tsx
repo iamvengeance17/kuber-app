@@ -92,8 +92,7 @@ const LeavesDetailsScreen = (props: Props) => {
     useEffect(() => {
         setFetching(true);
             httpGet(
-                // `/leaves?userId=${props.route.params?.userId}`
-                `/leaves?userId=457`
+                `/leaves?userId=${props.route.params?.userId}`
             )
                 .then((response: any) => {
                     const data =

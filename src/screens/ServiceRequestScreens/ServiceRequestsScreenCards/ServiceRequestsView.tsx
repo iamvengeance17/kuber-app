@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
+import {
+    FlatList,
+    SafeAreaView,
+    ScrollView,
+    TouchableOpacity,
+    View
+} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import styles from './styles';
 import { color } from '../../../utils/constants/color';
@@ -34,10 +40,14 @@ export type Props = {
     handelOnChange: (value: string) => void;
     handelOnChangeStatus: (value: number) => void;
     handelOnChangePriority: (value: number) => void;
-    fetching:boolean;
+    fetching: boolean;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
-    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void;
+    errorHandlerClicked: (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => void;
+    handelOnScrollEnd: () => void;
 };
 
 const ServiceRequestsView = (props: Props) => {
@@ -51,9 +61,19 @@ const ServiceRequestsView = (props: Props) => {
         queryStr,
         handelOnChangeStatus,
         handelOnChangePriority,
-        fetching, errorHandlerVisibility,
-        errorHandlerMessage, errorHandlerClicked
+        fetching,
+        errorHandlerVisibility,
+        errorHandlerMessage,
+        errorHandlerClicked,
+        handelOnScrollEnd
     } = props;
+
+    const renderItem = ({ item }) => (
+        <ServiceRequestCard
+            serviceRequestData={item}
+            GoToEditServiceRequests={GoToEditServiceRequests}
+        />
+    );
 
     return (
         <SafeAreaView style={styles.mainSafeAreaView}>
@@ -93,18 +113,14 @@ const ServiceRequestsView = (props: Props) => {
                 </View>
             </View>
 
-            <ScrollView
+            <FlatList
+                data={serviceData}
+                renderItem={renderItem}
+                keyExtractor={(item:any) => item.id}
+                onScrollEndDrag={handelOnScrollEnd}
                 style={styles.serviceRequestsCardWrapper}
                 showsVerticalScrollIndicator={false}
-            >
-                {serviceData.map((item) => (
-                    <ServiceRequestCard
-                        serviceRequestData={item}
-                        key={item.id}
-                        GoToEditServiceRequests={GoToEditServiceRequests}
-                    />
-                ))}
-            </ScrollView>
+            />
             <TouchableOpacity
                 style={styles.ButtonView}
                 onPress={() => GoToAddServiceRequests()}

@@ -6,6 +6,7 @@ import FontAwesome from "react-native-vector-icons/FontAwesome"
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"
 import { color } from "../../utils/constants/color";
 const EmployeeCard: React.FC<{
+    userId:string;
     isAdmin?: boolean;
     name: string;
     designation: string;
@@ -13,12 +14,12 @@ const EmployeeCard: React.FC<{
     profile?: string;
     phone: string;
     email: string;
-    GoToLeavesScreen: (empId: string, name: string) => void;
-}> = ({ isAdmin, name, designation, empId, profile, phone, email,GoToLeavesScreen }) => {
+    GoToLeavesScreen: (userId:string, name: string) => void;
+}> = ({ isAdmin, name, designation, empId,userId, profile, phone, email,GoToLeavesScreen }) => {
     return (
         <TouchableOpacity
             activeOpacity={isAdmin ? 1 : 0.8}
-            onPress={() => !isAdmin ? GoToLeavesScreen(empId.toString(),name)
+            onPress={() => !isAdmin ? GoToLeavesScreen(userId.toString(),name)
              : ''}
             style={{ position: 'relative', zIndex: 1 }}
         >

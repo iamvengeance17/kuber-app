@@ -32,8 +32,8 @@ const AttendanceScreen = () => {
         }
     }, [error])
     useEffect(() => {
-        if (error) {
-            errorHandlerClicked(true, error?.message)
+        if (outError) {
+            errorHandlerClicked(true, outError?.message)
         }
     }, [outError])
 

@@ -44,6 +44,7 @@ const EmployeeTreeView = (props: Props) => {
                         GoToLeavesScreen={GoToLeavesScreen}
                         phone={drsData.managerDetails.phone}
                         email={drsData.managerDetails.email}
+                        userId={drsData.managerDetails.userId}
                         designation={drsData.managerDetails.designation}
                         name={drsData.managerDetails.employeeName}
                         empId={drsData.managerDetails.employeeId}
@@ -55,6 +56,7 @@ const EmployeeTreeView = (props: Props) => {
                     <EmployeeCard
                         GoToLeavesScreen={GoToLeavesScreen}
                         phone={drsData.userDetails.phone}
+                        userId={drsData.managerDetails.userId}
                         email={drsData.userDetails.email}
                         designation={drsData.userDetails.designation}
                         name={drsData.userDetails.employeeName}
@@ -69,6 +71,7 @@ const EmployeeTreeView = (props: Props) => {
                         <View style={styles.cardsWrapper}>
                             {drsData.DRs.map((data, index) => (
                                 <EmployeeCard
+                                userId={data.userId}
                                     GoToLeavesScreen={GoToLeavesScreen}
                                     phone={data.phone}
                                     email={data.email}

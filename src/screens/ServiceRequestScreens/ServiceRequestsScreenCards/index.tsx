@@ -19,7 +19,9 @@ const ServiceRequestsScreenCards = (props: Props) => {
     
     const { navigation } = props;
     const GoToEditServiceRequests = (srData?: {}) => {
-        navigation.navigate(navigationStringText.EditServiceRequests, { srData: srData });
+        navigation.navigate(navigationStringText.EditServiceRequests, {
+            srData: srData
+        });
     };
 
     const GoToAddServiceRequests = () => {
@@ -31,13 +33,12 @@ const ServiceRequestsScreenCards = (props: Props) => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [dateArray, setDateArray] = useState<Date>(new Date());
+    const [page, setPage] = useState(0);
 
     // Filter States
     const [queryStr, setQueryStr] = useState<string>('');
     const [statusCode, setStatusCode] = useState<number>(-1);
     const [priorityCode, setPriorityCode] = useState<number>(-1);
-
-
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -50,14 +51,13 @@ const ServiceRequestsScreenCards = (props: Props) => {
     const searchByQuery = (query: string, status: number, priority: number) => {
         const filteredData = serviceResData.data.data.filter((item) => {
             const matchesQuery =
-                query.length==0 ||
+                query.length == 0 ||
                 item.department.dept_name
                     .toLowerCase()
                     .includes(query.toLowerCase()) ||
                 item.title.toLowerCase().includes(query.toLowerCase());
 
-            const matchesStatus =
-                status === -1 || item.status === status;
+            const matchesStatus = status === -1 || item.status === status;
             const matchesPriority =
                 priority === -1 || item.priority === priority;
 
@@ -81,33 +81,65 @@ const ServiceRequestsScreenCards = (props: Props) => {
     useEffect(() => {
         setFetching(true);
         if (dateArray !== undefined) {
-            dispatch(fetchUserServiceRequestData(apiConstant.SERVICEREQUESTCARD) as any)
-            // httpGet(apiConstant.SERVICEREQUESTCARD)
-            //     .then((response: any) => {
-            //         const srData =
-            //             JSON.parse(response)?.data?.data;
-            //         setServiceData(srData)
-            //         setFetching(false);
-            //     })
-            //     .catch((err) => {
-            //         setFetching(false);
-            //         if (
-            //             err?.response?.data?.message !== undefined &&
-            //             err?.response?.data?.message !== null &&
-            //             err?.response?.data?.message !== ''
-            //         ) {
-            //             errorHandlerClicked(true, err?.response?.data?.message);
-            //         } else {
-            //             errorHandlerClicked(
-            //                 true,
-            //                 `${stringText.SomethingWentwrong}`
-            //             );
-            //         }
-            //     });
+            httpGet(`/service-requests?page=${page}&pageSize=30`)
+                .then((response: any) => {
+                    const srData = JSON.parse(response)?.data?.data;
+                    const filteredData = srData.filter((item: any) => {
+                        const createdAtDate = new Date(item.created_at);
+                        return createdAtDate > new Date('2022-01-01T00:00:00Z');
+                    });
+
+                    setServiceData(filteredData);
+                    setFetching(false);
+                })
+                .catch((err) => {
+                    setFetching(false);
+                    if (
+                        err?.response?.data?.message !== undefined &&
+                        err?.response?.data?.message !== null &&
+                        err?.response?.data?.message !== ''
+                    ) {
+                        errorHandlerClicked(true, err?.response?.data?.message);
+                    } else {
+                        errorHandlerClicked(
+                            true,
+                            `${stringText.SomethingWentwrong}`
+                        );
+                    }
+                });
         }
     }, [dateArray]);
 
-    
+    const handelOnScrollEnd = () => {
+        httpGet(`/service-requests?page=${page+1}&pageSize=30`)
+            .then((response: any) => {
+                setPage(page+1)
+                const srData = JSON.parse(response)?.data?.data;
+                const filteredData = srData.filter((item: any) => {
+                    const createdAtDate = new Date(item.created_at);
+                    return createdAtDate > new Date('2022-01-01T00:00:00Z');
+                });
+                if (filteredData) {
+                    setServiceData([...serviceData, ...filteredData]);
+                }
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
+    };
 
     const handelOnChange = (searchStr: string) => {
         setQueryStr(searchStr);
@@ -123,7 +155,6 @@ const ServiceRequestsScreenCards = (props: Props) => {
         setPriorityCode(priorityStr);
         searchByQuery(queryStr, Number(statusCode), Number(priorityStr));
     };
-    
 
     return (
         <ServiceRequestsView
@@ -140,6 +171,7 @@ const ServiceRequestsScreenCards = (props: Props) => {
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
             errorHandlerClicked={errorHandlerClicked}
+            handelOnScrollEnd={handelOnScrollEnd}
         />
     );
 };

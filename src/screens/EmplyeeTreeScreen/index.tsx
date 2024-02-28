@@ -13,6 +13,7 @@ export type DRSType={
     managerDetails: {
         phone: string;
         email: string;
+        userId:string,
         designation: string;
         employeeName: string;
         employeeId: string;
@@ -21,6 +22,7 @@ export type DRSType={
     userDetails: {
         phone: string;
         email: string;
+        userId:string,
         designation: string;
         employeeName: string;
         employeeId: string;
@@ -52,6 +54,7 @@ const EmplyeeTreeScreen = (props: Props) => {
     const [drsData,setDrsData] = useState<DRSType>({managerDetails: {
         phone: "",
         email: "",
+        userId:'',
         designation: "",
         employeeName: "",
         employeeId: "",
@@ -59,6 +62,7 @@ const EmplyeeTreeScreen = (props: Props) => {
     },
     userDetails: {
         phone: "",
+        userId:'',
         email: "",
         designation: "",
         employeeName: "",

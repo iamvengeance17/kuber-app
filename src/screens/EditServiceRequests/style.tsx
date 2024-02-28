@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     parentContainer: {
         justifyContent: 'space-between',
         marginBottom: 20,
-        gap:10
+        gap: 10
     },
     homeWrapper: {},
     importantSign: {
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
         padding: 12,
         color: color.WHITE
     },
-    addCommentButton:{
+    addCommentButton: {
         marginTop: 10,
         borderWidth: 2,
         backgroundColor: color.WHITE,
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         borderColor: color.DARK_BLUE
     },
-    addCommentText:{
+    addCommentText: {
         textAlign: 'center',
         fontSize: 15,
         padding: 12,
@@ -123,34 +123,44 @@ const styles = StyleSheet.create({
     },
     ButtonImg: {
         flexDirection: 'row',
-        justifyContent: 'space-around'
+        justifyContent: 'space-between',
     },
     calenderView: {
-        flex: 1,
         alignSelf: 'center',
         justifyContent: 'center',
         padding: 10,
         height: 18,
         width: 20,
-        resizeMode: 'contain'
+        resizeMode: 'contain',
+    },
+    datePickerLableWrapper: {
+        alignItems: 'flex-start',
+        width: '48%',
     },
     datePickerWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
-        padding: 10,
-        gap: 20,
-        marginVertical: 10
+        gap:10,
+        flex: 1,
+        marginVertical:10,
+    },
+    datePickerLable: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
     },
     inputText: {
         borderWidth: 1,
+        flex: 1,
         borderColor: color.DARK_BLUE,
         borderRadius: 5,
         backgroundColor: color.WHITE,
         fontSize: 12,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
-        padding:10,
-        paddingHorizontal:16
+        padding: 10,
+        paddingHorizontal: 16,
+
     },
     dateCard: {
         padding: 8,
@@ -214,20 +224,20 @@ const styles = StyleSheet.create({
     },
     modelView: {
         width: '90%',
-        padding:16,
-        gap:20,
+        padding: 16,
+        gap: 20
     },
-    commentTitle:{
-        marginVertical:20,
-        fontSize:18,
-        fontWeight:'600',
-        color:color.BLACK
+    commentTitle: {
+        marginVertical: 20,
+        fontSize: 18,
+        fontWeight: '600',
+        color: color.BLACK
     },
-    modelButtonView:{
-        flexDirection:"row",
-        alignItems:'center',
-        gap:20,
-        marginVertical:20
+    modelButtonView: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 20,
+        marginVertical: 20
     }
 });
 
