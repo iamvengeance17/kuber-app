@@ -25,21 +25,6 @@ const statusDropDownData = [
     { label: 'Rejected', value: '3' }
 ];
 
-const monthDropDownData = [
-    { label: 'January 2024', value: '1' },
-    { label: 'February 2024', value: '2' },
-    { label: 'March 2024', value: '3' },
-    { label: 'April 2024', value: '4' },
-    { label: 'May 2024', value: '5' },
-    { label: 'June 2024', value: '6' },
-    { label: 'July 2024', value: '7' },
-    { label: 'August 2024', value: '8' },
-    { label: 'September 2024', value: '9' },
-    { label: 'Octuber 2024', value: '10' },
-    { label: 'Novmber 2024', value: '11' },
-    { label: 'December 2024', value: '12' }
-];
-
 // const items = [
 //     {
 //         "id": 12783,
@@ -76,15 +61,17 @@ const monthDropDownData = [
 //     }
 // ]
 
+
 export type Props = {
     navigation: any;
     setStatus: Dispatch<SetStateAction<string>>;
     status: string;
-    setMonth: Dispatch<SetStateAction<string>>;
+    setMonth: (label:'',value:any)=>void;
     setActionPopupVisibility: Dispatch<SetStateAction<boolean>>;
-    month: string;
+    monthDropDownData: [];
     actionButtonClicked: (isVisible: boolean) => void;
     isVisible: boolean;
+    month:{label:'',value:any};
     searchText: string;
     setSearchText: (searchText: string) => void;
     leavdata: any;
@@ -97,8 +84,9 @@ const DrsOnLeaveView = (props: Props) => {
         status,
         setStatus,
         leavdata,
-        month,
+        monthDropDownData,
         setMonth,
+        month,
         actionButtonClicked,
         setActionPopupVisibility,
         setSearchText,
@@ -135,21 +123,21 @@ const DrsOnLeaveView = (props: Props) => {
                                 setStatus(item.value);
                             }}
                         />
-                        <Dropdown
-                            style={styles.dropdown}
-                            data={monthDropDownData}
-                            maxHeight={600}
-                            placeholderStyle={{ color: color.BLACK }}
-                            itemTextStyle={{ color: color.BLACK }}
-                            selectedTextStyle={{ color: color.BLACK }}
-                            labelField="label"
-                            valueField="value"
-                            placeholder={stringText.SelectMonth}
-                            value={month}
-                            onChange={(item) => {
-                                setMonth(item.value);
-                            }}
-                        />
+                            <Dropdown
+                                style={styles.dropdown}
+                                data={monthDropDownData}
+                                maxHeight={600}
+                                placeholderStyle={{ color: color.BLACK }}
+                                itemTextStyle={{ color: color.BLACK }}
+                                selectedTextStyle={{ color: color.BLACK }}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={stringText.SelectMonth}
+                                value={month}
+                                onChange={(item) => {
+                                    setMonth({label:item.label,value:item.value});
+                                }}
+                            />
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
                         {leavdata?.data?.map((item: any) => (
