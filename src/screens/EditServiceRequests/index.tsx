@@ -4,7 +4,7 @@ import ServiceData from '../../utils/constants/ServiceRequestsData.json';
 import { httpGet, httpPost } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
-import { Alert } from 'react-native';
+import { Alert, ToastAndroid } from 'react-native';
 
 export type Props = {
     navigation: any;
@@ -86,7 +86,7 @@ const statusData = [
 const EditServiceRequests = (props: Props) => {
     const { navigation, route } = props;
 
-    const { srData } = route.params;
+    const { srId } = route.params;
 
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
@@ -166,12 +166,12 @@ const EditServiceRequests = (props: Props) => {
     const [requestTypeData, setRequestTypeData] = useState<requestType[]>([]);
 
     const [department, setDepartment] = useState<departmentDropDownType>({
-        label: serviceData.department.dept_name,
-        value: serviceData.department
+        label: serviceData?.department?.dept_name,
+        value: serviceData?.department
     });
     const [requestType, setRequestType] = useState<requestDropDownType>({
-        label: serviceData.issues.title,
-        value: serviceData.issues
+        label: serviceData?.issues?.title,
+        value: serviceData?.issues
     });
 
     const [priority, setPriority] = useState<priorityType>({
@@ -217,26 +217,28 @@ const EditServiceRequests = (props: Props) => {
 
     useEffect(() => {
         setDepartment({
-            label: serviceData.department.dept_name,
-            value: serviceData.department
+            label: serviceData?.department?.dept_name,
+            value: serviceData?.department
         });
         setRequestType({
-            label: serviceData.issues.title,
-            value: serviceData.issues
+            label: serviceData?.issues?.title,
+            value: serviceData?.issues
         });
-    }, [serviceData.id]);
+    }, [serviceData?.id]);
+
+    
 
     useEffect(() => {
         setFetching(true);
-        if (srData) {
-            setServiceData(srData);
+        if (srId) {
+            getSrDataById(srId)
         }
         httpGet(`/department`)
             .then((response: any) => {
                 const departments = JSON.parse(response)?.data;
                 setDepartmentData(departments);
-                if (srData) {
-                    getDepartmentById(srData.department.id);
+                if (serviceData) {
+                    getDepartmentById(serviceData.department.id);
                 } else {
                     getDepartmentById(departments[0].id);
                 }
@@ -284,24 +286,14 @@ const EditServiceRequests = (props: Props) => {
     };
 
     useEffect(() => {
-        searchByticketID(srData?.srId);
-    }, [srData && srData?.srId]);
-
-    const searchByticketID = (ticketID: any) => {
-        for (const obj of ServiceData.data.data) {
-            if (obj.srId === ticketID) {
-                return setServiceData(obj);
-            }
-        }
-        return null;
-    };
+        getSrDataById(srId);
+    }, [srId]);
 
     const handelUpdateServiceData = (
         name: string,
         value: string | number | object
     ) => {
         setServiceData({ ...serviceData, [name]: value });
-        // console.log(name,value);
     };
 
     function timeAgo(date: Date): string {
@@ -346,39 +338,82 @@ const EditServiceRequests = (props: Props) => {
     }
 
     const isFormValid = (data: any) => {
-        const requiredFields = ['department','issues','priority', 'title', 'description'];
+        const requiredFields = [
+            'department',
+            'issues',
+            'priority',
+            'title',
+            'description'
+        ];
         for (const field of requiredFields) {
-          if (!data[field]) {
-            Alert.alert('Error', `Please fill in ${field}`);
-            return false;
-          }
+            if (!data[field]) {
+                Alert.alert('Error', `Please fill in ${field}`);
+                return false;
+            }
         }
         return true;
-      };    
+    };
+
+    
 
     const handelSave = () => {
         if (isFormValid(serviceDataInput)) {
-            // All required fields are filled, proceed with HTTP request
+            console.log("all fields are filled",{
+                id_department: serviceDataInput.department.id,
+                priority: serviceDataInput.priority,
+                status: serviceDataInput.status,
+                title: serviceDataInput.title,
+                id_issue_type: serviceDataInput.issues.id,
+                leave_for: serviceDataInput.leaveFor,
+                employeeId: serviceDataInput.employeeId,
+                description: serviceDataInput.description,
+                leave_start_date: '',
+                leave_end_date: '',
+                project_group: serviceDataInput.project_group
+            });
+            
             httpPost(`/service-requests`, {
-              id_department: serviceDataInput.department.id,
-              priority: serviceDataInput.priority,
-              status: serviceDataInput.status,
-              title: serviceDataInput.title,
-              id_issue_type: serviceDataInput.issues.id,
-              leave_for: serviceDataInput.leaveFor,
-              employeeId: serviceDataInput.employeeId,
-              description: serviceDataInput.description,
-              leave_start_date: '',
-              leave_end_date: '',
-              project_group: serviceDataInput.project_group
+                id_department: serviceDataInput.department.id,
+                priority: serviceDataInput.priority,
+                status: serviceDataInput.status,
+                title: serviceDataInput.title,
+                id_issue_type: serviceDataInput.issues.id,
+                leave_for: serviceDataInput.leaveFor,
+                employeeId: serviceDataInput.employeeId,
+                description: serviceDataInput.description,
+                leave_start_date: '',
+                leave_end_date: '',
+                project_group: serviceDataInput.project_group
             })
-              .then((res) => {
-                navigation.navigate(navigationStringText.ServiceRequestsScreenCards);
-                console.log('Added successfully');
-              })
-              .catch((err) => console.log(err));
-          }
+                .then((res) => {
+                    navigation.navigate(
+                        navigationStringText.ServiceRequestsScreenCards
+                    );
+                })
+                .catch((err) => console.log(err));
+        }
     };
+
+    const getSrDataById = (srId:string) =>{
+        setFetching(true)
+        httpGet(`service-request?id=${srId}`)
+        .then((response: any) => {
+            const srData = JSON.parse(response)?.data;
+                setServiceData(srData);
+            setFetching(false);
+            
+        })
+        .catch((err) => {
+            setFetching(false);
+            console.log(err);
+            
+            if (err?.response?.data?.message) {
+                errorHandlerClicked(true, err?.response?.data?.message);
+            } else {
+                errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
+            }
+        });
+    }
 
     const handelPostComment = () => {
         setIsAddCommentOpen(!isAddCommentOpen);
@@ -389,14 +424,12 @@ const EditServiceRequests = (props: Props) => {
             id_user: serviceData.userId,
             request_status: serviceData.status
         })
-            .then(
-                (res) => (
-                    console.log('added the comment'),
-                    navigation.navigate(
-                        navigationStringText.ServiceRequestsScreenCards
-                    )
-                )
-            )
+            .then((res) => {
+                ToastAndroid.show("Comment Added Successfully",ToastAndroid.SHORT)
+                setComment('');
+                getSrDataById(srId)
+               
+            })
             .catch((err) => console.log(err));
     };
 
@@ -441,6 +474,7 @@ const EditServiceRequests = (props: Props) => {
             serviceDataInput={serviceDataInput}
             setServiceDataInput={setServiceDataInput}
             handelPostComment={handelPostComment}
+            fetching={fetching}
         />
     );
 };

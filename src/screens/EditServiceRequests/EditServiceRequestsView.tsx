@@ -9,6 +9,7 @@ import {
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Spinner from "../../component/Loader"
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
 import { RadioButton } from 'react-native-paper';
@@ -69,10 +70,11 @@ export type Props = {
     setIsAddCommentOpen: (value: boolean) => void;
     comment: string;
     setComment: (value: string) => void;
-    serviceDataInput:any;
-    setServiceDataInput: (data:any) => void;
-    handelSave:(data:any)=>void;
-    handelPostComment:()=>void;
+    serviceDataInput: any;
+    setServiceDataInput: (data: any) => void;
+    handelSave: (data: any) => void;
+    handelPostComment: () => void;
+    fetching:boolean;
 };
 
 const EditServiceRequestsView = (props: Props) => {
@@ -115,7 +117,8 @@ const EditServiceRequestsView = (props: Props) => {
         serviceDataInput,
         setServiceDataInput,
         handelSave,
-        handelPostComment
+        handelPostComment,
+        fetching
     } = props;
 
     const [checked, setChecked] = React.useState(
@@ -181,7 +184,11 @@ const EditServiceRequestsView = (props: Props) => {
                                 serviceData?.id?.toString()?.length > 0
                                     ? setServiceData({
                                           ...serviceData,
-                                          department: {id:+(item.value.id),dept_code:item.value.dept_code,dept_name:item.value.dept_name}
+                                          department: {
+                                              id: +item.value.id,
+                                              dept_code: item.value.dept_code,
+                                              dept_name: item.value.dept_name
+                                          }
                                       })
                                     : setServiceDataInput({
                                           ...serviceDataInput,
@@ -521,22 +528,19 @@ const EditServiceRequestsView = (props: Props) => {
                         />
                     </View>
                 </View>
-                <View style={styles.buttonContainer}>
-                    <RNButton
-                        handelOnPress={() =>
-                            serviceData.srId
-                                ? navigation.goBack()
-                                : handelSave(serviceDataInput)
-                        }
-                        style={styles.createButton}
-                    >
-                        <RNText style={styles.createText}>
-                            {serviceData.srId
-                                ? stringText.Cancel
-                                : stringText.Save}
-                        </RNText>
-                    </RNButton>
-                </View>
+                {!serviceData.id && (
+                    <View style={styles.buttonContainer}>
+                        <RNButton
+                            handelOnPress={() => handelSave(serviceDataInput)}
+                            style={styles.createButton}
+                        >
+                            <RNText style={styles.createText}>
+                                {stringText.Save}
+                            </RNText>
+                        </RNButton>
+                    </View>
+                )}
+
                 {serviceData.srId && (
                     <View style={styles.buttonContainer}>
                         <RNButton
@@ -552,13 +556,19 @@ const EditServiceRequestsView = (props: Props) => {
                 {serviceData.comments.length > 0 && (
                     <View style={styles.commentsWrapper}>
                         <RNText style={styles.commentsTitle}>Comments</RNText>
-                        {serviceData.comments.map((comment) => (
-                            <ServiceRequetsCommentsCard
-                                key={comment.id}
-                                commentData={comment}
-                                timeAgo={timeAgo}
-                            />
-                        ))}
+                        {serviceData.comments
+                            .sort(
+                                (a, b) =>
+                                    new Date(b.created_at).getTime() -
+                                    new Date(a.created_at).getTime()
+                            )
+                            .map((comment) => (
+                                <ServiceRequetsCommentsCard
+                                    key={comment.id}
+                                    commentData={comment}
+                                    timeAgo={timeAgo}
+                                />
+                            ))}
                     </View>
                 )}
             </ScrollView>
@@ -570,6 +580,7 @@ const EditServiceRequestsView = (props: Props) => {
                 setComment={setComment}
                 handelPostComment={handelPostComment}
             />
+              <Spinner animating={fetching} />
         </SafeAreaView>
     );
 };

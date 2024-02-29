@@ -9,9 +9,10 @@ import { httpGet } from '../../../utils/http';
 
 const ServiceRequestCard: React.FC<{
     serviceRequestData: ServiceDataTypes;
-    GoToEditServiceRequests: (srData: {}) => void;
+    GoToEditServiceRequests: (srId: string) => void;
 }> = ({ serviceRequestData, GoToEditServiceRequests }) => {
 
+    
     return (
         <View
             key={serviceRequestData?.id}
@@ -58,7 +59,7 @@ const ServiceRequestCard: React.FC<{
                     <TouchableOpacity
                     activeOpacity={0.8}
                     style={{gap:10,paddingHorizontal:12}}
-                    onPress={() => GoToEditServiceRequests(serviceRequestData)}>
+                    onPress={() => GoToEditServiceRequests(serviceRequestData.id)}>
                     <View
                         style={[
                             styles.priorityWrapper,

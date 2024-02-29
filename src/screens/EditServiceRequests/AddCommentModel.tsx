@@ -6,6 +6,7 @@ import styles from './style';
 import RNText from '../../component/RNText';
 import { color } from '../../utils/constants/color';
 import RNTextInput from '../../component/RNTextInput';
+import { ServiceDataTypes } from '.';
 
 export type Props = {
     visible?: boolean;

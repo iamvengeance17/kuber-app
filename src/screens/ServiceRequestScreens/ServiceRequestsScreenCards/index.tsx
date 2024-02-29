@@ -1,60 +1,30 @@
 import React, { useEffect, useState } from 'react';
 import ServiceRequestsView from './ServiceRequestsView';
-import serviceResData from '../../../utils/constants/ServiceRequestsData.json';
 import { navigationStringText } from '../../../utils/constants/navigationStringText';
 import { httpGet } from '../../../utils/http';
 import { stringText } from '../../../utils/constants/stringsText';
-import apiConstant from '../../../utils/constants/apiConstant';
-import { useDispatch, useSelector } from 'react-redux';
-import {
-    fetchUserServiceRequestData,
-    userServiceRequestData
-} from '../../../services/slice/serviceRequestCardSlice';
-import { useIsFocused } from '@react-navigation/native';
+import { ServiceDataTypes } from '../../EditServiceRequests';
 
 export type Props = {
     navigation: any;
+    route:{params:{refreshProp:boolean}}
 };
 
 const ServiceRequestsScreenCards = (props: Props) => {
-    const dispatch = useDispatch();
-    const { isLoading, error, serviceRequestData } = useSelector(
-        userServiceRequestData
-    );
-
-    const { navigation } = props;
-    const GoToEditServiceRequests = (srData?: {}) => {
-        navigation.navigate(navigationStringText.EditServiceRequests, {
-            srData: srData
-        });
-    };
-
-    const GoToAddServiceRequests = () => {
-        navigation.navigate(navigationStringText.EditServiceRequests);
-    };
-
-    const isFocused = useIsFocused();
-
-    useEffect(() => {
-      if (isFocused) {
-        handleRefresh()
-      }
-    }, [isFocused]);
-
+    const { navigation,route } = props;
     const [fetching, setFetching] = useState<boolean>(false);
-    const [serviceData, setServiceData] = useState([]);
+    const [serviceData, setServiceData] = useState<ServiceDataTypes[]>([]);
+    const [filteredData, setFilteredData] = useState<ServiceDataTypes[]>([]);
+    const [noDataFound, setNoDataFound] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] =
         useState<boolean>(false);
     const [dateArray, setDateArray] = useState<Date>(new Date());
     const [page, setPage] = useState(0);
-
-    // Filter States
     const [queryStr, setQueryStr] = useState<string>('');
-    const [statusCode, setStatusCode] = useState<number>(-1);
-    const [priorityCode, setPriorityCode] = useState<number>(-1);
-
-    const [isRefreshing,setIsRefreshing] = useState(false)
+    const [statusCode, setStatusCode] = useState<{ label: string; value: number }>({ label: '', value: -1 });
+    const [priorityCode, setPriorityCode] = useState<{ label: string; value: number }>({ label: '', value: -1 });
+    const [isRefreshing, setIsRefreshing] = useState(false);
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -64,39 +34,11 @@ const ServiceRequestsScreenCards = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    const searchByQuery = (query: string, status: number, priority: number) => {
-        const filteredData = serviceResData.data.data.filter((item) => {
-            const matchesQuery =
-                query.length == 0 ||
-                item.department.dept_name
-                    .toLowerCase()
-                    .includes(query.toLowerCase()) ||
-                item.title.toLowerCase().includes(query.toLowerCase());
-
-            const matchesStatus = status === -1 || item.status === status;
-            const matchesPriority =
-                priority === -1 || item.priority === priority;
-
-            return matchesQuery && matchesStatus && matchesPriority;
-        });
-
-        setServiceData(filteredData);
-    };
-
-    useEffect(() => {
-        if (error) {
-            errorHandlerClicked(true, error?.message);
-        }
-        if (serviceRequestData) {
-            const srData = serviceRequestData?.data;
-            setServiceData(srData);
-            setFetching(isLoading);
-        }
-    }, [isLoading, serviceRequestData, error]);
-
-    useEffect(() => {
+    const fetchData = (refresh = false) => {
         setFetching(true);
-        httpGet(`/service-requests?page=${page}&pageSize=30`)
+        
+        const url = `/service-requests?page=${0}&pageSize=30`;
+        httpGet(url)
             .then((response: any) => {
                 const srData = JSON.parse(response)?.data?.data;
                 const filteredData = srData.filter((item: any) => {
@@ -104,120 +46,104 @@ const ServiceRequestsScreenCards = (props: Props) => {
                     return createdAtDate > new Date('2022-01-01T00:00:00Z');
                 });
 
-                setServiceData(filteredData);
-                setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
+                if (refresh) {
+                    setServiceData(filteredData);
                 } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            });
-    }, []);
-
-    const handelOnScrollEnd = () => {
-        httpGet(`/service-requests?page=${page + 1}&pageSize=30`)
-            .then((response: any) => {
-                setPage(page + 1);
-                const srData = JSON.parse(response)?.data?.data;
-                const filteredData = srData.filter((item: any) => {
-                    const createdAtDate = new Date(item.created_at);
-                    return createdAtDate > new Date('2022-01-01T00:00:00Z');
-                });
-                if (filteredData) {
-                    setServiceData([...serviceData, ...filteredData]);
+                    setServiceData(prevData => [...prevData, ...filteredData]);
                 }
                 setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
-                } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            });
-    };
-
-    const handelOnChange = (searchStr: string) => {
-        setQueryStr(searchStr);
-        searchByQuery(searchStr, Number(statusCode), Number(priorityCode));
-    };
-
-    const handelOnChangeStatus = (statusStr: number) => {
-        setStatusCode(statusStr);
-        searchByQuery(queryStr, Number(statusStr), Number(priorityCode));
-    };
-
-    const handelOnChangePriority = (priorityStr: number) => {
-        setPriorityCode(priorityStr);
-        searchByQuery(queryStr, Number(statusCode), Number(priorityStr));
-    };
-
-    const handleRefresh = () => {
-        setIsRefreshing(true);
-        httpGet(`/service-requests?page=0&pageSize=30`)
-            .then((response: any) => {
-                const srData = JSON.parse(response)?.data?.data;
-                const filteredData = srData.filter((item: any) => {
-                    const createdAtDate = new Date(item.created_at);
-                    return createdAtDate > new Date('2022-01-01T00:00:00Z');
-                });
-
-                setServiceData(filteredData);
                 setIsRefreshing(false);
             })
             .catch((err) => {
                 setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
+                setIsRefreshing(false);
+                if (err?.response?.data?.message) {
                     errorHandlerClicked(true, err?.response?.data?.message);
                 } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
+                    errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
                 }
             });
     };
 
+    useEffect(() => {
+        fetchData();
+    }, []);
+
+
+    const searchByQuery = (query: string, status: number, priority: number) => {
+        const filteredDB = serviceData.filter((item: any) => {
+            const departmentName = item.department?.dept_name || '';
+            const title = item.title || '';
+            const matchesQuery =
+                query.length === 0 ||
+                departmentName.toLowerCase().includes(query.toLowerCase()) ||
+                title.toLowerCase().includes(query.toLowerCase());
+            const matchesStatus = status === -1 || item.status === status;
+            const matchesPriority = priority === -1 || item.priority === priority;
+            return matchesQuery && matchesStatus && matchesPriority;
+        });
+
+        setFilteredData(filteredDB);
+        setNoDataFound(filteredDB.length === 0);
+    };
+
+    const handleRefresh = () => {
+        setIsRefreshing(true);
+        fetchData(true);
+    };
+
+    const handleLoadMore = () => {
+        setPage(page + 1);
+        fetchData();
+    };
+
+    const handelOnChange = (searchStr: string) => {
+        setQueryStr(searchStr);
+        searchByQuery(searchStr, Number(statusCode.value), Number(priorityCode.value));
+    };
+
+    const handelOnChangeStatus = (label: string, value: number) => {
+        setStatusCode({ label, value });
+        searchByQuery(queryStr, value, priorityCode.value);
+    };
+
+    const handelOnChangePriority = (label: string, value: number) => {
+        setPriorityCode({ label, value });
+        searchByQuery(queryStr, statusCode.value, value);
+    };
+
+    const GoToEditServiceRequests = (srId?: string) => {
+        navigation.navigate(navigationStringText.EditServiceRequests, {
+            srId: srId
+        });
+    };
+
+    const GoToAddServiceRequests = () => {
+        navigation.navigate(navigationStringText.EditServiceRequests);
+    };
+
+
+
+
     return (
         <ServiceRequestsView
-            GoToEditServiceRequests={GoToEditServiceRequests}
-            GoToAddServiceRequests={GoToAddServiceRequests}
-            serviceData={serviceData}
+            serviceData={filteredData.length > 0 && !noDataFound ? filteredData : serviceData}
             fetching={fetching}
-            setQueryStr={setQueryStr}
+            noDataFound={noDataFound}
+            statusCode={statusCode}
+            priorityCode={priorityCode}
             queryStr={queryStr}
+            handleRefresh={handleRefresh}
+            isRefreshing={isRefreshing}
+            GoToAddServiceRequests={GoToAddServiceRequests}
+            GoToEditServiceRequests={GoToEditServiceRequests}
+            handelOnScrollEnd={handleLoadMore}
             handelOnChange={handelOnChange}
-            searchByQuery={searchByQuery}
             handelOnChangeStatus={handelOnChangeStatus}
             handelOnChangePriority={handelOnChangePriority}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
             errorHandlerClicked={errorHandlerClicked}
-            handelOnScrollEnd={handelOnScrollEnd}
-            handleRefresh={handleRefresh}
-            isRefreshing={isRefreshing}
         />
     );
 };
