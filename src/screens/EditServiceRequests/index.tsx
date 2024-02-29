@@ -266,7 +266,6 @@ const EditServiceRequests = (props: Props) => {
         value: string | number | object
     ) => {
         setServiceData({ ...serviceData, [name]: value });
-        // console.log(name,value);
     };
 
     function timeAgo(date: Date): string {

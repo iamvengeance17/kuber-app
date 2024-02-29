@@ -8,12 +8,8 @@ import ActionStatusPopUpView from '../ActionStatusPopUp/ActionStatusPopUpView';
 import { stringText } from '../../utils/constants/stringsText';
 
 export type Props = {
-    navigation:any;
-    setStatus: Dispatch<SetStateAction<string>>;
-    status: string;
-    setMonth: Dispatch<SetStateAction<string>>;
+    navigation: any;
     setActionPopupVisibility: Dispatch<SetStateAction<boolean>>;
-    month: string;
     actionButtonClicked: (isVisible: boolean) => void;
     isVisible: boolean;
     data: {
@@ -26,24 +22,31 @@ export type Props = {
         name: string;
         service_request_id: number;
         status: number;
+        
     };
+    postLeaveStatus: (leaveId: number, leaveStatus: number) => void;
 };
 
 const DRsOnLeavesCard = (props: Props) => {
     const {
         isVisible,
-        status,
-        setStatus,
-        month,
-        setMonth,
         actionButtonClicked,
         setActionPopupVisibility,
         navigation,
+        postLeaveStatus,
         data
     } = props;
     const [popupVisibility, setPopupVisibility] = useState<boolean>(false);
+    const [userData,setUserData] = useState()
     const [empName, setEmpName] = useState<string>('');
-    const [message,setMessage] = useState<string>("")
+    const [message, setMessage] = useState<string>("")
+
+
+    const handelStatusChange = (data: any, message: string) => {
+        setUserData(data)
+        setPopupVisibility(!popupVisibility),
+        setMessage(message)
+    }
 
     return (
         <View style={{ paddingHorizontal: 16 }}>
@@ -80,12 +83,12 @@ const DRsOnLeavesCard = (props: Props) => {
                     <View style={styles.srTitleWrapper}>
                         <RNText style={styles.titleText}>{data.name}</RNText>
                         <RNText style={styles.srTypeText}>
-                        Start: {data.leave_start_date
+                            Start: {data.leave_start_date
                                 .slice(0, 10)
                                 .replace(/-/g, '/')}
                         </RNText>
                         <RNText style={styles.srTypeText}>
-                        End: {data.leave_end_date
+                            End: {data.leave_end_date
                                 .slice(0, 10)
                                 .replace(/-/g, '/')}
                         </RNText>
@@ -115,9 +118,7 @@ const DRsOnLeavesCard = (props: Props) => {
                         </TouchableOpacity>
                         <TouchableOpacity
                             onPress={() => (
-                                setPopupVisibility(!popupVisibility),
-                                setEmpName(data.name),
-                                setMessage(stringText.AreYouSureWantToAccept)
+                                handelStatusChange(data, stringText.AreYouSureWantToAccept)
                             )}
                             style={[styles.priorityWrapper]}
                         >
@@ -138,9 +139,7 @@ const DRsOnLeavesCard = (props: Props) => {
                 {data.status == 1 && (
                     <TouchableOpacity
                         onPress={() => (
-                            setPopupVisibility(!popupVisibility),
-                            setEmpName(data.name),
-                            setMessage(stringText.AreYouSureWantToReject)
+                            handelStatusChange(data, stringText.AreYouSureWantToReject)
                         )}
                         style={[styles.priorityWrapper]}
                     >
@@ -160,9 +159,8 @@ const DRsOnLeavesCard = (props: Props) => {
                 {data.status !== 1 && data.status !== 0 && (
                     <TouchableOpacity
                         onPress={() => (
-                            setPopupVisibility(!popupVisibility),
-                            setEmpName(data.name),
-                            setMessage(stringText.AreYouSureWantToAccept)
+                            handelStatusChange(data, stringText.AreYouSureWantToAccept)
+
                         )}
                         style={[styles.priorityWrapper]}
                     >
@@ -185,6 +183,8 @@ const DRsOnLeavesCard = (props: Props) => {
                     navigation={navigation}
                     employeeName={empName}
                     message={message}
+                    userData={userData}
+                    postLeaveStatus={postLeaveStatus}
                 />
             </View>
         </View>

@@ -12,6 +12,8 @@ export type Props = {
     setActionPopupVisibility: (visible: boolean) => void;
     employeeName: string;
     message: string;
+    userData:any;
+    postLeaveStatus: (leaveId: number, leaveStatus: number) => void;
 };
 
 const ActionStatusPopUpView: FC<Props> = (props) => {
@@ -20,7 +22,9 @@ const ActionStatusPopUpView: FC<Props> = (props) => {
         navigation,
         setActionPopupVisibility,
         employeeName,
-        message
+        message,
+        postLeaveStatus,
+        userData
     } = props;
 
     return (
@@ -65,6 +69,7 @@ const ActionStatusPopUpView: FC<Props> = (props) => {
                             <TouchableOpacity
                                 onPress={() => {
                                     setActionPopupVisibility(!visible);
+                                    postLeaveStatus(userData.id,userData.status==1?2:1)
                                 }}
                                 style={styles.LogOutPopUpYesView}
                             >

@@ -231,7 +231,7 @@ const NavigationDrawer = (props: any) => {
                         />
                     ),
                     drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
+                        backgroundColor: color.OFF_WHITE,
                     },
                     drawerActiveTintColor: color.DARK_BLUE,
                     drawerInactiveTintColor: color.GREY_COLOR,

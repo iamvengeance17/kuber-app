@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import DrsOnLeaveView from "./DRsOnLeaveView";
 import { httpGet } from "../../utils/http";
+import { httpPost } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
+import { ToastAndroid } from "react-native";
 
 export type Props = {
     navigation: any;
@@ -10,18 +12,22 @@ export type Props = {
 const DRsOnLeaveScreenCards = (props: Props) => {
     const { navigation } = props;
 
-    const [status, setStatus] = useState<string>('');
-    const [month, setMonth] = useState<{lable:any,value:any}>({lable:'',value:''});
+    const [status, setStatus] = useState<{ lable: string, value: string }>({ lable: '', value: '' });
+    const [month, setMonth] = useState<{ lable: string, value: number }>({ lable: '', value: -1 });
 
-    const [searchText,setSearchText] = useState<string>('')
-    
+    const [searchText, setSearchText] = useState<string>('')
+
     const [fetching, setFetching] = useState<boolean>(false);
     const [actionPopupVisibility, setActionPopupVisibility] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
-    const [leaveData,setLeaveData] = useState<any>('');
+    const [leaveData, setLeaveData] = useState<any>('');
+    const [leaveStatus, setLeaveStatus] = useState<number>();
+    const [leaveAcceptButtonClicked,setleaveAcceptButtonClicked] = useState<number>()
+    const [leaveRejectButtonClicked,setleaveRejectedButtonClicked] = useState<number>()
 
-    const [monthDropDownData,setMonthDropDownData] =useState([])
+
+    const [monthDropDownData, setMonthDropDownData] = useState([])
 
 
     const actionButtonClicked = (isVisible: boolean) => {
@@ -29,30 +35,48 @@ const DRsOnLeaveScreenCards = (props: Props) => {
     };
 
     useEffect(() => {
-        fetchMonth(); 
-    });
-    useEffect(() => {
-        fetchData(); 
+        fetchMonth();
+        fetchData();
+        handelChangeStatus('Accepted','1')
     },[]);
+
+    useEffect(()=>{
+        fetchData()
+    },[month,status])
+    
+    
+
+    const handelChangeStatus = (lable:string,value:string)=>{
+        setStatus({lable:lable,value:value})
+
+    }
+
+    const handelChangeMonth = (lable:string,value:number)=>{
+        setMonth({lable:lable,value:value})
+
+    }
+
 
     const fetchMonth = () => {
         setFetching(true);
         httpGet('/leaves/leaveTimesheets')
-        .then((response: any)=>{
-            const data = JSON.parse(response)?.data
-            const monthYear = data?.map((item: any) => {
-                const startDate = new Date(item.start_date);
-                const month = startDate.toLocaleString('default', { month: 'long' });
-                const year = startDate.getFullYear();
-                return { label: `${month} ${year}`, value: `${startDate.getMonth() + 1}` }; // Adjust the value according to your requirement
-            });
-            if (monthYear) {
-                setMonthDropDownData(monthYear)
+            .then((response: any) => {
+                const data = JSON.parse(response)?.data
+                
+                const monthYear = data?.map((item: any) => {
+                    const startDate = new Date(item.start_date);
+                    const month = startDate.toLocaleString('default', { month: 'long' });
+                    const year = startDate.getFullYear();
+                    return { label: `${month} ${year}`, value: item.id }; 
+                });
+                if (monthYear) {
+                    setMonthDropDownData(monthYear)
+                    handelChangeMonth(monthYear[0],monthYear[0].value)
+                    setFetching(false);
+                }
+            })
+            .catch((err: any) => {
                 setFetching(false);
-            }
-        })
-        .catch((err: any) => {
-            setFetching(false);
                 if (
                     err?.response?.data?.message !== undefined &&
                     err?.response?.data?.message !== null &&
@@ -65,36 +89,65 @@ const DRsOnLeaveScreenCards = (props: Props) => {
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-        });
+            });
     }
 
     const fetchData = () => {
-        const status = 1;
-        // const tID = 592;
-        const tID= 
         setFetching(true);
-        httpGet(`/leaves/underlings?status=${status}&tID=${tID}`)
+        httpGet(`/leaves/underlings?status=${status.value}&tID=${month.value}`)
             .then((response: any) => {
-                const data = JSON.parse(response);               
-                setLeaveData(data) 
-                
+                const data = JSON.parse(response);
+                setLeaveData(data)
             })
             .catch((err: any) => {
                 setFetching(false);
-                    if (
-                        err?.response?.data?.message !== undefined &&
-                        err?.response?.data?.message !== null &&
-                        err?.response?.data?.message !== ''
-                    ) {
-                        errorHandlerClicked(true, err?.response?.data?.message);
-                    } else {
-                        errorHandlerClicked(
-                            true,
-                            `${stringText.SomethingWentwrong}`
-                        );
-                    }
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
             });
     };
+
+
+    const postLeaveStatus = (leaveId: number, accept: boolean) => {
+        const payload = {
+            leaveId,
+            leaveStatus: accept
+        };
+        
+        httpPost('/leaves/statusUpdate', payload)
+            .then((response:any) => {
+                ToastAndroid.show("Status updated Sucessfully",ToastAndroid.SHORT)
+                fetchData(); 
+            })
+            .catch((err: any) => {
+                setFetching(false);
+                console.log(err);
+                
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
+    }
+
+
 
 
     const errorHandlerClicked = (
@@ -107,15 +160,16 @@ const DRsOnLeaveScreenCards = (props: Props) => {
 
     return (
         <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
-            setStatus={setStatus}
-            setMonth={setMonth}
-            month={month}
-            status={status}
             monthDropDownData={monthDropDownData}
+            handelChangeMonth={handelChangeMonth}
+            handelChangeStatus={handelChangeStatus}
+            postLeaveStatus={postLeaveStatus}
+            status={status}
+            month={month}
             isVisible={actionPopupVisibility}
             actionButtonClicked={actionButtonClicked}
             navigation={navigation}
-            setActionPopupVisibility={setActionPopupVisibility} 
+            setActionPopupVisibility={setActionPopupVisibility}
             leavdata={leaveData}
         />
     );

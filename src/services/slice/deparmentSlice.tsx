@@ -18,7 +18,6 @@ export const fetchDepartment = createAsyncThunk(
   async (url:any, { rejectWithValue }) => {
     try {
       const response : any  = await httpGet(url);
-      console.log("welcone");
       return JSON.parse(response).data;
     } catch (error: any) {
       if (error.response && error.response.data) {
@@ -41,7 +40,6 @@ const departmentSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchDepartment.fulfilled, (state, action) => {
-        console.log("action");
         state.isLoading = false;
         state.error = null;
         state.departmentListData = action.payload;

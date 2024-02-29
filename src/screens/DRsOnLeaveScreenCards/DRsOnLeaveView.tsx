@@ -20,61 +20,28 @@ import DRsOnLeavesCard from './DRsOnLeavesCard';
 import SearchBar from '../../component/SearchBar';
 
 const statusDropDownData = [
-    { label: 'Pending', value: '1' },
-    { label: 'Accepted', value: '2' },
-    { label: 'Rejected', value: '3' }
+    { label: 'Pending', value: '0' },
+    { label: 'Accepted', value: '1' },
+    { label: 'Rejected', value: '2' }
 ];
-
-// const items = [
-//     {
-//         "id": 12783,
-//         "id_employee": "510",
-//         "id_leave_type": 246,
-//         "leave_start_date": "2023-10-06T00:00:00.000Z",
-//         "leave_end_date": "2023-10-07T00:00:00.000Z",
-//         "desc": "test",
-//         "service_request_id": 766,
-//         "status": 0,
-//         "name": "Deepak Kumar"
-//     },
-//     {
-//         "id": 12781,
-//         "id_employee": "676",
-//         "id_leave_type": 246,
-//         "leave_start_date": "2023-10-04T00:00:00.000Z",
-//         "leave_end_date": "2023-10-05T00:00:00.000Z",
-//         "desc": "Test leave request",
-//         "service_request_id": 762,
-//         "status": 1,
-//         "name": "Jhon "
-//     },
-//     {
-//         "id": 12767,
-//         "id_employee": "676",
-//         "id_leave_type": 246,
-//         "leave_start_date": "2023-10-04T00:00:00.000Z",
-//         "leave_end_date": "2023-10-05T00:00:00.000Z",
-//         "desc": "Test leave request",
-//         "service_request_id": 762,
-//         "status": 2,
-//         "name": "Sayali Kuchekar "
-//     }
-// ]
 
 
 export type Props = {
     navigation: any;
-    setStatus: Dispatch<SetStateAction<string>>;
-    status: string;
-    setMonth: (label:'',value:any)=>void;
+    postLeaveStatus:(leaveId: number, accept: boolean)=>void;
+    setStatus: (label:string,value:any)=>void;
+    status: {label:string,value:string};
+    setMonth: (label:string,value:any)=>void;
     setActionPopupVisibility: Dispatch<SetStateAction<boolean>>;
     monthDropDownData: [];
     actionButtonClicked: (isVisible: boolean) => void;
     isVisible: boolean;
-    month:{label:'',value:any};
+    month:{label:'',value:number};
     searchText: string;
     setSearchText: (searchText: string) => void;
     leavdata: any;
+    handelChangeStatus:(label:string,value:string)=>void;
+    handelChangeMonth:(label:string,value:number)=>void;
 };
 
 const DrsOnLeaveView = (props: Props) => {
@@ -82,15 +49,14 @@ const DrsOnLeaveView = (props: Props) => {
         navigation,
         isVisible,
         status,
-        setStatus,
         leavdata,
         monthDropDownData,
-        setMonth,
         month,
         actionButtonClicked,
         setActionPopupVisibility,
         setSearchText,
-        searchText
+        searchText,handelChangeStatus,handelChangeMonth,
+        postLeaveStatus
     } = props;
 
 
@@ -120,7 +86,7 @@ const DrsOnLeaveView = (props: Props) => {
                             placeholder={stringText.SelectStatus}
                             value={status}
                             onChange={(item) => {
-                                setStatus(item.value);
+                                handelChangeStatus(item.label,item.value);
                             }}
                         />
                             <Dropdown
@@ -135,7 +101,7 @@ const DrsOnLeaveView = (props: Props) => {
                                 placeholder={stringText.SelectMonth}
                                 value={month}
                                 onChange={(item) => {
-                                    setMonth({label:item.label,value:item.value});
+                                    handelChangeMonth(item.label,item.value);
                                 }}
                             />
                     </View>
@@ -145,13 +111,10 @@ const DrsOnLeaveView = (props: Props) => {
                                 navigation={navigation}
                                 actionButtonClicked={actionButtonClicked}
                                 isVisible={isVisible}
-                                month={month}
+                                postLeaveStatus={postLeaveStatus}
                                 setActionPopupVisibility={
                                     setActionPopupVisibility
                                 }
-                                setMonth={setMonth}
-                                setStatus={setStatus}
-                                status={status}
                                 data={item}
                             />
                         ))}
