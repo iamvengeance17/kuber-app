@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     buttonContainer: {
         flexDirection: 'row',
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     createButton: {
         marginTop: 10,
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     // Service Requests comments Card style
 
     commentsWrapper: {
-        marginVertical: 40
+        marginBottom: 40
     },
 
     commentsTitle: {

@@ -1,11 +1,5 @@
-import React, { useState } from 'react';
-import {
-    FlatList,
-    SafeAreaView,
-    ScrollView,
-    TouchableOpacity,
-    View
-} from 'react-native';
+import React from 'react';
+import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import styles from './styles';
 import { color } from '../../../utils/constants/color';
@@ -16,6 +10,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import { stringText } from '../../../utils/constants/stringsText';
 import Spinner from '../../../component/Loader';
 import ErrorHandlerPopup from '../../../component/ErrorHandlerPopup';
+import RNText from '../../../component/RNText';
 
 const statusTypeData = [
     { label: 'All', value: -1 },
@@ -32,47 +27,47 @@ const priorityTypeData = [
     { label: 'Immediate', value: 4 }
 ];
 
-export type Props = {
+type Props = {
     GoToEditServiceRequests: (srData?: {}) => void;
     GoToAddServiceRequests: () => void;
-    serviceData: [ServiceDataTypes];
+    serviceData: ServiceDataTypes[];
     queryStr: string;
     handelOnChange: (value: string) => void;
-    handelOnChangeStatus: (value: number) => void;
-    handelOnChangePriority: (value: number) => void;
+    handelOnChangeStatus: (label: string, value: number) => void;
+    handelOnChangePriority: (label: string, value: number) => void;
     fetching: boolean;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
-    errorHandlerClicked: (
-        errorHandlerVisibility: boolean,
-        errorHandlerMessage: string
-    ) => void;
+    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void;
     handelOnScrollEnd: () => void;
+    handleRefresh: () => void;
+    isRefreshing: boolean;
+    statusCode: { label: string; value: number };
+    noDataFound: boolean;
+    priorityCode: { label: string; value: number };
 };
 
-const ServiceRequestsView = (props: Props) => {
-    const [status, setStatus] = useState('');
-    const [priority, setPriority] = useState('');
-    const {
-        GoToEditServiceRequests,
-        GoToAddServiceRequests,
-        serviceData,
-        handelOnChange,
-        queryStr,
-        handelOnChangeStatus,
-        handelOnChangePriority,
-        fetching,
-        errorHandlerVisibility,
-        errorHandlerMessage,
-        errorHandlerClicked,
-        handelOnScrollEnd
-    } = props;
-
-    const renderItem = ({ item }) => (
-        <ServiceRequestCard
-            serviceRequestData={item}
-            GoToEditServiceRequests={GoToEditServiceRequests}
-        />
+const ServiceRequestsView: React.FC<Props> = ({
+    GoToEditServiceRequests,
+    GoToAddServiceRequests,
+    serviceData,
+    queryStr,
+    handelOnChange,
+    noDataFound,
+    handelOnChangeStatus,
+    handelOnChangePriority,
+    fetching,
+    errorHandlerVisibility,
+    errorHandlerMessage,
+    errorHandlerClicked,
+    handelOnScrollEnd,
+    handleRefresh,
+    isRefreshing,
+    statusCode,
+    priorityCode
+}) => {
+    const renderItem = ({ item }: { item: ServiceDataTypes }) => (
+        <ServiceRequestCard serviceRequestData={item} GoToEditServiceRequests={GoToEditServiceRequests} />
     );
 
     return (
@@ -87,13 +82,11 @@ const ServiceRequestsView = (props: Props) => {
                         itemTextStyle={{ color: color.BLACK }}
                         selectedTextStyle={{ color: color.BLACK }}
                         maxHeight={600}
-                        value={status}
+                        value={statusCode?.toString()}
                         labelField="label"
                         valueField="value"
                         placeholder={stringText.FilterStatus}
-                        onChange={(item) =>
-                            handelOnChangeStatus(Number(item.value))
-                        }
+                        onChange={(item) => handelOnChangeStatus(item.label, Number(item.value))}
                     />
                     <Dropdown
                         style={styles.dropDown}
@@ -102,31 +95,36 @@ const ServiceRequestsView = (props: Props) => {
                         itemTextStyle={{ color: color.BLACK }}
                         selectedTextStyle={{ color: color.BLACK }}
                         maxHeight={600}
-                        value={priority}
+                        value={priorityCode?.toString()}
                         labelField="label"
                         valueField="value"
                         placeholder={stringText.FilterPriority}
-                        onChange={(item) =>
-                            handelOnChangePriority(Number(item.value))
-                        }
+                        onChange={(item) => handelOnChangePriority(item.label, Number(item.value))}
                     />
                 </View>
             </View>
 
-            <FlatList
-                data={serviceData}
-                renderItem={renderItem}
-                keyExtractor={(item:any) => item.id}
-                onScrollEndDrag={handelOnScrollEnd}
-                style={styles.serviceRequestsCardWrapper}
-                showsVerticalScrollIndicator={false}
-            />
-            <TouchableOpacity
-                style={styles.ButtonView}
-                onPress={() => GoToAddServiceRequests()}
-            >
+            {noDataFound ? (
+                <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+                    <RNText style={styles.titleText}>No Data Found</RNText>
+                </View>
+            ) : (
+                <FlatList
+                    data={serviceData}
+                    renderItem={renderItem}
+                    keyExtractor={(item: ServiceDataTypes) => item.id.toString()}
+                    onScrollEndDrag={handelOnScrollEnd}
+                    style={styles.serviceRequestsCardWrapper}
+                    showsVerticalScrollIndicator={false}
+                    refreshing={isRefreshing}
+                    onRefresh={handleRefresh}
+                />
+            )}
+
+            <TouchableOpacity style={styles.ButtonView} onPress={GoToAddServiceRequests}>
                 <Ionicons name="add" size={24} color={color.WHITE} />
             </TouchableOpacity>
+
             <Spinner animating={fetching} />
             <ErrorHandlerPopup
                 visible={errorHandlerVisibility}

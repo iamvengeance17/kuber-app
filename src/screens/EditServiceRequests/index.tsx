@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import EditServiceRequestsView from './EditServiceRequestsView';
 import ServiceData from '../../utils/constants/ServiceRequestsData.json';
-import { httpGet } from '../../utils/http';
+import { httpGet, httpPost } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
+import { navigationStringText } from '../../utils/constants/navigationStringText';
+import { Alert, ToastAndroid } from 'react-native';
 
 export type Props = {
     navigation: any;
@@ -69,11 +71,11 @@ export type ServiceDataTypes = {
 };
 
 const priorityData = [
-    { label: 'Low', value: '1' },
-    { label: 'Normal', value: '2' },
-    { label: 'High', value: '3' },
-    { label: 'Urgent', value: '4' },
-    { label: 'Immediate', value: '5' }
+    { label: 'Low', value: '0' },
+    { label: 'Normal', value: '1' },
+    { label: 'High', value: '2' },
+    { label: 'Urgent', value: '3' },
+    { label: 'Immediate', value: '4' }
 ];
 
 const statusData = [
@@ -84,7 +86,7 @@ const statusData = [
 const EditServiceRequests = (props: Props) => {
     const { navigation, route } = props;
 
-    const { srData } = route.params;
+    const { srId } = route.params;
 
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
@@ -125,19 +127,52 @@ const EditServiceRequests = (props: Props) => {
         leaveFor: 0,
         userId: 0
     });
+    const [serviceDataInput, setServiceDataInput] = useState<ServiceDataTypes>({
+        id: null,
+        id_department: null,
+        title: '',
+        description: '',
+        priority: 0,
+        status: 0,
+        project_group: '',
+        id_issue_type: 0,
+        amount: null,
+        file_paths: null,
+        created_at: '',
+        created_by: 0,
+        srId: '',
+        dueBy: '',
+        issues: {
+            id: 0,
+            title: ''
+        },
+        department: {
+            id: 0,
+            dept_code: '',
+            dept_name: ''
+        },
+        employeeId: '',
+        employeeName: '',
+        comments: [],
+        leaveDates: {
+            id_employee: 0,
+            leave_start_date: '',
+            leave_end_date: ''
+        },
+        leaveFor: 0,
+        userId: 0
+    });
     const [departmentData, setDepartmentData] = useState<departmentType[]>([]);
     const [requestTypeData, setRequestTypeData] = useState<requestType[]>([]);
 
     const [department, setDepartment] = useState<departmentDropDownType>({
-        label: serviceData.department.dept_name,
-        value: serviceData.department
+        label: serviceData?.department?.dept_name,
+        value: serviceData?.department
     });
-    const [requestType, setRequestType] = useState<requestDropDownType>(
-        {
-            label: serviceData.issues.title,
-            value: serviceData.issues
-        }
-    );
+    const [requestType, setRequestType] = useState<requestDropDownType>({
+        label: serviceData?.issues?.title,
+        value: serviceData?.issues
+    });
 
     const [priority, setPriority] = useState<priorityType>({
         label: '',
@@ -182,27 +217,29 @@ const EditServiceRequests = (props: Props) => {
 
     useEffect(() => {
         setDepartment({
-            label: serviceData.department.dept_name,
-            value: serviceData.department
+            label: serviceData?.department?.dept_name,
+            value: serviceData?.department
         });
         setRequestType({
-            label: serviceData.issues.title,
-            value: serviceData.issues
+            label: serviceData?.issues?.title,
+            value: serviceData?.issues
         });
-    }, [serviceData.id]);
+    }, [serviceData?.id]);
+
+    
 
     useEffect(() => {
         setFetching(true);
-        if (srData) {
-            setServiceData(srData);
+        if (srId) {
+            getSrDataById(srId)
         }
         httpGet(`/department`)
             .then((response: any) => {
                 const departments = JSON.parse(response)?.data;
                 setDepartmentData(departments);
-                if (srData) {
-                    getDepartmentById(srData.department.id);
-                }else{
+                if (serviceData) {
+                    getDepartmentById(serviceData.department.id);
+                } else {
                     getDepartmentById(departments[0].id);
                 }
                 setFetching(false);
@@ -249,17 +286,8 @@ const EditServiceRequests = (props: Props) => {
     };
 
     useEffect(() => {
-        searchByticketID(srData?.srId);
-    }, [srData && srData?.srId]);
-
-    const searchByticketID = (ticketID: any) => {
-        for (const obj of ServiceData.data.data) {
-            if (obj.srId === ticketID) {
-                return setServiceData(obj);
-            }
-        }
-        return null;
-    };
+        getSrDataById(srId);
+    }, [srId]);
 
     const handelUpdateServiceData = (
         name: string,
@@ -309,6 +337,102 @@ const EditServiceRequests = (props: Props) => {
         }
     }
 
+    const isFormValid = (data: any) => {
+        const requiredFields = [
+            'department',
+            'issues',
+            'priority',
+            'title',
+            'description'
+        ];
+        for (const field of requiredFields) {
+            if (!data[field]) {
+                Alert.alert('Error', `Please fill in ${field}`);
+                return false;
+            }
+        }
+        return true;
+    };
+
+    
+
+    const handelSave = () => {
+        if (isFormValid(serviceDataInput)) {
+            console.log("all fields are filled",{
+                id_department: serviceDataInput.department.id,
+                priority: serviceDataInput.priority,
+                status: serviceDataInput.status,
+                title: serviceDataInput.title,
+                id_issue_type: serviceDataInput.issues.id,
+                leave_for: serviceDataInput.leaveFor,
+                employeeId: serviceDataInput.employeeId,
+                description: serviceDataInput.description,
+                leave_start_date: '',
+                leave_end_date: '',
+                project_group: serviceDataInput.project_group
+            });
+            
+            httpPost(`/service-requests`, {
+                id_department: serviceDataInput.department.id,
+                priority: serviceDataInput.priority,
+                status: serviceDataInput.status,
+                title: serviceDataInput.title,
+                id_issue_type: serviceDataInput.issues.id,
+                leave_for: serviceDataInput.leaveFor,
+                employeeId: serviceDataInput.employeeId,
+                description: serviceDataInput.description,
+                leave_start_date: '',
+                leave_end_date: '',
+                project_group: serviceDataInput.project_group
+            })
+                .then((res) => {
+                    navigation.navigate(
+                        navigationStringText.ServiceRequestsScreenCards
+                    );
+                })
+                .catch((err) => console.log(err));
+        }
+    };
+
+    const getSrDataById = (srId:string) =>{
+        setFetching(true)
+        httpGet(`service-request?id=${srId}`)
+        .then((response: any) => {
+            const srData = JSON.parse(response)?.data;
+                setServiceData(srData);
+            setFetching(false);
+            
+        })
+        .catch((err) => {
+            setFetching(false);
+            console.log(err);
+            
+            if (err?.response?.data?.message) {
+                errorHandlerClicked(true, err?.response?.data?.message);
+            } else {
+                errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
+            }
+        });
+    }
+
+    const handelPostComment = () => {
+        setIsAddCommentOpen(!isAddCommentOpen);
+        httpPost(`/comments`, {
+            id_service_request: serviceData.id,
+            comment: comment,
+            created_by: serviceData.employeeName,
+            id_user: serviceData.userId,
+            request_status: serviceData.status
+        })
+            .then((res) => {
+                ToastAndroid.show("Comment Added Successfully",ToastAndroid.SHORT)
+                setComment('');
+                getSrDataById(srId)
+               
+            })
+            .catch((err) => console.log(err));
+    };
+
     return (
         <EditServiceRequestsView
             navigation={navigation}
@@ -346,6 +470,11 @@ const EditServiceRequests = (props: Props) => {
             setIsAddCommentOpen={setIsAddCommentOpen}
             comment={comment}
             setComment={setComment}
+            handelSave={handelSave}
+            serviceDataInput={serviceDataInput}
+            setServiceDataInput={setServiceDataInput}
+            handelPostComment={handelPostComment}
+            fetching={fetching}
         />
     );
 };

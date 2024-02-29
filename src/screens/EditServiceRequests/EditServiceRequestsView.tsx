@@ -9,6 +9,7 @@ import {
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Spinner from "../../component/Loader"
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
 import { RadioButton } from 'react-native-paper';
@@ -69,6 +70,11 @@ export type Props = {
     setIsAddCommentOpen: (value: boolean) => void;
     comment: string;
     setComment: (value: string) => void;
+    serviceDataInput: any;
+    setServiceDataInput: (data: any) => void;
+    handelSave: (data: any) => void;
+    handelPostComment: () => void;
+    fetching:boolean;
 };
 
 const EditServiceRequestsView = (props: Props) => {
@@ -107,12 +113,25 @@ const EditServiceRequestsView = (props: Props) => {
         isAddCommentOpen,
         setIsAddCommentOpen,
         comment,
-        setComment
+        setComment,
+        serviceDataInput,
+        setServiceDataInput,
+        handelSave,
+        handelPostComment,
+        fetching
     } = props;
 
     const [checked, setChecked] = React.useState(
         serviceData.id ? (serviceData.leaveFor == 1 ? 'self' : 'drs') : 'self'
     );
+
+    const handleChange = (item: any) => {
+        setPriority(item);
+        setServiceDataInput({
+            ...serviceDataInput,
+            priority: item.value
+        });
+    };
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -149,19 +168,32 @@ const EditServiceRequestsView = (props: Props) => {
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.SelectDepartment}
-                            value={department.label ? {
-                                label: department.label,
-                                value: department.value
-                            } :DeparmentDropDownData[0]}
+                            value={
+                                department.label
+                                    ? {
+                                          label: department.label,
+                                          value: department.value
+                                      }
+                                    : DeparmentDropDownData[0]
+                            }
                             disable={serviceData.id ? true : false}
                             // onFocus={() => setIsFocus(true)}
                             onChange={(item) => {
                                 setDepartment(item);
                                 getDepartmentById(item.value.id);
-                                setServiceData({
-                                    ...serviceData,
-                                    department: item.value
-                                });
+                                serviceData?.id?.toString()?.length > 0
+                                    ? setServiceData({
+                                          ...serviceData,
+                                          department: {
+                                              id: +item.value.id,
+                                              dept_code: item.value.dept_code,
+                                              dept_name: item.value.dept_name
+                                          }
+                                      })
+                                    : setServiceDataInput({
+                                          ...serviceDataInput,
+                                          department: item.value
+                                      });
                             }}
                         />
                     </View>
@@ -188,13 +220,17 @@ const EditServiceRequestsView = (props: Props) => {
                                 value: requestType?.value
                             }}
                             disable={serviceData.id ? true : false}
-                            // onFocus={() => setIsFocus(true)}
                             onChange={(item: any) => {
                                 setRequestType(item);
-                                setServiceData({
-                                    ...serviceData,
-                                    issues: item.value
-                                });
+                                serviceData.id?.toString().length > 0
+                                    ? setServiceData({
+                                          ...serviceData,
+                                          issues: item.value
+                                      })
+                                    : setServiceDataInput({
+                                          ...serviceDataInput,
+                                          issues: item.value
+                                      });
                             }}
                         />
                     </View>
@@ -394,16 +430,21 @@ const EditServiceRequestsView = (props: Props) => {
                             numberOfLines={1}
                             editable={serviceData.title ? false : true}
                             value={
-                                serviceData.title
+                                serviceData.id?.toString().length > 0
                                     ? serviceData.title
-                                    : serviceData.title
+                                    : serviceDataInput.title
                             }
-                            onChangeText={(e) =>
-                                setServiceData({
-                                    ...serviceData,
-                                    title: e
-                                })
-                            }
+                            onChangeText={(e) => {
+                                serviceData.id?.toString().length > 0
+                                    ? setServiceData({
+                                          ...serviceData,
+                                          title: e
+                                      })
+                                    : setServiceDataInput({
+                                          ...serviceDataInput,
+                                          title: e
+                                      });
+                            }}
                         />
                     </View>
                     <View style={{ gap: 4 }}>
@@ -418,17 +459,22 @@ const EditServiceRequestsView = (props: Props) => {
                             ]}
                             placeholder={stringText.EnterShortDescription}
                             multiline={true}
-                            onChangeText={(e) =>
-                                setServiceData({
-                                    ...serviceData,
-                                    description: e
-                                })
-                            }
+                            onChangeText={(e) => {
+                                serviceData.id?.toString().length > 0
+                                    ? setServiceData({
+                                          ...serviceData,
+                                          description: e
+                                      })
+                                    : setServiceDataInput({
+                                          ...serviceDataInput,
+                                          description: e
+                                      });
+                            }}
                             editable={serviceData.description ? false : true}
                             value={
-                                serviceData.description
+                                serviceData.id?.toString().length > 0
                                     ? serviceData.description
-                                    : serviceData.description
+                                    : serviceDataInput.description
                             }
                         />
                     </View>
@@ -451,14 +497,8 @@ const EditServiceRequestsView = (props: Props) => {
                             valueField="value"
                             disable={serviceData.id ? true : false}
                             placeholder={stringText.Priority}
-                            value={{
-                                label: priority.label,
-                                value: priority.value
-                            }}
-                            onChange={(item: any) => {
-                                setPriority(item.value);
-                                // setIsFocus(false);
-                            }}
+                            value={priority}
+                            onChange={handleChange}
                         />
                     </View>
                     <View style={{ gap: 4 }}>
@@ -482,30 +522,25 @@ const EditServiceRequestsView = (props: Props) => {
                                     : { label: 'Open', value: '1' }
                             }
                             disable={true}
-                            // onFocus={() => setIsFocus(true)}
-                            // onBlur={() => setIsFocus(false)}
                             onChange={(item: any) => {
                                 setCurrentStatus(item.value);
                             }}
                         />
                     </View>
                 </View>
-                <View style={styles.buttonContainer}>
-                    <RNButton
-                        handelOnPress={() =>
-                            serviceData.srId
-                                ? navigation.goBack()
-                                : console.log('Handel Save')
-                        }
-                        style={styles.createButton}
-                    >
-                        <RNText style={styles.createText}>
-                            {serviceData.srId
-                                ? stringText.Cancel
-                                : stringText.Save}
-                        </RNText>
-                    </RNButton>
-                </View>
+                {!serviceData.id && (
+                    <View style={styles.buttonContainer}>
+                        <RNButton
+                            handelOnPress={() => handelSave(serviceDataInput)}
+                            style={styles.createButton}
+                        >
+                            <RNText style={styles.createText}>
+                                {stringText.Save}
+                            </RNText>
+                        </RNButton>
+                    </View>
+                )}
+
                 {serviceData.srId && (
                     <View style={styles.buttonContainer}>
                         <RNButton
@@ -521,13 +556,19 @@ const EditServiceRequestsView = (props: Props) => {
                 {serviceData.comments.length > 0 && (
                     <View style={styles.commentsWrapper}>
                         <RNText style={styles.commentsTitle}>Comments</RNText>
-                        {serviceData.comments.map((comment) => (
-                            <ServiceRequetsCommentsCard
-                                key={comment.id}
-                                commentData={comment}
-                                timeAgo={timeAgo}
-                            />
-                        ))}
+                        {serviceData.comments
+                            .sort(
+                                (a, b) =>
+                                    new Date(b.created_at).getTime() -
+                                    new Date(a.created_at).getTime()
+                            )
+                            .map((comment) => (
+                                <ServiceRequetsCommentsCard
+                                    key={comment.id}
+                                    commentData={comment}
+                                    timeAgo={timeAgo}
+                                />
+                            ))}
                     </View>
                 )}
             </ScrollView>
@@ -537,7 +578,9 @@ const EditServiceRequestsView = (props: Props) => {
                 visible={isAddCommentOpen}
                 comment={comment}
                 setComment={setComment}
+                handelPostComment={handelPostComment}
             />
+              <Spinner animating={fetching} />
         </SafeAreaView>
     );
 };
