@@ -9,7 +9,7 @@ import {
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Spinner from "../../component/Loader"
+import Spinner from '../../component/Loader';
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
 import { RadioButton } from 'react-native-paper';
@@ -58,6 +58,7 @@ export type Props = {
     selectedIndex: number;
     setSelectedIndex: (value: number) => void;
     startDateOpen: boolean;
+    errors: { [key: string]: string };
     setStartDateOpen: (value: boolean) => void;
     endDateOpen: boolean;
     setEndDateOpen: (value: boolean) => void;
@@ -74,7 +75,7 @@ export type Props = {
     setServiceDataInput: (data: any) => void;
     handelSave: (data: any) => void;
     handelPostComment: () => void;
-    fetching:boolean;
+    fetching: boolean;
 };
 
 const EditServiceRequestsView = (props: Props) => {
@@ -85,6 +86,7 @@ const EditServiceRequestsView = (props: Props) => {
         DeparmentDropDownData,
         requestTypeData,
         getDepartmentById,
+        errors,
         handelUpdateServiceData,
         setDepartment,
         setRequestType,
@@ -131,6 +133,15 @@ const EditServiceRequestsView = (props: Props) => {
             ...serviceDataInput,
             priority: item.value
         });
+    };
+
+    const handelChangeStatusToSelf = () => {
+        setServiceDataInput({ ...serviceDataInput, leaveFor: 1 });
+        setChecked('self');
+    };
+    const handelChangeStatusToDRs = () => {
+        setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
+        setChecked('drs');
     };
 
     return (
@@ -196,6 +207,11 @@ const EditServiceRequestsView = (props: Props) => {
                                       });
                             }}
                         />
+                        {errors.department && (
+                            <RNText style={styles.errorText}>
+                                {errors.department}
+                            </RNText>
+                        )}
                     </View>
                     <View style={{ gap: 4 }}>
                         <RNText style={styles.requestTypeText}>
@@ -215,13 +231,13 @@ const EditServiceRequestsView = (props: Props) => {
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.SelectType}
-                            value={{
-                                label: requestType?.label,
-                                value: requestType?.value
-                            }}
+                            value={requestType}
                             disable={serviceData.id ? true : false}
                             onChange={(item: any) => {
-                                setRequestType(item);
+                                setRequestType({
+                                    label: item.label,
+                                    value: item.value
+                                });
                                 serviceData.id?.toString().length > 0
                                     ? setServiceData({
                                           ...serviceData,
@@ -233,10 +249,15 @@ const EditServiceRequestsView = (props: Props) => {
                                       });
                             }}
                         />
+                        {errors.issues && (
+                            <RNText style={styles.errorText}>
+                                {errors.issues}
+                            </RNText>
+                        )}
                     </View>
 
-                    {requestType?.value.id == '80' &&
-                    department?.value.id == '3' ? (
+                    {requestType?.value?.id == '80' &&
+                    department?.value?.id == '3' ? (
                         <>
                             <View
                                 style={{
@@ -259,7 +280,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         onPress={() =>
                                             serviceData.id
                                                 ? ''
-                                                : setChecked('self')
+                                                : handelChangeStatusToSelf()
                                         }
                                     >
                                         <RadioButton
@@ -282,7 +303,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         onPress={() =>
                                             serviceData.id
                                                 ? ''
-                                                : setChecked('drs')
+                                                : handelChangeStatusToDRs()
                                         }
                                         style={{
                                             flexDirection: 'row',
@@ -340,7 +361,18 @@ const EditServiceRequestsView = (props: Props) => {
                                                           ?.leave_start_date
                                                     : startDate
                                             ).format('DD/MM/YYYY')}`}
-                                            style={styles.inputText}
+                                            style={[
+                                                styles.inputText,
+                                                {
+                                                    borderColor:
+                                                        errors.leaveDates
+                                                            ? color.DARK_RED
+                                                            : color.GREY_COLOR,
+                                                    color: errors.leaveDates
+                                                        ? color.DARK_RED
+                                                        : color.GREY_COLOR
+                                                }
+                                            ]}
                                         />
                                         <RNImage
                                             source={require('../../assets/Images/calender.png')}
@@ -378,7 +410,18 @@ const EditServiceRequestsView = (props: Props) => {
                                                           ?.leave_end_date
                                                     : endDate
                                             ).format('DD/MM/YYYY')}`}
-                                            style={styles.inputText}
+                                            style={[
+                                                styles.inputText,
+                                                {
+                                                    borderColor:
+                                                        errors.leaveDates
+                                                            ? color.DARK_RED
+                                                            : color.GREY_COLOR,
+                                                    color: errors.leaveDates
+                                                        ? color.DARK_RED
+                                                        : color.GREY_COLOR
+                                                }
+                                            ]}
                                         />
                                         <RNImage
                                             source={require('../../assets/Images/calender.png')}
@@ -387,6 +430,11 @@ const EditServiceRequestsView = (props: Props) => {
                                     </TouchableOpacity>
                                 </View>
                             </View>
+                            {errors.leaveDates && (
+                                <RNText style={styles.errorText}>
+                                    {errors.leaveDates}
+                                </RNText>
+                            )}
 
                             <DatePicker
                                 modal
@@ -395,6 +443,13 @@ const EditServiceRequestsView = (props: Props) => {
                                 onConfirm={(date) => {
                                     setStartDateOpen(false);
                                     setStartDate(date);
+                                    // setServiceDataInput({
+                                    //     ...serviceDataInput,
+                                    //     leaveDates: {
+                                    //         ...serviceDataInput.leaveDates,
+                                    //         leave_start_date:date
+                                    //     }
+                                    // });
                                 }}
                                 onCancel={() => {
                                     setStartDateOpen(false);
@@ -408,6 +463,13 @@ const EditServiceRequestsView = (props: Props) => {
                                 onConfirm={(date) => {
                                     setEndDateOpen(false);
                                     setEndDate(date);
+                                    // setServiceDataInput({
+                                    //     ...serviceDataInput,
+                                    //     leaveDates: {
+                                    //         ...serviceDataInput.leaveDates,
+                                    //         leave_end_date:date
+                                    //     }
+                                    // });
                                 }}
                                 onCancel={() => {
                                     setEndDateOpen(false);
@@ -446,6 +508,11 @@ const EditServiceRequestsView = (props: Props) => {
                                       });
                             }}
                         />
+                        {errors.title && (
+                            <RNText style={styles.errorText}>
+                                {errors.title}
+                            </RNText>
+                        )}
                     </View>
                     <View style={{ gap: 4 }}>
                         <RNText style={styles.descriptionText}>
@@ -477,6 +544,11 @@ const EditServiceRequestsView = (props: Props) => {
                                     : serviceDataInput.description
                             }
                         />
+                        {errors.description && (
+                            <RNText style={styles.errorText}>
+                                {errors.description}
+                            </RNText>
+                        )}
                     </View>
                     <View style={{ gap: 4 }}>
                         <RNText style={styles.priorityText}>
@@ -500,6 +572,11 @@ const EditServiceRequestsView = (props: Props) => {
                             value={priority}
                             onChange={handleChange}
                         />
+                        {errors.priority && (
+                            <RNText style={styles.errorText}>
+                                {errors.priority}
+                            </RNText>
+                        )}
                     </View>
                     <View style={{ gap: 4 }}>
                         <RNText style={styles.statusText}>
@@ -516,11 +593,7 @@ const EditServiceRequestsView = (props: Props) => {
                             labelField="label"
                             valueField="value"
                             placeholder={stringText.Status}
-                            value={
-                                currentStatus.label
-                                    ? currentStatus
-                                    : { label: 'Open', value: '1' }
-                            }
+                            value={currentStatus}
                             disable={true}
                             onChange={(item: any) => {
                                 setCurrentStatus(item.value);
@@ -580,7 +653,7 @@ const EditServiceRequestsView = (props: Props) => {
                 setComment={setComment}
                 handelPostComment={handelPostComment}
             />
-              <Spinner animating={fetching} />
+            <Spinner animating={fetching} />
         </SafeAreaView>
     );
 };

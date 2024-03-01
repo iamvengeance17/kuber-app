@@ -1,5 +1,11 @@
 import React, { SetStateAction } from 'react';
-import { SafeAreaView, ScrollView, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+    SafeAreaView,
+    ScrollView,
+    TextInput,
+    TouchableOpacity,
+    View
+} from 'react-native';
 import DatePicker from 'react-native-date-picker';
 import moment from 'moment';
 import Spinner from '../../component/Loader';
@@ -12,71 +18,82 @@ import RNImage from '../../component/RNImage';
 import { AttendanceHistoryResponse } from '../../interfaces';
 
 export type Props = {
-    navigation: any
-    datesearch: Date,
-    setOpenSearch: React.Dispatch<SetStateAction<boolean>>,
-    datelast: Date,
-    setOpenlast: React.Dispatch<SetStateAction<boolean>>,
-    opensearch: boolean,
-    setDateSearch: React.Dispatch<SetStateAction<Date>>,
-    openlast: boolean,
-    setDateLast: React.Dispatch<SetStateAction<Date>>,
-    tableData: AttendanceHistoryResponse | any,
-    fetching: boolean,
-    errorHandlerVisibility: boolean,
-    errorHandlerMessage: string,
-    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void
-}
+    navigation: any;
+    datesearch: Date;
+    setOpenSearch: React.Dispatch<SetStateAction<boolean>>;
+    datelast: Date;
+    setOpenlast: React.Dispatch<SetStateAction<boolean>>;
+    opensearch: boolean;
+    setDateSearch: React.Dispatch<SetStateAction<Date>>;
+    openlast: boolean;
+    setDateLast: React.Dispatch<SetStateAction<Date>>;
+    tableData: AttendanceHistoryResponse | any;
+    fetching: boolean;
+    errorHandlerVisibility: boolean;
+    errorHandlerMessage: string;
+    errorHandlerClicked: (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => void;
+};
 
 const AttendanceHistoryView = (props: Props) => {
-
-    const { datesearch, setOpenSearch, datelast, setOpenlast, opensearch, setDateSearch,
-        openlast, setDateLast, tableData, fetching, errorHandlerVisibility, errorHandlerMessage,
-        errorHandlerClicked } = props;
+    const {
+        datesearch,
+        setOpenSearch,
+        datelast,
+        setOpenlast,
+        opensearch,
+        setDateSearch,
+        openlast,
+        setDateLast,
+        tableData,
+        fetching,
+        errorHandlerVisibility,
+        errorHandlerMessage,
+        errorHandlerClicked
+    } = props;
 
     return (
         <SafeAreaView style={styles.mainView}>
             <ScrollView>
                 <View style={styles.textOrder}>
-                    <RNText style={styles.textK}>{stringText.selectDate}</RNText>
+                    <RNText style={styles.textK}>
+                        {stringText.selectDate}
+                    </RNText>
                 </View>
                 <View style={styles.ButtonImg}>
-                    <View style={styles.TextImg}>
-                        <TextInput
-                            value={`${moment(datesearch).format('DD/MM/YYYY')}`}
-                            placeholder={stringText.SelectDate}
-                            textAlign="center"
+                    <TouchableOpacity
+                        onPress={() => setOpenSearch(true)}
+                        style={[styles.datePickerWrapper]}
+                    >
+                        <RNText
+                            children={`${moment(datesearch).format(
+                                'DD/MM/YYYY'
+                            )}`}
                             style={styles.inputText}
-                            onPressIn={() => setOpenSearch(true)}
                         />
-                        <TouchableOpacity
-                            onPress={() => setOpenSearch(true)}
-                            style={styles.ImgView}
-                        >
-                            <RNImage
-                                source={require('../../assets/Images/calender.png')}
-                                style={styles.calenderView}
-                            />
-                        </TouchableOpacity>
-                    </View>
-                    <View style={styles.TextImg1}>
-                        <TextInput
-                            value={`${moment(datelast).format('DD/MM/YYYY')}`}
-                            placeholder={stringText.LastDate}
-                            textAlign="center"
+                        <RNImage
+                            source={require('../../assets/Images/calender.png')}
+                            style={styles.calenderView}
+                        />
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                        onPress={() => setOpenlast(true)}
+                        style={[styles.datePickerWrapper]}
+                    >
+                        <RNText
+                            children={`${moment(datelast).format(
+                                'DD/MM/YYYY'
+                            )}`}
                             style={styles.inputText}
-                            onPressIn={() => setOpenlast(true)}
                         />
-                        <TouchableOpacity
-                            onPress={() => setOpenlast(true)}
-                            style={styles.ImgView}
-                        >
-                            <RNImage
-                                source={require('../../assets/Images/calender.png')}
-                                style={styles.calenderView}
-                            />
-                        </TouchableOpacity>
-                    </View>
+                        <RNImage
+                            source={require('../../assets/Images/calender.png')}
+                            style={styles.calenderView}
+                        />
+                    </TouchableOpacity>
                 </View>
                 <DatePicker
                     modal
@@ -106,9 +123,7 @@ const AttendanceHistoryView = (props: Props) => {
                 />
                 {tableData?.tableData?.length > 0 && (
                     <View style={styles.TableView}>
-                        <Table
-                            borderStyle={styles.TableBorder}
-                        >
+                        <Table borderStyle={styles.TableBorder}>
                             <Row
                                 data={tableData?.tableHead}
                                 style={styles.head}
@@ -127,21 +142,16 @@ const AttendanceHistoryView = (props: Props) => {
                     errorHandlerClicked={errorHandlerClicked}
                 />
             </ScrollView>
-            {
-                !(tableData?.tableData?.length > 0) && !fetching &&
-                    <View
-                        style={styles.notAvailableView}
-                    >
-                        <RNText
-                            style={styles.DataAvaibleText}
-                        >
-                            {stringText.DataNotAvailable}
-                        </RNText>
-                    </View>
-            }
+            {!(tableData?.tableData?.length > 0) && !fetching && (
+                <View style={styles.notAvailableView}>
+                    <RNText style={styles.DataAvaibleText}>
+                        {stringText.DataNotAvailable}
+                    </RNText>
+                </View>
+            )}
             <Spinner animating={fetching} />
         </SafeAreaView>
-    )
-}
+    );
+};
 
 export default AttendanceHistoryView;

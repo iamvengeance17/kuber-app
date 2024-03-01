@@ -106,7 +106,7 @@ const DrsOnLeaveView = (props: Props) => {
                             />
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
-                        {leavdata?.data?.map((item: any) => (
+                        {leavdata?.data?.length>0 ? leavdata?.data?.map((item: any) => (
                             <DRsOnLeavesCard
                                 navigation={navigation}
                                 actionButtonClicked={actionButtonClicked}
@@ -117,7 +117,16 @@ const DrsOnLeaveView = (props: Props) => {
                                 }
                                 data={item}
                             />
-                        ))}
+                        )): <View
+                        style={{
+                            flex: 1,
+                            marginTop:100,
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                        }}
+                    >
+                        <RNText style={styles.titleText}>No Data Found</RNText>
+                    </View>}
                     </ScrollView>
                 </View>
             </ScrollView>

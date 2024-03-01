@@ -238,6 +238,11 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: 20,
         marginVertical: 20
+    },
+    errorText:{
+        fontSize:14,
+        color:color.DARK_RED,
+        marginVertical:4
     }
 });
 

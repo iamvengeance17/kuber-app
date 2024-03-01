@@ -138,7 +138,32 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         color: color.BLACK,
         textAlign: 'center'
-    }
+    },
+    activityIndicatorContainerSR: {
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingVertical:10
+    },
+    spinnerStyleSR: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        position: 'absolute',
+        opacity: 0.8,
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        backgroundColor: 'rgba(0,0,0,0)'
+    },
+    spinnerStyle1SR: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+    },
 });
 
 export default styles;

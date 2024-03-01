@@ -50,6 +50,7 @@ const userAttendanceInSlice = createSlice({
         state.attendanceData = action.payload;
       })
       .addCase(postAttendanceData.rejected, (state, action) => {
+        
         state.isLoading = false;
         state.error = action.payload
       });

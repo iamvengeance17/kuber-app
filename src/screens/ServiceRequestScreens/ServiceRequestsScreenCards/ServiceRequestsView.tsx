@@ -1,5 +1,11 @@
-import React from 'react';
-import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import React, { Ref } from 'react';
+import {
+    ActivityIndicator,
+    FlatList,
+    SafeAreaView,
+    TouchableOpacity,
+    View
+} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import styles from './styles';
 import { color } from '../../../utils/constants/color';
@@ -28,7 +34,7 @@ const priorityTypeData = [
 ];
 
 type Props = {
-    GoToEditServiceRequests: (srData?: {}) => void;
+    GoToEditServiceRequests: (srId: string) => void;
     GoToAddServiceRequests: () => void;
     serviceData: ServiceDataTypes[];
     queryStr: string;
@@ -38,13 +44,17 @@ type Props = {
     fetching: boolean;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
-    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void;
+    errorHandlerClicked: (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => void;
     handelOnScrollEnd: () => void;
     handleRefresh: () => void;
     isRefreshing: boolean;
     statusCode: { label: string; value: number };
-    noDataFound: boolean;
+    fetchingLoadMore: boolean;
     priorityCode: { label: string; value: number };
+    flatListRef: any;
 };
 
 const ServiceRequestsView: React.FC<Props> = ({
@@ -53,10 +63,10 @@ const ServiceRequestsView: React.FC<Props> = ({
     serviceData,
     queryStr,
     handelOnChange,
-    noDataFound,
     handelOnChangeStatus,
     handelOnChangePriority,
     fetching,
+    fetchingLoadMore,
     errorHandlerVisibility,
     errorHandlerMessage,
     errorHandlerClicked,
@@ -64,11 +74,28 @@ const ServiceRequestsView: React.FC<Props> = ({
     handleRefresh,
     isRefreshing,
     statusCode,
-    priorityCode
+    priorityCode,
+    flatListRef
 }) => {
     const renderItem = ({ item }: { item: ServiceDataTypes }) => (
-        <ServiceRequestCard serviceRequestData={item} GoToEditServiceRequests={GoToEditServiceRequests} />
+        <ServiceRequestCard
+            serviceRequestData={item}
+            GoToEditServiceRequests={GoToEditServiceRequests}
+        />
     );
+
+    const renderFooter = () => {
+        return (
+            <View style={styles.activityIndicatorContainerSR}>
+                <ActivityIndicator
+                    animating={fetchingLoadMore}
+                    size="large"
+                    color={color.DARK_BLUE}
+                    style={styles.spinnerStyle1SR}
+                />
+            </View>
+        );
+    };
 
     return (
         <SafeAreaView style={styles.mainSafeAreaView}>
@@ -82,11 +109,13 @@ const ServiceRequestsView: React.FC<Props> = ({
                         itemTextStyle={{ color: color.BLACK }}
                         selectedTextStyle={{ color: color.BLACK }}
                         maxHeight={600}
-                        value={statusCode?.toString()}
+                        value={statusCode}
                         labelField="label"
                         valueField="value"
                         placeholder={stringText.FilterStatus}
-                        onChange={(item) => handelOnChangeStatus(item.label, Number(item.value))}
+                        onChange={(item) =>
+                            handelOnChangeStatus(item.label, Number(item.value))
+                        }
                     />
                     <Dropdown
                         style={styles.dropDown}
@@ -95,33 +124,52 @@ const ServiceRequestsView: React.FC<Props> = ({
                         itemTextStyle={{ color: color.BLACK }}
                         selectedTextStyle={{ color: color.BLACK }}
                         maxHeight={600}
-                        value={priorityCode?.toString()}
+                        value={priorityCode}
                         labelField="label"
                         valueField="value"
                         placeholder={stringText.FilterPriority}
-                        onChange={(item) => handelOnChangePriority(item.label, Number(item.value))}
+                        onChange={(item) =>
+                            handelOnChangePriority(
+                                item.label,
+                                Number(item.value)
+                            )
+                        }
                     />
                 </View>
             </View>
 
-            {noDataFound ? (
-                <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                    <RNText style={styles.titleText}>No Data Found</RNText>
-                </View>
-            ) : (
+            {serviceData.length > 0 ? (
                 <FlatList
+                    ref={flatListRef}
                     data={serviceData}
                     renderItem={renderItem}
-                    keyExtractor={(item: ServiceDataTypes) => item.id.toString()}
-                    onScrollEndDrag={handelOnScrollEnd}
+                    keyExtractor={(item: ServiceDataTypes) =>
+                        item.id.toString()
+                    }
+                    onEndReached={handelOnScrollEnd}
+                    onEndReachedThreshold={0.6}
                     style={styles.serviceRequestsCardWrapper}
                     showsVerticalScrollIndicator={false}
                     refreshing={isRefreshing}
                     onRefresh={handleRefresh}
+                    ListFooterComponent={renderFooter}
                 />
+            ) : (
+                <View
+                    style={{
+                        flex: 1,
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                    }}
+                >
+                    <RNText style={styles.titleText}>No Data Found</RNText>
+                </View>
             )}
 
-            <TouchableOpacity style={styles.ButtonView} onPress={GoToAddServiceRequests}>
+            <TouchableOpacity
+                style={styles.ButtonView}
+                onPress={GoToAddServiceRequests}
+            >
                 <Ionicons name="add" size={24} color={color.WHITE} />
             </TouchableOpacity>
 

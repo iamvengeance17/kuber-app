@@ -5,6 +5,7 @@ import { httpGet, httpPost } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import { Alert, ToastAndroid } from 'react-native';
+import moment from 'moment';
 
 export type Props = {
     navigation: any;
@@ -79,8 +80,8 @@ const priorityData = [
 ];
 
 const statusData = [
-    { label: 'Open', value: '1' },
-    { label: 'Close', value: '2' }
+    { label: 'Open', value: '0' },
+    { label: 'Close', value: '1' }
 ];
 
 const EditServiceRequests = (props: Props) => {
@@ -127,6 +128,9 @@ const EditServiceRequests = (props: Props) => {
         leaveFor: 0,
         userId: 0
     });
+    const [startDate, setStartDate] = useState<Date>(new Date());
+    const [endDate, setEndDate] = useState<Date>(new Date());
+
     const [serviceDataInput, setServiceDataInput] = useState<ServiceDataTypes>({
         id: null,
         id_department: null,
@@ -156,10 +160,10 @@ const EditServiceRequests = (props: Props) => {
         comments: [],
         leaveDates: {
             id_employee: 0,
-            leave_start_date: '',
-            leave_end_date: ''
+            leave_start_date: startDate.toISOString(),
+            leave_end_date: endDate.toISOString()
         },
-        leaveFor: 0,
+        leaveFor: 1,
         userId: 0
     });
     const [departmentData, setDepartmentData] = useState<departmentType[]>([]);
@@ -171,17 +175,17 @@ const EditServiceRequests = (props: Props) => {
     });
     const [requestType, setRequestType] = useState<requestDropDownType>({
         label: serviceData?.issues?.title,
-        value: serviceData?.issues
+        value: { id: -1, title: '' }
     });
 
     const [priority, setPriority] = useState<priorityType>({
         label: '',
-        value: serviceData.priority
+        value: serviceData?.priority
     });
 
     const [currentStatus, setCurrentStatus] = useState<currentStatusType>({
-        label: '',
-        value: serviceData.priority
+        label: 'Open',
+        value: '0'
     });
 
     const buttons = ['Self', 'DRs'];
@@ -189,11 +193,10 @@ const EditServiceRequests = (props: Props) => {
 
     const [startDateOpen, setStartDateOpen] = useState<boolean>(false);
     const [endDateOpen, setEndDateOpen] = useState<boolean>(false);
-    const [startDate, setStartDate] = useState<Date>(new Date());
-    const [endDate, setEndDate] = useState<Date>(new Date());
 
     const [isAddCommentOpen, setIsAddCommentOpen] = useState<boolean>(false);
     const [comment, setComment] = useState('');
+    const [errors, setErrors] = useState<any>({});
 
     const DeparmentDropDownData = departmentData.map(
         (item: departmentType) => ({
@@ -220,24 +223,27 @@ const EditServiceRequests = (props: Props) => {
             label: serviceData?.department?.dept_name,
             value: serviceData?.department
         });
+
         setRequestType({
             label: serviceData?.issues?.title,
             value: serviceData?.issues
         });
-    }, [serviceData?.id]);
-
-    
+    }, [serviceData?.id, serviceData?.issues]);
 
     useEffect(() => {
         setFetching(true);
         if (srId) {
-            getSrDataById(srId)
+            getSrDataById(srId);
         }
         httpGet(`/department`)
             .then((response: any) => {
                 const departments = JSON.parse(response)?.data;
                 setDepartmentData(departments);
-                if (serviceData) {
+                setServiceDataInput({
+                    ...serviceDataInput,
+                    department: departments[0]
+                });
+                if (serviceData?.id) {
                     getDepartmentById(serviceData.department.id);
                 } else {
                     getDepartmentById(departments[0].id);
@@ -284,6 +290,18 @@ const EditServiceRequests = (props: Props) => {
                 }
             });
     };
+
+    useEffect(() => {
+        setServiceDataInput({
+            ...serviceDataInput,
+            leaveDates: {
+                ...serviceDataInput.leaveDates,
+                leave_start_date: startDate.toISOString(),
+                leave_end_date: endDate.toISOString()
+            }
+        });
+ 
+    }, [startDate, endDate]);
 
     useEffect(() => {
         getSrDataById(srId);
@@ -339,81 +357,154 @@ const EditServiceRequests = (props: Props) => {
 
     const isFormValid = (data: any) => {
         const requiredFields = [
-            'department',
-            'issues',
-            'priority',
-            'title',
-            'description'
+            { field: 'department', label: 'Department' },
+            { field: 'issues', label: 'Issue' },
+            { field: 'priority', label: 'Priority' },
+            { field: 'title', label: 'Title' },
+            { field: 'description', label: 'Description' },
+            { field: 'leaveDates', label: 'leaveDates' }
         ];
-        for (const field of requiredFields) {
+
+        let isValid = true;
+        const newErrors: any = {};
+
+        for (const { field, label } of requiredFields) {
             if (!data[field]) {
-                Alert.alert('Error', `Please fill in ${field}`);
-                return false;
+                newErrors[field] = `Please fill in ${label}`;
+                isValid = false;
+            }
+
+            if (field === 'title' && data[field]) {
+                const regex = /^[a-zA-Z0-9\s]+$/;
+                const isValidFormat = regex.test(data[field]);
+                const startsWithSpace = /^\s/.test(data[field]);
+
+                if (!isValidFormat) {
+                    newErrors[field] =
+                        'Title must contain only strings and numbers.';
+                    isValid = false;
+                } else if (startsWithSpace) {
+                    newErrors[field] =
+                        'Title should not start with empty spaces.';
+                    isValid = false;
+                }
+            }
+
+            if (field === 'description' && data[field]) {
+                const regex = /^[a-zA-Z0-9\s]+$/;
+                const isValidFormat = regex.test(data[field]);
+                const startsWithSpace = /^\s/.test(data[field]);
+
+                if (!isValidFormat) {
+                    newErrors[field] =
+                        'Description must contain only strings and numbers.';
+                    isValid = false;
+                } else if (startsWithSpace) {
+                    newErrors[field] =
+                        'Description should not start with empty spaces.';
+                    isValid = false;
+                }
+            }
+
+            if (field === 'issues' && !data[field].id) {
+                newErrors[field] = `Please Select ${label}`;
+                isValid = false;
+            }
+            if (field === 'leaveDates') {
+                const { leave_start_date, leave_end_date } = data[field];
+                const startDate = new Date(leave_start_date);
+                const endDate = new Date(leave_end_date);
+                const today = new Date();
+    
+                if (endDate < startDate) {
+                    newErrors[field] =
+                        'End date cannot be smaller than the start date';
+                    isValid = false;
+                }
+    
+                if (startDate > today) {
+                    newErrors[field] =
+                        'Start date must be a future date';
+                    isValid = false;
+                }
             }
         }
-        return true;
-    };
 
-    
+        setErrors(newErrors);
+
+        return isValid;
+    };
 
     const handelSave = () => {
-        if (isFormValid(serviceDataInput)) {
-            console.log("all fields are filled",{
-                id_department: serviceDataInput.department.id,
-                priority: serviceDataInput.priority,
-                status: serviceDataInput.status,
-                title: serviceDataInput.title,
-                id_issue_type: serviceDataInput.issues.id,
-                leave_for: serviceDataInput.leaveFor,
-                employeeId: serviceDataInput.employeeId,
-                description: serviceDataInput.description,
-                leave_start_date: '',
-                leave_end_date: '',
-                project_group: serviceDataInput.project_group
-            });
-            
-            httpPost(`/service-requests`, {
-                id_department: serviceDataInput.department.id,
-                priority: serviceDataInput.priority,
-                status: serviceDataInput.status,
-                title: serviceDataInput.title,
-                id_issue_type: serviceDataInput.issues.id,
-                leave_for: serviceDataInput.leaveFor,
-                employeeId: serviceDataInput.employeeId,
-                description: serviceDataInput.description,
-                leave_start_date: '',
-                leave_end_date: '',
-                project_group: serviceDataInput.project_group
-            })
-                .then((res) => {
-                    navigation.navigate(
-                        navigationStringText.ServiceRequestsScreenCards
-                    );
-                })
-                .catch((err) => console.log(err));
+        if (!isFormValid(serviceDataInput)) {
+            return;
         }
+        setFetching(true);
+
+        httpPost(`/service-requests`, {
+            id_department: serviceDataInput.department.id,
+            priority: serviceDataInput.priority,
+            status: serviceDataInput.status,
+            title: serviceDataInput.title,
+            id_issue_type: serviceDataInput.issues.id,
+            leave_for: serviceDataInput.leaveFor,
+            employeeId: serviceDataInput.employeeId,
+            description: serviceDataInput.description,
+            leave_start_date: serviceDataInput.leaveDates.leave_start_date,
+            leave_end_date: serviceDataInput.leaveDates.leave_end_date,
+            project_group: serviceDataInput.project_group
+        })
+            .then((res) => {
+                setFetching(false);
+                navigation.navigate(
+                    navigationStringText.ServiceRequestsScreenCards,
+                    { refresh: true }
+                );
+            })
+            .catch((err) => console.log(err))
+            .finally(() => setFetching(false));
     };
 
-    const getSrDataById = (srId:string) =>{
-        setFetching(true)
+    const getSrDataById = (srId: string) => {
+        setFetching(true);
         httpGet(`service-request?id=${srId}`)
-        .then((response: any) => {
-            const srData = JSON.parse(response)?.data;
+            .then((response: any) => {
+                const srData = JSON.parse(response)?.data;
                 setServiceData(srData);
-            setFetching(false);
-            
-        })
-        .catch((err) => {
-            setFetching(false);
-            console.log(err);
-            
-            if (err?.response?.data?.message) {
-                errorHandlerClicked(true, err?.response?.data?.message);
-            } else {
-                errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
-            }
-        });
-    }
+                setPriority(
+                    priorityData[
+                        priorityData.findIndex(
+                            (item) =>
+                                item.value.toString() ===
+                                srData.priority.toString()
+                        )
+                    ]
+                );
+                setCurrentStatus(
+                    statusData[
+                        statusData.findIndex(
+                            (item) =>
+                                item.value.toString() ===
+                                srData?.status.toString()
+                        )
+                    ]
+                );
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                console.log(err);
+
+                if (err?.response?.data?.message) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
+    };
 
     const handelPostComment = () => {
         setIsAddCommentOpen(!isAddCommentOpen);
@@ -425,10 +516,12 @@ const EditServiceRequests = (props: Props) => {
             request_status: serviceData.status
         })
             .then((res) => {
-                ToastAndroid.show("Comment Added Successfully",ToastAndroid.SHORT)
+                ToastAndroid.show(
+                    'Comment Added Successfully',
+                    ToastAndroid.SHORT
+                );
                 setComment('');
-                getSrDataById(srId)
-               
+                getSrDataById(srId);
             })
             .catch((err) => console.log(err));
     };
@@ -441,6 +534,7 @@ const EditServiceRequests = (props: Props) => {
             DeparmentDropDownData={DeparmentDropDownData}
             requestTypeDataFromDB={requestTypeDataFromDB}
             requestTypeData={requestTypeData}
+            errors={errors}
             departmentData={departmentData}
             serviceData={serviceData}
             handelUpdateServiceData={handelUpdateServiceData}
