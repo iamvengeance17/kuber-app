@@ -703,7 +703,7 @@ const ServiceRequestsNavigationCardsScreen = (props: any) => {
     const { navigation } = props;
 
     return (
-        <Stack.Navigator>
+        <Stack.Navigator initialRouteName={navigationStringText.ServiceRequestsScreenCards}>
             <Stack.Screen
                 name={navigationStringText.ServiceRequestsScreenCards}
                 component={ServiceRequestsScreenCards}
@@ -916,7 +916,7 @@ const EmployeeTreeDetails = (props: any) => {
     const { navigation } = props;
 
     return (
-        <Stack.Navigator>
+        <Stack.Navigator initialRouteName={navigationStringText.EmployeeTreeDetailsScreen}>
             <Stack.Screen
                 name={navigationStringText.EmployeeTreeDetailsScreen}
                 component={EmplyeeTreeScreen}
@@ -1028,7 +1028,7 @@ const DRsOnLeaveCards = (props: any) => {
     return (
         <Stack.Navigator>
             <Stack.Screen
-                name={navigationStringText.EmployeeTreeDetailsScreen}
+                name={navigationStringText.DRsOnLeaveScreenCards}
                 component={DRsOnLeaveScreenCards}
                 options={{
                     headerTitleAlign: 'left',

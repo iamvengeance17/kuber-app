@@ -18,6 +18,7 @@ import { stringText } from '../../utils/constants/stringsText';
 import ActionStatusPopUpView from '../ActionStatusPopUp/ActionStatusPopUpView';
 import DRsOnLeavesCard from './DRsOnLeavesCard';
 import SearchBar from '../../component/SearchBar';
+import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 
 const statusDropDownData = [
     { label: 'Pending', value: '0' },
@@ -25,29 +26,34 @@ const statusDropDownData = [
     { label: 'Rejected', value: '2' }
 ];
 
-
 export type Props = {
     navigation: any;
-    postLeaveStatus:(leaveId: number, accept: boolean)=>void;
-    setStatus: (label:string,value:any)=>void;
-    status: {label:string,value:string};
-    setMonth: (label:string,value:any)=>void;
+    postLeaveStatus: (leaveId: number, accept: boolean) => void;
+    setStatus: (label: string, value: any) => void;
+    status: { label: string; value: string };
+    setMonth: (label: string, value: any) => void;
     setActionPopupVisibility: Dispatch<SetStateAction<boolean>>;
     monthDropDownData: [];
     actionButtonClicked: (isVisible: boolean) => void;
     isVisible: boolean;
-    month:{label:'',value:number};
+    month: { label: ''; value: number };
     searchText: string;
     setSearchText: (searchText: string) => void;
     leavdata: any;
-    handelChangeStatus:(label:string,value:string)=>void;
-    handelChangeMonth:(label:string,value:number)=>void;
+    handelChangeStatus: (label: string, value: string) => void;
+    handelChangeMonth: (label: string, value: number) => void;
+    errorHandlerMessage: string;
+    errorHandlerVisibility: boolean;
+    errorHandlerClicked: () => void;
 };
 
 const DrsOnLeaveView = (props: Props) => {
     const {
         navigation,
         isVisible,
+        errorHandlerClicked,
+        errorHandlerMessage,
+        errorHandlerVisibility,
         status,
         leavdata,
         monthDropDownData,
@@ -55,10 +61,11 @@ const DrsOnLeaveView = (props: Props) => {
         actionButtonClicked,
         setActionPopupVisibility,
         setSearchText,
-        searchText,handelChangeStatus,handelChangeMonth,
+        searchText,
+        handelChangeStatus,
+        handelChangeMonth,
         postLeaveStatus
     } = props;
-
 
     return (
         <SafeAreaView>
@@ -86,50 +93,61 @@ const DrsOnLeaveView = (props: Props) => {
                             placeholder={stringText.SelectStatus}
                             value={status}
                             onChange={(item) => {
-                                handelChangeStatus(item.label,item.value);
+                                handelChangeStatus(item.label, item.value);
                             }}
                         />
-                            <Dropdown
-                                style={styles.dropdown}
-                                data={monthDropDownData}
-                                maxHeight={600}
-                                placeholderStyle={{ color: color.BLACK }}
-                                itemTextStyle={{ color: color.BLACK }}
-                                selectedTextStyle={{ color: color.BLACK }}
-                                labelField="label"
-                                valueField="value"
-                                placeholder={stringText.SelectMonth}
-                                value={month}
-                                onChange={(item) => {
-                                    handelChangeMonth(item.label,item.value);
-                                }}
-                            />
+                        <Dropdown
+                            style={styles.dropdown}
+                            data={monthDropDownData}
+                            maxHeight={600}
+                            placeholderStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK }}
+                            selectedTextStyle={{ color: color.BLACK }}
+                            labelField="label"
+                            valueField="value"
+                            placeholder={stringText.SelectMonth}
+                            value={month}
+                            onChange={(item) => {
+                                handelChangeMonth(item.label, item.value);
+                            }}
+                        />
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
-                        {leavdata?.data?.length>0 ? leavdata?.data?.map((item: any) => (
-                            <DRsOnLeavesCard
-                                navigation={navigation}
-                                actionButtonClicked={actionButtonClicked}
-                                isVisible={isVisible}
-                                postLeaveStatus={postLeaveStatus}
-                                setActionPopupVisibility={
-                                    setActionPopupVisibility
-                                }
-                                data={item}
-                            />
-                        )): <View
-                        style={{
-                            flex: 1,
-                            marginTop:100,
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                        }}
-                    >
-                        <RNText style={styles.titleText}>No Data Found</RNText>
-                    </View>}
+                        {leavdata?.data?.length > 0 ? (
+                            leavdata?.data?.map((item: any) => (
+                                <DRsOnLeavesCard
+                                    navigation={navigation}
+                                    actionButtonClicked={actionButtonClicked}
+                                    isVisible={isVisible}
+                                    postLeaveStatus={postLeaveStatus}
+                                    setActionPopupVisibility={
+                                        setActionPopupVisibility
+                                    }
+                                    data={item}
+                                />
+                            ))
+                        ) : (
+                            <View
+                                style={{
+                                    flex: 1,
+                                    marginTop: 100,
+                                    alignItems: 'center',
+                                    justifyContent: 'center'
+                                }}
+                            >
+                                <RNText style={styles.titleText}>
+                                    No Data Found
+                                </RNText>
+                            </View>
+                        )}
                     </ScrollView>
                 </View>
             </ScrollView>
+            <ErrorHandlerPopup
+                errorHandlerClicked={errorHandlerClicked}
+                errorHandlerMessage={errorHandlerMessage}
+                visible={errorHandlerVisibility}
+            />
         </SafeAreaView>
     );
 };

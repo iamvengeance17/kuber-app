@@ -30,11 +30,15 @@ import DatePicker from 'react-native-date-picker';
 import AddCommentModel from './AddCommentModel';
 import RNImage from '../../component/RNImage';
 import moment from 'moment';
+import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 
 export type Props = {
     navigation: any;
     serviceData: ServiceDataTypes;
     departmentData: departmentType[];
+    errorHandlerMessage: string;
+    errorHandlerVisibility: boolean;
+    errorHandlerClicked: () => void;
     requestTypeData: requestType[];
     handelUpdateServiceData: (
         name: string,
@@ -85,6 +89,9 @@ const EditServiceRequestsView = (props: Props) => {
         departmentData,
         DeparmentDropDownData,
         requestTypeData,
+        errorHandlerClicked,
+        errorHandlerMessage,
+        errorHandlerVisibility,
         getDepartmentById,
         errors,
         handelUpdateServiceData,
@@ -652,6 +659,11 @@ const EditServiceRequestsView = (props: Props) => {
                 comment={comment}
                 setComment={setComment}
                 handelPostComment={handelPostComment}
+            />
+            <ErrorHandlerPopup
+                errorHandlerClicked={errorHandlerClicked}
+                errorHandlerMessage={errorHandlerMessage}
+                visible={errorHandlerVisibility}
             />
             <Spinner animating={fetching} />
         </SafeAreaView>

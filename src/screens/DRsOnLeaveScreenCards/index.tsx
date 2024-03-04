@@ -122,6 +122,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
             leaveId,
             leaveStatus: accept
         };
+
         
         httpPost('/leaves/statusUpdate', payload)
             .then((response:any) => {
@@ -130,8 +131,6 @@ const DRsOnLeaveScreenCards = (props: Props) => {
             })
             .catch((err: any) => {
                 setFetching(false);
-                console.log(err);
-                
                 if (
                     err?.response?.data?.message !== undefined &&
                     err?.response?.data?.message !== null &&
@@ -166,6 +165,9 @@ const DRsOnLeaveScreenCards = (props: Props) => {
             postLeaveStatus={postLeaveStatus}
             status={status}
             month={month}
+            errorHandlerClicked={errorHandlerClicked}
+            errorHandlerMessage={errorHandlerMessage}
+            errorHandlerVisibility={errorHandlerVisibility}
             isVisible={actionPopupVisibility}
             actionButtonClicked={actionButtonClicked}
             navigation={navigation}

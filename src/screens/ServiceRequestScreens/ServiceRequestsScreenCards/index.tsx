@@ -93,7 +93,6 @@ const ServiceRequestsScreenCards = (props: Props) => {
 
     const searchByQuery = (query: string, status: number, priority: number) => {
         setFetching(true);
-
         httpGet(
             `/service-requests?page=0&pageSize=30&searchString=${query}&status=${
                 status !== -1 ? status : ''
@@ -101,7 +100,7 @@ const ServiceRequestsScreenCards = (props: Props) => {
         )
             .then((response: any) => {
                 const srData = JSON.parse(response)?.data?.data;
-                setFilteredData(srData);
+                setFilteredData(srData.length>0?srData:[]);
                 setFetching(false);
 
                 if (flatListRef.current) {
@@ -144,6 +143,10 @@ const ServiceRequestsScreenCards = (props: Props) => {
     const handleRefresh = () => {
         setIsRefreshing(true);
         fetchData(true);
+        setQueryStr('');
+        setStatusCode({ label: 'All', value: -1 });
+        setPriorityCode({ label: 'All', value: -1 });
+ 
     };
 
     const handleLoadMore = () => {

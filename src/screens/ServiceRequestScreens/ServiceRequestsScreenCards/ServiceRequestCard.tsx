@@ -58,8 +58,9 @@ const ServiceRequestCard: React.FC<{
                 <View style={styles.serviceRequestsCardRightContent}>
                     <TouchableOpacity
                     activeOpacity={0.8}
-                    style={{gap:10,paddingHorizontal:12}}
-                    onPress={() => GoToEditServiceRequests(serviceRequestData.id)}>
+                    onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
+                        style={{gap:10,paddingHorizontal:12}}
+                    >
                     <View
                         style={[
                             styles.priorityWrapper,

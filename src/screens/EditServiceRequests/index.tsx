@@ -300,7 +300,6 @@ const EditServiceRequests = (props: Props) => {
                 leave_end_date: endDate.toISOString()
             }
         });
- 
     }, [startDate, endDate]);
 
     useEffect(() => {
@@ -415,16 +414,15 @@ const EditServiceRequests = (props: Props) => {
                 const startDate = new Date(leave_start_date);
                 const endDate = new Date(leave_end_date);
                 const today = new Date();
-    
+
                 if (endDate < startDate) {
                     newErrors[field] =
                         'End date cannot be smaller than the start date';
                     isValid = false;
                 }
-    
+
                 if (startDate > today) {
-                    newErrors[field] =
-                        'Start date must be a future date';
+                    newErrors[field] = 'Start date must be a future date';
                     isValid = false;
                 }
             }
@@ -435,34 +433,39 @@ const EditServiceRequests = (props: Props) => {
         return isValid;
     };
 
-    const handelSave = () => {
+    const handelSave = async() => {
         if (!isFormValid(serviceDataInput)) {
             return;
         }
+
         setFetching(true);
 
-        httpPost(`/service-requests`, {
-            id_department: serviceDataInput.department.id,
-            priority: serviceDataInput.priority,
-            status: serviceDataInput.status,
-            title: serviceDataInput.title,
-            id_issue_type: serviceDataInput.issues.id,
-            leave_for: serviceDataInput.leaveFor,
-            employeeId: serviceDataInput.employeeId,
-            description: serviceDataInput.description,
-            leave_start_date: serviceDataInput.leaveDates.leave_start_date,
-            leave_end_date: serviceDataInput.leaveDates.leave_end_date,
-            project_group: serviceDataInput.project_group
-        })
-            .then((res) => {
-                setFetching(false);
-                navigation.navigate(
-                    navigationStringText.ServiceRequestsScreenCards,
-                    { refresh: true }
-                );
-            })
-            .catch((err) => console.log(err))
-            .finally(() => setFetching(false));
+        try {
+            setFetching(true);
+            await httpPost(`/service-requests`, {
+                id_department: serviceDataInput.department.id,
+                priority: serviceDataInput.priority,
+                status: serviceDataInput.status,
+                title: serviceDataInput.title,
+                id_issue_type: serviceDataInput.issues.id,
+                leave_for: serviceDataInput.leaveFor,
+                employeeId: serviceDataInput.employeeId,
+                description: serviceDataInput.description,
+                leave_start_date: serviceDataInput.leaveDates.leave_start_date,
+                leave_end_date: serviceDataInput.leaveDates.leave_end_date,
+                project_group: serviceDataInput.project_group
+            });
+            setFetching(false);
+            navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
+        } catch (err) {
+            setFetching(false);
+            console.log(err);
+            if (err?.response?.data?.message) {
+                errorHandlerClicked(true, err?.response?.data?.message);
+            } else {
+                errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
+            }
+        }
     };
 
     const getSrDataById = (srId: string) => {
@@ -523,12 +526,25 @@ const EditServiceRequests = (props: Props) => {
                 setComment('');
                 getSrDataById(srId);
             })
-            .catch((err) => console.log(err));
+            .catch((err) => {
+                setFetching(false);
+                console.log(err);
+
+                if (err?.response?.data?.message) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
     };
 
     return (
         <EditServiceRequestsView
             navigation={navigation}
+            errorHandlerClicked={errorHandlerClicked}
             setServiceData={setServiceData}
             getDepartmentById={getDepartmentById}
             DeparmentDropDownData={DeparmentDropDownData}
@@ -545,6 +561,8 @@ const EditServiceRequests = (props: Props) => {
             setRequestType={setRequestType}
             priority={priority}
             priorityData={priorityData}
+            errorHandlerMessage={errorHandlerMessage}
+            errorHandlerVisibility={errorHandlerVisibility}
             setPriority={setPriority}
             currentStatus={currentStatus}
             setCurrentStatus={setCurrentStatus}
