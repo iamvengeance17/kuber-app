@@ -36,13 +36,14 @@ const DRsOnLeaveScreenCards = (props: Props) => {
 
     useEffect(() => {
         fetchMonth();
-        fetchData();
         handelChangeStatus('Accepted','1')
     },[]);
 
     useEffect(()=>{
-        fetchData()
-    },[month,status])
+        if (month.value && month.value!==-1 && status.value) {
+            fetchData()
+        }
+    },[month.value,status.value])
     
     
 
