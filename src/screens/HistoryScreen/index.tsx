@@ -38,10 +38,11 @@ const History = () => {
         if (foodHistoryData?.length > 0) {
             foodHistoryData?.map(
                 (item: any, index: number) => {
-                    const tempDate = item?.order_date
-                        ?.split(' ')?.[0]
-                        ?.split('-');
-                    const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
+                    // const tempDate = item?.order_date
+                    //     ?.split(' ')?.[0]
+                    //     ?.split('-');
+                    // const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
+                    const date = item.date;
                     const innerItem = [
                         date,
                         getOrderIdViewCell(
