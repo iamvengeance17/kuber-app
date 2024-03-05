@@ -98,9 +98,7 @@ const DRsOnLeavesCard = (props: Props) => {
                     <View style={styles.serviceRequestsCardRightContent}>
                         <TouchableOpacity
                             onPress={() => (
-                                setPopupVisibility(!popupVisibility),
-                                setEmpName(data.name),
-                                setMessage(stringText.AreYouSureWantToReject)
+                                handelStatusChange(data, stringText.AreYouSureWantToReject)
                             )}
                             style={[styles.priorityWrapper]}
                         >

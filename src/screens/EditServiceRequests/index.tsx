@@ -303,7 +303,9 @@ const EditServiceRequests = (props: Props) => {
     }, [startDate, endDate]);
 
     useEffect(() => {
-        getSrDataById(srId);
+        if (srId) {
+            getSrDataById(srId);
+        }
     }, [srId]);
 
     const handelUpdateServiceData = (
@@ -439,6 +441,7 @@ const EditServiceRequests = (props: Props) => {
         }
 
         setFetching(true);
+    
 
         try {
             setFetching(true);
