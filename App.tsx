@@ -23,6 +23,7 @@ import RNButton from './src/component/RNButton';
 import ToggleButton from 'react-native-paper/lib/typescript/src/components/ToggleButton/ToggleButton';
 import RNText from './src/component/RNText';
 import Spinner from './src/component/Loader';
+import RNImage from './src/component/RNImage';
 
 const App = () => {
 
@@ -72,6 +73,13 @@ const App = () => {
                                 justifyContent: 'center',
                             }}
                         >
+                            <RNImage source={require("./src/assets/Images/NoInternet.png")}
+                            style={{
+                                backgroundColor: color.BACKGROUND_COLOR,
+                                alignItems: 'center',
+                                justifyContent: 'center',width: 110, height: 110 ,}}
+                            resizeMode="cover"
+                            />
                             {isLoading ? (
                                 <Spinner animating={isLoading} />
                             ) : (
