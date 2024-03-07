@@ -24,5 +24,13 @@ export const navigationStringText = {
     DRsOnLeave:"DRs On Leave",
     DRsOnLeaveCards:"DRs On Leave Cards",
     DRsOnLeaveScreenCards:"DRs On Leave Screen Cards",
-    ServiceRequestsScreenCardsDrawer:"ServiceRequestsScreenCardsDrawer"
+    ServiceRequestsScreenCardsDrawer:"ServiceRequestsScreenCardsDrawer",
+    EmployeeList:"Employee List",
+    EmployeeListScreen:"EmployeeListScreen",
+    EmployeeInfo:"Employee Info",
+    EmployeeInfoScreen:"EmployeeInfoScreen",
+    BackgroundInfo:"Background Info",
+    BackgroundInfoScreen:"BackgroundInfoScreen",
+    AssetDetails:"Asset Details",
+    AssetDetailsScreen:"AssetDetailsScreen"
 }
