@@ -80,5 +80,10 @@ export const stringText = {
     EndDate:"End Date",
     FilterStatus:"Status" ,
     FilterPriority:"Priority",
-    Post:"Post"
+    Post:"Post",
+    LaptopId:"LAPTOP ID",
+    Ram:"RAM",
+    HardDisk:"HARD DISK",
+    Make:"MAKE",
+    AssignedOn:"ASSIGNED ON"
 }

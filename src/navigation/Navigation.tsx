@@ -45,10 +45,10 @@ import { navigationStringText } from '../utils/constants/navigationStringText';
 import DRsOnLeaveScreen from '../screens/DRsOnLeaveScreen';
 import DRsOnLeaveScreenCards from '../screens/DRsOnLeaveScreenCards';
 import { removeUser } from '../services/slice/loginSlice';
-import { useDispatch} from 'react-redux'
+import { useDispatch } from 'react-redux'
 import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
-import AssetDetailsScreen from '../screens/AssetDetailsScreen';
+import AssetDetailsScreen from '../screens/AssetDetailsScreen/AssetDetailsView';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
 
 const Stack = createNativeStackNavigator();
@@ -80,8 +80,8 @@ const NavigationDrawer = (props: any) => {
     };
     useEffect(() => {
         httpGet('/users/user')
-        .then(async (response: any) => {
-            if (response !== null) {
+            .then(async (response: any) => {
+                if (response !== null) {
                     setNamedisplay(JSON.parse(response).data.first_name);
                     setSurnamedisplay(JSON.parse(response).data.last_name);
                     setEmpisplay(JSON.parse(response).data.employee_id);
@@ -177,12 +177,12 @@ const NavigationDrawer = (props: any) => {
     }
 
     const route = useRoute();
-const activeRouteName = getFocusedRouteNameFromRoute(route);
+    const activeRouteName = getFocusedRouteNameFromRoute(route);
 
-const calculateOpacity = (routeName:string) => {
-    return activeRouteName === routeName ? 1 : 0.5;
-  };
-  
+    const calculateOpacity = (routeName: string) => {
+        return activeRouteName === routeName ? 1 : 0.5;
+    };
+
 
     return (
         <Drawer.Navigator
@@ -235,7 +235,7 @@ const calculateOpacity = (routeName:string) => {
                 name={navigationStringText.Attendance}
                 component={AttendanceNavigation}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AttendanceIcon.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.Attendance) }}
@@ -262,7 +262,7 @@ const calculateOpacity = (routeName:string) => {
                 name={navigationStringText.Food}
                 component={FoodNavigation}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.Food) }}
@@ -289,7 +289,7 @@ const calculateOpacity = (routeName:string) => {
                 name={navigationStringText.ServiceRequests}
                 component={ServiceRequestsNavigationCardsScreen}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/SRIcon.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.ServiceRequests) }}
@@ -361,7 +361,7 @@ const calculateOpacity = (routeName:string) => {
                 name={navigationStringText.EmployeeTreeDetails}
                 component={EmployeeTreeDetails}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/DRsIcon.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.EmployeeTreeDetails) }}
@@ -390,7 +390,7 @@ const calculateOpacity = (routeName:string) => {
                 name={navigationStringText.DRsOnLeaveCards}
                 component={DRsOnLeaveCards}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/LeavesIcon.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) }}
@@ -407,7 +407,7 @@ const calculateOpacity = (routeName:string) => {
                         {
                             fontSize: 14,
                             fontFamily: 'Poppins-Regular',
-                             opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) 
+                            opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards)
 
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
@@ -415,11 +415,11 @@ const calculateOpacity = (routeName:string) => {
                 }}
             />
 
-<Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/EmployeeInfo.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) }}
@@ -436,7 +436,7 @@ const calculateOpacity = (routeName:string) => {
                         {
                             fontSize: 14,
                             fontFamily: 'Poppins-Regular',
-                             opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) 
+                            opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards)
 
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
@@ -447,7 +447,7 @@ const calculateOpacity = (routeName:string) => {
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/EmployeeList.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) }}
@@ -464,18 +464,18 @@ const calculateOpacity = (routeName:string) => {
                         {
                             fontSize: 14,
                             fontFamily: 'Poppins-Regular',
-                             opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) 
+                            opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards)
 
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
             />
-             <Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.BackgroundInfo}
                 component={BackgroundInfo}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/BackgrundInfo.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) }}
@@ -492,7 +492,7 @@ const calculateOpacity = (routeName:string) => {
                         {
                             fontSize: 14,
                             fontFamily: 'Poppins-Regular',
-                             opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) 
+                            opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards)
 
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
@@ -500,11 +500,11 @@ const calculateOpacity = (routeName:string) => {
                 }}
             />
 
-<Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.AssetDetails}
                 component={AssetDetails}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AssetDetails.png')}
                             style={{ opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) }}
@@ -521,7 +521,7 @@ const calculateOpacity = (routeName:string) => {
                         {
                             fontSize: 14,
                             fontFamily: 'Poppins-Regular',
-                             opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards) 
+                            opacity: calculateOpacity(navigationStringText.DRsOnLeaveCards)
 
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
@@ -610,7 +610,7 @@ const FoodNavigation = (props: any) => {
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                            onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
                             style={{ marginRight: 24 }}
                         >
                             <Entypo
@@ -728,8 +728,8 @@ const AttendanceNavigation = (props: any) => {
                     ),
                     headerLeft: () => (
                         <TouchableOpacity
-                        onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
-                        style={{ marginRight: 24 }}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
+                            style={{ marginRight: 24 }}
                         >
                             <Entypo
                                 name="menu"
@@ -830,8 +830,8 @@ const ServiceRequestsNavigationCardsScreen = (props: any) => {
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                        onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
-                        style={{ marginRight: 24 }}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
+                            style={{ marginRight: 24 }}
                         >
                             <Entypo
                                 name="menu"
@@ -1043,8 +1043,8 @@ const EmployeeTreeDetails = (props: any) => {
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                        onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
-                        style={{ marginRight: 24 }}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
+                            style={{ marginRight: 24 }}
                         >
                             <Entypo
                                 name="menu"
@@ -1153,8 +1153,8 @@ const DRsOnLeaveCards = (props: any) => {
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                        onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
-                        style={{ marginRight: 24 }}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
+                            style={{ marginRight: 24 }}
                         >
                             <Entypo
                                 name="menu"
@@ -1190,8 +1190,8 @@ const EmployeeInfo = (props: any) => {
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                        onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
-                        style={{ marginRight: 24 }}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
+                            style={{ marginRight: 24 }}
                         >
                             <Entypo
                                 name="menu"
@@ -1227,8 +1227,8 @@ const EmployeeList = (props: any) => {
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                        onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
-                        style={{ marginRight: 24 }}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
+                            style={{ marginRight: 24 }}
                         >
                             <Entypo
                                 name="menu"
@@ -1264,8 +1264,8 @@ const BackgroundInfo = (props: any) => {
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                        onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
-                        style={{ marginRight: 24 }}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
+                            style={{ marginRight: 24 }}
                         >
                             <Entypo
                                 name="menu"
@@ -1301,8 +1301,8 @@ const AssetDetails = (props: any) => {
                     headerShadowVisible: true,
                     headerLeft: () => (
                         <TouchableOpacity
-                        onPress={() => {navigation.openDrawer(),Keyboard.dismiss()}}
-                        style={{ marginRight: 24 }}
+                            onPress={() => { navigation.openDrawer(), Keyboard.dismiss() }}
+                            style={{ marginRight: 24 }}
                         >
                             <Entypo
                                 name="menu"
