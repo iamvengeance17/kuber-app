@@ -48,7 +48,7 @@ import { removeUser } from '../services/slice/loginSlice';
 import { useDispatch } from 'react-redux'
 import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
-import AssetDetailsScreen from '../screens/AssetDetailsScreen/AssetDetailsView';
+import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
 
 const Stack = createNativeStackNavigator();
