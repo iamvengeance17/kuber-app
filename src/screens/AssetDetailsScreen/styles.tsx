@@ -1,28 +1,33 @@
 import { StyleSheet } from "react-native";
-import {color} from '../../utils/constants/color'
+import { color } from '../../utils/constants/color'
 
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding:10
+        padding: 8
     },
     laptopContainer: {
-        flexDirection:'row',
+        flexDirection: 'row',
         padding: 10,
-        borderWidth: 1,
-        borderRadius:6,
-        borderColor: color.ACCENT_BLUE,
-        backgroundColor:color.WHITE,
-        elevation:0.8,
-        shadowColor:color.OFF_WHITE,
-        columnGap:10
+        opacity: 1,
+        borderRadius: 6,
+        backgroundColor: color.WHITE,
+        shadowColor: color.GREAYSCALE,
+        columnGap: 25,
+        shadowOffset: {
+            width: 1,
+            height: 1.8,
+        },
+        shadowOpacity: 1,
+        shadowRadius: 6,
+        elevation: 10
     },
-    laptopIcon:{
-        height:140,
-        width:140
+    laptopIcon: {
+        height: 90,
+        width: 90
     }
-   
+
 })
 
 export default styles

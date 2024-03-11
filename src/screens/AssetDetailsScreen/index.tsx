@@ -2,9 +2,9 @@ import React, { useState, useEffect } from "react";
 import AssetDetailsView from "./AssetDetailsView";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
-import { SafeAreaView, ScrollView, View, Text } from "react-native";
-import { UseDispatch,useDispatch,useSelector } from "react-redux";
-import { fetchAssetDetails,userAssetDetails } from "../../services/slice/assetDetailsSlice";
+import { SafeAreaView, ScrollView, View } from "react-native";
+import { UseDispatch, useDispatch, useSelector } from "react-redux";
+import { fetchAssetDetails, userAssetDetails } from "../../services/slice/assetDetailsSlice";
 
 
 export type Props = {
@@ -16,14 +16,14 @@ export type AssetDetailsType = {
     laptop_model_no: string;
     ram_size: string;
     hard_disk_size: string;
-    assigned_on: Date;
+    assigned_on: string;
 }
 
 
 const AssetDetailsScreen = (props: Props) => {
 
     const dispatch = useDispatch();
-    const {isLoading,error,asset} = useSelector(userAssetDetails);
+    const { isLoading, error, asset } = useSelector(userAssetDetails);
 
     const { navigation } = props;
     const [assetDetails, setAssetDetails] = useState<AssetDetailsType[]>([])
@@ -41,31 +41,63 @@ const AssetDetailsScreen = (props: Props) => {
     };
 
     useEffect(() => {
+        const assetData = asset
+        if (assetData) {
+            setAssetDetails(assetData.map((asset: AssetDetailsType) => ({
+                ...asset,
+                assigned_on: assignedOnDate(asset.assigned_on)
+            })));
+        }
+        setFetching(isLoading)
+    },[asset,isLoading])
+
+
+    useEffect(()=>{
+        if (error){
+            errorHandlerClicked(true,error?.message)
+        }
+    },[error])
+
+
+    useEffect(() => {
         setFetching(true)
-        httpGet(`/assets`)
-            .then((response: any) => {
-                const assetData = JSON.parse(response)?.data;
-                if (assetData) {
-                    setAssetDetails(assetData)
-                }
-                setFetching(false)
-            }
-            ).catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
-                } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            })
+        dispatch(fetchAssetDetails('/assets') as any)
+        // httpGet(`/assets`)
+        //     .then((response: any) => {
+        //         const assetData = JSON.parse(response)?.data;
+        //         if (assetData) {
+
+        //             setAssetDetails(assetData.map((asset: AssetDetailsType) => ({
+        //                 ...asset,
+        //                 assigned_on: assignedOnDate(asset.assigned_on)
+        //             })));
+        //         }
+        //         setFetching(false)
+        //     }
+        //     ).catch((err) => {
+        //         setFetching(false);
+        //         if (
+        //             err?.response?.data?.message !== undefined &&
+        //             err?.response?.data?.message !== null &&
+        //             err?.response?.data?.message !== ''
+        //         ) {
+        //             errorHandlerClicked(true, err?.response?.data?.message);
+        //         } else {
+        //             errorHandlerClicked(
+        //                 true,
+        //                 `${stringText.SomethingWentwrong}`
+        //             );
+        //         }
+        //     })
     }, []);
+
+    const assignedOnDate = (dateString: string): string => {
+        const date = new Date(dateString);
+        const day = date.getDate();
+        const month = date.getMonth() + 1;
+        const year = date.getFullYear();
+        return `${day}/${month}/${year}`;
+    };
 
 
 
@@ -82,7 +114,6 @@ const AssetDetailsScreen = (props: Props) => {
                                 hard_disk_size={data.hard_disk_size}
                                 assigned_on={data.assigned_on}
                             />
-
                         </View>
                     ))}
                 </View>

@@ -42,7 +42,6 @@ const AssetSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchAssetDetails.fulfilled, (state, action) => {
-        console.log("data asset list",action.payload);
         state.isLoading = false;
         state.error = null;
         state.asset = action.payload;
