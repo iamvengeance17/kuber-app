@@ -46,7 +46,7 @@ import DRsOnLeaveScreen from '../screens/DRsOnLeaveScreen';
 import DRsOnLeaveScreenCards from '../screens/DRsOnLeaveScreenCards';
 import { removeUser } from '../services/slice/loginSlice';
 import { useDispatch } from 'react-redux'
-import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
+import EmployeeInfoView from '../screens/EmployeeInfoScreen/EmployeeInfoView';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
 import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
@@ -1184,7 +1184,7 @@ const EmployeeInfo = (props: any) => {
         <Stack.Navigator>
             <Stack.Screen
                 name={navigationStringText.EmployeeInfoScreen}
-                component={EmployeeInfoScreen}
+                component={EmployeeInfoView}
                 options={{
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,

@@ -1,17 +1,25 @@
-import React from "react";
-import { View } from "react-native";
+import { useState,useEffect } from "react";
+import { httpGet } from "../../utils/http";
+import EmployeeInfoView from "./EmployeeInfoView";
 import RNText from "../../component/RNText";
 
-type EmployeeInfoScreen={
-    navigation:any
+
+
+
+export type Props = {
+    navigation: any
 }
 
-const EmployeeInfoScreen:React.FC<EmployeeInfoScreen>=()=>{
+export type EmployeeInfoType =  {
+    
+}
+
+
+const EmployeeInfoScreen = ()=>{
     return(
-        <View>
-            <RNText>Hello</RNText>
-        </View>
+        <RNText>Employee Screen</RNText>
     )
 }
-
 export default EmployeeInfoScreen;
+
+
