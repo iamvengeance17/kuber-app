@@ -12,6 +12,10 @@ import serviceRequestCardSlice from './slice/serviceRequestCardSlice'
 import departmentSlice from './slice/deparmentSlice'
 import requestSlice from './slice/requestSlice'
 import assetDetailsSlice from './slice/assetDetailsSlice'
+import backgroundInfoSlice from './slice/backgroundInfoSlice'
+import setSlice from './slice/setSlice'
+import skillsSlice from './slice/skillsSlice'
+
 
 
 export const store = configureStore({
@@ -29,7 +33,11 @@ export const store = configureStore({
     serviceRequestData:serviceRequestCardSlice,
     department:departmentSlice,
     request:requestSlice,
-    userAsset:assetDetailsSlice
+    userAsset:assetDetailsSlice,
+    backgroundInfoData:backgroundInfoSlice,
+    skillData:skillsSlice,
+    setsData:setSlice
+
   },
 })
 
