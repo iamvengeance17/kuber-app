@@ -42,22 +42,21 @@ const styles = StyleSheet.create({
         fontFamily:'Poppins-Regular',
     },
     qrImg: {
-        flex: 1,
         alignSelf: 'center',
-        justifyContent: 'center',
-        borderWidth: 1,
-        height: 280,
-        width: 280,
-        margin: 25
+        height: 255,
+        width: 255
     },
     ImgView: {
+        borderWidth: 2,
+        borderColor: color.DARK_BLUE,
+        width: 355,
+        height: 355,
         alignSelf: 'center',
+        borderRadius: 4,
+        backgroundColor: color.WHITE,
+        marginTop: 10,
         justifyContent: 'center',
-        borderWidth: 1,
-        margin: 16,
-        height: 327,
-        width: 327,
-        borderColor: color.DARK_BLUE
+        alignItems: 'center'
     }
 })
 
