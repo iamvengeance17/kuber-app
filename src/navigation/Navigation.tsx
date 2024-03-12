@@ -48,7 +48,7 @@ import { removeUser } from '../services/slice/loginSlice';
 import { useDispatch } from 'react-redux';
 import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
-import AssetDetailsScreen from '../screens/AssetDetailsScreen';
+import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
 
 const Stack = createNativeStackNavigator();
@@ -240,7 +240,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.Attendance}
                 component={AttendanceNavigation}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AttendanceIcon.png')}
                             style={{
@@ -272,7 +272,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.Food}
                 component={FoodNavigation}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}
                             style={{
@@ -302,7 +302,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.ServiceRequests}
                 component={ServiceRequestsNavigationCardsScreen}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/SRIcon.png')}
                             style={{
@@ -379,7 +379,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.EmployeeTreeDetails}
                 component={EmployeeTreeDetails}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/DRsIcon.png')}
                             style={{
@@ -412,7 +412,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.DRsOnLeaveCards}
                 component={DRsOnLeaveCards}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/LeavesIcon.png')}
                             style={{
@@ -445,7 +445,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/EmployeeInfo.png')}
                             style={{
@@ -477,7 +477,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/EmployeeList.png')}
                             style={{
@@ -509,7 +509,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.BackgroundInfo}
                 component={BackgroundInfo}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/BackgrundInfo.png')}
                             style={{
@@ -542,7 +542,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.AssetDetails}
                 component={AssetDetails}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AssetDetails.png')}
                             style={{
@@ -1240,7 +1240,7 @@ const EmployeeInfo = (props: any) => {
         <Stack.Navigator>
             <Stack.Screen
                 name={navigationStringText.EmployeeInfoScreen}
-                component={EmployeeInfoScreen}
+                component={EmployeeInfoView}
                 options={{
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
