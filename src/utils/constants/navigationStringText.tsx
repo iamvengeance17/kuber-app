@@ -22,7 +22,7 @@ export const navigationStringText = {
     LeavesDetails:"Leaves Details",
     LeavesDetailsof:"Leaves Details of",
     DRsOnLeave:"DRs On Leave",
-    DRsOnLeaveCards:"DRs On Leave Cards",
+    DRsOnLeaveCards:"DRs On Leave",
     DRsOnLeaveScreenCards:"DRs On Leave Screen Cards",
     ServiceRequestsScreenCardsDrawer:"ServiceRequestsScreenCardsDrawer",
     EmployeeList:"Employee List",
