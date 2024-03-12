@@ -6,7 +6,6 @@ import { stringText } from "../../utils/constants/stringsText";
 import { RadioButton } from 'react-native-paper';
 import { Dropdown } from "react-native-element-dropdown";
 import { color } from "../../utils/constants/color";
-
 import AntDesign from "react-native-vector-icons/AntDesign"
 
 
@@ -22,12 +21,53 @@ const designationData = [
     { label: 'Senior System Maintenance Specialist', value: '4' },
 ]
 
+const designationBandData = [
+
+    { label: 'L1', value: '1' },
+    { label: 'L2', value: '2' }
+]
+
+const managerData = [
+
+    { label: 'Mangesh Shinde', value: '1' },
+    { label: 'Sarang Sah', value: '2' }
+]
+
+const WeekendData = [
+
+    { label: 'Sunday', value: 'Sunday' },
+    { label: 'Monday', value: 'Monday' },
+    { label: 'Tuesday', value: 'Tuesday' },
+    { label: 'Wednesday', value: 'Wednesday' },
+    { label: 'Thursday', value: 'Thursday' },
+    { label: 'Friday', value: 'Friday' },
+    { label: 'Saturday', value: 'Saturday' }
+]
+
+const agreementData = [
+    { label: '24', value: '1' },
+    { label: '18', value: '2' },
+    { label: '12', value: '3' },
+]
 
 
 
 
 const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
     const [designation, setDesignation] = useState('')
+    const [designationBand, setDesignationBand] = useState('')
+    const [manager, setManager] = useState('')
+    const [firstWeekend, setFirstWeekend] = useState('')
+    const [secondWeekend, setSecondWeekend] = useState('')
+    const [experience, setExperience] = useState('')
+    const [agreement, setAgreement] = useState('')
+    const [notice, setNotice] = useState('')
+    const [typeOfRelieving, setTypeOfRelieving] = useState('')
+    const [referredBy,setReferredBy] = useState('')
+    const [tShirtSize,setTShirtSize] = useState('')
+
+
+
     const [pfChecked, setPfChecked] = useState('Yes')
     const [underNotice, setUnderNotice] = useState('No')
     const [firstPerfomance, setFirstPerfomance] = useState('No')
@@ -35,20 +75,145 @@ const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
     const [mediclaim, setMediclaim] = useState('No')
     const [underPerformance, setunderPerformance] = useState('No')
     const [underMaternity, setUnderMaternity] = useState('No')
-    const [checkeds, setCheckeds] = useState('No')
 
 
-    const [isFocus, setIsFocus] = useState(false);
-    const renderLabel = () => {
-        if (designation || isFocus) {
+    const [isFocusDesignation, setIsFocusDesignation] = useState(false);
+    const [isFocusDesignationBand, setIsFocusDesignationBand] = useState(false);
+    const [isFocusManager, setIsFocusManager] = useState(false)
+    const [isFocusFirstWeekend, setIsFocusFirstWeekend] = useState(false)
+    const [isFocusSecondWeekend, setIsFocusSecondWeekend] = useState(false)
+    const [isFocusExperience, setIsFocusExperience] = useState(false)
+    const [isFocusAgreement, setIsFocusAgreement] = useState(false)
+    const [isFocusNotice, setIsFocusNotice] = useState(false)
+    const [isFocusTypeRelieving, setIsFocusTypeRelieving] = useState(false)
+    const [isFocusTShirtSize, setIsFocusTShirtSize] = useState(false)
+    const [isFocusReferredBy, setIsFocusReferredBy] = useState(false)
+
+
+
+    const RenderDesignation = () => {
+        if (designation || isFocusDesignation) {
             return (
-                <RNText style={[styles.label, isFocus && { color: color.ACCENT_BLUE }]}>
-                    Desination
+                <RNText style={[styles.label, isFocusDesignation && { color: color.ACCENT_BLUE }]}>
+                    Designation
                 </RNText>
             );
         }
         return null;
     };
+
+    const RenderDesignationBand = () => {
+        if (designationBand || isFocusDesignationBand) {
+            return (
+                <RNText style={[styles.label, isFocusDesignationBand && { color: color.ACCENT_BLUE }]}>
+                    Designation Band
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+    const RenderManger = () => {
+        if (designation || isFocusManager) {
+            return (
+                <RNText style={[styles.label, isFocusManager && { color: color.ACCENT_BLUE }]}>
+                    Manager
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+    const RenderFirstWeekend = () => {
+        if (designation || isFocusFirstWeekend) {
+            return (
+                <RNText style={[styles.label, isFocusFirstWeekend && { color: color.ACCENT_BLUE }]}>
+                    First Weekend
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+
+    const RenderSecondWeekend = () => {
+        if (designation || isFocusSecondWeekend) {
+            return (
+                <RNText style={[styles.label, isFocusSecondWeekend && { color: color.ACCENT_BLUE }]}>
+                    Second Weekend
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+
+    const RenderExperienceWhileJoining = () => {
+        if (designation || isFocusExperience) {
+            return (
+                <RNText style={[styles.label, isFocusExperience && { color: color.ACCENT_BLUE }]}>
+                    Experience While Joining
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+    const RenderServiceAgreementPeriod = () => {
+        if (designation || isFocusAgreement) {
+            return (
+                <RNText style={[styles.label, isFocusAgreement && { color: color.ACCENT_BLUE }]}>
+                    Service Agreement Period
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+    const RenderNoticePeriod = () => {
+        if (designation || isFocusNotice) {
+            return (
+                <RNText style={[styles.label, isFocusNotice && { color: color.ACCENT_BLUE }]}>
+                    Notice Period
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+    const RenderTypeOfRelieving = () => {
+        if (designation || isFocusTypeRelieving) {
+            return (
+                <RNText style={[styles.label, isFocusTypeRelieving && { color: color.ACCENT_BLUE }]}>
+                    Type Of Relieving
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+    const RenderTShirtSize = () => {
+        if (designation || isFocusTShirtSize) {
+            return (
+                <RNText style={[styles.label, isFocusTShirtSize && { color: color.ACCENT_BLUE }]}>
+                    T-Shirt Size
+                </RNText>
+            );
+        }
+        return null;
+    };
+
+    const RenderReferredBy = () => {
+        if (designation || isFocusReferredBy) {
+            return (
+                <RNText style={[styles.label, isFocusReferredBy && { color: color.ACCENT_BLUE }]}>
+                    Referred By
+                </RNText>
+            );
+        }
+        return null;
+    };
+
 
     return (
         <SafeAreaView>
@@ -100,76 +265,165 @@ const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
                         </RNText>
                     </View>
                     <View style={styles.Info}>
-                        {/* <RNText>
-                            {stringText.Designation}
-                        </RNText> */}
-                        {renderLabel()}
-                        <Dropdown
-                            style={[styles.dropdown, isFocus && { borderColor: color.DARK_BLUE }]}
-                            placeholderStyle={styles.placeholderStyle}
-                            selectedTextStyle={styles.selectedTextStyle}
-                            iconStyle={styles.iconStyle}
-                            data={designationData}
-                            maxHeight={300}
-                            labelField="label"
-                            valueField="value"
-                            placeholder={!isFocus ? 'Select item' : '...'}
-                            searchPlaceholder="Search..."
-                            value={designation}
-                            onFocus={() => setIsFocus(true)}
-                            onBlur={() => setIsFocus(false)}
-                            onChange={item => {
-                                setDesignation(item.value);
-                                setIsFocus(false);
-                            }}
-                        />
-                        <RNText>
-                            {stringText.DesignationBand}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
-                        </RNText>
-                        <RNText>
-                            {stringText.Manager}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
-                        </RNText>
-                        <RNText>
-                            {stringText.FirstWeekend}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
-                        </RNText>
-                        <RNText>
-                            {stringText.SecondWeekend}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
-                        </RNText>
+                        <View style={{ position: 'relative' }}>
+                            <RenderDesignation />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignation && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={designationData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignation ? 'Select item' : '...'}
+                                value={designation}
+                                onFocus={() => setIsFocusDesignation(true)}
+                                onBlur={() => setIsFocusDesignation(false)}
+                                onChange={item => {
+                                    setDesignation(item.value);
+                                    setIsFocusDesignation(false);
+                                }}
+                            />
+                        </View>
+
+                        <View style={{ position: 'relative' }}>
+                            <RenderDesignationBand />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={designationBandData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={designationBand}
+                                onFocus={() => setIsFocusDesignationBand(true)}
+                                onBlur={() => setIsFocusDesignationBand(false)}
+                                onChange={item => {
+                                    setDesignationBand(item.value);
+                                    setIsFocusDesignationBand(false);
+                                }}
+                            />
+                        </View>
+                        <View style={{ position: 'relative' }}>
+                            <RenderManger />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={managerData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={manager}
+                                onFocus={() => setIsFocusManager(true)}
+                                onBlur={() => setIsFocusManager(false)}
+                                onChange={item => {
+                                    setDesignationBand(item.value);
+                                    setIsFocusManager(false);
+                                }}
+                            />
+                        </View>
+                        <View style={{ position: 'relative' }}>
+                            <RenderFirstWeekend />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={WeekendData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={firstWeekend}
+                                onFocus={() => setIsFocusFirstWeekend(true)}
+                                onBlur={() => setIsFocusFirstWeekend(false)}
+                                onChange={item => {
+                                    setFirstWeekend(item.value);
+                                    setIsFocusFirstWeekend(false);
+                                }}
+                            />
+                        </View>
+                        <View style={{ position: 'relative' }}>
+                            <RenderSecondWeekend />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={WeekendData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={secondWeekend}
+                                onFocus={() => setIsFocusSecondWeekend(true)}
+                                onBlur={() => setIsFocusSecondWeekend(false)}
+                                onChange={item => {
+                                    setSecondWeekend(item.value);
+                                    setIsFocusSecondWeekend(false);
+                                }}
+                            />
+                        </View>
                         <RNText>
                             {stringText.HireData}
                         </RNText>
                         <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
+                            03/12/2024
                         </RNText>
-                        <RNText>
-                            {stringText.ExperiencewhileJoining}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
-                        </RNText>
-                        <RNText>
-                            {stringText.ServiceAgreementPeriod}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
-                        </RNText>
+                        <View style={{ position: 'relative' }}>
+                            <RenderExperienceWhileJoining />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={designationBandData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={designationBand}
+                                onFocus={() => setIsFocusExperience(true)}
+                                onBlur={() => setIsFocusExperience(false)}
+                                onChange={item => {
+                                    setExperience(item.value);
+                                    setIsFocusExperience(false);
+                                }}
+                            />
+                        </View>
+                        <View style={{ position: 'relative' }}>
+                            <RenderServiceAgreementPeriod />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={agreementData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={agreement}
+                                onFocus={() => setIsFocusAgreement(true)}
+                                onBlur={() => setIsFocusAgreement(false)}
+                                onChange={item => {
+                                    setAgreement(item.value);
+                                    setIsFocusAgreement(false);
+                                }}
+                            />
+                        </View>
                         <RNText>
                             {stringText.ServiceAgreementAmount}
                         </RNText>
                         <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
+                            75000
                         </RNText>
                         <RNText>
                             {stringText.UnderNotice}
@@ -187,18 +441,49 @@ const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
                                 <RNText>No</RNText>
                             </View>
                         </RadioButton.Group>
-                        <RNText>
-                            {stringText.NoticePeriod}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
-                        </RNText>
-                        <RNText>
-                            {stringText.TypeOfRelieving}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {stringText.UanNumber}
-                        </RNText>
+                        <View style={{ position: 'relative' }}>
+                            <RenderNoticePeriod />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={designationBandData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={designationBand}
+                                onFocus={() => setIsFocusNotice(true)}
+                                onBlur={() => setIsFocusNotice(false)}
+                                onChange={item => {
+                                    setNotice(item.value);
+                                    setIsFocusNotice(false);
+                                }}
+                            />
+                        </View>
+                        <View style={{ position: 'relative' }}>
+
+                            <RenderTypeOfRelieving />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={designationBandData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={designationBand}
+                                onFocus={() => setIsFocusTypeRelieving(true)}
+                                onBlur={() => setIsFocusTypeRelieving(false)}
+                                onChange={item => {
+                                    setTypeOfRelieving(item.value);
+                                    setIsFocusTypeRelieving(false);
+                                }}
+                            />
+                        </View>
                     </View>
                     <View style={styles.Info}>
                         <RNText>
@@ -285,20 +570,51 @@ const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
                             {stringText.MediclaimNumber}
                         </RNText>
                         <RNText style={styles.infoField}>
-                            JFXPK0163P
+                            GJH546F53HD2543H4GF34W
                         </RNText>
-                        <RNText>
-                            {stringText.TShirtSize}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            JFXPK0163P
-                        </RNText>
-                        <RNText>
-                            {stringText.ReferredBy}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            JFXPK0163P
-                        </RNText>
+                        <View style={{ position: 'relative' }}>
+                            <RenderTShirtSize />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={designationBandData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={tShirtSize}
+                                onFocus={() => setIsFocusTShirtSize(true)}
+                                onBlur={() => setIsFocusTShirtSize(false)}
+                                onChange={item => {
+                                    setTShirtSize(item.value);
+                                    setIsFocusTShirtSize(false);
+                                }}
+                            />
+                        </View>
+                        <View style={{ position: 'relative' }}>
+                            <RenderTypeOfRelieving />
+                            <Dropdown
+                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                placeholderStyle={styles.placeholderStyle}
+                                selectedTextStyle={styles.selectedTextStyle}
+                                iconStyle={styles.iconStyle}
+                                data={managerData}
+                                maxHeight={300}
+                                labelField="label"
+                                valueField="value"
+                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                value={referredBy}
+                                onFocus={() => setIsFocusReferredBy(true)}
+                                onBlur={() => setIsFocusReferredBy(false)}
+                                onChange={item => {
+                                    setReferredBy(item.value);
+                                    setIsFocusReferredBy(false);
+                                }}
+                            />
+                        </View>
+                        
                     </View>
                 </View>
             </ScrollView>

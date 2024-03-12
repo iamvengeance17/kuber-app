@@ -17,14 +17,14 @@ const styles = StyleSheet.create({
         backgroundColor: color.WHITE,
         padding:10,
         borderRadius:5,
-        rowGap:10
+        rowGap:20
         
     },
     infoField:{
         borderWidth:1,
         borderColor:color.BLACK,
         padding:10,
-        borderRadius:8
+        borderRadius:8,
     },
     dropdown: {
         height: 50,
@@ -39,11 +39,12 @@ const styles = StyleSheet.create({
       label: {
         position: 'absolute',
         backgroundColor: color.WHITE,
-        left: 22,
-        top: 8,
+        left: 10,
+        top: -10,
         zIndex: 999,
-        paddingHorizontal: 8,
+        paddingHorizontal:4,
         fontSize: 14,
+
       },
       placeholderStyle: {
         fontSize: 16,
