@@ -32,5 +32,6 @@ export const navigationStringText = {
     BackgroundInfo:"Background Info",
     BackgroundInfoScreen:"BackgroundInfoScreen",
     AssetDetails:"Asset Details",
-    AssetDetailsScreen:"AssetDetailsScreen"
+    AssetDetailsScreen:"AssetDetailsScreen",
+    EmployeeDetails:"Employee Details",
 }

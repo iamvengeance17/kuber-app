@@ -11,7 +11,7 @@ import foodOrderSlice from './slice/foodOrderSlice'
 import serviceRequestCardSlice from './slice/serviceRequestCardSlice'
 import departmentSlice from './slice/deparmentSlice'
 import requestSlice from './slice/requestSlice'
-
+import employeeById from './slice/employeeById'
 
 export const store = configureStore({
   reducer: {
@@ -27,7 +27,8 @@ export const store = configureStore({
     userFoodOrder:foodOrderSlice,
     serviceRequestData:serviceRequestCardSlice,
     department:departmentSlice,
-    request:requestSlice
+    request:requestSlice,
+    employeeData:employeeById
   },
 })
 

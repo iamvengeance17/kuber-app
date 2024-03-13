@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, TouchableWithoutFeedback, Animated } from 'react-native';
+import { View, TouchableWithoutFeedback, Animated, TouchableOpacity } from 'react-native';
 // import CardView from 'react-native-cardview';
 import { Card } from '@rneui/themed';
 import RNImage from './RNImage';
@@ -9,6 +9,7 @@ import FontAwesome5
     from 'react-native-vector-icons/FontAwesome5';
 import MaterialIcons
     from 'react-native-vector-icons/MaterialIcons';
+import { navigationStringText } from '../utils/constants/navigationStringText';
 
 
 
@@ -18,11 +19,12 @@ export type Props = {
     birthdayColorFinder?: any;
     isBirthdayCard: boolean;
     anniversaryColorFinder?: any;
+    navigation:any
 };
 
 const GreetingCard = (props: Props) => {
     
-    const { item, index, birthdayColorFinder, isBirthdayCard, anniversaryColorFinder } = props;
+    const { item, index, birthdayColorFinder, isBirthdayCard, anniversaryColorFinder,navigation } = props;
     const [isExpanded, setIsExpanded] = useState(false);
     const scaleValue = new Animated.Value(1);
     const cardHeight = 150;
@@ -36,10 +38,10 @@ const GreetingCard = (props: Props) => {
             setIsExpanded(!isExpanded);
         });
     };
-
+    
 
     return (
-        <View style={[styles.viewText, { height: cardHeight }]}>
+        <TouchableOpacity activeOpacity={0.8} onPress={()=> navigation.navigate(navigationStringText.EmployeeDetails,{empId:item.id})} style={[styles.viewText, { height: cardHeight }]}>
             {/* <TouchableWithoutFeedback onPress={handleCardPress}>
                 <Animated.View
                     style={[
@@ -138,7 +140,7 @@ const GreetingCard = (props: Props) => {
 
             {/* </Animated.View>
             </TouchableWithoutFeedback> */}
-        </View >
+        </TouchableOpacity >
 
     );
 };

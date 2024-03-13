@@ -50,6 +50,7 @@ import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
 import AssetDetailsScreen from '../screens/AssetDetailsScreen';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
+import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -145,6 +146,7 @@ const NavigationDrawer = (props: any) => {
                 >
                     <DrawerItemList {...props} />
                 </DrawerContentScrollView>
+
                 <View style={styles.viewLogOut}>
                     <TouchableOpacity
                         style={styles.logOut}
@@ -441,7 +443,7 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
 
-            {/* <Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
@@ -569,7 +571,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
             {/* <Drawer.Screen
                 name={navigationStringText.DRsOnLeave}
                 component={DRsOnLeave}
@@ -594,6 +596,7 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             /> */}
+           
         </Drawer.Navigator>
     );
 };
@@ -617,6 +620,11 @@ const Navigation = (navigation: any) => {
                 <Stack.Screen
                     name={navigationStringText.NavigationDrawer}
                     component={NavigationDrawer}
+                    options={{ headerShown: false }}
+                />
+                   <Stack.Screen
+                    name={navigationStringText.EmployeeDetails}
+                    component={EmployeeDetailsScreen}
                     options={{ headerShown: false }}
                 />
             </Stack.Navigator>
@@ -1389,4 +1397,5 @@ const AssetDetails = (props: any) => {
         </Stack.Navigator>
     );
 };
+
 export default Navigation;
