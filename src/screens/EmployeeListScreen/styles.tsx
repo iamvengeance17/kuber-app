@@ -1,0 +1,71 @@
+import { StyleSheet } from "react-native";
+import { color } from "../../utils/constants/color";
+
+const styles = StyleSheet.create({
+
+    searchEmployeeButtonText: {
+        borderWidth: 1,
+        paddingHorizontal: 10,
+        borderRadius: 5,
+        borderColor: color.DARK_BLUE,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        margin: 10
+    },
+    employeeListButtonText: {
+        textAlign: 'left',
+        fontSize: 15,
+        fontFamily: 'Poppins-Regular',
+        flex: 1
+    },
+    empListCardWrapper: {
+        flexDirection: "row",
+        backgroundColor: color.WHITE,
+        margin:5,
+        marginHorizontal:15,
+        borderRadius:10
+    },
+    proileImgWrapper: {
+        width:"25%",
+        justifyContent:'center',
+        alignItems:'center',
+    },
+    proileImg: {
+        height: 80,
+        width: 80,
+        borderRadius: 40,
+        backgroundColor:color.BACKGROUND_COLOR
+    },
+    empIdText:{
+        fontWeight:'bold',
+        fontSize:16,
+    },
+    detailsWrapper:{
+        margin:10
+    },
+    nameText: {
+        fontSize: 18,
+        color: color.BLACK,
+        fontWeight:'500',
+    },
+    designationText: {
+        fontSize: 14,
+        color: color.BLACK,
+        fontStyle: 'italic',
+        margin:2
+    },
+    iconDetailsWrapper: {
+        flexDirection: 'row',
+        alignItems:'center',
+    },
+    iconTextText:{
+        fontSize: 14,
+        color: color.BLACK,
+        fontStyle: 'italic',
+        marginLeft:5
+    },
+
+})
+
+export default styles;
