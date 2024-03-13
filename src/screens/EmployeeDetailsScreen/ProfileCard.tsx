@@ -55,7 +55,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 <View style={styles.placeHolderValueWrapper}>
                     <RNText style={styles.placeHolder}>
                         {' '}
-                        Office Timing :{' '}
+                        Office Timing{' '}
                     </RNText>
                     <RNText style={styles.PlaceValue}>
                         {empData?.officeTime}
@@ -63,21 +63,21 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 </View>
                 <View style={styles.placeHolderValueWrapper}>
                     <RNText style={styles.placeHolder}>
-                        Office Location :
+                        Office Location
                     </RNText>
                     <RNText style={styles.PlaceValue}>
                         {empData?.companyLocationName}
                     </RNText>
                 </View>
                 <View style={styles.placeHolderValueWrapper}>
-                    <RNText style={styles.placeHolder}> Work Station : </RNText>
+                    <RNText style={styles.placeHolder}> Work Station </RNText>
                     <RNText style={styles.PlaceValue}>
                         {empData?.workStation}
                     </RNText>
                 </View>
                 <View style={styles.placeHolderValueWrapper}>
                     <RNText style={styles.placeHolder}>
-                        Official Birth Date :
+                        Official Birth Date
                     </RNText>
                     <RNText style={styles.PlaceValue}>
                         {new Date(
@@ -87,7 +87,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 </View>
                 <View style={styles.placeHolderValueWrapper}>
                     <RNText style={styles.placeHolder}>
-                        Actual Birth Date :
+                        Actual Birth Date
                     </RNText>
                     <RNText style={styles.PlaceValue}>
                         {new Date(empData?.birth_date).toLocaleDateString()}

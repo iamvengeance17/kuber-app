@@ -32,7 +32,11 @@ export const fetchUserEmployeeData = createAsyncThunk(
 const employeeRequestSlice = createSlice({
   name: 'empData',
   initialState,
-  reducers: {},
+  reducers: {
+    removeEmployee:(state)=>{
+      state.employeeData = null
+    }
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchUserEmployeeData.pending, (state) => {
@@ -51,6 +55,8 @@ const employeeRequestSlice = createSlice({
   },
 });
 
+
+export const {removeEmployee} = employeeRequestSlice.actions
 
 export const userEmployeeData = (state: { employeeData: employeeDataCard }) => state.employeeData;
 

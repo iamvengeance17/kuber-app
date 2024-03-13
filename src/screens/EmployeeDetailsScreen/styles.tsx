@@ -4,7 +4,7 @@ import { color } from '../../utils/constants/color';
 export default StyleSheet.create({
     container: {
         padding: 16,
-        gap:20
+        gap: 20
     },
     headerContainer: {
         backgroundColor: color.WHITE,
@@ -18,7 +18,7 @@ export default StyleSheet.create({
     },
     cardWrapper: {
         padding: 16,
-        elevation: 10,
+        elevation: 2,
         backgroundColor: color.WHITE,
         borderRadius: 8,
         justifyContent: 'center',
@@ -29,7 +29,7 @@ export default StyleSheet.create({
         width: 120,
         aspectRatio: 1 / 1,
         borderRadius: 200,
-        elevation:4
+        elevation: 4
     },
     manegerProfileWrapper: {
         width: 40,
@@ -38,10 +38,10 @@ export default StyleSheet.create({
     },
     drsListWrapper: {
         width: '100%',
-        gap:12
+        gap: 12
     },
-    placeHolderValueWrapper:{
-        alignItems:"center"
+    placeHolderValueWrapper: {
+        alignItems: 'center'
     },
     title: {
         fontSize: 24,
@@ -63,14 +63,22 @@ export default StyleSheet.create({
         fontWeight: '500',
         color: color.BLACK
     },
-    cardTitle:{
-        fontSize:20,
-        fontWeight:'500',
-        color:color.BLACK,
-        width:'100%'
+    cardTitle: {
+        fontSize: 20,
+        fontWeight: '500',
+        color: color.BLACK,
+        width: '100%'
     },
-    cardTouch:{
-        alignItems:"center",
-        gap:10
+    cardTouch: {
+        alignItems: 'center',
+        gap: 10
+    },
+    backdropLoader: {
+        width: '100%',
+        height: '100%',
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        backgroundColor: color.BLACK+80
     }
 });

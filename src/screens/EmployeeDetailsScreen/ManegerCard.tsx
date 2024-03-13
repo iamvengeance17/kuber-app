@@ -5,11 +5,12 @@ import RNImage from '../../component/RNImage';
 import styles from './styles';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 
-const ManegerCard: React.FC<{ manegerData: any,navigation:any }> = ({ manegerData,navigation }) => {
+const ManegerCard: React.FC<{ manegerData: any,navigation:any,handelSetId:any }> = ({ manegerData,navigation,handelSetId }) => {
+
     return (
         <View style={styles.cardWrapper}>
             <RNText style={styles.cardTitle}>Manager</RNText>
-            <TouchableOpacity onPress={()=>console.log(navigationStringText.EmployeeDetails,{empId:manegerData.employeeId})} style={styles.cardTouch}>
+            <TouchableOpacity activeOpacity={0.6} onPress={()=>(handelSetId(manegerData.userId))} style={styles.cardTouch}>
                 
             {manegerData?.imagePath && (
                 <RNImage

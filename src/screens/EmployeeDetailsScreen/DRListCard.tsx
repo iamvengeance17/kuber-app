@@ -1,10 +1,10 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './styles';
 import RNImage from '../../component/RNImage';
 
-const DRListCard: React.FC<{ empData: any }> = ({ empData }) => {
+const DRListCard: React.FC<{ empData: any,handelSetId:any }> = ({ empData,handelSetId }) => {
     return (
         <View style={styles.cardWrapper}>
            
@@ -12,7 +12,7 @@ const DRListCard: React.FC<{ empData: any }> = ({ empData }) => {
             <View style={styles.drsListWrapper}>
 
                 {empData?.DRSEmployees?.DRs?.map((data: any, index: any) => (
-                    <View style={{flexDirection:'row',alignItems:'center',marginVertical:6,gap:20}}>
+                    <TouchableOpacity activeOpacity={0.6} onPress={()=>handelSetId(data?.userId)} style={{flexDirection:'row',alignItems:'center',marginVertical:6,gap:20}}>
                         <RNImage
                             source={{ uri: empData?.managerImageURL }}
                             style={styles.manegerProfileWrapper}
@@ -21,7 +21,7 @@ const DRListCard: React.FC<{ empData: any }> = ({ empData }) => {
                             <RNText>{data?.employeeName}</RNText>
                             <RNText>{data?.designation}</RNText>
                         </View>
-                    </View>
+                    </TouchableOpacity>
                 ))}
             </View>
 
