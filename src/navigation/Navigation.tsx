@@ -50,6 +50,7 @@ import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
 import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
+import EmployeeInfoView from '../screens/EmployeeInfoScreen/EmployeeInfoView';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -441,7 +442,7 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
 
-            {/* <Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
@@ -569,7 +570,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
             {/* <Drawer.Screen
                 name={navigationStringText.DRsOnLeave}
                 component={DRsOnLeave}

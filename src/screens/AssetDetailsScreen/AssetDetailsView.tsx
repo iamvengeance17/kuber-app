@@ -2,96 +2,12 @@ import React from "react";
 import { View } from "react-native";
 import RNText from "../../component/RNText";
 import styles from "./styles";
-import { color } from "../../utils/constants/color";
 import { SafeAreaView, ScrollView } from "react-native";
 import { stringText } from "../../utils/constants/stringsText";
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Text } from "react-native-paper";
 import RNImage from "../../component/RNImage";
 
 
-// const assetDetailsResponseData = [
-//     {
-//         "assigned_on": "2023-08-10T00:00:00.000Z",
-//         "laptopName": "Logitech",
-//         "id": 590,
-//         "ram_size": "NA",
-//         "hard_disk_size": "NA",
-//         "laptop_no": "MO-04",
-//         "laptop_model_no": "M90",
-//         "laptop_make": "38"
-//     },
-//     {
-//         "assigned_on": "2019-01-17T18:30:00.000Z",
-//         "laptopName": "Apple",
-//         "id": 5,
-//         "ram_size": "8GB",
-//         "hard_disk_size": "1 TB",
-//         "laptop_no": "MM-15",
-//         "laptop_model_no": "A1347",
-//         "laptop_make": "8"
-//     },
-//     {
-//         "assigned_on": "2018-12-23T18:30:00.000Z",
-//         "laptopName": "Apple",
-//         "id": 7,
-//         "ram_size": "8GB",
-//         "hard_disk_size": "500 GB ",
-//         "laptop_no": "MM-08",
-//         "laptop_model_no": "A1347",
-//         "laptop_make": "8"
-//     },
-//     {
-//         "assigned_on": "2018-07-29T18:30:00.000Z",
-//         "laptopName": "Apple",
-//         "id": 9,
-//         "ram_size": "10GB",
-//         "hard_disk_size": "500GB",
-//         "laptop_no": "MM-05",
-//         "laptop_model_no": "A1347",
-//         "laptop_make": "8"
-//     },
-//     {
-//         "assigned_on": "2023-08-10T00:00:00.000Z",
-//         "laptopName": "Logitech",
-//         "id": 590,
-//         "ram_size": "NA",
-//         "hard_disk_size": "NA",
-//         "laptop_no": "MO-04",
-//         "laptop_model_no": "M90",
-//         "laptop_make": "38"
-//     },
-//     {
-//         "assigned_on": "2019-01-17T18:30:00.000Z",
-//         "laptopName": "Apple",
-//         "id": 5,
-//         "ram_size": "8GB",
-//         "hard_disk_size": "1 TB",
-//         "laptop_no": "MM-15",
-//         "laptop_model_no": "A1347",
-//         "laptop_make": "8"
-//     },
-//     {
-//         "assigned_on": "2018-12-23T18:30:00.000Z",
-//         "laptopName": "Apple",
-//         "id": 7,
-//         "ram_size": "8GB",
-//         "hard_disk_size": "500 GB ",
-//         "laptop_no": "MM-08",
-//         "laptop_model_no": "A1347",
-//         "laptop_make": "8"
-//     },
-//     {
-//         "assigned_on": "2018-07-29T18:30:00.000Z",
-//         "laptopName": "Apple",
-//         "id": 9,
-//         "ram_size": "10GB",
-//         "hard_disk_size": "500GB",
-//         "laptop_no": "MM-05",
-//         "laptop_model_no": "A1347",
-//         "laptop_make": "8"
-//     }
-// ]
+
 
 type AssetDetailsScreen = {
     navigation: any

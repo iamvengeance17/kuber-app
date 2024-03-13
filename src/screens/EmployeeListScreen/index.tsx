@@ -3,10 +3,12 @@ import { SafeAreaView, ScrollView, TextInput, View } from "react-native";
 import EmpListCard from "./EmployeeListCard";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
-import Spinner from '../../component/Loader';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import styles from "./styles";
 import { color } from "../../utils/constants/color";
+import RNText from "../../component/RNText";
+
+import RNActivityIndicator from "../../component/Loader";
 
 type EmployeeListScreen = {
     navigation: any
@@ -28,8 +30,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
 
     const [fetching, setFetching] = useState<boolean>(false);
     const [listData, setListData] = useState<EmployeeListType[]>([]);
-    const [searchBox, setSearch] = useState<string>('');
-
+    const [searchQuery, setSearchQuery] = useState<string>('');
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
 
@@ -60,20 +61,24 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
             });
     }, []);
 
+    const filteredListData = listData.filter(item =>
+        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
     return (
-        <SafeAreaView>
+        <SafeAreaView style={{ flex: 1 }}>
             <View style={styles.searchEmployeeButtonText}>
                 <Ionicons name="search" color={color.DARK_BLUE} size={24} />
                 <TextInput
                     placeholder={stringText.SearchByTitle}
                     placeholderTextColor={color.ACCENT_BLUE}
                     style={styles.employeeListButtonText}
-                    onChangeText={(e)=>{setSearch(e)}}
+                    onChangeText={(text) => setSearchQuery(text)}
                 />
             </View>
             <ScrollView>
                 <View>
-                    {listData?.map((data: EmployeeListType, index: number) => (
+                    {filteredListData.map((data: EmployeeListType, index: number) => (
                         <View key={index}>
                             <EmpListCard
                                 mobileNumber={data.mobileNumber}
@@ -88,9 +93,9 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
                             />
                         </View>
                     ))}
-                    <Spinner animating={fetching} />
                 </View>
             </ScrollView>
+            <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     )
 }
