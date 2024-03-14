@@ -45,6 +45,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
     const fetchEmpDetails = (empId: any) => {
         dispatch(fetchUserEmployeeData(empId) as any);
     };
+
     useEffect(() => {
         fetchEmpDetails(empId);
     }, [empId]);
@@ -55,8 +56,6 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
         }
     }, [employeeData]);
 
-    console.log(empId);
-
     const handelSetId = (id: any) => {
         dispatch(removeEmployee());
         setEmpId(id);
@@ -65,11 +64,14 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
     useFocusEffect(() => {
         // Scroll to the top of the ScrollView when the screen comes into focus
         scrollViewRef.current?.scrollTo({ x: 0, y: 0, animated: true });
-      });
+    });
 
     return (
-        <SafeAreaView style={{flexGrow:1}}>
-            <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <SafeAreaView style={{ flexGrow: 1 }}>
+            <ScrollView
+                ref={scrollViewRef}
+                contentContainerStyle={{ flexGrow: 1 }}
+            >
                 <View
                     style={{
                         backgroundColor: color.WHITE,
@@ -94,26 +96,21 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
                         </RNText>
                     </View>
                 </View>
+
                 <View style={styles.container}>
-                    <ProfileCard empData={empData} />
-                    {empData?.DRSEmployees?.managerDetails?.employeeId && (
-                        <ManegerCard
-                            handelSetId={handelSetId}
-                            navigation={navigation}
-                            manegerData={empData?.DRSEmployees?.managerDetails}
-                        />
-                    )}
-                    {empData?.DRSEmployees?.DRs?.length > 0 && (
-                        <DRListCard
-                            handelSetId={handelSetId}
-                            empData={empData}
-                        />
-                    )}
+                    <ProfileCard isLoading={isLoading} empData={empData} />
+                    <ManegerCard
+                        handelSetId={handelSetId}
+                        navigation={navigation}
+                        manegerData={empData?.DRSEmployees?.managerDetails}
+                    />
+                    {
+                       empData?.DRSEmployees?.DRs?.length>0  &&
+                    <DRListCard  handelSetId={handelSetId} empData={empData} />
+                    }
                 </View>
             </ScrollView>
-            {isLoading &&
-            <View style={styles.backdropLoader}></View>
-            }
+            {isLoading && <View style={styles.backdropLoader}></View>}
             <RNActivityIndicator animating={isLoading} />
         </SafeAreaView>
     );

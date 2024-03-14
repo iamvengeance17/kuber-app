@@ -29,6 +29,8 @@ export const fetchUserEmployeeData = createAsyncThunk(
   }
 );
 
+
+
 const employeeRequestSlice = createSlice({
   name: 'empData',
   initialState,
@@ -46,7 +48,7 @@ const employeeRequestSlice = createSlice({
       .addCase(fetchUserEmployeeData.fulfilled, (state, action) => {
         state.isLoading = false;
         state.error = null;
-        state.employeeData = action.payload;
+          state.employeeData = action.payload;
       })
       .addCase(fetchUserEmployeeData.rejected, (state, action) => {
         state.isLoading = false;

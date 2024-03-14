@@ -86,6 +86,7 @@ const NavigationDrawer = (props: any) => {
                     setNamedisplay(JSON.parse(response).data.first_name);
                     setSurnamedisplay(JSON.parse(response).data.last_name);
                     setEmpisplay(JSON.parse(response).data.employee_id);
+                    
                     if (JSON.parse(response).data.profile_path !== null) {
                         setEmpImg(JSON.parse(response).data.profile_path);
                     }

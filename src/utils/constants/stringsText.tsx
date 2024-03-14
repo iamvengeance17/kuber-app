@@ -80,5 +80,7 @@ export const stringText = {
     EndDate:"End Date",
     FilterStatus:"Status" ,
     FilterPriority:"Priority",
-    Post:"Post"
+    Post:"Post",
+    SelectEmployee:"Select Employee",
+
 }

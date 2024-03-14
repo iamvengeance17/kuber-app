@@ -29,12 +29,15 @@ export default StyleSheet.create({
         width: 120,
         aspectRatio: 1 / 1,
         borderRadius: 200,
-        elevation: 4
+        elevation: 4,
+        backgroundColor:color.BLACK+10
+
     },
     manegerProfileWrapper: {
         width: 40,
         aspectRatio: 1 / 1,
-        borderRadius: 200
+        borderRadius: 200,
+        backgroundColor:color.BLACK+10
     },
     drsListWrapper: {
         width: '100%',
@@ -42,6 +45,12 @@ export default StyleSheet.create({
     },
     placeHolderValueWrapper: {
         alignItems: 'center'
+    },
+    titleSkeleton:{
+        padding:20,
+        backgroundColor:color.BLACK+10,
+        width:'60%',
+        borderRadius:20
     },
     title: {
         fontSize: 24,
@@ -80,5 +89,13 @@ export default StyleSheet.create({
         top: 0,
         left: 0,
         backgroundColor: color.BLACK+80
+    },
+    smallTitle:{
+        fontSize:16,
+        fontWeight:'500'
+    },
+    smallSubTitle:{
+        fontSize:12,
+        fontWeight:'400'
     }
 });

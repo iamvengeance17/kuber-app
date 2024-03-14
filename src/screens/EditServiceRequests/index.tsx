@@ -363,7 +363,7 @@ const EditServiceRequests = (props: Props) => {
             { field: 'priority', label: 'Priority' },
             { field: 'title', label: 'Title' },
             { field: 'description', label: 'Description' },
-            { field: 'leaveDates', label: 'leaveDates' }
+            { field: 'leaveDates', label: 'leaveDates' },
         ];
 
         let isValid = true;
@@ -423,7 +423,7 @@ const EditServiceRequests = (props: Props) => {
                     isValid = false;
                 }
 
-                if (startDate > today) {
+                if (startDate < today) {
                     newErrors[field] = 'Start date must be a future date';
                     isValid = false;
                 }
@@ -439,10 +439,22 @@ const EditServiceRequests = (props: Props) => {
         if (!isFormValid(serviceDataInput)) {
             return;
         }
-
         setFetching(true);
-    
+        console.log({
+                id_department: serviceDataInput.department.id,
+                priority: serviceDataInput.priority,
+                status: serviceDataInput.status,
+                title: serviceDataInput.title,
+                id_issue_type: serviceDataInput.issues.id,
+                leave_for: serviceDataInput.leaveFor,
+                employeeId: serviceDataInput.employeeId,
+                description: serviceDataInput.description,
+                leave_start_date: serviceDataInput.leaveDates.leave_start_date,
+                leave_end_date: serviceDataInput.leaveDates.leave_end_date,
+                project_group: serviceDataInput.project_group
+            });
 
+         
         try {
             setFetching(true);
             await httpPost(`/service-requests`, {
@@ -462,7 +474,7 @@ const EditServiceRequests = (props: Props) => {
             navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
         } catch (err) {
             setFetching(false);
-            console.log(err);
+            console.log(JSON.stringify(err?.response));
             if (err?.response?.data?.message) {
                 errorHandlerClicked(true, err?.response?.data?.message);
             } else {

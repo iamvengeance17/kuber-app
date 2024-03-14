@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     View,
     Text,
@@ -31,6 +31,11 @@ import AddCommentModel from './AddCommentModel';
 import RNImage from '../../component/RNImage';
 import moment from 'moment';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
+import { useDispatch, useSelector } from 'react-redux';
+import getDRsList, {
+    dRSEmployeeData,
+    fetchDRSEmployeeData
+} from '../../services/slice/getDRsList';
 
 export type Props = {
     navigation: any;
@@ -130,6 +135,8 @@ const EditServiceRequestsView = (props: Props) => {
         fetching
     } = props;
 
+    const dispatch = useDispatch();
+
     const [checked, setChecked] = React.useState(
         serviceData.id ? (serviceData.leaveFor == 1 ? 'self' : 'drs') : 'self'
     );
@@ -147,9 +154,49 @@ const EditServiceRequestsView = (props: Props) => {
         setChecked('self');
     };
     const handelChangeStatusToDRs = () => {
+        dispatch(fetchDRSEmployeeData(`users/drs-list`) as any);
         setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
         setChecked('drs');
     };
+
+    const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
+    const [drsList, setDrsList] = useState<any>(null);
+    const [drsEmpSelected, setEmpdrsSelected] = useState({
+        label: '',
+        value: ''
+    });
+
+    useEffect(() => {
+        if (drsEmployeeData) {
+            setDrsList(
+                drsEmployeeData?.DRs?.map((item: any) => ({
+                    label: item.employeeName,
+                    value: item.employeeId
+                }))
+            );
+        }
+    }, [drsEmployeeData]);
+
+
+    const handelChangeDREmployee = (item: any) => {
+        if (checked == 'drs') {
+            setEmpdrsSelected(item);
+            setServiceDataInput({
+                ...serviceDataInput,
+                employeeId: item.value
+            });
+        }
+    };
+
+    useEffect(() => {
+      if(checked!=="drs"){
+        setServiceDataInput({
+            ...serviceDataInput,
+            employeeId: ""
+        });
+      }
+    }, [checked])
+    
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -335,6 +382,36 @@ const EditServiceRequestsView = (props: Props) => {
                                         <RNText>DRs</RNText>
                                     </TouchableOpacity>
                                 </View>
+                                {checked == 'drs' && (
+                                    <Dropdown
+                                        style={[
+                                            styles.dropDown,
+                                            {
+                                                opacity: serviceData.id
+                                                    ? 0.5
+                                                    : 1
+                                            }
+                                        ]}
+                                        data={drsList}
+                                        placeholderStyle={{
+                                            color: color.BLACK
+                                        }}
+                                        itemTextStyle={{ color: color.BLACK }}
+                                        selectedTextStyle={{
+                                            color: color.BLACK
+                                        }}
+                                        maxHeight={600}
+                                        labelField="label"
+                                        valueField="value"
+                                        placeholder={stringText.SelectEmployee}
+                                        value={drsEmpSelected}
+                                        disable={serviceData.id ? true : false}
+                                        // onFocus={() => setIsFocus(true)}
+                                        onChange={(item) => {
+                                            handelChangeDREmployee(item);
+                                        }}
+                                    />
+                                )}
                             </View>
 
                             <View style={styles.ButtonImg}>
