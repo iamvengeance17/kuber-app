@@ -4,7 +4,7 @@ export const stringText = {
     DashboardTittle: "Tudipversaries &",
     DashboardTittleBirthday: "Birthday’s",
     AnniversaryGreeting: "Happy Tudipversary!",
-    BirthdayGreeting: "Tudipians!",
+    BirthdayGreeting: "Happy Birthday Tudipians!",
     HolidaysText:"Upcoming Holidays!",
     LunchTittle: "Lunch",
     DinnerTittle: "Dinner",
