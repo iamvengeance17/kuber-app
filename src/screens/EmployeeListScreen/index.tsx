@@ -9,6 +9,10 @@ import { color } from "../../utils/constants/color";
 import RNText from "../../component/RNText";
 
 import RNActivityIndicator from "../../component/Loader";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import { useNavigation } from "@react-navigation/native";
+import EmployeeDetailsScreen from "../EmployeeDetailsScreen";
+
 
 type EmployeeListScreen = {
     navigation: any
@@ -27,6 +31,8 @@ export type EmployeeListType = {
 }
 
 const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
+
+    const navigation = useNavigation();
 
     const [fetching, setFetching] = useState<boolean>(false);
     const [listData, setListData] = useState<EmployeeListType[]>([]);
@@ -65,6 +71,8 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
         item.name.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
+ 
+
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <View style={styles.searchEmployeeButtonText}>
@@ -80,6 +88,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
                 <View>
                     {filteredListData.map((data: EmployeeListType, index: number) => (
                         <View key={index}>
+                            <TouchableOpacity>
                             <EmpListCard
                                 mobileNumber={data.mobileNumber}
                                 email={data.email}
@@ -91,6 +100,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
                                 manager={data.manager}
                                 isActive={data.isActive}
                             />
+                            </TouchableOpacity>
                         </View>
                     ))}
                 </View>

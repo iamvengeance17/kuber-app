@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
         padding: 4,
         alignItems: 'center',
         flex: 1,
-        flexDirection:'row',
+        flexDirection:'row'
     },
     priorityText: {
         fontSize: 14,
