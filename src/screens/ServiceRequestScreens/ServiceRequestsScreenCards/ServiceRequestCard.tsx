@@ -57,11 +57,7 @@ const ServiceRequestCard: React.FC<{
                 </View>
                 <View style={styles.lineBreak} />
                 <View style={styles.serviceRequestsCardRightContent}>
-                    <TouchableOpacity
-                    activeOpacity={0.8}
-                    onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
-                        style={{gap:10,paddingHorizontal:12}}
-                    >
+                    
                     <View
                         style={[
                             styles.priorityWrapper,
@@ -75,9 +71,14 @@ const ServiceRequestCard: React.FC<{
                             {serviceRequestData?.status == 0 ? 'Open' : 'Closed'}
                         </RNText>
                     </View>
-                    <View style={[styles.flexRow, { opacity: 0.6 }]}>
-                        <RNText style={styles.createdAtText}>{stringText.ViewMore}</RNText>
-                        <Ionic name="chevron-forward" color={color.BLACK} />
+                    <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
+                        style={{gap:10,paddingHorizontal:12}}
+                    >
+                    <View style={[styles.flexRow, { opacity: 0.6,marginTop:8}]}>
+                        <RNText style={styles.createdAtText}>View More</RNText>
+                        <Ionic name="chevron-forward" color={color.ACCENT_BLUE} />
                     </View>
                     </TouchableOpacity>
                 </View>

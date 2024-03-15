@@ -17,6 +17,8 @@ import setSlice from './slice/setSlice'
 import skillsSlice from './slice/skillsSlice'
 
 
+import employeeById from './slice/employeeById'
+import drsEmployeeData from './slice/getDRsList'
 
 export const store = configureStore({
   reducer: {
@@ -36,8 +38,9 @@ export const store = configureStore({
     userAsset:assetDetailsSlice,
     backgroundInfoData:backgroundInfoSlice,
     skillData:skillsSlice,
-    setsData:setSlice
-
+    setsData:setSlice,
+    employeeData:employeeById,
+    drsEmployeeData:drsEmployeeData
   },
 })
 

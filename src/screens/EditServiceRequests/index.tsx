@@ -336,21 +336,17 @@ const EditServiceRequests = (props: Props) => {
         } else if (monthsDiff >= 1) {
             return `${monthsDiff} ${monthsDiff === 1 ? 'month' : 'months'} ago`;
         } else if (weeksDiff >= 1) {
-            return `${Math.floor(weeksDiff)} ${
-                Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
-            } ago`;
+            return `${Math.floor(weeksDiff)} ${Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
+                } ago`;
         } else if (daysDiff >= 1) {
-            return `${Math.floor(daysDiff)} ${
-                Math.floor(daysDiff) === 1 ? 'day' : 'days'
-            } ago`;
+            return `${Math.floor(daysDiff)} ${Math.floor(daysDiff) === 1 ? 'day' : 'days'
+                } ago`;
         } else if (hoursDiff >= 1) {
-            return `${Math.floor(hoursDiff)} ${
-                Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
-            } ago`;
+            return `${Math.floor(hoursDiff)} ${Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
+                } ago`;
         } else if (minutesDiff >= 1) {
-            return `${Math.floor(minutesDiff)} ${
-                Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
-            } ago`;
+            return `${Math.floor(minutesDiff)} ${Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
+                } ago`;
         } else {
             return 'Just now';
         }
@@ -363,7 +359,7 @@ const EditServiceRequests = (props: Props) => {
             { field: 'priority', label: 'Priority' },
             { field: 'title', label: 'Title' },
             { field: 'description', label: 'Description' },
-            { field: 'leaveDates', label: 'leaveDates' }
+            { field: 'leaveDates', label: 'leaveDates' },
         ];
 
         let isValid = true;
@@ -417,16 +413,16 @@ const EditServiceRequests = (props: Props) => {
                 const endDate = new Date(leave_end_date);
                 const today = new Date();
 
+                if (startDate.toISOString() < today.toISOString() && startDate.toDateString()!==today.toDateString()) {
+                    newErrors[field] = 'Start date must be a future date';
+                    isValid = false;
+                }
                 if (endDate < startDate) {
                     newErrors[field] =
                         'End date cannot be smaller than the start date';
                     isValid = false;
                 }
 
-                if (startDate > today) {
-                    newErrors[field] = 'Start date must be a future date';
-                    isValid = false;
-                }
             }
         }
 
@@ -435,13 +431,34 @@ const EditServiceRequests = (props: Props) => {
         return isValid;
     };
 
-    const handelSave = async() => {
+    
+
+
+    useEffect(() => {
+        if (!srId) {
+            isFormValid(serviceDataInput)
+        }
+    }, [srId,serviceDataInput])
+
+    const handelSave = async () => {
         if (!isFormValid(serviceDataInput)) {
             return;
         }
-
         setFetching(true);
-    
+        ({
+            id_department: serviceDataInput.department.id,
+            priority: serviceDataInput.priority,
+            status: serviceDataInput.status,
+            title: serviceDataInput.title,
+            id_issue_type: serviceDataInput.issues.id,
+            leave_for: serviceDataInput.leaveFor,
+            employeeId: serviceDataInput.employeeId,
+            description: serviceDataInput.description,
+            leave_start_date: serviceDataInput.leaveDates.leave_start_date,
+            leave_end_date: serviceDataInput.leaveDates.leave_end_date,
+            project_group: serviceDataInput.project_group
+        });
+        
 
         try {
             setFetching(true);
@@ -462,7 +479,6 @@ const EditServiceRequests = (props: Props) => {
             navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
         } catch (err) {
             setFetching(false);
-            console.log(err);
             if (err?.response?.data?.message) {
                 errorHandlerClicked(true, err?.response?.data?.message);
             } else {
@@ -479,28 +495,26 @@ const EditServiceRequests = (props: Props) => {
                 setServiceData(srData);
                 setPriority(
                     priorityData[
-                        priorityData.findIndex(
-                            (item) =>
-                                item.value.toString() ===
-                                srData.priority.toString()
-                        )
+                    priorityData.findIndex(
+                        (item) =>
+                            item.value.toString() ===
+                            srData.priority.toString()
+                    )
                     ]
                 );
                 setCurrentStatus(
                     statusData[
-                        statusData.findIndex(
-                            (item) =>
-                                item.value.toString() ===
-                                srData?.status.toString()
-                        )
+                    statusData.findIndex(
+                        (item) =>
+                            item.value.toString() ===
+                            srData?.status.toString()
+                    )
                     ]
                 );
                 setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
-                console.log(err);
-
                 if (err?.response?.data?.message) {
                     errorHandlerClicked(true, err?.response?.data?.message);
                 } else {
@@ -531,7 +545,6 @@ const EditServiceRequests = (props: Props) => {
             })
             .catch((err) => {
                 setFetching(false);
-                console.log(err);
 
                 if (err?.response?.data?.message) {
                     errorHandlerClicked(true, err?.response?.data?.message);

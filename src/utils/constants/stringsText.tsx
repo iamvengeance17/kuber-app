@@ -113,7 +113,7 @@ export const stringText = {
     TShirtSize:"T-Shirt Size",
     ReferredBy:"Referred By",
     ViewMore:"View More",
-    Addcomment:"Add comment"
-
+    Addcomment:"Add comment",
+    SelectEmployee:"Select Employee",
 
 }

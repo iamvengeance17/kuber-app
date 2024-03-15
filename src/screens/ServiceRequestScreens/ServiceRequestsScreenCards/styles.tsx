@@ -136,8 +136,8 @@ const styles = StyleSheet.create({
     createdAtText: {
         fontSize: 12,
         fontWeight: '400',
-        color: color.BLACK,
-        textAlign: 'center'
+        color: color.ACCENT_BLUE,
+        textAlign: 'center',
     },
     activityIndicatorContainerSR: {
         width: '100%',

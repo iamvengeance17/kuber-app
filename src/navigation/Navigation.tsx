@@ -51,6 +51,7 @@ import EmployeeListScreen from '../screens/EmployeeListScreen';
 import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
 import EmployeeInfoView from '../screens/EmployeeInfoScreen/EmployeeInfoView';
+import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -86,6 +87,7 @@ const NavigationDrawer = (props: any) => {
                     setNamedisplay(JSON.parse(response).data.first_name);
                     setSurnamedisplay(JSON.parse(response).data.last_name);
                     setEmpisplay(JSON.parse(response).data.employee_id);
+                    
                     if (JSON.parse(response).data.profile_path !== null) {
                         setEmpImg(JSON.parse(response).data.profile_path);
                     }
@@ -146,6 +148,7 @@ const NavigationDrawer = (props: any) => {
                 >
                     <DrawerItemList {...props} />
                 </DrawerContentScrollView>
+
                 <View style={styles.viewLogOut}>
                     <TouchableOpacity
                         style={styles.logOut}
@@ -595,6 +598,7 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             /> */}
+           
         </Drawer.Navigator>
     );
 };
@@ -618,6 +622,11 @@ const Navigation = (navigation: any) => {
                 <Stack.Screen
                     name={navigationStringText.NavigationDrawer}
                     component={NavigationDrawer}
+                    options={{ headerShown: false }}
+                />
+                   <Stack.Screen
+                    name={navigationStringText.EmployeeDetails}
+                    component={EmployeeDetailsScreen}
                     options={{ headerShown: false }}
                 />
             </Stack.Navigator>
@@ -1390,4 +1399,5 @@ const AssetDetails = (props: any) => {
         </Stack.Navigator>
     );
 };
+
 export default Navigation;

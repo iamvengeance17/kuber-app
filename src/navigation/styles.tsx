@@ -12,7 +12,8 @@ const styles = StyleSheet.create({
         height: 56,
         width: 56,
         borderRadius: 100,
-        margin: 10
+        margin: 10,
+        backgroundColor:color.BLACK+10
     },
     viewImg: {
         flexDirection: 'row',

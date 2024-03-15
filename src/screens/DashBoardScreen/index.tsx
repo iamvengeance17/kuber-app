@@ -8,7 +8,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchtudipversaryData, dashboardTudipversaryData } from '../../services/slice/dashBoardTudipversarySlice';
 import { fetchtudipBirthdayData, dashboardTudipBirthData } from '../../services/slice/dashBoardTudipianBirthdaySlice';
 
-const DashBoardScreen = () => {
+
+const DashBoardScreen:React.FC<{navigation:any}> = ({navigation}) => {
 
     const dispatch = useDispatch();
     const {isAnniversaryLoading,errorAnniversary, tudipversaryData } = useSelector(dashboardTudipversaryData);
@@ -181,6 +182,7 @@ const DashBoardScreen = () => {
             onRefresh={onRefresh}
             anniversaryColorFinder={anniversaryColorFinder}
             birthdayColorFinder={birthdayColorFinder}
+            navigation={navigation}
         />
     );
 };
