@@ -63,8 +63,8 @@ export const stringText = {
     LeaveStartDate : "Leave Start Date",
     LeaveEndDate : "Leave End Date",
     Action:"Action",
-    AreYouSureWantToReject:"Are You Sure Want To Reject ",
-    AreYouSureWantToAccept:"Are You Sure Want To Accept ",
+    AreYouSureWantToReject:"Are You Sure Want To Reject",
+    AreYouSureWantToAccept:"Are You Sure Want To Accept",
     Leave:"Leave",
     Cancel:"Cancel",
     Ok:"Ok",
@@ -111,7 +111,9 @@ export const stringText = {
     UnderMetrnity:"Under Metrnity",
     MediclaimNumber:"Mediclaim Number",
     TShirtSize:"T-Shirt Size",
-    ReferredBy:"Referred By"
+    ReferredBy:"Referred By",
+    ViewMore:"View More",
+    Addcomment:"Add comment"
 
 
 }

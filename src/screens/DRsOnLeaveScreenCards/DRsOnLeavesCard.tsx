@@ -61,21 +61,15 @@ const DRsOnLeavesCard = (props: Props) => {
                         <View style={[styles.priorityWrapper]}>
                             {data.status == 0 ? (
                                 <>
-                                    <RNText style={{ color: color.BLACK }}>
-                                        Pending
-                                    </RNText>
+                                    <RNText style={{ color: color.BLACK }}>Pending</RNText>
                                 </>
                             ) : data.status == 1 ? (
                                 <>
-                                    <RNText style={{ color: color.DARK_GREEN }}>
-                                        Accepted
-                                    </RNText>
+                                    <RNText style={{ color: color.DARK_GREEN }}>Accepted</RNText>
                                 </>
                             ) : (
                                 <>
-                                    <RNText style={{ color: color.DARK_RED }}>
-                                        Rejected
-                                    </RNText>
+                                    <RNText style={{ color: color.DARK_RED }}>Rejected</RNText>
                                 </>
                             )}
                         </View>
@@ -110,9 +104,7 @@ const DRsOnLeavesCard = (props: Props) => {
                                 }}
                                 size={20}
                             />
-                            <RNText style={{ color: color.DARK_RED }}>
-                                Reject
-                            </RNText>
+                            <RNText style={{ color: color.DARK_RED }}>Reject</RNText>
                         </TouchableOpacity>
                         <TouchableOpacity
                             onPress={() => (
@@ -128,9 +120,7 @@ const DRsOnLeavesCard = (props: Props) => {
                                 }}
                                 size={20}
                             />
-                            <RNText style={{ color: color.DARK_GREEN }}>
-                                Accept
-                            </RNText>
+                            <RNText style={{ color: color.DARK_GREEN }}>Accept</RNText>
                         </TouchableOpacity>
                     </View>
                 )}

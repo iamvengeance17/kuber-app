@@ -40,7 +40,7 @@ const AddCommentModel: FC<Props> = (props) => {
                         }
                     ]}
                 >
-                    <RNText style={styles.commentTitle}>Add comment</RNText>
+                    <RNText style={styles.commentTitle}>{stringText.AddComment}</RNText>
                     <RNTextInput
                         isMultiline={true}
                         style={{ width: '100%' ,borderRadius:10}}

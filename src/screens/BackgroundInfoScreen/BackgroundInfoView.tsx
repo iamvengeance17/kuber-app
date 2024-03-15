@@ -28,8 +28,6 @@ type Props = {
     qualificationSkill: any
 };
 
-
-
 const graduateData = [
     { label: 'YES', value: '1' },
     { label: 'NO', value: '2' }
@@ -57,7 +55,6 @@ const BackgroundInfoView: React.FC<Props> = ({
                     </RNText>
                     {
                         data?.educationalInfo?.map((data: any, index: any) => (
-
                             <View key={index} style={styles.cardContainer}>
                                 <RNText style={{ color: "black" }}>
                                     {qualificationSet[qualificationSet.findIndex((set: any) => set.id === data.id_qualification_set)].qualification}
@@ -73,8 +70,8 @@ const BackgroundInfoView: React.FC<Props> = ({
                                     valueField="value"
                                     placeholder={'Select item'}
                                     value={{ label: qualificationSkill[qualificationSkill?.findIndex((set: any) => set.id === data.skill_name)].qualification_skill_name, value: qualificationSkill[qualificationSkill?.findIndex((set: any) => set.id === data.skill_name)].qualification_skill_name }}
-                                    onChange={item => {
-                                        setDegree(item.value);
+                                    onChange={data => {
+                                        setDegree(data.value);
 
                                     }}
                                 />

@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { color } from '../../../utils/constants/color';
 import Ionic from 'react-native-vector-icons/Ionicons';
 import { httpGet } from '../../../utils/http';
+import { stringText } from '../../../utils/constants/stringsText';
 
 const ServiceRequestCard: React.FC<{
     serviceRequestData: ServiceDataTypes;
@@ -75,7 +76,7 @@ const ServiceRequestCard: React.FC<{
                         </RNText>
                     </View>
                     <View style={[styles.flexRow, { opacity: 0.6 }]}>
-                        <RNText style={styles.createdAtText}>View More</RNText>
+                        <RNText style={styles.createdAtText}>{stringText.ViewMore}</RNText>
                         <Ionic name="chevron-forward" color={color.BLACK} />
                     </View>
                     </TouchableOpacity>

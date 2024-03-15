@@ -91,31 +91,32 @@ const styles = StyleSheet.create({
         marginTop: 10,
         borderWidth: 1,
         backgroundColor: color.DARK_BLUE,
-        width: 160,
-        height: 48,
+        width: 150,
+        height: 40,
         borderRadius: 10,
         borderColor: color.DARK_BLUE
     },
     createText: {
         textAlign: 'center',
         fontSize: 15,
-        padding: 12,
+        padding: 8,
         color: color.WHITE
     },
     addCommentButton: {
         marginTop: 10,
         borderWidth: 2,
         backgroundColor: color.WHITE,
-        width: 160,
-        height: 48,
+        width: 150,
+        height: 40,
         borderRadius: 10,
         borderColor: color.DARK_BLUE
     },
     addCommentText: {
         textAlign: 'center',
         fontSize: 15,
-        padding: 12,
+        padding: 8,
         color: color.DARK_BLUE
+        
     },
     radioBtn: {
         padding: 2,
