@@ -36,6 +36,7 @@ import getDRsList, {
     dRSEmployeeData,
     fetchDRSEmployeeData
 } from '../../services/slice/getDRsList';
+import RNActivityIndicator from '../../component/Loader';
 
 export type Props = {
     navigation: any;
@@ -177,7 +178,6 @@ const EditServiceRequestsView = (props: Props) => {
         }
     }, [drsEmployeeData]);
 
-
     const handelChangeDREmployee = (item: any) => {
         if (checked == 'drs') {
             setEmpdrsSelected(item);
@@ -189,14 +189,13 @@ const EditServiceRequestsView = (props: Props) => {
     };
 
     useEffect(() => {
-      if(checked!=="drs"){
-        setServiceDataInput({
-            ...serviceDataInput,
-            employeeId: ""
-        });
-      }
-    }, [checked])
-    
+        if (checked !== 'drs') {
+            setServiceDataInput({
+                ...serviceDataInput,
+                employeeId: ''
+            });
+        }
+    }, [checked]);
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -382,35 +381,47 @@ const EditServiceRequestsView = (props: Props) => {
                                         <RNText>DRs</RNText>
                                     </TouchableOpacity>
                                 </View>
-                                {checked == 'drs' && (
-                                    <Dropdown
-                                        style={[
-                                            styles.dropDown,
-                                            {
-                                                opacity: serviceData.id
-                                                    ? 0.5
-                                                    : 1
-                                            }
-                                        ]}
-                                        data={drsList}
-                                        placeholderStyle={{
-                                            color: color.BLACK
-                                        }}
-                                        itemTextStyle={{ color: color.BLACK }}
-                                        selectedTextStyle={{
-                                            color: color.BLACK
-                                        }}
-                                        maxHeight={600}
-                                        labelField="label"
-                                        valueField="value"
-                                        placeholder={stringText.SelectEmployee}
-                                        value={drsEmpSelected}
-                                        disable={serviceData.id ? true : false}
-                                        // onFocus={() => setIsFocus(true)}
-                                        onChange={(item) => {
-                                            handelChangeDREmployee(item);
-                                        }}
+                                {isLoading && checked == 'drs' ? (
+                                    <RNActivityIndicator
+                                        animating={isLoading}
                                     />
+                                ) : (
+                                    drsList && (
+                                        <Dropdown
+                                            style={[
+                                                styles.dropDown,
+                                                {
+                                                    opacity: serviceData.id
+                                                        ? 0.5
+                                                        : 1
+                                                }
+                                            ]}
+                                            data={drsList}
+                                            placeholderStyle={{
+                                                color: color.BLACK
+                                            }}
+                                            itemTextStyle={{
+                                                color: color.BLACK
+                                            }}
+                                            selectedTextStyle={{
+                                                color: color.BLACK
+                                            }}
+                                            maxHeight={600}
+                                            labelField="label"
+                                            valueField="value"
+                                            placeholder={
+                                                stringText.SelectEmployee
+                                            }
+                                            value={drsEmpSelected}
+                                            disable={
+                                                serviceData.id ? true : false
+                                            }
+                                            // onFocus={() => setIsFocus(true)}
+                                            onChange={(item) => {
+                                                handelChangeDREmployee(item);
+                                            }}
+                                        />
+                                    )
                                 )}
                             </View>
 
