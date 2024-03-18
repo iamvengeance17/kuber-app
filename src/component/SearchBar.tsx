@@ -1,6 +1,6 @@
 import React from 'react';
 import { TextInput, View } from 'react-native';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import Ionicons from 'react-native-vector-icons/FontAwesome';
 import styles from './Styles';
 import { color } from '../utils/constants/color';
 import { stringText } from '../utils/constants/stringsText';
@@ -18,7 +18,7 @@ const SearchBar: React.FC<Props> = (props) => {
 
   return (
     <View style={styles.SearchServiceRequestSearchBar}>
-                <Ionicons name="search" color={color.DARK_BLUE} size={24} />
+                <Ionicons name="search" color={color.DARK_BLUE} size={20} />
                 <TextInput
                     placeholder={stringText.SearchByTitle}
                     placeholderTextColor={color.ACCENT_BLUE}
