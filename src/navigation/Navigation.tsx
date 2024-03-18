@@ -191,6 +191,7 @@ const NavigationDrawer = (props: any) => {
         <Drawer.Navigator
             initialRouteName="DashBoard"
             screenOptions={{
+                unmountOnBlur:true,
                 headerShown: true,
                 swipeEnabled: true,
                 headerStyle: {
@@ -445,7 +446,7 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
 
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
@@ -476,7 +477,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />
+            /> */}
             <Drawer.Screen
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
@@ -509,7 +510,7 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name={navigationStringText.BackgroundInfo}
                 component={BackgroundInfo}
                 options={{
@@ -540,9 +541,9 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />
+            /> */}
 
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name={navigationStringText.AssetDetails}
                 component={AssetDetails}
                 options={{
@@ -573,7 +574,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />
+            /> */}
             {/* <Drawer.Screen
                 name={navigationStringText.DRsOnLeave}
                 component={DRsOnLeave}
@@ -940,8 +941,8 @@ const ServiceRequestsNavigationCardsScreen = (props: any) => {
                     headerTitle: () => (
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
-                                {route.params?.srData?.srId
-                                    ? 'Edit Service Request'
+                                {route.params?.srId
+                                    ? navigationStringText.EditServiceRequests
                                     : navigationStringText.AddServiceRequests}
                             </RNText>
                         </View>

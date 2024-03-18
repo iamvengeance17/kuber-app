@@ -116,7 +116,7 @@ const DRsOnLeavesCard = (props: Props) => {
                                 name="check"
                                 style={{
                                     color: color.DARK_GREEN,
-                                    marginRight: 10
+                                    marginRight: 2
                                 }}
                                 size={20}
                             />
@@ -135,7 +135,7 @@ const DRsOnLeavesCard = (props: Props) => {
                             name="cross"
                             style={{
                                 color: color.DARK_RED,
-                                marginRight: 10
+                                marginRight: 2
                             }}
                             size={20}
                         />
@@ -156,7 +156,7 @@ const DRsOnLeavesCard = (props: Props) => {
                             name="check"
                             style={{
                                 color: color.DARK_GREEN,
-                                marginRight: 10
+                                marginRight: 2
                             }}
                             size={20}
                         />

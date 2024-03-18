@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     },
     createdAtText: {
         fontSize: 12,
-        fontWeight: '400',
+        fontWeight: 'bold',
         color: color.ACCENT_BLUE,
         textAlign: 'center',
     },

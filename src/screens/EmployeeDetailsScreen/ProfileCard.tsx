@@ -119,13 +119,13 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                     )}
                 </View>
                 <View style={styles.placeHolderValueWrapper}>
-                    {empData?.companyLocationName ? (
+                    {empData?.id ? (
                         <>
                             <RNText style={styles.placeHolder}>
                                 Office Location
                             </RNText>
                             <RNText style={styles.PlaceValue}>
-                                {empData?.companyLocationName}
+                                {empData?.companyLocationName===null ?'-': empData?.companyLocationName}
                             </RNText>
                         </>
                     ) : (
@@ -146,14 +146,14 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                     )}
                 </View>
                 <View style={styles.placeHolderValueWrapper}>
-                    {empData?.workStation ? (
+                    {empData?.id ? (
                         <>
                             <RNText style={styles.placeHolder}>
                                 {' '}
                                 Work Station{' '}
                             </RNText>
                             <RNText style={styles.PlaceValue}>
-                                {empData?.workStation}
+                                {empData?.workStation === null || empData?.workStation == undefined ? '-' : empData.workStation}
                             </RNText>
                         </>
                     ) : (
