@@ -2,18 +2,45 @@ import { StyleSheet } from "react-native";
 import { color } from "../../utils/constants/color";
 
 export const styles = StyleSheet.create({
+    parentContainer: {
+        // backgroundColor: color.WHITE,
+        paddingHorizontal: 10,
+        borderRadius: 5,
+        rowGap: 15,
+        // margin: 10
+    },
+    title: {
+        fontSize: 20,
+        fontWeight: '800',
+        textAlign: "center",
+        marginVertical: 10,
+        color: color.ACCENT_BLUE,
+    },
     mainContainer: {
         flex: 1,
-        padding: 10,
+        padding: 5,
         rowGap: 15
-
     },
     cardContainer: {
         backgroundColor: color.WHITE,
         padding: 10,
+        paddingVertical: 20,
         borderRadius: 5,
         rowGap: 15,
-        elevation:10
+        elevation: 5,
+        marginVertical: 5,
+    },
+    cardTitle: {
+        color: color.BLACK,
+        textAlign: 'center',
+        fontSize: 16,
+        fontWeight: '600',
+        marginBottom: 10
+    },
+    lebelStyle: {
+        marginLeft: 5,
+        fontWeight: '400',
+        fontSize: 14
     },
     infoField: {
         borderWidth: 1,
@@ -39,7 +66,6 @@ export const styles = StyleSheet.create({
         zIndex: 999,
         paddingHorizontal: 4,
         fontSize: 14,
-
     },
     placeholderStyle: {
         fontSize: 16,
