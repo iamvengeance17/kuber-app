@@ -12,6 +12,7 @@ import RNActivityIndicator from "../../component/Loader";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
 import EmployeeDetailsScreen from "../EmployeeDetailsScreen";
+import { navigationStringText } from "../../utils/constants/navigationStringText";
 
 
 type EmployeeListScreen = {
@@ -30,9 +31,7 @@ export type EmployeeListType = {
     designation: string;
 }
 
-const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
-
-    const navigation = useNavigation();
+const EmployeeListScreen: React.FC<EmployeeListScreen> = ({navigation}) => {
 
     const [fetching, setFetching] = useState<boolean>(false);
     const [listData, setListData] = useState<EmployeeListType[]>([]);
@@ -88,7 +87,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = () => {
                 <View>
                     {filteredListData.map((data: EmployeeListType, index: number) => (
                         <View key={index}>
-                            <TouchableOpacity>
+                            <TouchableOpacity activeOpacity={0.8} onPress={()=> navigation.navigate(navigationStringText.EmployeeDetails,{empId:data.userId})}>
                             <EmpListCard
                                 mobileNumber={data.mobileNumber}
                                 email={data.email}

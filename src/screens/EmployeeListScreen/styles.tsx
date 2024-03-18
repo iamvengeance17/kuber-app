@@ -17,7 +17,8 @@ const styles = StyleSheet.create({
         textAlign: 'left',
         fontSize: 15,
         fontFamily: 'Poppins-Regular',
-        flex: 1
+        flex: 1,
+        color:color.BLACK
     },
     empListCardWrapper: {
         flexDirection: "row",

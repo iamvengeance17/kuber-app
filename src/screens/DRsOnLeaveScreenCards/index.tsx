@@ -116,8 +116,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
                 }
             });
     };
-
-
+    
     const postLeaveStatus = (leaveId: number, accept: boolean) => {
         const payload = {
             leaveId,
@@ -146,9 +145,6 @@ const DRsOnLeaveScreenCards = (props: Props) => {
                 }
             });
     }
-
-
-
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,

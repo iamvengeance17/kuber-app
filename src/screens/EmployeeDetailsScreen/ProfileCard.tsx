@@ -181,7 +181,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                             </RNText>
                             <RNText style={styles.PlaceValue}>
                                 {new Date(
-                                    empData?.official_birth_date
+                                    empData?.official_birth_date === null || empData?.official_birth_date == undefined ? '-': empData.official_birth_date
                                 ).toLocaleDateString()}
                             </RNText>
                         </>
@@ -210,7 +210,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                             </RNText>
                             <RNText style={styles.PlaceValue}>
                                 {new Date(
-                                    empData?.birth_date
+                                    empData?.birth_date === null || empData?.birth_date == undefined? '-': empData.birth_date
                                 ).toLocaleDateString()}
                             </RNText>
                         </>

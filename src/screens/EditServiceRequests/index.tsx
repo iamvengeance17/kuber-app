@@ -434,16 +434,14 @@ const EditServiceRequests = (props: Props) => {
     
 
 
-    useEffect(() => {
-        if (!srId) {
-            isFormValid(serviceDataInput)
-        }
-    }, [srId,serviceDataInput])
+    // useEffect(() => {
+    //     if (!srId) {
+    //         isFormValid(serviceDataInput)
+    //     }
+    // }, [srId,serviceDataInput])
 
     const handelSave = async () => {
-        if (!isFormValid(serviceDataInput)) {
-            return;
-        }
+        
         setFetching(true);
         ({
             id_department: serviceDataInput.department.id,
@@ -559,6 +557,7 @@ const EditServiceRequests = (props: Props) => {
 
     return (
         <EditServiceRequestsView
+        isFormValid={isFormValid}
             navigation={navigation}
             errorHandlerClicked={errorHandlerClicked}
             setServiceData={setServiceData}

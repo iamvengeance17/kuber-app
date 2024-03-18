@@ -39,6 +39,7 @@ import getDRsList, {
 import RNActivityIndicator from '../../component/Loader';
 
 export type Props = {
+    isFormValid:() => void;
     navigation: any;
     serviceData: ServiceDataTypes;
     departmentData: departmentType[];
@@ -359,7 +360,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     <TouchableOpacity
                                         onPress={() => {
                                             if (!serviceData.id) {
-                                                SetEmployeeError(true)
+                                                SetEmployeeError(false)
                                                 setChecked('drs')
                                                 handelChangeStatusToDRs()
                                             }
@@ -376,7 +377,7 @@ const EditServiceRequestsView = (props: Props) => {
                                             value="drs"
                                             onPress={() => {
                                                 if (!serviceData.id) {
-                                                    SetEmployeeError(true)
+                                                    SetEmployeeError(false)
                                                     setChecked('drs')
                                                     handelChangeStatusToDRs()
                                                 }
@@ -719,9 +720,15 @@ const EditServiceRequestsView = (props: Props) => {
                     <View style={styles.buttonContainer}>
                         <RNButton
                             handelOnPress={() => {
+                                if (!props.isFormValid(serviceDataInput)) {
+                                    return;
+                                }
                                 if (checked == 'drs') {
-                                    if (employeeError == false) {
+                                    if (employeeError == false && drsEmpSelected.value.length>0) {
                                         handelSave(serviceDataInput)
+                                    }else{
+                                        
+                                        SetEmployeeError(true);
                                     }
 
                                 }
