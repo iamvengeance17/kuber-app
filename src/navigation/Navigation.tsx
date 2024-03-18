@@ -446,9 +446,9 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
 
-            {/* <Drawer.Screen
-                name={navigationStringText.EmployeeInfo}
-                component={EmployeeInfo}
+            <Drawer.Screen
+                name={navigationStringText.EmployeeInfoScreen}
+                component={EmployeeInfoScreen}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer
@@ -477,7 +477,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
             <Drawer.Screen
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
