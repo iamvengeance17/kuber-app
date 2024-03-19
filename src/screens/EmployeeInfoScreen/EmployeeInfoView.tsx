@@ -11,6 +11,11 @@ import AntDesign from "react-native-vector-icons/AntDesign"
 
 type EmployeeInfoScreen = {
     navigation: any
+    designationData:any
+    designationBandData: any
+    managerData: any
+    agreementData:any 
+    employeeInfoData:any
 }
 
 const designationData = [
@@ -53,18 +58,21 @@ const agreementData = [
 
 
 
-const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
-    const [designation, setDesignation] = useState('')
-    const [designationBand, setDesignationBand] = useState('')
-    const [manager, setManager] = useState('')
-    const [firstWeekend, setFirstWeekend] = useState('')
-    const [secondWeekend, setSecondWeekend] = useState('')
-    const [experience, setExperience] = useState('')
-    const [agreement, setAgreement] = useState('')
-    const [notice, setNotice] = useState('')
-    const [typeOfRelieving, setTypeOfRelieving] = useState('')
-    const [referredBy,setReferredBy] = useState('')
-    const [tShirtSize,setTShirtSize] = useState('')
+const EmployeeInfoView: React.FC<EmployeeInfoScreen> = (props) => {
+
+    const { designationData, designationBandData, managerData, agreementData, employeeInfoData } = props;
+
+    // const [designation, setDesignation] = useState('')
+    // const [designationBand, setDesignationBand] = useState('')
+    // const [manager, setManager] = useState('')
+    // const [firstWeekend, setFirstWeekend] = useState('')
+    // const [secondWeekend, setSecondWeekend] = useState('')
+    // const [experience, setExperience] = useState('')
+    // const [agreement, setAgreement] = useState('')
+    // const [notice, setNotice] = useState('')
+    // const [typeOfRelieving, setTypeOfRelieving] = useState('')
+    // const [referredBy,setReferredBy] = useState('')
+    // const [tShirtSize,setTShirtSize] = useState('')
 
 
 
@@ -135,7 +143,6 @@ const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
         return null;
     };
 
-
     const RenderSecondWeekend = () => {
         if (designation || isFocusSecondWeekend) {
             return (
@@ -146,7 +153,6 @@ const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
         }
         return null;
     };
-
 
     const RenderExperienceWhileJoining = () => {
         if (designation || isFocusExperience) {
@@ -272,7 +278,7 @@ const EmployeeInfoView: React.FC<EmployeeInfoScreen> = () => {
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={designationData}
+                                data={designation}
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"

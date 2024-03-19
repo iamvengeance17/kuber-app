@@ -446,9 +446,9 @@ const NavigationDrawer = (props: any) => {
                 }}
             />
 
-            <Drawer.Screen
-                name={navigationStringText.EmployeeInfoScreen}
-                component={EmployeeInfoScreen}
+            {/* <Drawer.Screen
+                name={navigationStringText.EmployeeInfo}
+                component={EmployeeInfo}
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer
@@ -477,7 +477,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />
+            /> */}
             <Drawer.Screen
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
@@ -1251,7 +1251,7 @@ const EmployeeInfo = (props: any) => {
         <Stack.Navigator>
             <Stack.Screen
                 name={navigationStringText.EmployeeInfoScreen}
-                component={EmployeeInfoView}
+                component={EmployeeInfoScreen}
                 options={{
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,

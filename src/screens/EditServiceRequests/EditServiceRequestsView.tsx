@@ -172,10 +172,11 @@ const EditServiceRequestsView = (props: Props) => {
 
     useEffect(() => {
         if (drsEmployeeData) {
+            console.log(drsEmployeeData);
             setDrsList(
                 drsEmployeeData?.DRs?.map((item: any) => ({
                     label: item.employeeName,
-                    value: item.employeeId
+                    value: item.userId
                 }))
             );
         }
@@ -720,11 +721,12 @@ const EditServiceRequestsView = (props: Props) => {
                     <View style={styles.buttonContainer}>
                         <RNButton
                             handelOnPress={() => {
+                               
                                 if (!props.isFormValid(serviceDataInput)) {
                                     return;
                                 }
                                 if (checked == 'drs') {
-                                    if (employeeError == false && drsEmpSelected.value.length>0) {
+                                    if (employeeError == false && drsEmpSelected.value!='') {
                                         handelSave(serviceDataInput)
                                     }else{
                                         

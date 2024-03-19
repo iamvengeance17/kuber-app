@@ -1,4 +1,4 @@
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import { httpGet } from "../../utils/http";
 import EmployeeInfoView from "./EmployeeInfoView";
 import RNText from "../../component/RNText";
@@ -12,26 +12,25 @@ export type Props = {
     navigation: any
 }
 
-export type EmployeeInfoType =  {
-    
+export type EmployeeInfoType = {
+    designation:any
+    designationBand:any
+    manager:any 
+    agreement:any 
+    employeeInfo:any
 }
 
-
-
-
-const EmployeeInfoScreen = ()=>{
+const EmployeeInfoScreen = () => {
 
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
 
-    const [designation,setDesignation] = useState<[]>()
-    const [designationBand,setDesignationBand] = useState<[]>()
+    const [designation, setDesignation] = useState<[]>()
+    const [designationBand, setDesignationBand] = useState<[]>()
     const [manager, setManager] = useState<[]>()
     const [agreement, setAgreement] = useState<[]>()
-
-
-
+    const [employeeInfo, setEmployeeInfo] = useState<[]>()
 
 
     const errorHandlerClicked = (
@@ -151,10 +150,42 @@ const EmployeeInfoScreen = ()=>{
             })
     }, []);
 
+    useEffect(() => {
+        setFetching(true)
+        httpGet(`/users/emp-info`)
+            .then((response: any) => {
+                const employeInfodata = JSON.parse(response)?.data;
+                if (employeInfodata) {
+                    setEmployeeInfo(employeInfodata)
+                }
+                setFetching(false)
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    }, [])
 
-    return(
+
+    return (
         <EmployeeInfoView
-        navigation={Navigation}
+            navigation={Navigation}
+            designationData={designation}
+            designationBandData={designationBand}
+            managerData={manager}
+            agreementData={agreement}
+            employeeInfoData={employeeInfo}
         />
     )
 }
