@@ -111,7 +111,6 @@
 				<string>Editor</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>***Something here***</string>
 				</array>
 			</dict>
 		</array>
