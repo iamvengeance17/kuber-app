@@ -9,6 +9,19 @@ export type Props = {
     navigation: any;
 };
 
+interface LeaveDataType {
+    desc: string;
+    id: number;
+    id_employee: string;
+    id_leave_type: number;
+    leave_end_date: string;
+    leave_start_date: string;
+    name: string;
+    service_request_id: number;
+    status: number;
+}
+
+
 const DRsOnLeaveScreenCards = (props: Props) => {
     const { navigation } = props;
 
@@ -21,13 +34,14 @@ const DRsOnLeaveScreenCards = (props: Props) => {
     const [actionPopupVisibility, setActionPopupVisibility] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
-    const [leaveData, setLeaveData] = useState<any>('');
+    const [leaveData, setLeaveData] = useState<LeaveDataType[]>([]);
     const [leaveStatus, setLeaveStatus] = useState<number>();
-    const [leaveAcceptButtonClicked,setleaveAcceptButtonClicked] = useState<number>()
-    const [leaveRejectButtonClicked,setleaveRejectedButtonClicked] = useState<number>()
-
+    const [leaveAcceptButtonClicked, setleaveAcceptButtonClicked] = useState<number>()
+    const [leaveRejectButtonClicked, setleaveRejectedButtonClicked] = useState<number>()
 
     const [monthDropDownData, setMonthDropDownData] = useState([])
+
+
 
 
     const actionButtonClicked = (isVisible: boolean) => {
@@ -36,24 +50,24 @@ const DRsOnLeaveScreenCards = (props: Props) => {
 
     useEffect(() => {
         fetchMonth();
-        handelChangeStatus('Accepted','1')
-    },[]);
+        handelChangeStatus('Accepted', '1')
+    }, []);
 
-    useEffect(()=>{
-        if (month.value && month.value!==-1 && status.value) {
+    useEffect(() => {
+        if (month.value && month.value !== -1 && status.value) {
             fetchData()
         }
-    },[month.value,status.value])
-    
-    
+    }, [month.value, status.value])
 
-    const handelChangeStatus = (lable:string,value:string)=>{
-        setStatus({lable:lable,value:value})
+
+
+    const handelChangeStatus = (lable: string, value: string) => {
+        setStatus({ lable: lable, value: value })
 
     }
 
-    const handelChangeMonth = (lable:string,value:number)=>{
-        setMonth({lable:lable,value:value})
+    const handelChangeMonth = (lable: string, value: number) => {
+        setMonth({ lable: lable, value: value })
 
     }
 
@@ -63,16 +77,16 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         httpGet('/leaves/leaveTimesheets')
             .then((response: any) => {
                 const data = JSON.parse(response)?.data
-                
+
                 const monthYear = data?.map((item: any) => {
                     const startDate = new Date(item.start_date);
                     const month = startDate.toLocaleString('default', { month: 'long' });
                     const year = startDate.getFullYear();
-                    return { label: `${month} ${year}`, value: item.id }; 
+                    return { label: `${month} ${year}`, value: item.id };
                 });
                 if (monthYear) {
                     setMonthDropDownData(monthYear)
-                    handelChangeMonth(monthYear[0],monthYear[0].value)
+                    handelChangeMonth(monthYear[0], monthYear[0].value)
                     setFetching(false);
                 }
             })
@@ -98,7 +112,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         httpGet(`/leaves/underlings?status=${status.value}&tID=${month.value}`)
             .then((response: any) => {
                 const data = JSON.parse(response);
-                setLeaveData(data)
+                setLeaveData(data.data)
             })
             .catch((err: any) => {
                 setFetching(false);
@@ -116,18 +130,18 @@ const DRsOnLeaveScreenCards = (props: Props) => {
                 }
             });
     };
-    
+
     const postLeaveStatus = (leaveId: number, accept: boolean) => {
         const payload = {
             leaveId,
             leaveStatus: accept
         };
 
-        
+
         httpPost('/leaves/statusUpdate', payload)
-            .then((response:any) => {
-                ToastAndroid.show("Status updated Sucessfully",ToastAndroid.SHORT)
-                fetchData(); 
+            .then((response: any) => {
+                ToastAndroid.show("Status updated Sucessfully", ToastAndroid.SHORT)
+                fetchData();
             })
             .catch((err: any) => {
                 setFetching(false);
@@ -146,6 +160,8 @@ const DRsOnLeaveScreenCards = (props: Props) => {
             });
     }
 
+
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -153,6 +169,9 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+    const filteredListData = leaveData.filter((item) =>
+        item.name.toLowerCase().includes(searchText.toLowerCase())
+    );
 
     return (
         <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
@@ -169,7 +188,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
             actionButtonClicked={actionButtonClicked}
             navigation={navigation}
             setActionPopupVisibility={setActionPopupVisibility}
-            leavdata={leaveData}
+            leavdata={filteredListData}
         />
     );
 };

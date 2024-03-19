@@ -172,7 +172,6 @@ const EditServiceRequestsView = (props: Props) => {
 
     useEffect(() => {
         if (drsEmployeeData) {
-            console.log(drsEmployeeData);
             setDrsList(
                 drsEmployeeData?.DRs?.map((item: any) => ({
                     label: item.employeeName,

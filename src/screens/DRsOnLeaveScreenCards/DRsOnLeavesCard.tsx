@@ -35,12 +35,12 @@ const DRsOnLeavesCard = (props: Props) => {
         navigation,
         postLeaveStatus,
         data
+        
     } = props;
     const [popupVisibility, setPopupVisibility] = useState<boolean>(false);
     const [userData,setUserData] = useState()
     const [empName, setEmpName] = useState<string>('');
     const [message, setMessage] = useState<string>("")
-
 
     const handelStatusChange = (data: any, message: string) => {
         setUserData(data)

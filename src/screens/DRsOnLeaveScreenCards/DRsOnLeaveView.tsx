@@ -113,8 +113,8 @@ const DrsOnLeaveView = (props: Props) => {
                         />
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
-                        {leavdata?.data?.length > 0 ? (
-                            leavdata?.data?.map((item: any) => (
+                        {leavdata?.length > 0 ? (
+                            leavdata?.map((item: any) => (
                                 <DRsOnLeavesCard
                                     navigation={navigation}
                                     actionButtonClicked={actionButtonClicked}
