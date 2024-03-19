@@ -64,7 +64,7 @@ const LoginView = (props: Props) => {
                         style={styles.imageView}
                     />
                     <View style={styles.otherLogo}>
-                        <RNText style={styles.textHead}>
+                        {/* <RNText style={styles.textHead}>
                             {stringText.EmailText}
                         </RNText>
                         <View
@@ -153,7 +153,7 @@ const LoginView = (props: Props) => {
                                     {stringText.LoginText}
                                 </RNText>
                             </TouchableOpacity>
-                        </View>
+                        </View> */}
                         <View style={styles.logInWithGoogleButton}>
                             <TouchableOpacity
                                 style={styles.Button}

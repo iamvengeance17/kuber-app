@@ -30,8 +30,8 @@ const Login = (props: any) => {
 
     const stayLogin = async () => {
         // setLoader(true);
-        // const usertoken = await AsyncStorage.getItem('AuthToken');
-        const usertoken = testToken;
+        const usertoken = await AsyncStorage.getItem('AuthToken');
+        // const usertoken = testToken;
         if (usertoken !== null) {
             setLoader(false);
             navigation.dispatch(
@@ -70,16 +70,11 @@ const Login = (props: any) => {
     const UserTokenAPI = (token) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
-                console.log('response',response);
                 const responseData = JSON.parse(response).data;
-
                 AsyncStorage.setItem(
                     'AuthToken',
                     responseData.access_token
                 ).finally(navigation.dispatch(StackActions.replace(navigationStringText.NavigationDrawer)));
-
-                // setAllEmployees(responseData);
-                // setData(responseData);
             })
             .catch((err: any) => {
                 errorHandlerClicked(true, `${err}`);

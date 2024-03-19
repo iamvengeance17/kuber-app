@@ -16,6 +16,7 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		4F27AB2E2BA895E400BC5A4C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4F27AB2D2BA895E400BC5A4C /* GoogleService-Info.plist */; };
 		50DAE2EEA1704BF3AAD3E6A6 /* Poppins-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 79B4F157BEAA4BF180DDE65E /* Poppins-Black.ttf */; };
 		5F6A6B6BBB2D4FC68117FA43 /* Poppins-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3DFFC223025145A1B06DF10C /* Poppins-ExtraLightItalic.ttf */; };
 		700C0C13FEB84B1E9B81D9A0 /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 298E529D16574E3E8B5C2AE7 /* Poppins-ExtraBold.ttf */; };
@@ -62,6 +63,7 @@
 		3B4392A12AC88292D35C810B /* Pods-Kuber.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Kuber.debug.xcconfig"; path = "Target Support Files/Pods-Kuber/Pods-Kuber.debug.xcconfig"; sourceTree = "<group>"; };
 		3CE023D8C41A46ADBA6318FD /* Poppins-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ThinItalic.ttf"; path = "../assets/fonts/Poppins-ThinItalic.ttf"; sourceTree = "<group>"; };
 		3DFFC223025145A1B06DF10C /* Poppins-ExtraLightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraLightItalic.ttf"; path = "../assets/fonts/Poppins-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
+		4F27AB2D2BA895E400BC5A4C /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-Kuber.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Kuber.release.xcconfig"; path = "Target Support Files/Pods-Kuber/Pods-Kuber.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-Kuber-KuberTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Kuber-KuberTests.debug.xcconfig"; path = "Target Support Files/Pods-Kuber-KuberTests/Pods-Kuber-KuberTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-Kuber.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Kuber.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -124,6 +126,7 @@
 		13B07FAE1A68108700A75B9A /* Kuber */ = {
 			isa = PBXGroup;
 			children = (
+				4F27AB2D2BA895E400BC5A4C /* GoogleService-Info.plist */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -326,6 +329,7 @@
 				0F7570B8AF0B47B8859250C9 /* Poppins-SemiBold.ttf in Resources */,
 				7850A422D3A64FE1A3AB1F94 /* Poppins-SemiBoldItalic.ttf in Resources */,
 				076CF3A7E4F8406DBDA3A695 /* Poppins-Thin.ttf in Resources */,
+				4F27AB2E2BA895E400BC5A4C /* GoogleService-Info.plist in Resources */,
 				FB41A08C1D1543ACB2B802A1 /* Poppins-ThinItalic.ttf in Resources */,
 				8E115E6A40914A3B861E1FB0 /* OFL.txt in Resources */,
 			);

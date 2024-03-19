@@ -4,7 +4,7 @@ import { ServiceDataTypes } from '../../EditServiceRequests';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { View } from 'react-native';
 import { color } from '../../../utils/constants/color';
-import Ionic from 'react-native-vector-icons/Ionicons';
+import Ionic from 'react-native-vector-icons/FontAwesome5';
 import { httpGet } from '../../../utils/http';
 import { stringText } from '../../../utils/constants/stringsText';
 
@@ -78,7 +78,7 @@ const ServiceRequestCard: React.FC<{
                     >
                     <View style={[styles.flexRow, { opacity: 0.6,marginTop:8}]}>
                         <RNText style={styles.createdAtText}>View More</RNText>
-                        <Ionic name="chevron-forward" color={color.ACCENT_BLUE} />
+                        <Ionic name="greater-than" color={color.ACCENT_BLUE} />
                     </View>
                     </TouchableOpacity>
                 </View>
