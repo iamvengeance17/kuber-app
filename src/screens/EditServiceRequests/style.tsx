@@ -214,6 +214,12 @@ const styles = StyleSheet.create({
         elevation: 1,
         backgroundColor: color.WHITE
     },
+    projectText:{
+        marginTop: 5,
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
+    },
 
     // comment text inputmodel
     backdropLight: {

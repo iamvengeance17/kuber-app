@@ -115,5 +115,7 @@ export const stringText = {
     ViewMore:"View More",
     Addcomment:"Add comment",
     SelectEmployee:"Select Employee",
+    ProjectGroup:"Project Group",
+    ProjectGroupEmail:"Please enter email addresses seprated by commas."
 
 }
