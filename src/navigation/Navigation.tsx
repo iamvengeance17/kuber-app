@@ -1251,7 +1251,7 @@ const EmployeeInfo = (props: any) => {
         <Stack.Navigator>
             <Stack.Screen
                 name={navigationStringText.EmployeeInfoScreen}
-                component={EmployeeInfoView}
+                component={EmployeeInfoScreen}
                 options={{
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,

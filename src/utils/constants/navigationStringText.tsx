@@ -28,7 +28,7 @@ export const navigationStringText = {
     EmployeeList:"Employee List",
     EmployeeListScreen:"EmployeeListScreen",
     EmployeeInfo:"Employee Info",
-    EmployeeInfoScreen:"EmployeeInfoScreen",
+    EmployeeInfoScreen:"Employee Info",
     BackgroundInfo:"Background Info",
     BackgroundInfoScreen:"BackgroundInfoScreen",
     AssetDetails:"Asset Details",
