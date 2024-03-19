@@ -39,7 +39,7 @@ import getDRsList, {
 import RNActivityIndicator from '../../component/Loader';
 
 export type Props = {
-    isFormValid:() => void;
+    isFormValid: () => void;
     navigation: any;
     serviceData: ServiceDataTypes;
     departmentData: departmentType[];
@@ -201,8 +201,6 @@ const EditServiceRequestsView = (props: Props) => {
         }
     }, [checked]);
 
-
-
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
@@ -241,9 +239,9 @@ const EditServiceRequestsView = (props: Props) => {
                             value={
                                 department.label
                                     ? {
-                                        label: department.label,
-                                        value: department.value
-                                    }
+                                          label: department.label,
+                                          value: department.value
+                                      }
                                     : DeparmentDropDownData[0]
                             }
                             disable={serviceData.id ? true : false}
@@ -253,17 +251,17 @@ const EditServiceRequestsView = (props: Props) => {
                                 getDepartmentById(item.value.id);
                                 serviceData?.id?.toString()?.length > 0
                                     ? setServiceData({
-                                        ...serviceData,
-                                        department: {
-                                            id: +item.value.id,
-                                            dept_code: item.value.dept_code,
-                                            dept_name: item.value.dept_name
-                                        }
-                                    })
+                                          ...serviceData,
+                                          department: {
+                                              id: +item.value.id,
+                                              dept_code: item.value.dept_code,
+                                              dept_name: item.value.dept_name
+                                          }
+                                      })
                                     : setServiceDataInput({
-                                        ...serviceDataInput,
-                                        department: item.value
-                                    });
+                                          ...serviceDataInput,
+                                          department: item.value
+                                      });
                             }}
                         />
                         {errors.department && (
@@ -299,13 +297,13 @@ const EditServiceRequestsView = (props: Props) => {
                                 });
                                 serviceData.id?.toString().length > 0
                                     ? setServiceData({
-                                        ...serviceData,
-                                        issues: item.value
-                                    })
+                                          ...serviceData,
+                                          issues: item.value
+                                      })
                                     : setServiceDataInput({
-                                        ...serviceDataInput,
-                                        issues: item.value
-                                    });
+                                          ...serviceDataInput,
+                                          issues: item.value
+                                      });
                             }}
                         />
                         {errors.issues && (
@@ -316,7 +314,7 @@ const EditServiceRequestsView = (props: Props) => {
                     </View>
 
                     {requestType?.value?.id == '80' &&
-                        department?.value?.id == '3' ? (
+                    department?.value?.id == '3' ? (
                         <>
                             <View
                                 style={{
@@ -342,7 +340,11 @@ const EditServiceRequestsView = (props: Props) => {
                                                 : handelChangeStatusToSelf()
                                         }
                                     >
-                                        <RadioButton
+                                        <RadioButton.Item
+                                            mode="android"
+                                            style={{ marginLeft: -15,marginBottom:-5 }}
+                                            position="leading"
+                                            label="Self"
                                             color={color.BLACK}
                                             value="self"
                                             onPress={() =>
@@ -356,41 +358,41 @@ const EditServiceRequestsView = (props: Props) => {
                                                     : 'unchecked'
                                             }
                                         />
-                                        <RNText>Self</RNText>
                                     </TouchableOpacity>
                                     <TouchableOpacity
                                         onPress={() => {
                                             if (!serviceData.id) {
-                                                SetEmployeeError(false)
-                                                setChecked('drs')
-                                                handelChangeStatusToDRs()
+                                                SetEmployeeError(false);
+                                                setChecked('drs');
+                                                handelChangeStatusToDRs();
                                             }
-                                        }
-                                        }
+                                        }}
                                         style={{
                                             flexDirection: 'row',
                                             alignItems: 'center',
                                             opacity: serviceData.id ? 0.4 : 1
                                         }}
                                     >
-                                        <RadioButton
+                                        <RadioButton.Item
+                                            mode="android"
+                                            style={{ marginLeft: -15 }}
+                                            position="leading"
+                                            label="DRs"
                                             color={color.BLACK}
                                             value="drs"
                                             onPress={() => {
                                                 if (!serviceData.id) {
-                                                    SetEmployeeError(false)
-                                                    setChecked('drs')
-                                                    handelChangeStatusToDRs()
+                                                    SetEmployeeError(false);
+                                                    setChecked('drs');
+                                                    handelChangeStatusToDRs();
                                                 }
-                                            }
-                                            }
+                                            }}
                                             status={
                                                 checked === 'drs'
                                                     ? 'checked'
                                                     : 'unchecked'
                                             }
                                         />
-                                        <RNText>DRs</RNText>
                                     </TouchableOpacity>
                                 </View>
 
@@ -398,9 +400,13 @@ const EditServiceRequestsView = (props: Props) => {
                                     <RNActivityIndicator
                                         animating={isLoading}
                                     />
-                                ) : checked === 'drs' && (
+                                ) : (
+                                    checked === 'drs' &&
                                     drsList && (
-                                        <><RNText style={styles.titleText}>DR's List</RNText>
+                                        <>
+                                            <RNText style={styles.titleText}>
+                                                DR's List
+                                            </RNText>
                                             <Dropdown
                                                 style={[
                                                     styles.dropDown,
@@ -428,16 +434,22 @@ const EditServiceRequestsView = (props: Props) => {
                                                 }
                                                 value={drsEmpSelected}
                                                 disable={
-                                                    serviceData.id ? true : false
+                                                    serviceData.id
+                                                        ? true
+                                                        : false
                                                 }
                                                 // onFocus={() => setIsFocus(true)}
                                                 onChange={(item) => {
-                                                    SetEmployeeError(false)
-                                                    handelChangeDREmployee(item);
+                                                    SetEmployeeError(false);
+                                                    handelChangeDREmployee(
+                                                        item
+                                                    );
                                                 }}
                                             />
-                                            {employeeError ===true && (
-                                                <RNText style={styles.errorText}>
+                                            {employeeError === true && (
+                                                <RNText
+                                                    style={styles.errorText}
+                                                >
                                                     Please Select Employee
                                                 </RNText>
                                             )}
@@ -474,7 +486,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 serviceData.leaveDates
                                                     ?.leave_start_date
                                                     ? serviceData.leaveDates
-                                                        ?.leave_start_date
+                                                          ?.leave_start_date
                                                     : startDate
                                             ).format('DD/MM/YYYY')}`}
                                             style={[
@@ -523,7 +535,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 serviceData.leaveDates
                                                     ?.leave_end_date
                                                     ? serviceData.leaveDates
-                                                        ?.leave_end_date
+                                                          ?.leave_end_date
                                                     : endDate
                                             ).format('DD/MM/YYYY')}`}
                                             style={[
@@ -615,13 +627,13 @@ const EditServiceRequestsView = (props: Props) => {
                             onChangeText={(e) => {
                                 serviceData.id?.toString().length > 0
                                     ? setServiceData({
-                                        ...serviceData,
-                                        title: e
-                                    })
+                                          ...serviceData,
+                                          title: e
+                                      })
                                     : setServiceDataInput({
-                                        ...serviceDataInput,
-                                        title: e
-                                    });
+                                          ...serviceDataInput,
+                                          title: e
+                                      });
                             }}
                         />
                         {errors.title && (
@@ -645,13 +657,13 @@ const EditServiceRequestsView = (props: Props) => {
                             onChangeText={(e) => {
                                 serviceData.id?.toString().length > 0
                                     ? setServiceData({
-                                        ...serviceData,
-                                        description: e
-                                    })
+                                          ...serviceData,
+                                          description: e
+                                      })
                                     : setServiceDataInput({
-                                        ...serviceDataInput,
-                                        description: e
-                                    });
+                                          ...serviceDataInput,
+                                          description: e
+                                      });
                             }}
                             editable={serviceData.description ? false : true}
                             value={
@@ -721,21 +733,20 @@ const EditServiceRequestsView = (props: Props) => {
                     <View style={styles.buttonContainer}>
                         <RNButton
                             handelOnPress={() => {
-                               
                                 if (!props.isFormValid(serviceDataInput)) {
                                     return;
                                 }
                                 if (checked == 'drs') {
-                                    if (employeeError == false && drsEmpSelected.value!='') {
-                                        handelSave(serviceDataInput)
-                                    }else{
-                                        
+                                    if (
+                                        employeeError == false &&
+                                        drsEmpSelected.value != ''
+                                    ) {
+                                        handelSave(serviceDataInput);
+                                    } else {
                                         SetEmployeeError(true);
                                     }
-
-                                }
-                                else {
-                                    handelSave(serviceDataInput)
+                                } else {
+                                    handelSave(serviceDataInput);
                                 }
                             }}
                             style={styles.createButton}
