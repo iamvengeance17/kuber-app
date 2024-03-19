@@ -106,13 +106,6 @@
 					<string>com.googleusercontent.apps.741974248997-ants1rvohbj14i1aqu6qh5l1vtmqprd9</string>
 				</array>
 			</dict>
-			<dict>
-				<key>CFBundleTypeRole</key>
-				<string>Editor</string>
-				<key>CFBundleURLSchemes</key>
-				<array>
-				</array>
-			</dict>
 		</array>
 
 		<key>UIViewControllerBasedStatusBarAppearance</key>
