@@ -243,7 +243,7 @@ const EditServiceRequests = (props: Props) => {
                     ...serviceDataInput,
                     department: departments[0]
                 });
-                if (serviceData?.id) {
+               if (serviceData?.id) {
                     getDepartmentById(serviceData.department.id);
                 } else {
                     getDepartmentById(departments[0].id);

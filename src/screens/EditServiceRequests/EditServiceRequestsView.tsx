@@ -146,7 +146,9 @@ const EditServiceRequestsView = (props: Props) => {
         if (serviceData) {
             setChecked(
                 serviceData.id ? serviceData.leaveFor == 2 ? 'drs' : 'self' : 'self');
-            getDepartmentById(serviceData.department.id);
+            if(serviceData.id){
+                getDepartmentById(serviceData.department.id);
+            }
             handelChangeStatusToDRs();
             if (serviceData.leaveFor == 2) {
                 handelChangeDREmployee({
@@ -186,7 +188,6 @@ const EditServiceRequestsView = (props: Props) => {
 
     useEffect(() => {
         if (drsEmployeeData) {
-            console.log('drsEmployeeData', drsEmployeeData);
             setDrsList(
                 drsEmployeeData?.DRs?.map((item: any) => ({
                     label: item.employeeName,
