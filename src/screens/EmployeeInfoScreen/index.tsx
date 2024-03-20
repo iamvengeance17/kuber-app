@@ -1,23 +1,25 @@
-import { useState, useEffect } from "react";
+import react, { useState, useEffect } from "react";
 import { httpGet } from "../../utils/http";
 import EmployeeInfoView from "./EmployeeInfoView";
 import RNText from "../../component/RNText";
+import { SafeAreaView } from "react-native";
+import EmployeeInfoViewTab2 from "./EmployeeInfoViewTab2";
+import EmployeeInfoViewTab3 from "./EmployeeInfoViewTab3";
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { stringText } from "../../utils/constants/stringsText";
-import Navigation from "../../navigation/Navigation";
 
-
-
+const Tab = createMaterialTopTabNavigator();
 
 export type Props = {
     navigation: any
 }
 
 export type EmployeeInfoType = {
-    designation:any
-    designationBand:any
-    manager:any 
-    agreement:any 
-    employeeInfo:any
+    designation: any
+    designationBand: any
+    manager: any
+    agreement: any
+    employeeInfo: any
 }
 
 const EmployeeInfoScreen = () => {
@@ -48,6 +50,7 @@ const EmployeeInfoScreen = () => {
                 const designationData = JSON.parse(response)?.data;
                 if (designationData) {
                     setDesignation(designationData)
+                    // console.log("Designation Data :- ", designationData)
                 }
                 setFetching(false)
             }
@@ -74,7 +77,9 @@ const EmployeeInfoScreen = () => {
             .then((response: any) => {
                 const designationBandData = JSON.parse(response)?.data;
                 if (designationBandData) {
-                    setAgreement(designationBandData)
+                    setDesignationBand(designationBandData)
+                    // console.log("Designation Band Data :- ", designationBandData);
+
                 }
                 setFetching(false)
             }
@@ -102,6 +107,8 @@ const EmployeeInfoScreen = () => {
                 const managerData = JSON.parse(response)?.data;
                 if (managerData) {
                     setManager(managerData)
+                    // console.log("Manager Data :- ", managerData);
+
                 }
                 setFetching(false)
             }
@@ -122,7 +129,6 @@ const EmployeeInfoScreen = () => {
             })
     }, []);
 
-
     useEffect(() => {
         setFetching(true)
         httpGet(`users/service-agreement`)
@@ -130,6 +136,8 @@ const EmployeeInfoScreen = () => {
                 const agreementData = JSON.parse(response)?.data;
                 if (agreementData) {
                     setAgreement(agreementData)
+                    // console.log("Agreement Data :- ", agreementData);
+
                 }
                 setFetching(false)
             }
@@ -154,9 +162,10 @@ const EmployeeInfoScreen = () => {
         setFetching(true)
         httpGet(`/users/emp-info`)
             .then((response: any) => {
-                const employeInfodata = JSON.parse(response)?.data;
-                if (employeInfodata) {
-                    setEmployeeInfo(employeInfodata)
+                const employeeInfodata = JSON.parse(response)?.data;
+                if (employeeInfodata) {
+                    setEmployeeInfo(employeeInfodata)
+                    // console.log("Employee Information Data :- ", employeeInfodata);
                 }
                 setFetching(false)
             }
@@ -177,18 +186,12 @@ const EmployeeInfoScreen = () => {
             })
     }, [])
 
-
     return (
-        <EmployeeInfoView
-            navigation={Navigation}
-            designationData={designation}
-            designationBandData={designationBand}
-            managerData={manager}
-            agreementData={agreement}
-            employeeInfoData={employeeInfo}
-        />
+        <Tab.Navigator>
+            <Tab.Screen name="Tab1" component={EmployeeInfoView} />
+            <Tab.Screen name="Tab2" component={EmployeeInfoViewTab2} />
+            <Tab.Screen name="Tab3" component={EmployeeInfoViewTab3} />
+        </Tab.Navigator>
     )
 }
 export default EmployeeInfoScreen;
-
-

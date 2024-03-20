@@ -28,10 +28,10 @@ type Props = {
     qualificationSkill: any
 };
 
-const graduateData = [
-    { label: 'YES', value: '1' },
-    { label: 'NO', value: '2' }
-];
+// const graduateData = [
+//     { label: 'YES', value: '1' },
+//     { label: 'NO', value: '2' }
+// ];
 
 const BackgroundInfoView: React.FC<Props> = ({
     data,
@@ -50,59 +50,81 @@ const BackgroundInfoView: React.FC<Props> = ({
         <SafeAreaView>
             <ScrollView>
                 <View style={styles.mainContainer}>
-                    <RNText style={{ fontSize: 20, fontWeight: '800', textAlign: "center", marginVertical: 10, color: color.ACCENT_BLUE }}>
-                        Background Information
-                    </RNText>
                     {
                         data?.educationalInfo?.map((data: any, index: any) => (
                             <View key={index} style={styles.cardContainer}>
-                                <RNText style={{ color: "black" }}>
-                                    {qualificationSet[qualificationSet.findIndex((set: any) => set.id === data.id_qualification_set)].qualification}
+                                <RNText style={styles.cardTitle}>
+                                    {qualificationSet[qualificationSet.findIndex((set: any) => set.id === data.id_qualification_set)]?.qualification}
                                 </RNText>
+
+                                <View style={{ rowGap: 5 }}>
+                                <RNText style={styles.lebelStyle}>Qualification Or Skillset</RNText>
                                 <Dropdown
                                     style={styles.dropdown}
                                     placeholderStyle={styles.placeholderStyle}
                                     selectedTextStyle={styles.selectedTextStyle}
                                     iconStyle={styles.iconStyle}
                                     data={qualificationSkill?.map((data: any) => ({ label: data.qualification_skill_name, value: data.qualification_skill_name }))}
+                                    disable={true}
                                     maxHeight={300}
                                     labelField="label"
                                     valueField="value"
                                     placeholder={'Select item'}
-                                    value={{ label: qualificationSkill[qualificationSkill?.findIndex((set: any) => set.id === data.skill_name)].qualification_skill_name, value: qualificationSkill[qualificationSkill?.findIndex((set: any) => set.id === data.skill_name)].qualification_skill_name }}
+                                    value={{ label: qualificationSkill[qualificationSkill?.findIndex((set: any) => set.id === data.skill_name)]?.qualification_skill_name, value: qualificationSkill[qualificationSkill?.findIndex((set: any) => set.id === data.skill_name)]?.qualification_skill_name }}
                                     onChange={data => {
                                         setDegree(data.value);
-
                                     }}
                                 />
-                                <Dropdown
-                                    style={styles.dropdown}
-                                    placeholderStyle={styles.placeholderStyle}
-                                    selectedTextStyle={styles.selectedTextStyle}
-                                    iconStyle={styles.iconStyle}
-                                    data={[{ label: data.graduate, value: data.graduate }]}
-                                    maxHeight={300}
-                                    labelField="label"
-                                    valueField="value"
-                                    placeholder={'Select item'}
-                                    value={graduate}
-                                    onChange={item => {
-                                        setGraduated(item.value);
+                                </View>
 
-                                    }}
-                                />
-                                <RNText style={styles.infoField}>
-                                    {data.year}
-                                </RNText>
-                                <RNText style={styles.infoField}>
-                                    {data.degree}
-                                </RNText>
-                                <RNText style={styles.infoField}>
-                                    {data.course_of_study}
-                                </RNText>
-                                <RNText style={styles.infoField}>
-                                    {data.percentage}
-                                </RNText>
+                                <View style={{ rowGap: 5 }}>
+                                    <RNText style={styles.lebelStyle}>Graduated</RNText>
+                                    <Dropdown
+                                        style={styles.dropdown}
+                                        placeholderStyle={styles.placeholderStyle}
+                                        selectedTextStyle={styles.selectedTextStyle}
+                                        iconStyle={styles.iconStyle}
+                                        disable={true}
+                                        data={[{ label: data.graduated, value: data.graduated }]}
+                                        maxHeight={300}
+                                        labelField="label"
+                                        valueField="value"
+                                        placeholder={'Select item'}
+                                        value={data.graduated}
+                                        onChange={item => {
+                                            setGraduated(item.value);
+                                        }}
+                                    />
+                                </View>
+
+                                <View style={{ rowGap: 5 }}>
+                                    <RNText style={styles.lebelStyle}>Passing Year</RNText>
+                                    <RNText style={styles.infoField}>
+                                        {data.year}
+                                    </RNText>
+                                </View>
+
+                                <View style={{ rowGap: 5 }}>
+                                    <RNText style={styles.lebelStyle}>College/University</RNText>
+                                    <RNText style={styles.infoField}>
+                                        {data.degree}
+                                    </RNText>
+                                </View>
+
+                                <View style={{ rowGap: 5 }}>
+                                    <RNText style={styles.lebelStyle}>Branch/Subject</RNText>
+                                    <RNText style={styles.infoField}>
+                                        {data.course_of_study}
+                                    </RNText>
+                                </View>
+
+                                <View style={{ rowGap: 5 }}>
+                                    <RNText style={styles.lebelStyle}>Percentage/CGPA</RNText>
+                                    <RNText style={styles.infoField}>
+                                        {data.percentage}
+                                    </RNText>
+                                </View>
+
                             </View>
                         ))
                     }

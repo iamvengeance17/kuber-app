@@ -10,6 +10,7 @@ import apiConstant from '../../utils/constants/apiConstant';
 import BackgroundInfoView from './BackgroundInfoView';
 import { getSkill, skillData } from '../../services/slice/skillsSlice';
 import { getSets, setsData } from '../../services/slice/setSlice';
+import { styles } from './styles';
 
 type BackgroundInfoScreen = {
     navigation: any;
@@ -68,15 +69,17 @@ const BackgroundInfoScreen: React.FC<BackgroundInfoScreen> = () => {
     };
 
     return (
-        <BackgroundInfoView
-            data={data}
-            qualificationSet={qualificationSet}
-            qualificationSkill={qualificationSkill}
-            errorHandlerClicked={errorHandlerClicked}
-            errorHandlerMessage={errorHandlerMessage}
-            errorHandlerVisibility={errorHandlerVisibility}
-            fetching={fetching}
-        />
+        <View style={styles.parentContainer}>
+            <BackgroundInfoView
+                data={data}
+                qualificationSet={qualificationSet}
+                qualificationSkill={qualificationSkill}
+                errorHandlerClicked={errorHandlerClicked}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerVisibility={errorHandlerVisibility}
+                fetching={fetching}
+            />
+        </View>
     );
 };
 
