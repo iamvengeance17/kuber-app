@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SafeAreaView, ScrollView, View } from "react-native";
 import RNText from "../../component/RNText";
 import styles from "../EmployeeInfoScreen/styles";
@@ -7,6 +7,7 @@ import { RadioButton } from 'react-native-paper';
 import { Dropdown } from "react-native-element-dropdown";
 import { color } from "../../utils/constants/color";
 import AntDesign from "react-native-vector-icons/AntDesign"
+import { httpGet } from "../../utils/http";
 
 type EmployeeInfoScreen = {
     navigation: any
@@ -58,8 +59,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     const [referredBy, setReferredBy] = useState('')
     const [tShirtSize, setTShirtSize] = useState('')
 
-
-
     const [pfChecked, setPfChecked] = useState('Yes')
     const [underNotice, setUnderNotice] = useState('No')
     const [firstPerfomance, setFirstPerfomance] = useState('No')
@@ -67,7 +66,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     const [mediclaim, setMediclaim] = useState('No')
     const [underPerformance, setunderPerformance] = useState('No')
     const [underMaternity, setUnderMaternity] = useState('No')
-
 
     const [isFocusDesignation, setIsFocusDesignation] = useState(false);
     const [isFocusDesignationBand, setIsFocusDesignationBand] = useState(false);
@@ -80,6 +78,20 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     const [isFocusTypeRelieving, setIsFocusTypeRelieving] = useState(false)
     const [isFocusTShirtSize, setIsFocusTShirtSize] = useState(false)
     const [isFocusReferredBy, setIsFocusReferredBy] = useState(false)
+
+    const [fetching, setFetching] = useState<boolean>(false);
+    const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [employeeInfo, setEmployeeInfo] = useState<[]>()
+
+    const errorHandlerClicked = (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => {
+        setErrorHandlerVisibility(errorHandlerVisibility);
+        setErrorHandlerMessage(errorHandlerMessage);
+    };
+
 
     const RenderDesignation = () => {
         if (designation || isFocusDesignation) {
@@ -125,7 +137,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
         return null;
     };
 
-
     const RenderSecondWeekend = () => {
         if (designation || isFocusSecondWeekend) {
             return (
@@ -136,7 +147,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
         }
         return null;
     };
-
 
     const RenderExperienceWhileJoining = () => {
         if (designation || isFocusExperience) {
@@ -182,37 +192,154 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
         return null;
     };
 
-    const RenderTShirtSize = () => {
-        if (designation || isFocusTShirtSize) {
-            return (
-                <RNText style={[styles.label, isFocusTShirtSize && { color: color.ACCENT_BLUE }]}>
-                    T-Shirt Size
-                </RNText>
-            );
-        }
-        return null;
-    };
+    useEffect(() => {
+        setFetching(true)
+        httpGet(`/users/designation`)
+            .then((response: any) => {
+                const designationData = JSON.parse(response)?.data;
+                if (designationData) {
+                    setDesignation(designationData)
+                    // console.log("Designation Data :- ", designationData)
+                }
+                setFetching(false)
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    }, []);
 
-    const RenderReferredBy = () => {
-        if (designation || isFocusReferredBy) {
-            return (
-                <RNText style={[styles.label, isFocusReferredBy && { color: color.ACCENT_BLUE }]}>
-                    Referred By
-                </RNText>
-            );
-        }
-        return null;
-    };
+    useEffect(() => {
+        setFetching(true)
+        httpGet(`/users/designation-band`)
+            .then((response: any) => {
+                const designationBandData = JSON.parse(response)?.data;
+                if (designationBandData) {
+                    setDesignationBand(designationBandData)
+                    // console.log("Designation Band Data :- ", designationBandData);
 
+                }
+                setFetching(false)
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    }, []);
+
+    useEffect(() => {
+        setFetching(true)
+        httpGet(`/users/getAllEmployees`)
+            .then((response: any) => {
+                const managerData = JSON.parse(response)?.data;
+                if (managerData) {
+                    setManager(managerData)
+                    // console.log("Manager Data :- ", managerData);
+
+                }
+                setFetching(false)
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    }, []);
+
+    useEffect(() => {
+        setFetching(true)
+        httpGet(`users/service-agreement`)
+            .then((response: any) => {
+                const agreementData = JSON.parse(response)?.data;
+                if (agreementData) {
+                    setAgreement(agreementData)
+                    // console.log("Agreement Data :- ", agreementData);
+
+                }
+                setFetching(false)
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    }, []);
+    
+    useEffect(() => {
+        setFetching(true)
+        httpGet(`/users/emp-info`)
+            .then((response: any) => {
+                const employeeInfodata = JSON.parse(response)?.data;
+                if (employeeInfodata) {
+                    setEmployeeInfo(employeeInfodata)
+                    // console.log("Employee Information Data :- ", employeeInfodata);
+                }
+                setFetching(false)
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    }, [])
 
     return (
         <SafeAreaView>
             <ScrollView>
                 <View style={styles.container}>
                     <View style={styles.Info}>
-                        {/* <RNText style={styles.employeeTxt}>
-                            Employee Information
-                        </RNText> */}
                         <View style={{ position: 'relative' }}>
                             <RenderDesignation />
                             <Dropdown

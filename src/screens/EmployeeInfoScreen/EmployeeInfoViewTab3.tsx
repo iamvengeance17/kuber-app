@@ -58,8 +58,6 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     const [referredBy, setReferredBy] = useState('')
     const [tShirtSize, setTShirtSize] = useState('')
 
-
-
     const [pfChecked, setPfChecked] = useState('Yes')
     const [underNotice, setUnderNotice] = useState('No')
     const [firstPerfomance, setFirstPerfomance] = useState('No')
@@ -67,7 +65,6 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     const [mediclaim, setMediclaim] = useState('No')
     const [underPerformance, setunderPerformance] = useState('No')
     const [underMaternity, setUnderMaternity] = useState('No')
-
 
     const [isFocusDesignation, setIsFocusDesignation] = useState(false);
     const [isFocusDesignationBand, setIsFocusDesignationBand] = useState(false);
@@ -81,106 +78,20 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     const [isFocusTShirtSize, setIsFocusTShirtSize] = useState(false)
     const [isFocusReferredBy, setIsFocusReferredBy] = useState(false)
 
-    const RenderDesignation = () => {
-        if (designation || isFocusDesignation) {
-            return (
-                <RNText style={[styles.label, isFocusDesignation && { color: color.ACCENT_BLUE }]}>
-                    Designation
-                </RNText>
-            );
-        }
-        return null;
-    };
+    const [fetching, setFetching] = useState<boolean>(false);
+    const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [employeeInfo, setEmployeeInfo] = useState<[]>()
 
-    const RenderDesignationBand = () => {
-        if (designationBand || isFocusDesignationBand) {
-            return (
-                <RNText style={[styles.label, isFocusDesignationBand && { color: color.ACCENT_BLUE }]}>
-                    Designation Band
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderManger = () => {
-        if (designation || isFocusManager) {
-            return (
-                <RNText style={[styles.label, isFocusManager && { color: color.ACCENT_BLUE }]}>
-                    Manager
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderFirstWeekend = () => {
-        if (designation || isFocusFirstWeekend) {
-            return (
-                <RNText style={[styles.label, isFocusFirstWeekend && { color: color.ACCENT_BLUE }]}>
-                    First Weekend
-                </RNText>
-            );
-        }
-        return null;
+    const errorHandlerClicked = (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => {
+        setErrorHandlerVisibility(errorHandlerVisibility);
+        setErrorHandlerMessage(errorHandlerMessage);
     };
 
 
-    const RenderSecondWeekend = () => {
-        if (designation || isFocusSecondWeekend) {
-            return (
-                <RNText style={[styles.label, isFocusSecondWeekend && { color: color.ACCENT_BLUE }]}>
-                    Second Weekend
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-
-    const RenderExperienceWhileJoining = () => {
-        if (designation || isFocusExperience) {
-            return (
-                <RNText style={[styles.label, isFocusExperience && { color: color.ACCENT_BLUE }]}>
-                    Experience While Joining
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderServiceAgreementPeriod = () => {
-        if (designation || isFocusAgreement) {
-            return (
-                <RNText style={[styles.label, isFocusAgreement && { color: color.ACCENT_BLUE }]}>
-                    Service Agreement Period
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderNoticePeriod = () => {
-        if (designation || isFocusNotice) {
-            return (
-                <RNText style={[styles.label, isFocusNotice && { color: color.ACCENT_BLUE }]}>
-                    Notice Period
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderTypeOfRelieving = () => {
-        if (designation || isFocusTypeRelieving) {
-            return (
-                <RNText style={[styles.label, isFocusTypeRelieving && { color: color.ACCENT_BLUE }]}>
-                    Type Of Relieving
-                </RNText>
-            );
-        }
-        return null;
-    };
 
     const RenderTShirtSize = () => {
         if (designation || isFocusTShirtSize) {
@@ -321,7 +232,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                             />
                         </View>
                         <View style={{ position: 'relative' }}>
-                            <RenderTypeOfRelieving />
+                            <RenderReferredBy />
                             <Dropdown
                                 style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}

@@ -23,7 +23,7 @@ const EmployeeInfoView: React.FC = () => {
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
-    const [pfChecked, setPfChecked] = useState('Yes')
+    const [pfChecked, setPfChecked] = useState<string>('')
     const [employeeInfo, setEmployeeInfo] = useState<any>('')
     
     const errorHandlerClicked = (
@@ -41,12 +41,11 @@ const EmployeeInfoView: React.FC = () => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
                     setEmployeeInfo(employeeInfodata)
-                    // console.log("Employee Information Data :- ", employeeInfodata);
-                    console.log("Employee Information :- ", employeeInfo);
+                    setPfChecked(employeeInfodata.pf_applicable.toString())
                 }
                 setFetching(false)
-            }
-            ).catch((err) => {
+            })
+            .catch((err) => {
                 setFetching(false);
                 if (
                     err?.response?.data?.message !== undefined &&
@@ -61,7 +60,7 @@ const EmployeeInfoView: React.FC = () => {
                     );
                 }
             })
-    }, [])
+    }, [])    
 
     return (
         <SafeAreaView>
@@ -92,17 +91,18 @@ const EmployeeInfoView: React.FC = () => {
                         <RNText>
                             {stringText.PfApplicable}
                         </RNText>
-
+                        
                         <RadioButton.Group
                             onValueChange={newValue => setPfChecked(newValue)}
                             value={pfChecked}
+                           
                         >
                             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="yes" />
+                                <RadioButton value="1" disabled={true}/>
                                 <RNText>Yes</RNText>
                             </View>
                             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="no" />
+                                <RadioButton value="0" disabled={true}/>
                                 <RNText>No</RNText>
                             </View>
                         </RadioButton.Group>
