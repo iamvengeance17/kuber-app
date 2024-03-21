@@ -90,6 +90,7 @@ export type Props = {
     handelSave: (data: any) => void;
     handelPostComment: () => void;
     fetching: boolean;
+    setError: ([]) =>void;
 };
 
 const EditServiceRequestsView = (props: Props) => {
@@ -137,10 +138,12 @@ const EditServiceRequestsView = (props: Props) => {
         setServiceDataInput,
         handelSave,
         handelPostComment,
-        fetching
+        fetching,
+        setError
     } = props;
 
     const [selectedFile, setSelectedFile] = useState<any>(null);
+    const [selectedCv, setSelectedCv] = useState<any>(null)
 
     const selectDoc = async () => {
         try {
@@ -151,18 +154,14 @@ const EditServiceRequestsView = (props: Props) => {
             const fileName = doc[0].name;
             if (doc) {
                 setSelectedFile(doc);
-                const imageBinary = await RNFS.readFile(doc[0].uri, 'base64'); // If using react-native-fs
-                // console.log("image data  ", doc[0]);
-                // console.log("binary---", imageBinary);
+                const imageBinary = await RNFS.readFile(doc[0].uri, 'base64');
                 serviceData?.id
                     ? setServiceData({
                         ...serviceData,
-                        // file_paths: filePaths,
                         file: imageBinary
                     })
                     : setServiceDataInput({
                         ...serviceDataInput,
-                        // file_paths: filePaths,
                         file: imageBinary
                     });
             }
@@ -175,6 +174,34 @@ const EditServiceRequestsView = (props: Props) => {
         }
     }
 
+    const selectCv = async () => {
+        try {
+            const cv = await DocumentPicker.pick({
+                type: [DocumentPicker.types.pdf, DocumentPicker.types.doc]
+            })
+            const filePaths: string[] = cv.map(document => document.uri);
+            const fileName = cv[0].name;
+            if (cv) {
+                setSelectedCv(cv);
+                const imageBinary = await RNFS.readFile(cv[0].uri, 'base64');
+                serviceData?.id
+                    ? setServiceData({
+                        ...serviceData,
+                        file: imageBinary
+                    })
+                    : setServiceDataInput({
+                        ...serviceDataInput,
+                        file: imageBinary
+                    });
+            }
+        }
+        catch (err) {
+            if (DocumentPicker.isCancel(err))
+                console.log("User cancelled the upload", err);
+            else
+                console.log(err)
+        }
+    }
 
     const dispatch = useDispatch();
 
@@ -212,6 +239,9 @@ const EditServiceRequestsView = (props: Props) => {
         setServiceDataInput({ ...serviceDataInput, leaveFor: 1 });
         setChecked('self');
     };
+    const removingError = ()=>{
+        setError([]);
+    }
     const handelChangeStatusToDRs = () => {
         dispatch(fetchDRSEmployeeData(`users/drs-list`) as any);
         setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
@@ -321,6 +351,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         department: item.value
                                     });
+                                    removingError();
                             }}
                         />
                         {errors.department && (
@@ -363,6 +394,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         issues: item.value
                                     });
+                                    removingError();
                             }}
                         />
                         {errors.issues && (
@@ -707,6 +739,10 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         title: e
                                     });
+
+                                    removingError();
+
+
                             }}
                         />
                         {errors.title && (
@@ -737,6 +773,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         description: e
                                     });
+                                    removingError();
                             }}
 
                             editable={serviceData.description ? false : true}
@@ -761,7 +798,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     <RNText style={styles.importantSign}>*</RNText>
                                 </RNText>
                                 <TextInput
-                                keyboardType='email-address'
+                                    keyboardType='email-address'
                                     style={[
                                         styles.titleTextInput,
                                         { opacity: serviceData.project_group ? 0.5 : 1 }
@@ -778,6 +815,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 ...serviceDataInput,
                                                 project_group: e
                                             });
+                                            removingError();
                                     }}
                                     editable={serviceData.id ? false : true}
                                     value={
@@ -826,6 +864,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                     ...serviceDataInput,
                                                     amount: e
                                                 });
+                                                removingError();
                                         }}
                                         editable={serviceData.id ? false : true}
                                         value={
@@ -904,9 +943,31 @@ const EditServiceRequestsView = (props: Props) => {
                                 <View style={{ flexDirection: 'row', columnGap: 20, alignItems: 'center' }}>
                                     <TouchableOpacity
                                         onPress={selectDoc}
-                                        style={{ borderWidth: 1, borderRadius: 5, width: '40%', padding: 10, alignItems: 'center', alignContent: 'center', backgroundColor: color.ACCENT_BLUE, opacity: serviceData.id ? 0.5 : 1 }}
+                                        style={{ borderWidth: 1, borderRadius: 20, width: '40%', padding: 10, alignItems: 'center', alignContent: 'center', backgroundColor: color.ACCENT_BLUE, opacity: serviceData.id ? 0.5 : 1 }}
                                         disabled={serviceData.id ? true : false}>
-                                        <RNText style={{ color: color.WHITE }}>Upload File</RNText>
+                                        <RNText style={{ color: color.WHITE }}>{stringText.UploadFile}</RNText>
+                                    </TouchableOpacity>
+                                    {serviceData.id ? <RNText>{serviceData.file_paths ? serviceData.file_paths : "---"}</RNText> :
+                                        <RNText>{selectedFile != null && selectedFile[0].name ? selectedFile[0].name : "No File Selected"}</RNText>
+                                    }
+                                </View>
+                            </>
+                        ) : null
+                    }
+                    {
+                        requestType?.value?.id == '89' &&
+                            department?.value.id == '11' ? (
+                            <>
+                                <RNText style={styles.statusText}>
+                                    {stringText.UploadFile}
+                                    <RNText style={styles.importantSign}>*</RNText>
+                                </RNText>
+                                <View style={{ flexDirection: 'row', columnGap: 20, alignItems: 'center' }}>
+                                    <TouchableOpacity
+                                        onPress={selectCv}
+                                        style={{ borderWidth: 1, borderRadius: 20, width: '40%', padding: 10, alignItems: 'center', alignContent: 'center', backgroundColor: color.ACCENT_BLUE, opacity: serviceData.id ? 0.5 : 1 }}
+                                        disabled={serviceData.id ? true : false}>
+                                        <RNText style={{ color: color.WHITE }}>{stringText.UploadFile}</RNText>
                                     </TouchableOpacity>
                                     {serviceData.id ? <RNText>{serviceData.file_paths ? serviceData.file_paths : "---"}</RNText> :
                                         <RNText>{selectedFile != null && selectedFile[0].name ? selectedFile[0].name : "No File Selected"}</RNText>

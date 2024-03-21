@@ -44,7 +44,7 @@ export type ServiceDataTypes = {
     status: number;
     project_group: string | null;
     id_issue_type: number;
-    amount: number| string | null;
+    amount: number | string | null;
     file: any;
     file_paths: string[] | null;
     created_at: string; // Date string in ISO 8601 format
@@ -104,7 +104,7 @@ const EditServiceRequests = (props: Props) => {
         project_group: '',
         id_issue_type: 0,
         amount: null,
-        file:null,
+        file: null,
         file_paths: null,
         created_at: '',
         created_by: 0,
@@ -246,7 +246,7 @@ const EditServiceRequests = (props: Props) => {
                     ...serviceDataInput,
                     department: departments[0]
                 });
-               if (serviceData?.id) {
+                if (serviceData?.id) {
                     getDepartmentById(serviceData.department.id);
                 } else {
                     getDepartmentById(departments[0].id);
@@ -363,22 +363,22 @@ const EditServiceRequests = (props: Props) => {
             { field: 'title', label: 'Title' },
             { field: 'description', label: 'Description' },
             { field: 'leaveDates', label: 'leaveDates' },
-           
-            
-            
-        ];
-        if(requestType?.value?.id=='80' && department?.value?.id == '3'){
-            requiredFields.push( {field: 'project_group', label: 'Project Group'});
-        }else{
-            requiredFields.filter(item=> item.field !== 'project_group');
-        }
-        if(requestType?.value?.id==34 &&
-            department?.value.id==4){
-                requiredFields.push({field: 'amount', label: 'Amount'})
-            }else {
-                requiredFields.filter(item=> item.field !== 'amount');
 
-            }
+
+
+        ];
+        if (requestType?.value?.id == '80' && department?.value?.id == '3') {
+            requiredFields.push({ field: 'project_group', label: 'Project Group' });
+        } else {
+            requiredFields.filter(item => item.field !== 'project_group');
+        }
+        if (requestType?.value?.id == 34 &&
+            department?.value.id == 4) {
+            requiredFields.push({ field: 'amount', label: 'Amount' })
+        } else {
+            requiredFields.filter(item => item.field !== 'amount');
+
+        }
         let isValid = true;
         const newErrors: any = {};
 
@@ -430,7 +430,7 @@ const EditServiceRequests = (props: Props) => {
                 const endDate = new Date(leave_end_date);
                 const today = new Date();
 
-                if (startDate.toISOString() < today.toISOString() && startDate.toDateString()!==today.toDateString()) {
+                if (startDate.toISOString() < today.toISOString() && startDate.toDateString() !== today.toDateString()) {
                     newErrors[field] = 'Start date must be a future date';
                     isValid = false;
                 }
@@ -441,12 +441,12 @@ const EditServiceRequests = (props: Props) => {
                 }
 
             }
-            if(requestType?.value?.id=='80' && department?.value?.id == '3'){
+            if (requestType?.value?.id == '80' && department?.value?.id == '3') {
                 if (field === 'project_group' && data[field]) {
                     const regex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
                     const isValidFormat = regex.test(data[field]);
                     const startsWithSpace = /^\s/.test(data[field]);
-                     if (!isValidFormat) {
+                    if (!isValidFormat) {
                         newErrors[field] =
                             'Please enter project group comma-separated.';
                         isValid = false;
@@ -457,15 +457,16 @@ const EditServiceRequests = (props: Props) => {
                     }
                 }
             }
-            if(requestType?.value?.id == 34 &&
-                            department?.value.id == 4){
-                                if (field === 'amount' && data[field]) { const startsWithSpace = /^\s/.test(data[field]);if (startsWithSpace) {
-                                        newErrors[field] =
-                                            'Amount not start with empty spaces.';
-                                        isValid = false;
-                                    }
-                                }
-                            }
+            if (requestType?.value?.id == 34 &&
+                department?.value.id == 4) {
+                if (field === 'amount' && data[field]) {
+                    const startsWithSpace = /^\s/.test(data[field]); if (startsWithSpace) {
+                        newErrors[field] =
+                            'Amount not start with empty spaces.';
+                        isValid = false;
+                    }
+                }
+            }
         }
 
         setErrors(newErrors);
@@ -473,7 +474,7 @@ const EditServiceRequests = (props: Props) => {
         return isValid;
     };
 
-    
+
 
 
     // useEffect(() => {
@@ -483,7 +484,7 @@ const EditServiceRequests = (props: Props) => {
     // }, [srId,serviceDataInput])
 
     const handelSave = async () => {
-        
+
         setFetching(true);
         ({
             id_department: serviceDataInput.department.id,
@@ -497,11 +498,11 @@ const EditServiceRequests = (props: Props) => {
             leave_start_date: serviceDataInput.leaveDates.leave_start_date,
             leave_end_date: serviceDataInput.leaveDates.leave_end_date,
             project_group: serviceDataInput.project_group,
-            amount:serviceDataInput.amount,
-            file:serviceDataInput.file,
-            file_paths:serviceDataInput.file_paths,
+            amount: serviceDataInput.amount,
+            file: serviceDataInput.file,
+            file_paths: serviceDataInput.file_paths,
         });
-        
+
 
         try {
             setFetching(true);
@@ -517,12 +518,12 @@ const EditServiceRequests = (props: Props) => {
                 leave_start_date: serviceDataInput.leaveDates.leave_start_date,
                 leave_end_date: serviceDataInput.leaveDates.leave_end_date,
                 project_group: serviceDataInput.project_group,
-                amount:serviceDataInput.amount,
-                file:serviceDataInput.file,
-                file_paths:serviceDataInput.file_paths,
+                amount: serviceDataInput.amount,
+                file: serviceDataInput.file,
+                file_paths: serviceDataInput.file_paths,
             });
-            
-            
+
+
             setFetching(false);
             navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
         } catch (err) {
@@ -607,7 +608,8 @@ const EditServiceRequests = (props: Props) => {
 
     return (
         <EditServiceRequestsView
-        isFormValid={isFormValid}
+            setError={setErrors}
+            isFormValid={isFormValid}
             navigation={navigation}
             errorHandlerClicked={errorHandlerClicked}
             setServiceData={setServiceData}

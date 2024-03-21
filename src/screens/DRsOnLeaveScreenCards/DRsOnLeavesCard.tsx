@@ -1,4 +1,4 @@
-import React, { useState, SetStateAction, Dispatch } from 'react';
+import React, { useState, SetStateAction, Dispatch, useEffect } from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './style';
@@ -6,6 +6,7 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import { color } from '../../utils/constants/color';
 import ActionStatusPopUpView from '../ActionStatusPopUp/ActionStatusPopUpView';
 import { stringText } from '../../utils/constants/stringsText';
+import RNActivityIndicator from '../../component/Loader';
 
 export type Props = {
     navigation: any;
@@ -47,6 +48,10 @@ const DRsOnLeavesCard = (props: Props) => {
         setPopupVisibility(!popupVisibility),
         setMessage(message)
     }
+
+    useEffect(()=>{
+        
+    })
 
     return (
         <View style={{ paddingHorizontal: 16 }}>

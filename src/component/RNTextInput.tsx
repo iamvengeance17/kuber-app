@@ -1,7 +1,8 @@
 import React from 'react';
-import { TextInput } from 'react-native';
+import { TextInput ,KeyboardTypeOptions} from 'react-native';
 import styles from './Styles';
 import { color } from '../utils/constants/color';
+import { TextInputProps } from 'react-native-paper';
 
 export type Props = {
   style?: any,
@@ -11,6 +12,7 @@ export type Props = {
   inputValue:string,
   editable?:boolean,
   handelOnChange:(value:string)=>void,
+  keyboardType?:KeyboardTypeOptions
 }
 
 const RNTextInput: React.FC<Props> = (props) => {
@@ -21,17 +23,19 @@ const RNTextInput: React.FC<Props> = (props) => {
     inputValue,
     handelOnChange,
     editable,
+    keyboardType,
     style
   } = props;
 
   return (
-    <TextInput placeholderTextColor={color.BLACK} editable={editable} placeholder={placeHolder} value={inputValue} onChangeText={handelOnChange} multiline={isMultiline} {...props} style={[styles.inputWrapper,style]}
+    <TextInput placeholderTextColor={color.BLACK} editable={editable} keyboardType={keyboardType} placeholder={placeHolder} value={inputValue} onChangeText={handelOnChange} multiline={isMultiline} {...props} style={[styles.inputWrapper,style]}
     />
   );
 };
 
 RNTextInput.defaultProps={
-  editable:true
+  editable:true,
+  keyboardType:'default'
 }
 
 export default RNTextInput;

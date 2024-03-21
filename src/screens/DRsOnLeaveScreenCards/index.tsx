@@ -3,7 +3,8 @@ import DrsOnLeaveView from "./DRsOnLeaveView";
 import { httpGet } from "../../utils/http";
 import { httpPost } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
-import { ToastAndroid } from "react-native";
+import { SafeAreaView, ToastAndroid } from "react-native";
+import RNActivityIndicator from "../../component/Loader";
 
 export type Props = {
     navigation: any;
@@ -113,6 +114,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
             .then((response: any) => {
                 const data = JSON.parse(response);
                 setLeaveData(data.data)
+                setFetching(false);
             })
             .catch((err: any) => {
                 setFetching(false);
@@ -174,22 +176,26 @@ const DRsOnLeaveScreenCards = (props: Props) => {
     );
 
     return (
-        <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
-            monthDropDownData={monthDropDownData}
-            handelChangeMonth={handelChangeMonth}
-            handelChangeStatus={handelChangeStatus}
-            postLeaveStatus={postLeaveStatus}
-            status={status}
-            month={month}
-            errorHandlerClicked={errorHandlerClicked}
-            errorHandlerMessage={errorHandlerMessage}
-            errorHandlerVisibility={errorHandlerVisibility}
-            isVisible={actionPopupVisibility}
-            actionButtonClicked={actionButtonClicked}
-            navigation={navigation}
-            setActionPopupVisibility={setActionPopupVisibility}
-            leavdata={filteredListData}
-        />
+        <SafeAreaView style={{ flex: 1 }}>
+            <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
+                monthDropDownData={monthDropDownData}
+                handelChangeMonth={handelChangeMonth}
+                handelChangeStatus={handelChangeStatus}
+                postLeaveStatus={postLeaveStatus}
+                status={status}
+                month={month}
+                errorHandlerClicked={errorHandlerClicked}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerVisibility={errorHandlerVisibility}
+                isVisible={actionPopupVisibility}
+                actionButtonClicked={actionButtonClicked}
+                navigation={navigation}
+                setActionPopupVisibility={setActionPopupVisibility}
+                leavdata={filteredListData}
+            />
+            <RNActivityIndicator animating={fetching} />
+        </SafeAreaView>
+
     );
 };
 
