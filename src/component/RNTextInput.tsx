@@ -9,6 +9,7 @@ export type Props = {
   isMultiline?: boolean,
   placeHolder:string,
   inputValue:string,
+  editable?:boolean,
   handelOnChange:(value:string)=>void,
 }
 
@@ -19,13 +20,18 @@ const RNTextInput: React.FC<Props> = (props) => {
     placeHolder,
     inputValue,
     handelOnChange,
+    editable,
     style
   } = props;
 
   return (
-    <TextInput placeholderTextColor={color.BLACK} placeholder={placeHolder} value={inputValue} onChangeText={handelOnChange} multiline={isMultiline} {...props} style={[styles.inputWrapper,style]}
+    <TextInput placeholderTextColor={color.BLACK} editable={editable} placeholder={placeHolder} value={inputValue} onChangeText={handelOnChange} multiline={isMultiline} {...props} style={[styles.inputWrapper,style]}
     />
   );
 };
+
+RNTextInput.defaultProps={
+  editable:true
+}
 
 export default RNTextInput;
