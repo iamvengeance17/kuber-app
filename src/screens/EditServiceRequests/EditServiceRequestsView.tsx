@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import RNFS from 'react-native-fs';
 import {
     View,
     Text,
@@ -145,13 +146,24 @@ const EditServiceRequestsView = (props: Props) => {
             const doc = await DocumentPicker.pick({
                 type: [DocumentPicker.types.images, DocumentPicker.types.pdf]
             })
-
+            const filePaths: string[] = doc.map(document => document.uri);
+            const fileName = doc[0].name;
             if (doc) {
                 setSelectedFile(doc);
-                console.log("Type: ", doc[0].type);
-                console.log("name:", doc[0].name);
-                console.log(doc[0]);
-                console.log(doc[0].fileCopyUri);
+                const imageBinary = await RNFS.readFile(doc[0].uri, 'base64'); // If using react-native-fs
+                console.log("image data  ", doc[0]);
+                // console.log("binary---", imageBinary);
+                serviceData?.id
+                    ? setServiceData({
+                        ...serviceData,
+                        // file_paths: filePaths,
+                        file: imageBinary
+                    })
+                    : setServiceDataInput({
+                        ...serviceDataInput,
+                        // file_paths: filePaths,
+                        file: imageBinary
+                    });
             }
 
         } catch (err) {
@@ -184,7 +196,7 @@ const EditServiceRequestsView = (props: Props) => {
                     value: serviceData.leaveDates.id_employee,
                 })
             }
-            console.log(checked);
+            // console.log(checked);
         }
     }, [serviceData])
     const handleChange = (item: any) => {
@@ -862,15 +874,20 @@ const EditServiceRequestsView = (props: Props) => {
                         requestType?.value?.id == '34' &&
                             department?.value.id == '4' ? (
                             <>
-                                <View >
-                                    <RNText style={styles.statusText}>
-                                        Upload File
-                                        <RNText style={styles.importantSign}>*</RNText>
-                                    </RNText>
-                                    <TouchableOpacity onPress={selectDoc} style={{ borderWidth: 1, borderRadius: 5, width: '40%', padding: 10, alignItems: 'center', alignContent: 'center' }}>
-                                        <RNText style={color.BLACK}>Upload File</RNText>
+                                <RNText style={styles.statusText}>
+                                    Upload File
+                                    <RNText style={styles.importantSign}>*</RNText>
+                                </RNText>
+                                <View style={{ flexDirection: 'row', columnGap: 20, alignItems: 'center' }}>
+                                    <TouchableOpacity
+                                        onPress={selectDoc}
+                                        style={{ borderWidth: 1, borderRadius: 5, width: '40%', padding: 10, alignItems: 'center', alignContent: 'center', backgroundColor: color.ACCENT_BLUE, opacity: serviceData.id?0.5:1  }}
+                                        disabled={serviceData.id ? true : false}> 
+                                        <RNText style={{ color: color.WHITE }}>Upload File</RNText>
                                     </TouchableOpacity>
-                                    <RNText>{selectedFile != null && selectedFile[0].name ? selectedFile[0].name : "No File Selected"}</RNText>
+                                    {serviceData.id ? <RNText>{serviceData.file_paths ? serviceData.file_paths : "---"}</RNText> :
+                                        <RNText>{selectedFile != null && selectedFile[0].name ? selectedFile[0].name : "No File Selected"}</RNText>
+                                    }
                                 </View>
                             </>
                         ) : null

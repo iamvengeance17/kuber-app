@@ -45,6 +45,7 @@ export type ServiceDataTypes = {
     project_group: string | null;
     id_issue_type: number;
     amount: number| string | null;
+    file: any;
     file_paths: string[] | null;
     created_at: string; // Date string in ISO 8601 format
     created_by: number;
@@ -103,6 +104,7 @@ const EditServiceRequests = (props: Props) => {
         project_group: '',
         id_issue_type: 0,
         amount: null,
+        file:null,
         file_paths: null,
         created_at: '',
         created_by: 0,
@@ -141,6 +143,7 @@ const EditServiceRequests = (props: Props) => {
         project_group: '',
         id_issue_type: 0,
         amount: null,
+        file: null,
         file_paths: null,
         created_at: '',
         created_by: 0,
@@ -360,7 +363,7 @@ const EditServiceRequests = (props: Props) => {
             { field: 'title', label: 'Title' },
             { field: 'description', label: 'Description' },
             { field: 'leaveDates', label: 'leaveDates' },
-            {field: 'project_group', label: 'Project Group'}
+            // {field: 'project_group', label: 'Project Group'}
             
             
         ];
@@ -427,26 +430,24 @@ const EditServiceRequests = (props: Props) => {
                 }
 
             }
-            if(requestType?.value?.id=='80' && department?.value?.id == '3'){
-                if (field === 'project_group' && data[field]) {
-                    const regex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
-                    const isValidFormat = regex.test(data[field]);
-                    const startsWithSpace = /^\s/.test(data[field]);
+            // if(requestType?.value?.id=='80' && department?.value?.id == '3'){
+            //     if (field === 'project_group' && data[field]) {
+            //         const regex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
+            //         const isValidFormat = regex.test(data[field]);
+            //         const startsWithSpace = /^\s/.test(data[field]);
     
-                    if (!isValidFormat) {
-                        newErrors[field] =
-                            'Please enter project group comma-separated.';
-                        isValid = false;
-                    } else if (startsWithSpace) {
-                        newErrors[field] =
-                            'Project group not start with empty spaces.';
-                        isValid = false;
-                    }
-                }
-            }
-            else {
-                isValid = true
-            }
+            //         if (!isValidFormat) {
+            //             newErrors[field] =
+            //                 'Please enter project group comma-separated.';
+            //             isValid = false;
+            //         } else if (startsWithSpace) {
+            //             newErrors[field] =
+            //                 'Project group not start with empty spaces.';
+            //             isValid = false;
+            //         }
+            //     }
+            // }
+            
         }
 
         setErrors(newErrors);
@@ -479,7 +480,8 @@ const EditServiceRequests = (props: Props) => {
             leave_end_date: serviceDataInput.leaveDates.leave_end_date,
             project_group: serviceDataInput.project_group,
             amount:serviceDataInput.amount,
-            
+            file:serviceDataInput.file,
+            file_paths:serviceDataInput.file_paths,
         });
         
 
@@ -498,7 +500,11 @@ const EditServiceRequests = (props: Props) => {
                 leave_end_date: serviceDataInput.leaveDates.leave_end_date,
                 project_group: serviceDataInput.project_group,
                 amount:serviceDataInput.amount,
+                file:serviceDataInput.file,
+                file_paths:serviceDataInput.file_paths,
             });
+            console.log( serviceDataInput.file,);
+            
             setFetching(false);
             navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
         } catch (err) {
@@ -516,8 +522,7 @@ const EditServiceRequests = (props: Props) => {
         httpGet(`service-request?id=${srId}`)
             .then((response: any) => {
                 const srData = JSON.parse(response)?.data;
-                console.log(srData);
-                
+                console.log("service request get data : ",srData);
                 setServiceData(srData);
                 setPriority(
                     priorityData[
