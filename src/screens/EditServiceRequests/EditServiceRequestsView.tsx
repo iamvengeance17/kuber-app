@@ -759,6 +759,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     <RNText style={styles.importantSign}>*</RNText>
                                 </RNText>
                                 <TextInput
+                                keyboardType='email-address'
                                     style={[
                                         styles.descriptionTextInput,
                                         { opacity: serviceData.project_group ? 0.5 : 1 }
