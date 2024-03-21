@@ -360,11 +360,22 @@ const EditServiceRequests = (props: Props) => {
             { field: 'title', label: 'Title' },
             { field: 'description', label: 'Description' },
             { field: 'leaveDates', label: 'leaveDates' },
-            {field: 'project_group', label: 'Project Group'}
+           
             
             
         ];
+        if(requestType?.value?.id=='80' && department?.value?.id == '3'){
+            requiredFields.push( {field: 'project_group', label: 'Project Group'});
+        }else{
+            requiredFields.filter(item=> item.field !== 'project_group');
+        }
+        if(requestType?.value?.id==34 &&
+            department?.value.id==4){
+                requiredFields.push({field: 'amount', label: 'Amount'})
+            }else {
+                requiredFields.filter(item=> item.field !== 'amount');
 
+            }
         let isValid = true;
         const newErrors: any = {};
 
@@ -432,8 +443,7 @@ const EditServiceRequests = (props: Props) => {
                     const regex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
                     const isValidFormat = regex.test(data[field]);
                     const startsWithSpace = /^\s/.test(data[field]);
-    
-                    if (!isValidFormat) {
+                     if (!isValidFormat) {
                         newErrors[field] =
                             'Please enter project group comma-separated.';
                         isValid = false;
@@ -444,9 +454,15 @@ const EditServiceRequests = (props: Props) => {
                     }
                 }
             }
-            else {
-                isValid = true
-            }
+            if(requestType?.value?.id == 34 &&
+                            department?.value.id == 4){
+                                if (field === 'amount' && data[field]) { const startsWithSpace = /^\s/.test(data[field]);if (startsWithSpace) {
+                                        newErrors[field] =
+                                            'Amount not start with empty spaces.';
+                                        isValid = false;
+                                    }
+                                }
+                            }
         }
 
         setErrors(newErrors);

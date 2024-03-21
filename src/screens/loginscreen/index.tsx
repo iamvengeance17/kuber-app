@@ -45,7 +45,6 @@ const Login = (props: any) => {
     const handleGoogleSignIn = async () => {
         try {
             const userInfo = await GoogleSignin.signIn();
-            console.log(userInfo);
             const googleCredential = await GoogleSignin.getTokens();
             if (userInfo && googleCredential) {
                 const tudipEmailRegex = /@tudip\.com$/;
@@ -61,7 +60,7 @@ const Login = (props: any) => {
                 }
             }
         } catch (error) {
-            console.log(error);
+            (error);console.log
             // setErrorMsg(JSON.stringify(error));
             console.error('Google Sign-In Error:', error);
         }

@@ -143,7 +143,7 @@ const EditServiceRequestsView = (props: Props) => {
     const selectDoc = async () => {
         try {
             const doc = await DocumentPicker.pick({
-                type: [DocumentPicker.types.images, DocumentPicker.types.pdf]
+                type: [DocumentPicker.types.allFiles]
             })
 
             if (doc) {
@@ -804,6 +804,11 @@ const EditServiceRequestsView = (props: Props) => {
                                                 : serviceDataInput.amount
                                         }
                                     />
+                                    {errors.amount && (
+                            <RNText style={styles.errorText}>
+                                {errors.amount}
+                            </RNText>
+                        )}
                                 </View>
                             </>
                         ) : null
