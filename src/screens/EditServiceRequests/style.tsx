@@ -250,6 +250,15 @@ const styles = StyleSheet.create({
         fontSize:14,
         color:color.DARK_RED,
         marginVertical:4
+    },
+    uploadBtn:{
+        borderWidth:1,
+        borderRadius:5,
+        width:'40%',
+        padding:10,
+        alignItems:'center',
+        alignContent:'center',
+        backgroundColor:color.ACCENT_BLUE
     }
 });
 

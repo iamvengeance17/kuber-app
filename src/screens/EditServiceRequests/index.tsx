@@ -19,7 +19,7 @@ export type departmentType = {
 };
 export type departmentDropDownType = { label: string; value: departmentType };
 
-export type requestType = { id: number; title: string };
+export type requestType = { id: number | string; title: string };
 export type requestDropDownType = {
     label: string;
     value: requestType;
@@ -44,7 +44,7 @@ export type ServiceDataTypes = {
     status: number;
     project_group: string | null;
     id_issue_type: number;
-    amount: number | null;
+    amount: number| string | null;
     file_paths: string[] | null;
     created_at: string; // Date string in ISO 8601 format
     created_by: number;
@@ -360,6 +360,9 @@ const EditServiceRequests = (props: Props) => {
             { field: 'title', label: 'Title' },
             { field: 'description', label: 'Description' },
             { field: 'leaveDates', label: 'leaveDates' },
+            {field: 'project_group', label: 'Project Group'}
+            
+            
         ];
 
         let isValid = true;
@@ -424,6 +427,26 @@ const EditServiceRequests = (props: Props) => {
                 }
 
             }
+            if(requestType?.value?.id=='80' && department?.value?.id == '3'){
+                if (field === 'project_group' && data[field]) {
+                    const regex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
+                    const isValidFormat = regex.test(data[field]);
+                    const startsWithSpace = /^\s/.test(data[field]);
+    
+                    if (!isValidFormat) {
+                        newErrors[field] =
+                            'Please enter project group comma-separated.';
+                        isValid = false;
+                    } else if (startsWithSpace) {
+                        newErrors[field] =
+                            'Project group not start with empty spaces.';
+                        isValid = false;
+                    }
+                }
+            }
+            else {
+                isValid = true
+            }
         }
 
         setErrors(newErrors);
@@ -454,7 +477,9 @@ const EditServiceRequests = (props: Props) => {
             description: serviceDataInput.description,
             leave_start_date: serviceDataInput.leaveDates.leave_start_date,
             leave_end_date: serviceDataInput.leaveDates.leave_end_date,
-            project_group: serviceDataInput.project_group
+            project_group: serviceDataInput.project_group,
+            amount:serviceDataInput.amount,
+            
         });
         
 
@@ -471,7 +496,8 @@ const EditServiceRequests = (props: Props) => {
                 description: serviceDataInput.description,
                 leave_start_date: serviceDataInput.leaveDates.leave_start_date,
                 leave_end_date: serviceDataInput.leaveDates.leave_end_date,
-                project_group: serviceDataInput.project_group
+                project_group: serviceDataInput.project_group,
+                amount:serviceDataInput.amount,
             });
             setFetching(false);
             navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
@@ -490,6 +516,8 @@ const EditServiceRequests = (props: Props) => {
         httpGet(`service-request?id=${srId}`)
             .then((response: any) => {
                 const srData = JSON.parse(response)?.data;
+                console.log(srData);
+                
                 setServiceData(srData);
                 setPriority(
                     priorityData[
