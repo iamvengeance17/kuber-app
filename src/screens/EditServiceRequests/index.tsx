@@ -45,6 +45,7 @@ export type ServiceDataTypes = {
     project_group: string | null;
     id_issue_type: number;
     amount: number| string | null;
+    file: any;
     file_paths: string[] | null;
     created_at: string; // Date string in ISO 8601 format
     created_by: number;
@@ -103,6 +104,7 @@ const EditServiceRequests = (props: Props) => {
         project_group: '',
         id_issue_type: 0,
         amount: null,
+        file:null,
         file_paths: null,
         created_at: '',
         created_by: 0,
@@ -141,6 +143,7 @@ const EditServiceRequests = (props: Props) => {
         project_group: '',
         id_issue_type: 0,
         amount: null,
+        file: null,
         file_paths: null,
         created_at: '',
         created_by: 0,
@@ -495,7 +498,8 @@ const EditServiceRequests = (props: Props) => {
             leave_end_date: serviceDataInput.leaveDates.leave_end_date,
             project_group: serviceDataInput.project_group,
             amount:serviceDataInput.amount,
-            
+            file:serviceDataInput.file,
+            file_paths:serviceDataInput.file_paths,
         });
         
 
@@ -514,7 +518,11 @@ const EditServiceRequests = (props: Props) => {
                 leave_end_date: serviceDataInput.leaveDates.leave_end_date,
                 project_group: serviceDataInput.project_group,
                 amount:serviceDataInput.amount,
+                file:serviceDataInput.file,
+                file_paths:serviceDataInput.file_paths,
             });
+            console.log( serviceDataInput.file,);
+            
             setFetching(false);
             navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
         } catch (err) {
@@ -532,8 +540,7 @@ const EditServiceRequests = (props: Props) => {
         httpGet(`service-request?id=${srId}`)
             .then((response: any) => {
                 const srData = JSON.parse(response)?.data;
-                console.log(srData);
-                
+                console.log("service request get data : ",srData);
                 setServiceData(srData);
                 setPriority(
                     priorityData[
