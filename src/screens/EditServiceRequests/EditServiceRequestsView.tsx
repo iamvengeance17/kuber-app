@@ -39,6 +39,7 @@ import getDRsList, {
 } from '../../services/slice/getDRsList';
 import RNActivityIndicator from '../../component/Loader';
 import DocumentPicker from 'react-native-document-picker'
+import RNTextInput from '../../component/RNTextInput';
 
 export type Props = {
     isFormValid: () => void;
@@ -719,14 +720,14 @@ const EditServiceRequestsView = (props: Props) => {
                             {stringText.Description}
                             <RNText style={styles.importantSign}>*</RNText>
                         </RNText>
-                        <TextInput
+                        <RNTextInput
                             style={[
                                 styles.descriptionTextInput,
                                 { opacity: serviceData.description ? 0.5 : 1 }
                             ]}
-                            placeholder={stringText.EnterShortDescription}
-                            multiline={true}
-                            onChangeText={(e) => {
+                            placeHolder={stringText.EnterShortDescription}
+                            isMultiline={true}
+                            handelOnChange={(e) => {
                                 serviceData.id
                                     ? setServiceData({
                                         ...serviceData,
@@ -737,8 +738,9 @@ const EditServiceRequestsView = (props: Props) => {
                                         description: e
                                     });
                             }}
+
                             editable={serviceData.description ? false : true}
-                            value={
+                            inputValue={
                                 serviceData.id
                                     ? serviceData.description
                                     : serviceDataInput.description
@@ -761,7 +763,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 <TextInput
                                 keyboardType='email-address'
                                     style={[
-                                        styles.descriptionTextInput,
+                                        styles.titleTextInput,
                                         { opacity: serviceData.project_group ? 0.5 : 1 }
                                     ]}
                                     placeholder={stringText.ProjectGroupEmail}
@@ -807,10 +809,10 @@ const EditServiceRequestsView = (props: Props) => {
                                         {stringText.Amount}
                                         <RNText style={styles.importantSign}>*</RNText>
                                     </RNText>
-                                    <TextInput
+                                    <RNTextInput
                                         style={[
-                                            styles.descriptionTextInput,
-                                            { opacity: serviceData.project_group ? 0.5 : 1 }
+                                            styles.titleTextInput,
+                                            { opacity: serviceData.id ? 0.5 : 1 }
                                         ]}
                                         placeholder={stringText.Amount}
                                         keyboardType="numeric"

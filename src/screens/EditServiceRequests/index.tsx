@@ -521,7 +521,7 @@ const EditServiceRequests = (props: Props) => {
                 file:serviceDataInput.file,
                 file_paths:serviceDataInput.file_paths,
             });
-            console.log( serviceDataInput.file,);
+            
             
             setFetching(false);
             navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
@@ -540,7 +540,6 @@ const EditServiceRequests = (props: Props) => {
         httpGet(`service-request?id=${srId}`)
             .then((response: any) => {
                 const srData = JSON.parse(response)?.data;
-                console.log("service request get data : ",srData);
                 setServiceData(srData);
                 setPriority(
                     priorityData[
