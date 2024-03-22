@@ -87,6 +87,8 @@ const Login = (props: any) => {
                 );
             })
             .catch((err: any) => {
+                GoogleSignin.revokeAccess();
+                GoogleSignin.signOut();
                 ToastAndroid.show(err.toString(), ToastAndroid.SHORT);
                 errorHandlerClicked(true, `${err}`);
                 //   AsyncStorage.clear();

@@ -500,13 +500,12 @@ const EditServiceRequests = (props: Props) => {
             project_group: serviceDataInput.project_group,
             amount: serviceDataInput.amount,
             file: serviceDataInput.file,
-            file_paths: serviceDataInput.file_paths,
         });
 
 
         try {
             setFetching(true);
-            await httpPost(`/service-requests`, {
+            console.log({
                 id_department: serviceDataInput.department.id,
                 priority: serviceDataInput.priority,
                 status: serviceDataInput.status,
@@ -520,8 +519,48 @@ const EditServiceRequests = (props: Props) => {
                 project_group: serviceDataInput.project_group,
                 amount: serviceDataInput.amount,
                 file: serviceDataInput.file,
-                file_paths: serviceDataInput.file_paths,
             });
+            const modifiedDoc = 
+                {
+                    fieldname: serviceDataInput.file.fieldname,
+                    originalname:serviceDataInput.file.originalname,
+                    mimeType: serviceDataInput.file.mimeType,
+                    buffer:
+                    serviceDataInput.file.buffer,
+                    size: serviceDataInput.file.size
+                }
+            await httpPost(`/service-requests`, {
+                id_department: serviceDataInput.department.id,
+                priority: serviceDataInput.priority,
+                status: serviceDataInput.status,
+                title: serviceDataInput.title,
+                id_issue_type: serviceDataInput.issues.id,
+                leave_for: serviceDataInput.leaveFor,
+                employeeId: serviceDataInput.employeeId,
+                description: serviceDataInput.description,
+                leave_start_date: serviceDataInput.leaveDates.leave_start_date,
+                leave_end_date: serviceDataInput.leaveDates.leave_end_date,
+                project_group: serviceDataInput.project_group,
+                amount: serviceDataInput.amount,
+                file: modifiedDoc,
+            });
+            // const formData = new FormData();
+            // formData.append('id_department', serviceDataInput.department.id);
+            // formData.append('description', serviceDataInput.description);
+            // formData.append('priority', serviceDataInput.priority);
+            // formData.append('status', serviceDataInput.status);
+            // formData.append('title', serviceDataInput.title);
+            // formData.append('id_issue_type', serviceDataInput.id_issue_type);
+            // formData.append('amount', serviceDataInput.amount);
+            // if (serviceDataInput.file) {
+            //     formData.append('file', {
+            //         uri: serviceDataInput.file.uri,
+            //         type: serviceDataInput.file.type,
+            //         name: serviceDataInput.file.name
+            //     });
+            // }
+            // console.log(formData);
+            // await httpPost(`/service-requests`, formData);
 
 
             setFetching(false);

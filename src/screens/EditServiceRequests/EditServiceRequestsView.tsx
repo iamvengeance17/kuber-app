@@ -40,6 +40,7 @@ import getDRsList, {
 import RNActivityIndicator from '../../component/Loader';
 import DocumentPicker from 'react-native-document-picker'
 import RNTextInput from '../../component/RNTextInput';
+import RNFetchBlob from 'rn-fetch-blob';
 
 export type Props = {
     isFormValid: () => void;
@@ -143,26 +144,40 @@ const EditServiceRequestsView = (props: Props) => {
     } = props;
 
     const [selectedFile, setSelectedFile] = useState<any>(null);
-    const [selectedCv, setSelectedCv] = useState<any>(null)
+    // const [selectedCv, setSelectedCv] = useState<any>(null)
 
     const selectDoc = async () => {
         try {
             const doc = await DocumentPicker.pick({
                 type: [DocumentPicker.types.allFiles]
             })
-            const filePaths: string[] = doc.map(document => document.uri);
             const fileName = doc[0].name;
             if (doc) {
-                setSelectedFile(doc);
-                const imageBinary = await RNFS.readFile(doc[0].uri, 'base64');
+                // doc[0].fileName=doc[0].name;
+                var bufferObject=RNFS.readFile(doc[0].uri,'buffer');
+                console.log("buffer",RNFS.readFile(doc[0].uri), doc[0], 'buffer');
+                const modifiedDoc = 
+                {
+                    fieldname: 'file',
+                    originalname: doc[0].name,
+                    mimeType: doc[0].type,
+                    // buffer:resourceType === 'image'
+                    // ? RNFetchBlob.wrap(doc.path.replace('file://', ''))
+                    // : RNFetchBlob.wrap(file.fileCopyUri.replace('file://', ''),
+                    buffer: bufferObject,
+                    size: doc[0].size
+                }
+            
+                console.log(modifiedDoc);
+                setSelectedFile(modifiedDoc);
                 serviceData?.id
                     ? setServiceData({
                         ...serviceData,
-                        file: imageBinary
+                        file: modifiedDoc
                     })
                     : setServiceDataInput({
                         ...serviceDataInput,
-                        file: imageBinary
+                        file: modifiedDoc
                     });
             }
 
@@ -174,34 +189,34 @@ const EditServiceRequestsView = (props: Props) => {
         }
     }
 
-    const selectCv = async () => {
-        try {
-            const cv = await DocumentPicker.pick({
-                type: [DocumentPicker.types.pdf, DocumentPicker.types.doc]
-            })
-            const filePaths: string[] = cv.map(document => document.uri);
-            const fileName = cv[0].name;
-            if (cv) {
-                setSelectedCv(cv);
-                const imageBinary = await RNFS.readFile(cv[0].uri, 'base64');
-                serviceData?.id
-                    ? setServiceData({
-                        ...serviceData,
-                        file: imageBinary
-                    })
-                    : setServiceDataInput({
-                        ...serviceDataInput,
-                        file: imageBinary
-                    });
-            }
-        }
-        catch (err) {
-            if (DocumentPicker.isCancel(err))
-                console.log("User cancelled the upload", err);
-            else
-                console.log(err)
-        }
-    }
+    // const selectCv = async () => {
+    //     try {
+    //         const cv = await DocumentPicker.pick({
+    //             type: [DocumentPicker.types.pdf, DocumentPicker.types.doc]
+    //         })
+    //         const filePaths: string[] = cv.map(document => document.uri);
+    //         const fileName = cv[0].name;
+    //         if (cv) {
+    //             setSelectedCv(cv);
+    //             // const imageBinary = await RNFS.readFile(cv[0].uri, 'base64');
+    //             serviceData?.id
+    //                 ? setServiceData({
+    //                     ...serviceData,
+    //                     file: cv[0]
+    //                 })
+    //                 : setServiceDataInput({
+    //                     ...serviceDataInput,
+    //                     file: cv[0]
+    //                 });
+    //         }
+    //     }
+    //     catch (err) {
+    //         if (DocumentPicker.isCancel(err))
+    //             console.log("User cancelled the upload", err);
+    //         else
+    //             console.log(err)
+    //     }
+    // }
 
     const dispatch = useDispatch();
 
@@ -933,8 +948,10 @@ const EditServiceRequestsView = (props: Props) => {
                         />
                     </View>
                     {
-                        requestType?.value?.id == '34' &&
-                            department?.value.id == '4' ? (
+                        (requestType?.value?.id == '34' &&
+                            department?.value.id == '4') || 
+                            (requestType?.value?.id == '89' &&
+                            department?.value.id == '11') ? (
                             <>
                                 <RNText style={styles.statusText}>
                                     Upload File
@@ -948,13 +965,13 @@ const EditServiceRequestsView = (props: Props) => {
                                         <RNText style={{ color: color.WHITE }}>{stringText.UploadFile}</RNText>
                                     </TouchableOpacity>
                                     {serviceData.id ? <RNText>{serviceData.file_paths ? serviceData.file_paths : "---"}</RNText> :
-                                        <RNText>{selectedFile != null && selectedFile[0].name ? selectedFile[0].name : "No File Selected"}</RNText>
+                                        <RNText>{selectedFile != null && selectedFile.name ? selectedFile.name : "No File Selected"}</RNText>
                                     }
                                 </View>
                             </>
                         ) : null
                     }
-                    {
+                    {/* {
                         requestType?.value?.id == '89' &&
                             department?.value.id == '11' ? (
                             <>
@@ -975,7 +992,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 </View>
                             </>
                         ) : null
-                    }
+                    } */}
 
                 </View>
                 {!serviceData.id && (
