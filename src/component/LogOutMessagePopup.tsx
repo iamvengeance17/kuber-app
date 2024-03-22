@@ -5,6 +5,7 @@ import { Card, Icon } from '@rneui/themed';
 import { stringText } from '../utils/constants/stringsText';
 import styles from './Styles';
 import { navigationStringText } from '../utils/constants/navigationStringText';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 type Props = {
     visible?: boolean;
@@ -43,6 +44,8 @@ const LogoutPopup: FC<Props> = (props) => {
                         <TouchableOpacity
                             onPress={() => {
                                 setLogoutPopupVisibility(!visible);
+                                GoogleSignin.revokeAccess();
+                                GoogleSignin.signOut();
                                 removeData()
                             }}
                             style={styles.LogOutPopUpYesView}

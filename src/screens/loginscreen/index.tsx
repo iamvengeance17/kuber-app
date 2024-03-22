@@ -10,6 +10,7 @@ import { navigationStringText } from '../../utils/constants/navigationStringText
 
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchData, selectUser } from '../../services/slice/loginSlice';
+import { ToastAndroid } from 'react-native';
 
 const Login = (props: any) => {
     const dispatch = useDispatch();
@@ -59,10 +60,10 @@ const Login = (props: any) => {
                     errorHandlerClicked(true, 'Please use tudip email only');
                 }
             }
-        } catch (error) {
-            (error);console.log
+        } catch (error: any) {
             // setErrorMsg(JSON.stringify(error));
             console.error('Google Sign-In Error:', error);
+            ToastAndroid.show(error.toString(), ToastAndroid.SHORT);
         }
     };
 
@@ -70,12 +71,23 @@ const Login = (props: any) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
                 const responseData = JSON.parse(response).data;
+                ToastAndroid.show(
+                    'User SuccessFully Authenticated',
+                    ToastAndroid.SHORT
+                );
                 AsyncStorage.setItem(
                     'AuthToken',
                     responseData.access_token
-                ).finally(navigation.dispatch(StackActions.replace(navigationStringText.NavigationDrawer)));
+                ).finally(
+                    navigation.dispatch(
+                        StackActions.replace(
+                            navigationStringText.NavigationDrawer
+                        )
+                    )
+                );
             })
             .catch((err: any) => {
+                ToastAndroid.show(err.toString(), ToastAndroid.SHORT);
                 errorHandlerClicked(true, `${err}`);
                 //   AsyncStorage.clear();
             });
@@ -128,7 +140,6 @@ const Login = (props: any) => {
                 password: password
             };
 
-            
             dispatch(fetchData(payload) as any);
             // httpPost('/login', payload)
             //     .then(async (response: any) => {
