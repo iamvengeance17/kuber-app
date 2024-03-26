@@ -6,6 +6,9 @@ import { stringText } from '../../utils/constants/stringsText';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import { useDispatch, useSelector } from "react-redux";
 import { fetchFoodMenuData, foodMenuData } from '../../services/slice/foodslice';
+import RNActivityIndicator from '../../component/Loader';
+import { SafeAreaView } from 'react-native';
+
 
 export type Props = {
     navigation: any
@@ -167,21 +170,24 @@ const FoodScreen = (props: Props) => {
     };
 
     return (
-        <FoodView
-            dateArray={dateArray}
-            dayDecreament={dayDecreament}
-            getFullDayName={getFullDayName}
-            dateArraySplit={dateArraySplit}
-            getFullMonthName={getFullMonthName}
-            dayIncreament={dayIncreament}
-            datalunch={datalunch}
-            dataDinner={dataDinner}
-            fetching={fetching}
-            GoToOrder={GoToOrder}
-            errorHandlerVisibility={errorHandlerVisibility}
-            errorHandlerMessage={errorHandlerMessage}
-            errorHandlerClicked={errorHandlerClicked}
-        />
+        <SafeAreaView style={{flex:1}}>
+                <FoodView
+                    dateArray={dateArray}
+                    dayDecreament={dayDecreament}
+                    getFullDayName={getFullDayName}
+                    dateArraySplit={dateArraySplit}
+                    getFullMonthName={getFullMonthName}
+                    dayIncreament={dayIncreament}
+                    datalunch={datalunch}
+                    dataDinner={dataDinner}
+                    fetching={fetching}
+                    GoToOrder={GoToOrder}
+                    errorHandlerVisibility={errorHandlerVisibility}
+                    errorHandlerMessage={errorHandlerMessage}
+                    errorHandlerClicked={errorHandlerClicked}
+                />
+            <RNActivityIndicator animating={fetching} />
+        </SafeAreaView>
     );
 };
 

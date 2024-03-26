@@ -443,7 +443,7 @@ const EditServiceRequests = (props: Props) => {
             }
             if (requestType?.value?.id == '80' && department?.value?.id == '3') {
                 if (field === 'project_group' && data[field]) {
-                    const regex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
+                    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+(?:\s*,\s*[^\s@]+@[^\s@]+\.[^\s@]+)*$/g;
                     const isValidFormat = regex.test(data[field]);
                     const startsWithSpace = /^\s/.test(data[field]);
                     if (!isValidFormat) {
