@@ -13,21 +13,9 @@ type EmployeeInfoScreen = {
     navigation: any
 }
 
-const designationData = [
-    { label: 'Technical Training Manager', value: '1' },
-    { label: 'Associate Software Developer', value: '2' },
-    { label: 'Account Manager (Telco Partner Manager)', value: '3' },
-    { label: 'Senior System Maintenance Specialist', value: '4' },
-]
-
 const designationBandData = [
     { label: 'L1', value: '1' },
     { label: 'L2', value: '2' }
-]
-
-const managerData = [
-    { label: 'Mangesh Shinde', value: '1' },
-    { label: 'Sarang Sah', value: '2' }
 ]
 
 const WeekendData = [
@@ -47,25 +35,20 @@ const agreementData = [
 ]
 
 const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
-    const [designation, setDesignation] = useState('')
+    const [designation, setDesignation] = useState()
+    const [designationDropDown, setDesignationDropDown] = useState<[]>([])
     const [designationBand, setDesignationBand] = useState('')
+    const [designationBandDropDown, setDesignationBandDropDown] = useState<[]>([])
     const [manager, setManager] = useState('')
+    const [managerDropDown, setManagerDropDown] = useState<[]>([])
     const [firstWeekend, setFirstWeekend] = useState('')
     const [secondWeekend, setSecondWeekend] = useState('')
     const [experience, setExperience] = useState('')
+    const [agreementDropDown, setAgreementDropDown] = useState<[]>([])
     const [agreement, setAgreement] = useState('')
     const [notice, setNotice] = useState('')
     const [typeOfRelieving, setTypeOfRelieving] = useState('')
-    const [referredBy, setReferredBy] = useState('')
-    const [tShirtSize, setTShirtSize] = useState('')
-
-    const [pfChecked, setPfChecked] = useState('Yes')
     const [underNotice, setUnderNotice] = useState('No')
-    const [firstPerfomance, setFirstPerfomance] = useState('No')
-    const [idCard, setIdCard] = useState('No')
-    const [mediclaim, setMediclaim] = useState('No')
-    const [underPerformance, setunderPerformance] = useState('No')
-    const [underMaternity, setUnderMaternity] = useState('No')
 
     const [isFocusDesignation, setIsFocusDesignation] = useState(false);
     const [isFocusDesignationBand, setIsFocusDesignationBand] = useState(false);
@@ -76,6 +59,15 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     const [isFocusAgreement, setIsFocusAgreement] = useState(false)
     const [isFocusNotice, setIsFocusNotice] = useState(false)
     const [isFocusTypeRelieving, setIsFocusTypeRelieving] = useState(false)
+    
+    const [referredBy, setReferredBy] = useState('')
+    const [tShirtSize, setTShirtSize] = useState('')
+    const [pfChecked, setPfChecked] = useState('Yes')
+    const [firstPerfomance, setFirstPerfomance] = useState('No')
+    const [idCard, setIdCard] = useState('No')
+    const [mediclaim, setMediclaim] = useState('No')
+    const [underPerformance, setunderPerformance] = useState('No')
+    const [underMaternity, setUnderMaternity] = useState('No')
     const [isFocusTShirtSize, setIsFocusTShirtSize] = useState(false)
     const [isFocusReferredBy, setIsFocusReferredBy] = useState(false)
 
@@ -91,7 +83,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
-
 
     const RenderDesignation = () => {
         if (designation || isFocusDesignation) {
@@ -116,7 +107,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderManger = () => {
-        if (designation || isFocusManager) {
+        if (manager || isFocusManager) {
             return (
                 <RNText style={[styles.label, isFocusManager && { color: color.ACCENT_BLUE }]}>
                     Manager
@@ -127,7 +118,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderFirstWeekend = () => {
-        if (designation || isFocusFirstWeekend) {
+        if (firstWeekend || isFocusFirstWeekend) {
             return (
                 <RNText style={[styles.label, isFocusFirstWeekend && { color: color.ACCENT_BLUE }]}>
                     First Weekend
@@ -138,7 +129,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderSecondWeekend = () => {
-        if (designation || isFocusSecondWeekend) {
+        if (secondWeekend || isFocusSecondWeekend) {
             return (
                 <RNText style={[styles.label, isFocusSecondWeekend && { color: color.ACCENT_BLUE }]}>
                     Second Weekend
@@ -149,7 +140,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderExperienceWhileJoining = () => {
-        if (designation || isFocusExperience) {
+        if (experience || isFocusExperience) {
             return (
                 <RNText style={[styles.label, isFocusExperience && { color: color.ACCENT_BLUE }]}>
                     Experience While Joining
@@ -160,7 +151,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderServiceAgreementPeriod = () => {
-        if (designation || isFocusAgreement) {
+        if (agreement || isFocusAgreement) {
             return (
                 <RNText style={[styles.label, isFocusAgreement && { color: color.ACCENT_BLUE }]}>
                     Service Agreement Period
@@ -171,7 +162,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderNoticePeriod = () => {
-        if (designation || isFocusNotice) {
+        if (notice || isFocusNotice) {
             return (
                 <RNText style={[styles.label, isFocusNotice && { color: color.ACCENT_BLUE }]}>
                     Notice Period
@@ -182,7 +173,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderTypeOfRelieving = () => {
-        if (designation || isFocusTypeRelieving) {
+        if (typeOfRelieving || isFocusTypeRelieving) {
             return (
                 <RNText style={[styles.label, isFocusTypeRelieving && { color: color.ACCENT_BLUE }]}>
                     Type Of Relieving
@@ -192,13 +183,15 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
         return null;
     };
 
+    // designation         setDesignationDropDown
     useEffect(() => {
         setFetching(true)
         httpGet(`/users/designation`)
             .then((response: any) => {
                 const designationData = JSON.parse(response)?.data;
+                
                 if (designationData) {
-                    setDesignation(designationData)
+                    setDesignationDropDown(designationData)
                     // console.log("Designation Data :- ", designationData)
                 }
                 setFetching(false)
@@ -220,15 +213,15 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
             })
     }, []);
 
+    // designation-band        setDesignationBandDropDown
     useEffect(() => {
         setFetching(true)
         httpGet(`/users/designation-band`)
             .then((response: any) => {
                 const designationBandData = JSON.parse(response)?.data;
-                if (designationBandData) {
-                    setDesignationBand(designationBandData)
                     // console.log("Designation Band Data :- ", designationBandData);
-
+                    if (designationBandData) {
+                    setDesignationBandDropDown(designationBandData)
                 }
                 setFetching(false)
             }
@@ -249,13 +242,14 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
             })
     }, []);
 
+    //  getAllEmployees         setManagerDropDown
     useEffect(() => {
         setFetching(true)
         httpGet(`/users/getAllEmployees`)
             .then((response: any) => {
                 const managerData = JSON.parse(response)?.data;
                 if (managerData) {
-                    setManager(managerData)
+                    setManagerDropDown(managerData)
                     // console.log("Manager Data :- ", managerData);
 
                 }
@@ -278,13 +272,14 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
             })
     }, []);
 
+    // service-agreement        setAgreement
     useEffect(() => {
         setFetching(true)
         httpGet(`users/service-agreement`)
             .then((response: any) => {
                 const agreementData = JSON.parse(response)?.data;
                 if (agreementData) {
-                    setAgreement(agreementData)
+                    setAgreementDropDown(agreementData)
                     // console.log("Agreement Data :- ", agreementData);
 
                 }
@@ -307,6 +302,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
             })
     }, []);
     
+    // emp-info        setEmployeeInfo
     useEffect(() => {
         setFetching(true)
         httpGet(`/users/emp-info`)
@@ -314,7 +310,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
                     setEmployeeInfo(employeeInfodata)
-                    // console.log("Employee Information Data :- ", employeeInfodata);
+                    console.log("Employee Information Data :- ", employeeInfodata);
                 }
                 setFetching(false)
             }
@@ -347,12 +343,18 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={designationData}
+                                data={designationDropDown.map(item => ({ label: item.desc, value: item.id }))}
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignation ? 'Select item' : '...'}
+                                placeholder={!isFocusDesignation ? 'Designation' : '...'}
+                                // value={designation.label ? {
+                                //     label: designation.desc,
+                                //     value: designation.value
+                                // }
+                                // :null}
                                 value={designation}
+                                // disable={true}
                                 onFocus={() => setIsFocusDesignation(true)}
                                 onBlur={() => setIsFocusDesignation(false)}
                                 onChange={item => {
@@ -369,11 +371,11 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={designationBandData}
+                                data={designationBandDropDown.map(item => ({label: item.band_title , value: item.id}))}
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusDesignationBand ? 'Designation Band' : '...'}
                                 value={designationBand}
                                 onFocus={() => setIsFocusDesignationBand(true)}
                                 onBlur={() => setIsFocusDesignationBand(false)}
@@ -386,20 +388,20 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                         <View style={{ position: 'relative' }}>
                             <RenderManger />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusManager && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={managerData}
+                                data={managerDropDown.map(item => ({label: item.info , value: item.id}))}
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusManager ? 'Manager' : '...'}
                                 value={manager}
                                 onFocus={() => setIsFocusManager(true)}
                                 onBlur={() => setIsFocusManager(false)}
                                 onChange={item => {
-                                    setDesignationBand(item.value);
+                                    setManager(item.value)
                                     setIsFocusManager(false);
                                 }}
                             />
@@ -407,7 +409,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                         <View style={{ position: 'relative' }}>
                             <RenderFirstWeekend />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusFirstWeekend && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
@@ -415,7 +417,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusFirstWeekend ? 'First Weekend' : '...'}
                                 value={firstWeekend}
                                 onFocus={() => setIsFocusFirstWeekend(true)}
                                 onBlur={() => setIsFocusFirstWeekend(false)}
@@ -428,7 +430,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                         <View style={{ position: 'relative' }}>
                             <RenderSecondWeekend />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusSecondWeekend && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
@@ -436,7 +438,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusSecondWeekend ? 'Second Weekend' : '...'}
                                 value={secondWeekend}
                                 onFocus={() => setIsFocusSecondWeekend(true)}
                                 onBlur={() => setIsFocusSecondWeekend(false)}
@@ -455,7 +457,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                         <View style={{ position: 'relative' }}>
                             <RenderExperienceWhileJoining />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusExperience && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
@@ -463,7 +465,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusExperience ? 'Experience While Joining' : '...'}
                                 value={designationBand}
                                 onFocus={() => setIsFocusExperience(true)}
                                 onBlur={() => setIsFocusExperience(false)}
@@ -476,7 +478,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                         <View style={{ position: 'relative' }}>
                             <RenderServiceAgreementPeriod />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusAgreement && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
@@ -484,7 +486,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusAgreement ? 'Service Agreement Period' : '...'}
                                 value={agreement}
                                 onFocus={() => setIsFocusAgreement(true)}
                                 onBlur={() => setIsFocusAgreement(false)}
@@ -519,7 +521,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                         <View style={{ position: 'relative' }}>
                             <RenderNoticePeriod />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusNotice && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
@@ -527,7 +529,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusNotice ? 'Notice Period' : '...'}
                                 value={designationBand}
                                 onFocus={() => setIsFocusNotice(true)}
                                 onBlur={() => setIsFocusNotice(false)}
@@ -541,7 +543,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
 
                             <RenderTypeOfRelieving />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusTypeRelieving && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
@@ -549,7 +551,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusTypeRelieving ? 'Type Of Relieving' : '...'}
                                 value={designationBand}
                                 onFocus={() => setIsFocusTypeRelieving(true)}
                                 onBlur={() => setIsFocusTypeRelieving(false)}
