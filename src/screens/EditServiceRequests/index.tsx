@@ -64,9 +64,10 @@ export type ServiceDataTypes = {
     };
     employeeId: string;
     employeeName: string;
-    comments: any[];     leaveDates: {
+    comments: any[];
+    leaveDates: {
         id_employee: number;
-        leave_start_date: string; 
+        leave_start_date: string;
         leave_end_date: string; // Date string in ISO 8601 format
     };
     leaveFor: number;
@@ -340,17 +341,21 @@ const EditServiceRequests = (props: Props) => {
         } else if (monthsDiff >= 1) {
             return `${monthsDiff} ${monthsDiff === 1 ? 'month' : 'months'} ago`;
         } else if (weeksDiff >= 1) {
-            return `${Math.floor(weeksDiff)} ${Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
-                } ago`;
+            return `${Math.floor(weeksDiff)} ${
+                Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
+            } ago`;
         } else if (daysDiff >= 1) {
-            return `${Math.floor(daysDiff)} ${Math.floor(daysDiff) === 1 ? 'day' : 'days'
-                } ago`;
+            return `${Math.floor(daysDiff)} ${
+                Math.floor(daysDiff) === 1 ? 'day' : 'days'
+            } ago`;
         } else if (hoursDiff >= 1) {
-            return `${Math.floor(hoursDiff)} ${Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
-                } ago`;
+            return `${Math.floor(hoursDiff)} ${
+                Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
+            } ago`;
         } else if (minutesDiff >= 1) {
-            return `${Math.floor(minutesDiff)} ${Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
-                } ago`;
+            return `${Math.floor(minutesDiff)} ${
+                Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
+            } ago`;
         } else {
             return 'Just now';
         }
@@ -363,22 +368,20 @@ const EditServiceRequests = (props: Props) => {
             { field: 'priority', label: 'Priority' },
             { field: 'title', label: 'Title' },
             { field: 'description', label: 'Description' },
-            { field: 'leaveDates', label: 'leaveDates' },
-
-
-
+            { field: 'leaveDates', label: 'leaveDates' }
         ];
         if (requestType?.value?.id == '80' && department?.value?.id == '3') {
-            requiredFields.push({ field: 'project_group', label: 'Project Group' });
+            requiredFields.push({
+                field: 'project_group',
+                label: 'Project Group'
+            });
         } else {
-            requiredFields.filter(item => item.field !== 'project_group');
+            requiredFields.filter((item) => item.field !== 'project_group');
         }
-        if (requestType?.value?.id == 34 &&
-            department?.value.id == 4) {
-            requiredFields.push({ field: 'amount', label: 'Amount' })
+        if (requestType?.value?.id == 34 && department?.value.id == 4) {
+            requiredFields.push({ field: 'amount', label: 'Amount' });
         } else {
-            requiredFields.filter(item => item.field !== 'amount');
-
+            requiredFields.filter((item) => item.field !== 'amount');
         }
         let isValid = true;
         const newErrors: any = {};
@@ -406,15 +409,11 @@ const EditServiceRequests = (props: Props) => {
             }
 
             if (field === 'description' && data[field]) {
-                const regex = /^[a-zA-Z0-9\s]+$/;
+                const regex = /^[a-zA-Z0-9\s@.]+$/;
                 const isValidFormat = regex.test(data[field]);
                 const startsWithSpace = /^\s/.test(data[field]);
 
-                if (!isValidFormat) {
-                    newErrors[field] =
-                        'Description must contain only strings and numbers.';
-                    isValid = false;
-                } else if (startsWithSpace) {
+                if (startsWithSpace) {
                     newErrors[field] =
                         'Description should not start with empty spaces.';
                     isValid = false;
@@ -431,7 +430,10 @@ const EditServiceRequests = (props: Props) => {
                 const endDate = new Date(leave_end_date);
                 const today = new Date();
 
-                if (startDate.toISOString() < today.toISOString() && startDate.toDateString() !== today.toDateString()) {
+                if (
+                    startDate.toISOString() < today.toISOString() &&
+                    startDate.toDateString() !== today.toDateString()
+                ) {
                     newErrors[field] = 'Start date must be a future date';
                     isValid = false;
                 }
@@ -440,11 +442,14 @@ const EditServiceRequests = (props: Props) => {
                         'End date cannot be smaller than the start date';
                     isValid = false;
                 }
-
             }
-            if (requestType?.value?.id == '80' && department?.value?.id == '3') {
+            if (
+                requestType?.value?.id == '80' &&
+                department?.value?.id == '3'
+            ) {
                 if (field === 'project_group' && data[field]) {
-                    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+(?:\s*,\s*[^\s@]+@[^\s@]+\.[^\s@]+)*$/g;
+                    const regex =
+                        /^[^\s@]+@[^\s@]+\.[^\s@]+(?:\s*,\s*[^\s@]+@[^\s@]+\.[^\s@]+)*$/g;
                     const isValidFormat = regex.test(data[field]);
                     const startsWithSpace = /^\s/.test(data[field]);
                     if (!isValidFormat) {
@@ -458,10 +463,10 @@ const EditServiceRequests = (props: Props) => {
                     }
                 }
             }
-            if (requestType?.value?.id == 34 &&
-                department?.value.id == 4) {
+            if (requestType?.value?.id == 34 && department?.value.id == 4) {
                 if (field === 'amount' && data[field]) {
-                    const startsWithSpace = /^\s/.test(data[field]); if (startsWithSpace) {
+                    const startsWithSpace = /^\s/.test(data[field]);
+                    if (startsWithSpace) {
                         newErrors[field] =
                             'Amount not start with empty spaces.';
                         isValid = false;
@@ -475,10 +480,7 @@ const EditServiceRequests = (props: Props) => {
         return isValid;
     };
 
-
-
     const handelSave = async () => {
-
         setFetching(true);
         ({
             id_department: serviceDataInput.department.id,
@@ -493,12 +495,11 @@ const EditServiceRequests = (props: Props) => {
             leave_end_date: serviceDataInput.leaveDates.leave_end_date,
             project_group: serviceDataInput.project_group,
             amount: serviceDataInput.amount,
-            file: serviceDataInput.file,
+            file: serviceDataInput.file
         });
 
-
-        try {
-            setFetching(true);
+        setFetching(true);
+        if (requestType?.value?.id == '34' && department?.value.id == '4') {
             const formData = new FormData();
             formData.append('id_department', serviceDataInput.department.id);
             formData.append('description', serviceDataInput.description);
@@ -507,32 +508,87 @@ const EditServiceRequests = (props: Props) => {
             formData.append('title', serviceDataInput.title);
             formData.append('id_issue_type', serviceDataInput.issues.id);
             formData.append('amount', serviceDataInput.amount);
-            formData.append(
-                'file', {
+            formData.append('file', {
                 uri: serviceDataInput.file.uri,
                 name: serviceDataInput.file.name,
                 type: serviceDataInput.file.type
-            }
-            )
-            const response = await fetch(`${config.BASE_URL}/service-requests`, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    "Authorization": `Bearer ${await AsyncStorage.getItem('AuthToken')}`,
-                    'Content-Type': 'multipart/form-data',
-                },
             });
-
-            setFetching(false);
-            navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
-        } catch (err) {
-            setFetching(false);
-            // if (err?.response?.data?.message) {
-            //     errorHandlerClicked(true, err?.response?.data?.message);
-            // } else {
-            //     errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
-            // }
+            const response = await fetch(
+                `${config.BASE_URL}/service-requests`,
+                {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        Authorization: `Bearer ${await AsyncStorage.getItem(
+                            'AuthToken'
+                        )}`,
+                        'Content-Type': 'multipart/form-data'
+                    }
+                }
+            );
+        } else if (
+            requestType?.value?.id == '89' &&
+            department?.value.id == '11'
+        ) {
+            const formData = new FormData();
+            formData.append('id_department', serviceDataInput.department.id);
+            formData.append('description', serviceDataInput.description);
+            formData.append('priority', serviceDataInput.priority);
+            formData.append('status', serviceDataInput.status);
+            formData.append('title', serviceDataInput.title);
+            formData.append('id_issue_type', serviceDataInput.issues.id);
+            formData.append('file', {
+                uri: serviceDataInput.file.uri,
+                name: serviceDataInput.file.name,
+                type: serviceDataInput.file.type
+            });
+            const response = await fetch(
+                `${config.BASE_URL}/service-requests`,
+                {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        Authorization: `Bearer ${await AsyncStorage.getItem(
+                            'AuthToken'
+                        )}`,
+                        'Content-Type': 'multipart/form-data'
+                    }
+                }
+            );
+        } else {
+            try {
+                await httpPost(`/service-requests`, {
+                    id_department: serviceDataInput.department.id,
+                    priority: serviceDataInput.priority,
+                    status: serviceDataInput.status,
+                    title: serviceDataInput.title,
+                    id_issue_type: serviceDataInput.issues.id,
+                    leave_for: serviceDataInput.leaveFor,
+                    employeeId: serviceDataInput.employeeId,
+                    description: serviceDataInput.description,
+                    leave_start_date:
+                        serviceDataInput.leaveDates.leave_start_date,
+                    leave_end_date: serviceDataInput.leaveDates.leave_end_date,
+                    project_group: serviceDataInput.project_group,
+                    amount: serviceDataInput.amount
+                });
+            } catch (err) {
+                setFetching(false);
+                if (err?.response?.data?.message) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            }
         }
+
+        setFetching(false);
+        navigation.navigate(navigationStringText.ServiceRequestsScreenCards, {
+            refresh: true
+        });
     };
 
     const getSrDataById = (srId: string) => {
@@ -543,20 +599,20 @@ const EditServiceRequests = (props: Props) => {
                 setServiceData(srData);
                 setPriority(
                     priorityData[
-                    priorityData.findIndex(
-                        (item) =>
-                            item.value.toString() ===
-                            srData.priority.toString()
-                    )
+                        priorityData.findIndex(
+                            (item) =>
+                                item.value.toString() ===
+                                srData.priority.toString()
+                        )
                     ]
                 );
                 setCurrentStatus(
                     statusData[
-                    statusData.findIndex(
-                        (item) =>
-                            item.value.toString() ===
-                            srData?.status.toString()
-                    )
+                        statusData.findIndex(
+                            (item) =>
+                                item.value.toString() ===
+                                srData?.status.toString()
+                        )
                     ]
                 );
                 setFetching(false);

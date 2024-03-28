@@ -153,7 +153,6 @@ const EditServiceRequestsView = (props: Props) => {
             const doc = await DocumentPicker.pick({
                 type: [DocumentPicker.types.images, DocumentPicker.types.pdf,DocumentPicker.types.doc,DocumentPicker.types.docx]
             })
-            console.log(doc[0]);
             if (doc) {
                 const modifiedDoc = {
                     uri: doc[0].uri,
@@ -205,7 +204,6 @@ const EditServiceRequestsView = (props: Props) => {
                     value: serviceData.leaveDates.id_employee,
                 })
             }
-            // console.log(checked);
         }
     }, [serviceData])
     const handleChange = (item: any) => {
@@ -221,7 +219,7 @@ const EditServiceRequestsView = (props: Props) => {
         setChecked('self');
     };
     const removingError = () => {
-        setError([]);
+        // setError([]);
     }
     const handelChangeStatusToDRs = () => {
         dispatch(fetchDRSEmployeeData(`users/drs-list`) as any);
@@ -231,8 +229,7 @@ const EditServiceRequestsView = (props: Props) => {
 
     const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
     const [drsList, setDrsList] = useState<any>(null);
-    // console.log("drs lint length :- ", drsList);
-
+    
     const [drsEmpSelected, setEmpdrsSelected] = useState({
         label: '',
         value: ''
