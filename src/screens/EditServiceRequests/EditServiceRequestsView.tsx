@@ -38,7 +38,7 @@ import getDRsList, {
     fetchDRSEmployeeData
 } from '../../services/slice/getDRsList';
 import RNActivityIndicator from '../../component/Loader';
-import DocumentPicker from 'react-native-document-picker'
+import DocumentPicker from 'react-native-document-picker';
 import RNTextInput from '../../component/RNTextInput';
 import RNFetchBlob from 'rn-fetch-blob';
 import { decode } from 'base-64';
@@ -151,49 +151,52 @@ const EditServiceRequestsView = (props: Props) => {
     const selectDoc = async () => {
         try {
             const doc = await DocumentPicker.pick({
-                type: [DocumentPicker.types.images, DocumentPicker.types.pdf,DocumentPicker.types.doc,DocumentPicker.types.docx]
-            })
+                type: [
+                    DocumentPicker.types.images,
+                    DocumentPicker.types.pdf,
+                    DocumentPicker.types.doc,
+                    DocumentPicker.types.docx
+                ]
+            });
             if (doc) {
                 const modifiedDoc = {
                     uri: doc[0].uri,
                     type: doc[0].type,
                     name: doc[0].name
-                }
+                };
                 setSelectedFile(modifiedDoc);
                 serviceData?.id
                     ? setServiceData({
-                        ...serviceData,
-                        file: modifiedDoc,
-                        file_paths: doc[0].name
-
-                    })
+                          ...serviceData,
+                          file: modifiedDoc,
+                          file_paths: doc[0].name
+                      })
                     : setServiceDataInput({
-                        ...serviceDataInput,
-                        file: modifiedDoc,
-                        file_paths: doc[0].name
-                    });
+                          ...serviceDataInput,
+                          file: modifiedDoc,
+                          file_paths: doc[0].name
+                      });
             }
         } catch (err) {
             if (DocumentPicker.isCancel(err))
-                console.log("User cancelled the upload", err);
-            else
-                console.log(err)
+                console.log('User cancelled the upload', err);
+            else console.log(err);
         }
-    }
-
- 
+    };
 
     const dispatch = useDispatch();
 
-    const [checked, setChecked] = React.useState(
-        "self"
-    );
+    const [checked, setChecked] = React.useState('self');
     useEffect(() => {
         if (serviceData) {
-
             if (serviceData.id) {
                 setChecked(
-                    serviceData.id ? serviceData.leaveFor == 2 ? 'drs' : 'self' : 'self');
+                    serviceData.id
+                        ? serviceData.leaveFor == 2
+                            ? 'drs'
+                            : 'self'
+                        : 'self'
+                );
                 getDepartmentById(serviceData.department.id);
                 handelChangeStatusToDRs();
             }
@@ -201,11 +204,11 @@ const EditServiceRequestsView = (props: Props) => {
             if (serviceData.leaveFor == 2) {
                 handelChangeDREmployee({
                     label: serviceData.leaveDates.id_employee,
-                    value: serviceData.leaveDates.id_employee,
-                })
+                    value: serviceData.leaveDates.id_employee
+                });
             }
         }
-    }, [serviceData])
+    }, [serviceData]);
     const handleChange = (item: any) => {
         setPriority(item);
         setServiceDataInput({
@@ -220,7 +223,7 @@ const EditServiceRequestsView = (props: Props) => {
     };
     const removingError = () => {
         // setError([]);
-    }
+    };
     const handelChangeStatusToDRs = () => {
         dispatch(fetchDRSEmployeeData(`users/drs-list`) as any);
         setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
@@ -228,15 +231,15 @@ const EditServiceRequestsView = (props: Props) => {
     };
 
     const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
-    const [drsList, setDrsList] = useState<any>(null);
-    
+    const [drsList, setDrsList] = useState<any>([]);
+
     const [drsEmpSelected, setEmpdrsSelected] = useState({
         label: '',
         value: ''
     });
 
     const [employeeError, SetEmployeeError] = useState<boolean>(false);
-    const [projecGroupError, setProjectGroupError] = useState<boolean>(false)
+    const [projecGroupError, setProjectGroupError] = useState<boolean>(false);
 
     useEffect(() => {
         if (drsEmployeeData) {
@@ -246,6 +249,7 @@ const EditServiceRequestsView = (props: Props) => {
                     value: item.userId
                 }))
             );
+            console.log(drsList);
         }
     }, [drsEmployeeData]);
 
@@ -306,9 +310,9 @@ const EditServiceRequestsView = (props: Props) => {
                             value={
                                 department.label
                                     ? {
-                                        label: department.label,
-                                        value: department.value
-                                    }
+                                          label: department.label,
+                                          value: department.value
+                                      }
                                     : DeparmentDropDownData[0]
                             }
                             disable={serviceData.id ? true : false}
@@ -318,17 +322,17 @@ const EditServiceRequestsView = (props: Props) => {
                                 getDepartmentById(item.value.id);
                                 serviceData?.id
                                     ? setServiceData({
-                                        ...serviceData,
-                                        department: {
-                                            id: +item.value.id,
-                                            dept_code: item.value.dept_code,
-                                            dept_name: item.value.dept_name
-                                        }
-                                    })
+                                          ...serviceData,
+                                          department: {
+                                              id: +item.value.id,
+                                              dept_code: item.value.dept_code,
+                                              dept_name: item.value.dept_name
+                                          }
+                                      })
                                     : setServiceDataInput({
-                                        ...serviceDataInput,
-                                        department: item.value
-                                    });
+                                          ...serviceDataInput,
+                                          department: item.value
+                                      });
                                 removingError();
                             }}
                         />
@@ -365,14 +369,24 @@ const EditServiceRequestsView = (props: Props) => {
                                 });
                                 serviceData.id
                                     ? setServiceData({
-                                        ...serviceData,
-                                        issues: item.value
-                                    })
+                                          ...serviceData,
+                                          issues: item.value
+                                      })
                                     : setServiceDataInput({
-                                        ...serviceDataInput,
-                                        issues: item.value
-                                    });
+                                          ...serviceDataInput,
+                                          issues: item.value
+                                      });
                                 removingError();
+                                if (
+                                    item?.value?.id == '80' &&
+                                    department?.value?.id == '3'
+                                ) {
+                                    dispatch(
+                                        fetchDRSEmployeeData(
+                                            `users/drs-list`
+                                        ) as any
+                                    );
+                                }
                             }}
                         />
                         {errors.issues && (
@@ -383,54 +397,76 @@ const EditServiceRequestsView = (props: Props) => {
                     </View>
 
                     {requestType?.value?.id == '80' &&
-                        department?.value?.id == '3'
-                        && drsList !== null
-                        ? (
-                            <>
-                                <View
-                                    style={{
-                                        gap: 4
-                                    }}
-                                >
-                                    <RNText style={styles.descriptionText}>
-                                        {stringText.LeaveFor}
-                                        <RNText style={styles.importantSign}>
-                                            *
-                                        </RNText>
+                    department?.value?.id == '3' &&
+                    drsList.length > 0 ? (
+                        <>
+                            <View
+                                style={{
+                                    gap: 4
+                                }}
+                            >
+                                <RNText style={styles.descriptionText}>
+                                    {stringText.LeaveFor}
+                                    <RNText style={styles.importantSign}>
+                                        *
                                     </RNText>
-                                    <View style={{ flexDirection: 'column' }}>
-                                        <TouchableOpacity
+                                </RNText>
+                                <View style={{ flexDirection: 'column' }}>
+                                    <TouchableOpacity
+                                        style={{
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            opacity: serviceData.id ? 0.4 : 1
+                                        }}
+                                        onPress={() =>
+                                            serviceData.id
+                                                ? ''
+                                                : handelChangeStatusToSelf()
+                                        }
+                                    >
+                                        <RadioButton.Item
+                                            mode="android"
                                             style={{
-                                                flexDirection: 'row',
-                                                alignItems: 'center',
-                                                opacity: serviceData.id ? 0.4 : 1
+                                                marginLeft: -15,
+                                                marginBottom: -5
                                             }}
+                                            position="leading"
+                                            label="Self"
+                                            color={color.BLACK}
+                                            value="self"
                                             onPress={() =>
                                                 serviceData.id
                                                     ? ''
-                                                    : handelChangeStatusToSelf()
+                                                    : setChecked('self')
                                             }
-                                        >
-                                            <RadioButton.Item
-                                                mode="android"
-                                                style={{ marginLeft: -15, marginBottom: -5 }}
-                                                position="leading"
-                                                label="Self"
-                                                color={color.BLACK}
-                                                value="self"
-                                                onPress={() =>
-                                                    serviceData.id
-                                                        ? ''
-                                                        : setChecked('self')
-                                                }
-                                                status={
-                                                    checked === 'self'
-                                                        ? 'checked'
-                                                        : 'unchecked'
-                                                }
-                                            />
-                                        </TouchableOpacity>
-                                        <TouchableOpacity
+                                            status={
+                                                checked === 'self'
+                                                    ? 'checked'
+                                                    : 'unchecked'
+                                            }
+                                        />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        onPress={() => {
+                                            if (!serviceData.id) {
+                                                SetEmployeeError(false);
+                                                setChecked('drs');
+                                                handelChangeStatusToDRs();
+                                            }
+                                        }}
+                                        style={{
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            opacity: serviceData.id ? 0.4 : 1
+                                        }}
+                                    >
+                                        <RadioButton.Item
+                                            mode="android"
+                                            style={{ marginLeft: -15 }}
+                                            position="leading"
+                                            label="DRs"
+                                            color={color.BLACK}
+                                            value="drs"
                                             onPress={() => {
                                                 if (!serviceData.id) {
                                                     SetEmployeeError(false);
@@ -438,109 +474,90 @@ const EditServiceRequestsView = (props: Props) => {
                                                     handelChangeStatusToDRs();
                                                 }
                                             }}
-                                            style={{
-                                                flexDirection: 'row',
-                                                alignItems: 'center',
-                                                opacity: serviceData.id ? 0.4 : 1
-                                            }}
-                                        >
-                                            <RadioButton.Item
-                                                mode="android"
-                                                style={{ marginLeft: -15 }}
-                                                position="leading"
-                                                label="DRs"
-                                                color={color.BLACK}
-                                                value="drs"
-                                                onPress={() => {
-                                                    if (!serviceData.id) {
-                                                        SetEmployeeError(false);
-                                                        setChecked('drs');
-                                                        handelChangeStatusToDRs();
-                                                    }
-                                                }}
-                                                status={
-                                                    checked === 'drs'
-                                                        ? 'checked'
-                                                        : 'unchecked'
-                                                }
-                                            />
-                                        </TouchableOpacity>
-
-                                    </View>
-
-                                    {isLoading ? (
-                                        <RNActivityIndicator
-                                            animating={isLoading}
+                                            status={
+                                                checked === 'drs'
+                                                    ? 'checked'
+                                                    : 'unchecked'
+                                            }
                                         />
-                                    ) : (
-                                        checked === 'drs' &&
-                                        drsList && (
-                                            <>
-                                                <RNText style={styles.titleText}>
-                                                    DR's List
-                                                </RNText>
-                                                <Dropdown
-                                                    style={[
-                                                        styles.dropDown,
-                                                        {
-                                                            opacity: serviceData.id
-                                                                ? 0.5
-                                                                : 1
-                                                        }
-                                                    ]}
-                                                    data={drsList}
-                                                    placeholderStyle={{
-                                                        color: color.BLACK
-                                                    }}
-                                                    itemTextStyle={{
-                                                        color: color.BLACK
-                                                    }}
-                                                    selectedTextStyle={{
-                                                        color: color.BLACK
-                                                    }}
-                                                    maxHeight={600}
-                                                    labelField="label"
-                                                    valueField="value"
-                                                    placeholder={
-                                                        stringText.SelectEmployee
-                                                    }
-                                                    value={drsEmpSelected}
-                                                    disable={
-                                                        serviceData.id
-                                                            ? true
-                                                            : false
-                                                    }
-                                                    // onFocus={() => setIsFocus(true)}
-                                                    onChange={(item) => {
-                                                        SetEmployeeError(false);
-                                                        handelChangeDREmployee(
-                                                            item
-                                                        );
-                                                    }}
-                                                />
-                                                {employeeError === true && (
-                                                    <RNText
-                                                        style={styles.errorText}
-                                                    >
-                                                        Please Select Employee
-                                                    </RNText>
-                                                )}
-                                            </>
-                                        )
-                                    )}
+                                    </TouchableOpacity>
                                 </View>
-                            </>
-                        ) : null}
+
+                                {isLoading ? (
+                                    <RNActivityIndicator
+                                        animating={isLoading}
+                                    />
+                                ) : (
+                                    checked === 'drs' &&
+                                    drsList && (
+                                        <>
+                                            <RNText style={styles.titleText}>
+                                                DR's List
+                                            </RNText>
+                                            <Dropdown
+                                                style={[
+                                                    styles.dropDown,
+                                                    {
+                                                        opacity: serviceData.id
+                                                            ? 0.5
+                                                            : 1
+                                                    }
+                                                ]}
+                                                data={drsList}
+                                                placeholderStyle={{
+                                                    color: color.BLACK
+                                                }}
+                                                itemTextStyle={{
+                                                    color: color.BLACK
+                                                }}
+                                                selectedTextStyle={{
+                                                    color: color.BLACK
+                                                }}
+                                                maxHeight={600}
+                                                labelField="label"
+                                                valueField="value"
+                                                placeholder={
+                                                    stringText.SelectEmployee
+                                                }
+                                                value={drsEmpSelected}
+                                                disable={
+                                                    serviceData.id
+                                                        ? true
+                                                        : false
+                                                }
+                                                // onFocus={() => setIsFocus(true)}
+                                                onChange={(item) => {
+                                                    SetEmployeeError(false);
+                                                    handelChangeDREmployee(
+                                                        item
+                                                    );
+                                                }}
+                                            />
+                                            {employeeError === true && (
+                                                <RNText
+                                                    style={styles.errorText}
+                                                >
+                                                    Please Select Employee
+                                                </RNText>
+                                            )}
+                                        </>
+                                    )
+                                )}
+                            </View>
+                        </>
+                    ) : null}
 
                     {requestType?.value?.id == '80' &&
-                        department?.value?.id == '3' ? (
+                    department?.value?.id == '3' ? (
                         <>
                             <View>
                                 <View style={styles.ButtonImg}>
                                     <View style={styles.datePickerLableWrapper}>
                                         <RNText style={styles.datePickerLable}>
                                             {stringText.StartDate}
-                                            <RNText style={styles.importantSign}>
+                                            <RNText
+                                                style={styles.importantSign}
+                                            >
                                                 *
                                             </RNText>
                                         </RNText>
@@ -564,7 +581,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                     serviceData.leaveDates
                                                         ?.leave_start_date
                                                         ? serviceData.leaveDates
-                                                            ?.leave_start_date
+                                                              ?.leave_start_date
                                                         : startDate
                                                 ).format('DD/MM/YYYY')}`}
                                                 style={[
@@ -589,7 +606,9 @@ const EditServiceRequestsView = (props: Props) => {
                                     <View style={styles.datePickerLableWrapper}>
                                         <RNText style={styles.datePickerLable}>
                                             {stringText.EndDate}
-                                            <RNText style={styles.importantSign}>
+                                            <RNText
+                                                style={styles.importantSign}
+                                            >
                                                 *
                                             </RNText>
                                         </RNText>
@@ -613,7 +632,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                     serviceData.leaveDates
                                                         ?.leave_end_date
                                                         ? serviceData.leaveDates
-                                                            ?.leave_end_date
+                                                              ?.leave_end_date
                                                         : endDate
                                                 ).format('DD/MM/YYYY')}`}
                                                 style={[
@@ -635,7 +654,6 @@ const EditServiceRequestsView = (props: Props) => {
                                             />
                                         </TouchableOpacity>
                                     </View>
-
                                 </View>
 
                                 {errors.leaveDates && (
@@ -688,7 +706,6 @@ const EditServiceRequestsView = (props: Props) => {
                         </>
                     ) : null}
 
-
                     <View style={{ gap: 4 }}>
                         <RNText style={styles.titleText}>
                             {stringText.Title}
@@ -710,17 +727,15 @@ const EditServiceRequestsView = (props: Props) => {
                             onChangeText={(e) => {
                                 serviceData.id
                                     ? setServiceData({
-                                        ...serviceData,
-                                        title: e
-                                    })
+                                          ...serviceData,
+                                          title: e
+                                      })
                                     : setServiceDataInput({
-                                        ...serviceDataInput,
-                                        title: e
-                                    });
+                                          ...serviceDataInput,
+                                          title: e
+                                      });
 
                                 removingError();
-
-
                             }}
                         />
                         {errors.title && (
@@ -744,16 +759,15 @@ const EditServiceRequestsView = (props: Props) => {
                             handelOnChange={(e) => {
                                 serviceData.id
                                     ? setServiceData({
-                                        ...serviceData,
-                                        description: e
-                                    })
+                                          ...serviceData,
+                                          description: e
+                                      })
                                     : setServiceDataInput({
-                                        ...serviceDataInput,
-                                        description: e
-                                    });
+                                          ...serviceDataInput,
+                                          description: e
+                                      });
                                 removingError();
                             }}
-
                             editable={serviceData.description ? false : true}
                             inputValue={
                                 serviceData.id
@@ -768,31 +782,37 @@ const EditServiceRequestsView = (props: Props) => {
                         )}
                     </View>
                     {requestType?.value?.id == '80' &&
-                        department?.value?.id == '3' ? (
+                    department?.value?.id == '3' ? (
                         <>
                             <View>
                                 <RNText style={styles.projectText}>
                                     {stringText.ProjectGroup}
-                                    <RNText style={styles.importantSign}>*</RNText>
+                                    <RNText style={styles.importantSign}>
+                                        *
+                                    </RNText>
                                 </RNText>
                                 <TextInput
-                                    keyboardType='email-address'
+                                    keyboardType="email-address"
                                     style={[
                                         styles.titleTextInput,
-                                        { opacity: serviceData.project_group ? 0.5 : 1 }
+                                        {
+                                            opacity: serviceData.project_group
+                                                ? 0.5
+                                                : 1
+                                        }
                                     ]}
                                     placeholder={stringText.ProjectGroupEmail}
                                     multiline={true}
                                     onChangeText={(e) => {
                                         serviceData.id
                                             ? setServiceData({
-                                                ...serviceData,
-                                                project_group: e
-                                            })
+                                                  ...serviceData,
+                                                  project_group: e
+                                              })
                                             : setServiceDataInput({
-                                                ...serviceDataInput,
-                                                project_group: e
-                                            });
+                                                  ...serviceDataInput,
+                                                  project_group: e
+                                              });
                                         removingError();
                                     }}
                                     editable={serviceData.id ? false : true}
@@ -815,51 +835,50 @@ const EditServiceRequestsView = (props: Props) => {
                             Please enter project group comma-separated.
                         </RNText>
                     )}
-                    {
-                        requestType?.value?.id == 34 &&
-                            department?.value.id == 4 ? (
-                            <>
-
-                                <View>
-                                    <RNText style={styles.projectText}>
-                                        {stringText.Amount}
-                                        <RNText style={styles.importantSign}>*</RNText>
+                    {requestType?.value?.id == 34 &&
+                    department?.value.id == 4 ? (
+                        <>
+                            <View>
+                                <RNText style={styles.projectText}>
+                                    {stringText.Amount}
+                                    <RNText style={styles.importantSign}>
+                                        *
                                     </RNText>
-                                    <RNTextInput
-                                        style={[
-                                            styles.titleTextInput,
-                                            { opacity: serviceData.id ? 0.5 : 1 }
-                                        ]}
-                                        placeholder={stringText.Amount}
-                                        keyboardType="numeric"
-                                        onChangeText={(e) => {
-                                            serviceData?.id
-                                                ? setServiceData({
-                                                    ...serviceData,
-                                                    amount: e
-                                                })
-                                                : setServiceDataInput({
-                                                    ...serviceDataInput,
-                                                    amount: e
-                                                });
-                                            removingError();
-                                        }}
-                                        editable={serviceData.id ? false : true}
-                                        value={
-                                            serviceData.id
-                                                ? serviceData.amount
-                                                : serviceDataInput.amount
-                                        }
-                                    />
-                                    {errors.amount && (
-                                        <RNText style={styles.errorText}>
-                                            {errors.amount}
-                                        </RNText>
-                                    )}
-                                </View>
-                            </>
-                        ) : null
-                    }
+                                </RNText>
+                                <RNTextInput
+                                    style={[
+                                        styles.titleTextInput,
+                                        { opacity: serviceData.id ? 0.5 : 1 }
+                                    ]}
+                                    placeholder={stringText.Amount}
+                                    keyboardType="numeric"
+                                    onChangeText={(e) => {
+                                        serviceData?.id
+                                            ? setServiceData({
+                                                  ...serviceData,
+                                                  amount: e
+                                              })
+                                            : setServiceDataInput({
+                                                  ...serviceDataInput,
+                                                  amount: e
+                                              });
+                                        removingError();
+                                    }}
+                                    editable={serviceData.id ? false : true}
+                                    value={
+                                        serviceData.id
+                                            ? serviceData.amount
+                                            : serviceDataInput.amount
+                                    }
+                                />
+                                {errors.amount && (
+                                    <RNText style={styles.errorText}>
+                                        {errors.amount}
+                                    </RNText>
+                                )}
+                            </View>
+                        </>
+                    ) : null}
                     <View style={{ gap: 4 }}>
                         <RNText style={styles.priorityText}>
                             {stringText.Priority}
@@ -910,31 +929,57 @@ const EditServiceRequestsView = (props: Props) => {
                             }}
                         />
                     </View>
-                    {
-                        (requestType?.value?.id == '34' &&
-                            department?.value.id == '4') ||
-                            (requestType?.value?.id == '89' &&
-                                department?.value.id == '11') ? (
-                            <>
-                                <RNText style={styles.statusText}>
-                                    {stringText.UploadFile}
-                                    <RNText style={styles.importantSign}>*</RNText>
-                                </RNText>
-                                <View style={{ flexDirection: 'row', columnGap: 20, alignItems: 'center' }}>
-                                    <TouchableOpacity
-                                        onPress={selectDoc}
-                                        style={{ borderWidth: 1, borderRadius: 20, width: '40%', padding: 10, alignItems: 'center', alignContent: 'center', backgroundColor: color.ACCENT_BLUE, opacity: serviceData.id ? 0.5 : 1 }}
-                                        disabled={serviceData.id ? true : false}>
-                                        <RNText style={{ color: color.WHITE }}>{stringText.UploadFile}</RNText>
-                                    </TouchableOpacity>
-                                    {serviceData.id ? <RNText>{serviceData.file_paths ? serviceData.file_paths : "---"}</RNText> :
-                                        <RNText>{selectedFile != null && selectedFile.name ? selectedFile.name : "No File Selected"}</RNText>
-                                    }
-                                </View>
-                            </>
-                        ) : null
-                    }
-
+                    {(requestType?.value?.id == '34' &&
+                        department?.value.id == '4') ||
+                    (requestType?.value?.id == '89' &&
+                        department?.value.id == '11') ? (
+                        <>
+                            <RNText style={styles.statusText}>
+                                {stringText.UploadFile}
+                                <RNText style={styles.importantSign}>*</RNText>
+                            </RNText>
+                            <View
+                                style={{
+                                    flexDirection: 'row',
+                                    columnGap: 20,
+                                    alignItems: 'center'
+                                }}
+                            >
+                                <TouchableOpacity
+                                    onPress={selectDoc}
+                                    style={{
+                                        borderWidth: 1,
+                                        borderRadius: 20,
+                                        width: '40%',
+                                        padding: 10,
+                                        alignItems: 'center',
+                                        alignContent: 'center',
+                                        backgroundColor: color.ACCENT_BLUE,
+                                        opacity: serviceData.id ? 0.5 : 1
+                                    }}
+                                    disabled={serviceData.id ? true : false}
+                                >
+                                    <RNText style={{ color: color.WHITE }}>
+                                        {stringText.UploadFile}
+                                    </RNText>
+                                </TouchableOpacity>
+                                {serviceData.id ? (
+                                    <RNText>
+                                        {serviceData.file_paths
+                                            ? serviceData.file_paths
+                                            : '---'}
+                                    </RNText>
+                                ) : (
+                                    <RNText>
+                                        {selectedFile != null &&
+                                        selectedFile.name
+                                            ? selectedFile.name
+                                            : 'No File Selected'}
+                                    </RNText>
+                                )}
+                            </View>
+                        </>
+                    ) : null}
                 </View>
                 {!serviceData.id && (
                     <View style={styles.buttonContainer}>
@@ -944,7 +989,6 @@ const EditServiceRequestsView = (props: Props) => {
                                     return;
                                 }
                                 if (checked == 'drs') {
-
                                     if (
                                         employeeError == false &&
                                         drsEmpSelected.value != ''
