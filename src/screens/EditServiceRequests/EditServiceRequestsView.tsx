@@ -147,7 +147,6 @@ const EditServiceRequestsView = (props: Props) => {
     } = props;
 
     const [selectedFile, setSelectedFile] = useState<any>(null);
-    // const [selectedCv, setSelectedCv] = useState<any>(null)
 
     const selectDoc = async () => {
         try {
@@ -155,40 +154,12 @@ const EditServiceRequestsView = (props: Props) => {
                 type: [DocumentPicker.types.images, DocumentPicker.types.pdf,DocumentPicker.types.doc,DocumentPicker.types.docx]
             })
             console.log(doc[0]);
-            // const fileName = doc[0].name;
             if (doc) {
-                // doc[0].fileName=doc[0].name;
-                let binaryContent;
-                // RNFS.readFile(doc[0].uri, 'base64')
-                //     .then((base64Content: any) => {
-                //         // Decode the base64 content into binary
-                //         console.log("binary data : - ", base64Content);
-                //         binaryContent = handleDocument(base64Content);
-                //         console.log("binary data : - ", binaryContent)
-                //     })
-
-                // const hexContent = handleDocument(binaryContent)
-                // console.log("hex content:- ", hexContent);
-
-                // const modifiedDoc =
-                // {
-                //     fieldname: 'file',
-                //     originalname: doc[0].name,
-                //     mimeType: doc[0].type,
-                //     // buffer:resourceType === 'image'
-                //     // ? RNFetchBlob.wrap(doc.path.replace('file://', ''))
-                //     // : RNFetchBlob.wrap(file.fileCopyUri.replace('file://', ''),
-                //     buffer: hexContent,
-                //     size: doc[0].size
-                // }
-
                 const modifiedDoc = {
                     uri: doc[0].uri,
                     type: doc[0].type,
                     name: doc[0].name
                 }
-
-                // console.log("modified data : - ", modifiedDoc);
                 setSelectedFile(modifiedDoc);
                 serviceData?.id
                     ? setServiceData({
@@ -211,46 +182,7 @@ const EditServiceRequestsView = (props: Props) => {
         }
     }
 
-    // const selectDoc = async () => {
-    //     try {
-    //         const res = await DocumentPicker.pick({
-    //           type: [DocumentPicker.types.allFiles],
-    //         });
-    //         // console.log(res);
-
-    //         // Handle the picked document
-    //         handleDocument(res[0]);
-    //       } catch (err) {
-    //         console.log('Document picking error:', err);
-    //       }
-    // }
-
-    const base64ToHex = (base64: any) => {
-        const decodedData = Buffer.from(base64, 'base64');
-        const hexString = decodedData.toString('binary');
-
-        // console.log(hexString);
-
-        return hexString;
-    };
-
-    const handleDocument = async (document: any) => {
-        try {
-            if (!document.uri) {
-                throw new Error('Invalid document object or URI is missing');
-            }
-
-            const contents = await RNFS.readFile(document.uri, 'base64');
-
-            const hexaDecString = base64ToHex(contents);
-
-
-            return (hexaDecString);
-        } catch (err) {
-            console.log('Error handling document:', err);
-        }
-    };
-
+ 
 
     const dispatch = useDispatch();
 
@@ -988,7 +920,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 department?.value.id == '11') ? (
                             <>
                                 <RNText style={styles.statusText}>
-                                    Upload File
+                                    {stringText.UploadFile}
                                     <RNText style={styles.importantSign}>*</RNText>
                                 </RNText>
                                 <View style={{ flexDirection: 'row', columnGap: 20, alignItems: 'center' }}>
@@ -999,34 +931,12 @@ const EditServiceRequestsView = (props: Props) => {
                                         <RNText style={{ color: color.WHITE }}>{stringText.UploadFile}</RNText>
                                     </TouchableOpacity>
                                     {serviceData.id ? <RNText>{serviceData.file_paths ? serviceData.file_paths : "---"}</RNText> :
-                                        <RNText>{selectedFile != null && selectedFile.originalname ? selectedFile.originalname : "No File Selected"}</RNText>
+                                        <RNText>{selectedFile != null && selectedFile.name ? selectedFile.name : "No File Selected"}</RNText>
                                     }
                                 </View>
                             </>
                         ) : null
                     }
-                    {/* {
-                        requestType?.value?.id == '89' &&
-                            department?.value.id == '11' ? (
-                            <>
-                                <RNText style={styles.statusText}>
-                                    {stringText.UploadFile}
-                                    <RNText style={styles.importantSign}>*</RNText>
-                                </RNText>
-                                <View style={{ flexDirection: 'row', columnGap: 20, alignItems: 'center' }}>
-                                    <TouchableOpacity
-                                        onPress={selectCv}
-                                        style={{ borderWidth: 1, borderRadius: 20, width: '40%', padding: 10, alignItems: 'center', alignContent: 'center', backgroundColor: color.ACCENT_BLUE, opacity: serviceData.id ? 0.5 : 1 }}
-                                        disabled={serviceData.id ? true : false}>
-                                        <RNText style={{ color: color.WHITE }}>{stringText.UploadFile}</RNText>
-                                    </TouchableOpacity>
-                                    {serviceData.id ? <RNText>{serviceData.file_paths ? serviceData.file_paths : "---"}</RNText> :
-                                        <RNText>{selectedFile != null && selectedFile[0].name ? selectedFile[0].name : "No File Selected"}</RNText>
-                                    }
-                                </View>
-                            </>
-                        ) : null
-                    } */}
 
                 </View>
                 {!serviceData.id && (

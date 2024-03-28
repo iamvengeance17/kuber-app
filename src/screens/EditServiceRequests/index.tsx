@@ -64,10 +64,9 @@ export type ServiceDataTypes = {
     };
     employeeId: string;
     employeeName: string;
-    comments: any[]; // You can replace `any[]` with a specific type if you have one
-    leaveDates: {
+    comments: any[];     leaveDates: {
         id_employee: number;
-        leave_start_date: string; // Date string in ISO 8601 format
+        leave_start_date: string; 
         leave_end_date: string; // Date string in ISO 8601 format
     };
     leaveFor: number;
@@ -478,13 +477,6 @@ const EditServiceRequests = (props: Props) => {
 
 
 
-
-    // useEffect(() => {
-    //     if (!srId) {
-    //         isFormValid(serviceDataInput)
-    //     }
-    // }, [srId,serviceDataInput])
-
     const handelSave = async () => {
 
         setFetching(true);
@@ -507,47 +499,6 @@ const EditServiceRequests = (props: Props) => {
 
         try {
             setFetching(true);
-            // console.log({
-            //     id_department: serviceDataInput.department.id,
-            //     priority: serviceDataInput.priority,
-            //     status: serviceDataInput.status,
-            //     title: serviceDataInput.title,
-            //     id_issue_type: serviceDataInput.issues.id,
-            //     leave_for: serviceDataInput.leaveFor,
-            //     employeeId: serviceDataInput.employeeId,
-            //     description: serviceDataInput.description,
-            //     leave_start_date: serviceDataInput.leaveDates.leave_start_date,
-            //     leave_end_date: serviceDataInput.leaveDates.leave_end_date,
-            //     project_group: serviceDataInput.project_group,
-            //     amount: serviceDataInput.amount,
-            //     file: serviceDataInput.file,
-            // });
-            // const modifiedDoc = 
-            //     {
-            //         fieldname: serviceDataInput.file.fieldname,
-            //         originalname:serviceDataInput.file.originalname,
-            //         mimeType: serviceDataInput.file.mimeType,
-            //         buffer:
-            //         serviceDataInput.file.buffer._j,
-            //         size: serviceDataInput.file.size
-            //     }
-            //     console.log("modified data : - ", modifiedDoc);
-
-            // await httpPost(`/service-requests`, {
-            //     id_department: serviceDataInput.department.id,
-            //     priority: serviceDataInput.priority,
-            //     status: serviceDataInput.status,
-            //     title: serviceDataInput.title,
-            //     id_issue_type: serviceDataInput.issues.id,
-            //     leave_for: serviceDataInput.leaveFor,
-            //     employeeId: serviceDataInput.employeeId,
-            //     description: serviceDataInput.description,
-            //     leave_start_date: serviceDataInput.leaveDates.leave_start_date,
-            //     leave_end_date: serviceDataInput.leaveDates.leave_end_date,
-            //     project_group: serviceDataInput.project_group,
-            //     amount: serviceDataInput.amount,
-            //     file: modifiedDoc,
-            // });
             const formData = new FormData();
             formData.append('id_department', serviceDataInput.department.id);
             formData.append('description', serviceDataInput.description);
@@ -556,8 +507,6 @@ const EditServiceRequests = (props: Props) => {
             formData.append('title', serviceDataInput.title);
             formData.append('id_issue_type', serviceDataInput.issues.id);
             formData.append('amount', serviceDataInput.amount);
-            // formData.append('file', serviceDataInput.file);
-            // formData.append('file_paths', serviceDataInput.file_paths)
             formData.append(
                 'file', {
                 uri: serviceDataInput.file.uri,
@@ -565,7 +514,6 @@ const EditServiceRequests = (props: Props) => {
                 type: serviceDataInput.file.type
             }
             )
-            console.log("form Data :- ", serviceDataInput);
             const response = await fetch(`${config.BASE_URL}/service-requests`, {
                 method: 'POST',
                 body: formData,
@@ -575,20 +523,15 @@ const EditServiceRequests = (props: Props) => {
                 },
             });
 
-            // Parse the response
-            const responseData = await response.json();
-            console.log(responseData);
-
-
             setFetching(false);
             navigation.navigate(navigationStringText.ServiceRequestsScreenCards, { refresh: true });
         } catch (err) {
             setFetching(false);
-            if (err?.response?.data?.message) {
-                errorHandlerClicked(true, err?.response?.data?.message);
-            } else {
-                errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
-            }
+            // if (err?.response?.data?.message) {
+            //     errorHandlerClicked(true, err?.response?.data?.message);
+            // } else {
+            //     errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
+            // }
         }
     };
 
