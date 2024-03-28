@@ -152,47 +152,55 @@ const EditServiceRequestsView = (props: Props) => {
     const selectDoc = async () => {
         try {
             const doc = await DocumentPicker.pick({
-                type: [DocumentPicker.types.allFiles]
+                type: [DocumentPicker.types.images, DocumentPicker.types.pdf,DocumentPicker.types.doc,DocumentPicker.types.docx]
             })
-            const fileName = doc[0].name;
+            console.log(doc[0]);
+            // const fileName = doc[0].name;
             if (doc) {
                 // doc[0].fileName=doc[0].name;
-                // let binaryContent;
+                let binaryContent;
                 // RNFS.readFile(doc[0].uri, 'base64')
                 //     .then((base64Content: any) => {
                 //         // Decode the base64 content into binary
-                //         binaryContent = decode(base64Content);
+                //         console.log("binary data : - ", base64Content);
+                //         binaryContent = handleDocument(base64Content);
                 //         console.log("binary data : - ", binaryContent)
                 //     })
-                             
-                const hexContent = handleDocument(doc[0])
-                console.log("hex content:- ", hexContent);
-                
-                const modifiedDoc =
-                {
-                    fieldname: 'file',
-                    originalname: doc[0].name,
-                    mimeType: doc[0].type,
-                    // buffer:resourceType === 'image'
-                    // ? RNFetchBlob.wrap(doc.path.replace('file://', ''))
-                    // : RNFetchBlob.wrap(file.fileCopyUri.replace('file://', ''),
-                    buffer: hexContent,
-                    size: doc[0].size
+
+                // const hexContent = handleDocument(binaryContent)
+                // console.log("hex content:- ", hexContent);
+
+                // const modifiedDoc =
+                // {
+                //     fieldname: 'file',
+                //     originalname: doc[0].name,
+                //     mimeType: doc[0].type,
+                //     // buffer:resourceType === 'image'
+                //     // ? RNFetchBlob.wrap(doc.path.replace('file://', ''))
+                //     // : RNFetchBlob.wrap(file.fileCopyUri.replace('file://', ''),
+                //     buffer: hexContent,
+                //     size: doc[0].size
+                // }
+
+                const modifiedDoc = {
+                    uri: doc[0].uri,
+                    type: doc[0].type,
+                    name: doc[0].name
                 }
 
-                console.log("modified data : - ", modifiedDoc);
+                // console.log("modified data : - ", modifiedDoc);
                 setSelectedFile(modifiedDoc);
                 serviceData?.id
                     ? setServiceData({
                         ...serviceData,
                         file: modifiedDoc,
-                        file_paths:modifiedDoc.originalname
+                        file_paths: doc[0].name
 
                     })
                     : setServiceDataInput({
                         ...serviceDataInput,
                         file: modifiedDoc,
-                        file_paths:modifiedDoc.originalname
+                        file_paths: doc[0].name
                     });
             }
         } catch (err) {
@@ -209,7 +217,7 @@ const EditServiceRequestsView = (props: Props) => {
     //           type: [DocumentPicker.types.allFiles],
     //         });
     //         // console.log(res);
-            
+
     //         // Handle the picked document
     //         handleDocument(res[0]);
     //       } catch (err) {
@@ -218,35 +226,32 @@ const EditServiceRequestsView = (props: Props) => {
     // }
 
     const base64ToHex = (base64: any) => {
-        // Decode the Base64 data
-        // console.log("Base - ", base64);
         const decodedData = Buffer.from(base64, 'base64');
+        const hexString = decodedData.toString('binary');
 
-        // Convert the decoded data to hexadecimal
-        const hexString = decodedData.toString('hex');
-        console.log("Hexa Data :- ", hexString);
-        
+        // console.log(hexString);
+
         return hexString;
-      };
+    };
 
     const handleDocument = async (document: any) => {
         try {
             if (!document.uri) {
-              throw new Error('Invalid document object or URI is missing');
+                throw new Error('Invalid document object or URI is missing');
             }
-        
+
             const contents = await RNFS.readFile(document.uri, 'base64');
-            
+
             const hexaDecString = base64ToHex(contents);
-        
-        
-            return(hexaDecString);
-          } catch (err) {
+
+
+            return (hexaDecString);
+        } catch (err) {
             console.log('Error handling document:', err);
-          }
-        };
-      
-      
+        }
+    };
+
+
     const dispatch = useDispatch();
 
     const [checked, setChecked] = React.useState(

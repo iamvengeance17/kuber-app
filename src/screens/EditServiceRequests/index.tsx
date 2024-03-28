@@ -6,6 +6,8 @@ import { stringText } from '../../utils/constants/stringsText';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import { Alert, ToastAndroid } from 'react-native';
 import moment from 'moment';
+import config from '../../utils/config';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type Props = {
     navigation: any;
@@ -46,7 +48,7 @@ export type ServiceDataTypes = {
     id_issue_type: number;
     amount: number | string | null;
     file: any;
-    file_paths: string[]| string | null;
+    file_paths: string[] | string | null;
     created_at: string; // Date string in ISO 8601 format
     created_by: number;
     srId: string;
@@ -520,17 +522,17 @@ const EditServiceRequests = (props: Props) => {
             //     amount: serviceDataInput.amount,
             //     file: serviceDataInput.file,
             // });
-            const modifiedDoc = 
-                {
-                    fieldname: serviceDataInput.file.fieldname,
-                    originalname:serviceDataInput.file.originalname,
-                    mimeType: serviceDataInput.file.mimeType,
-                    buffer:
-                    serviceDataInput.file.buffer._j,
-                    size: serviceDataInput.file.size
-                }
-                console.log("modified data : - ", modifiedDoc);
-            
+            // const modifiedDoc = 
+            //     {
+            //         fieldname: serviceDataInput.file.fieldname,
+            //         originalname:serviceDataInput.file.originalname,
+            //         mimeType: serviceDataInput.file.mimeType,
+            //         buffer:
+            //         serviceDataInput.file.buffer._j,
+            //         size: serviceDataInput.file.size
+            //     }
+            //     console.log("modified data : - ", modifiedDoc);
+
             // await httpPost(`/service-requests`, {
             //     id_department: serviceDataInput.department.id,
             //     priority: serviceDataInput.priority,
@@ -552,12 +554,30 @@ const EditServiceRequests = (props: Props) => {
             formData.append('priority', serviceDataInput.priority);
             formData.append('status', serviceDataInput.status);
             formData.append('title', serviceDataInput.title);
-            formData.append('id_issue_type', serviceDataInput.id_issue_type);
+            formData.append('id_issue_type', serviceDataInput.issues.id);
             formData.append('amount', serviceDataInput.amount);
-            formData.append('file', modifiedDoc);
-            formData.append('file_paths', serviceDataInput.file_paths)
-            console.log("form Data :- ", formData);
-            await httpPost(`/service-requests`, formData);
+            // formData.append('file', serviceDataInput.file);
+            // formData.append('file_paths', serviceDataInput.file_paths)
+            formData.append(
+                'file', {
+                uri: serviceDataInput.file.uri,
+                name: serviceDataInput.file.name,
+                type: serviceDataInput.file.type
+            }
+            )
+            console.log("form Data :- ", serviceDataInput);
+            const response = await fetch(`${config.BASE_URL}/service-requests`, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    "Authorization": `Bearer ${await AsyncStorage.getItem('AuthToken')}`,
+                    'Content-Type': 'multipart/form-data',
+                },
+            });
+
+            // Parse the response
+            const responseData = await response.json();
+            console.log(responseData);
 
 
             setFetching(false);

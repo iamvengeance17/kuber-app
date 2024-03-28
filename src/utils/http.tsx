@@ -15,7 +15,7 @@ instance.interceptors.request.use(
     async (config: any) => {
         config.headers.authorization = `Bearer ${await AsyncStorage.getItem('AuthToken')}`;
         // config.headers.authorization = `Bearer ${testToken}`;
-        config.headers['Content-Type'] = 'multipart/form-data';
+        // config.headers['Content-Type'] = 'multipart/form-data';
         return config;
     }
     , (error) =>
