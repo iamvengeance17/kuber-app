@@ -8,7 +8,6 @@ import {
     View
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import RNText from '../../component/RNText';
 import { styles } from './styles';
@@ -128,7 +127,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                             </View>
                         ))
                     }
-                    <Spinner animating={fetching} />
+                    
                     <ErrorHandlerPopup
                         visible={errorHandlerVisibility}
                         errorHandlerMessage={errorHandlerMessage}

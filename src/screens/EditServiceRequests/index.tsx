@@ -46,7 +46,7 @@ export type ServiceDataTypes = {
     id_issue_type: number;
     amount: number | string | null;
     file: any;
-    file_paths: string[] | null;
+    file_paths: string[]| string | null;
     created_at: string; // Date string in ISO 8601 format
     created_by: number;
     srId: string;
@@ -505,62 +505,59 @@ const EditServiceRequests = (props: Props) => {
 
         try {
             setFetching(true);
-            console.log({
-                id_department: serviceDataInput.department.id,
-                priority: serviceDataInput.priority,
-                status: serviceDataInput.status,
-                title: serviceDataInput.title,
-                id_issue_type: serviceDataInput.issues.id,
-                leave_for: serviceDataInput.leaveFor,
-                employeeId: serviceDataInput.employeeId,
-                description: serviceDataInput.description,
-                leave_start_date: serviceDataInput.leaveDates.leave_start_date,
-                leave_end_date: serviceDataInput.leaveDates.leave_end_date,
-                project_group: serviceDataInput.project_group,
-                amount: serviceDataInput.amount,
-                file: serviceDataInput.file,
-            });
+            // console.log({
+            //     id_department: serviceDataInput.department.id,
+            //     priority: serviceDataInput.priority,
+            //     status: serviceDataInput.status,
+            //     title: serviceDataInput.title,
+            //     id_issue_type: serviceDataInput.issues.id,
+            //     leave_for: serviceDataInput.leaveFor,
+            //     employeeId: serviceDataInput.employeeId,
+            //     description: serviceDataInput.description,
+            //     leave_start_date: serviceDataInput.leaveDates.leave_start_date,
+            //     leave_end_date: serviceDataInput.leaveDates.leave_end_date,
+            //     project_group: serviceDataInput.project_group,
+            //     amount: serviceDataInput.amount,
+            //     file: serviceDataInput.file,
+            // });
             const modifiedDoc = 
                 {
                     fieldname: serviceDataInput.file.fieldname,
                     originalname:serviceDataInput.file.originalname,
                     mimeType: serviceDataInput.file.mimeType,
                     buffer:
-                    serviceDataInput.file.buffer,
+                    serviceDataInput.file.buffer._j,
                     size: serviceDataInput.file.size
                 }
-            await httpPost(`/service-requests`, {
-                id_department: serviceDataInput.department.id,
-                priority: serviceDataInput.priority,
-                status: serviceDataInput.status,
-                title: serviceDataInput.title,
-                id_issue_type: serviceDataInput.issues.id,
-                leave_for: serviceDataInput.leaveFor,
-                employeeId: serviceDataInput.employeeId,
-                description: serviceDataInput.description,
-                leave_start_date: serviceDataInput.leaveDates.leave_start_date,
-                leave_end_date: serviceDataInput.leaveDates.leave_end_date,
-                project_group: serviceDataInput.project_group,
-                amount: serviceDataInput.amount,
-                file: modifiedDoc,
-            });
-            // const formData = new FormData();
-            // formData.append('id_department', serviceDataInput.department.id);
-            // formData.append('description', serviceDataInput.description);
-            // formData.append('priority', serviceDataInput.priority);
-            // formData.append('status', serviceDataInput.status);
-            // formData.append('title', serviceDataInput.title);
-            // formData.append('id_issue_type', serviceDataInput.id_issue_type);
-            // formData.append('amount', serviceDataInput.amount);
-            // if (serviceDataInput.file) {
-            //     formData.append('file', {
-            //         uri: serviceDataInput.file.uri,
-            //         type: serviceDataInput.file.type,
-            //         name: serviceDataInput.file.name
-            //     });
-            // }
-            // console.log(formData);
-            // await httpPost(`/service-requests`, formData);
+                console.log("modified data : - ", modifiedDoc);
+            
+            // await httpPost(`/service-requests`, {
+            //     id_department: serviceDataInput.department.id,
+            //     priority: serviceDataInput.priority,
+            //     status: serviceDataInput.status,
+            //     title: serviceDataInput.title,
+            //     id_issue_type: serviceDataInput.issues.id,
+            //     leave_for: serviceDataInput.leaveFor,
+            //     employeeId: serviceDataInput.employeeId,
+            //     description: serviceDataInput.description,
+            //     leave_start_date: serviceDataInput.leaveDates.leave_start_date,
+            //     leave_end_date: serviceDataInput.leaveDates.leave_end_date,
+            //     project_group: serviceDataInput.project_group,
+            //     amount: serviceDataInput.amount,
+            //     file: modifiedDoc,
+            // });
+            const formData = new FormData();
+            formData.append('id_department', serviceDataInput.department.id);
+            formData.append('description', serviceDataInput.description);
+            formData.append('priority', serviceDataInput.priority);
+            formData.append('status', serviceDataInput.status);
+            formData.append('title', serviceDataInput.title);
+            formData.append('id_issue_type', serviceDataInput.id_issue_type);
+            formData.append('amount', serviceDataInput.amount);
+            formData.append('file', modifiedDoc);
+            formData.append('file_paths', serviceDataInput.file_paths)
+            console.log("form Data :- ", formData);
+            await httpPost(`/service-requests`, formData);
 
 
             setFetching(false);

@@ -3,8 +3,9 @@ import AssetDetailsView from "./AssetDetailsView";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
 import { SafeAreaView, ScrollView, View } from "react-native";
-import { UseDispatch, useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { fetchAssetDetails, userAssetDetails } from "../../services/slice/assetDetailsSlice";
+import RNActivityIndicator from "../../component/Loader";
 
 
 export type Props = {
@@ -102,7 +103,7 @@ const AssetDetailsScreen = (props: Props) => {
 
 
     return (
-        <SafeAreaView>
+        <SafeAreaView style={{flex:1}}>
             <ScrollView>
                 <View>
                     {assetDetails?.map((data: AssetDetailsType, index: number) => (
@@ -118,6 +119,7 @@ const AssetDetailsScreen = (props: Props) => {
                     ))}
                 </View>
             </ScrollView>
+            <RNActivityIndicator animating={fetching}/>
         </SafeAreaView>
     );
 };

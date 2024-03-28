@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import RNText from '../../component/RNText';
 import { useDispatch, useSelector } from 'react-redux';
 import backgroundInfoSlice, {
@@ -11,6 +11,7 @@ import BackgroundInfoView from './BackgroundInfoView';
 import { getSkill, skillData } from '../../services/slice/skillsSlice';
 import { getSets, setsData } from '../../services/slice/setSlice';
 import { styles } from './styles';
+import RNActivityIndicator from '../../component/Loader';
 
 type BackgroundInfoScreen = {
     navigation: any;
@@ -69,17 +70,20 @@ const BackgroundInfoScreen: React.FC<BackgroundInfoScreen> = () => {
     };
 
     return (
-        <View style={styles.parentContainer}>
-            <BackgroundInfoView
-                data={data}
-                qualificationSet={qualificationSet}
-                qualificationSkill={qualificationSkill}
-                errorHandlerClicked={errorHandlerClicked}
-                errorHandlerMessage={errorHandlerMessage}
-                errorHandlerVisibility={errorHandlerVisibility}
-                fetching={fetching}
-            />
-        </View>
+        <SafeAreaView style={{flex:1}}>
+            <View style={styles.parentContainer}>
+                <BackgroundInfoView
+                    data={data}
+                    qualificationSet={qualificationSet}
+                    qualificationSkill={qualificationSkill}
+                    errorHandlerClicked={errorHandlerClicked}
+                    errorHandlerMessage={errorHandlerMessage}
+                    errorHandlerVisibility={errorHandlerVisibility}
+                    fetching={fetching}
+                />
+                <RNActivityIndicator animating={fetching}/>
+            </View>
+        </SafeAreaView>
     );
 };
 
