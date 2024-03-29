@@ -8,7 +8,8 @@ const LeavedDetailsTable: React.FC<{
     LeavedDetails: [];
     title: string;
     total: number;
-}> = ({ LeavedDetails, title, total }) => {
+    totalTitle: string;
+}> = ({ LeavedDetails, title, total, totalTitle }) => {
     const [isFullDescriptionShown, setIsFullDescriptionShown] =
         useState<string>('');
     const truncateText = (text: string, maxLength = 20) => {
@@ -115,6 +116,14 @@ const LeavedDetailsTable: React.FC<{
                                 </View>
                             </DataTable>
                         ))}
+                        <View style={[{paddingVertical:8}, styles.tableValuesWrapper]}>
+                            <RNText style={styles.tableTotalTitleText}>
+                               {totalTitle}
+                            </RNText>
+                            <RNText style={styles.tableTotalCountText}>
+                                {total}
+                            </RNText>
+                        </View>
                     </View>
                 </View>
             </ScrollView>

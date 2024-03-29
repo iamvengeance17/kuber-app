@@ -950,9 +950,9 @@ const EditServiceRequestsView = (props: Props) => {
                             </RNText>
                             <View
                                 style={{
-                                    flexDirection: 'row',
+                                    flexDirection: 'column',
                                     columnGap: 20,
-                                    alignItems: 'center'
+                                    gap:10
                                 }}
                             >
                                 <TouchableOpacity
@@ -980,7 +980,7 @@ const EditServiceRequestsView = (props: Props) => {
                                             : '---'}
                                     </RNText>
                                 ) : (
-                                    <RNText>
+                                    <RNText style={{paddingLeft:10}}>
                                         {selectedFile != null &&
                                         selectedFile.name
                                             ? selectedFile.name
