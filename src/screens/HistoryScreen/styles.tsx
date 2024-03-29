@@ -26,6 +26,7 @@ const styles = StyleSheet.create({
         resizeMode: 'contain'
     },
     inputText: {
+        textAlign:'center',
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
         width: 150,
