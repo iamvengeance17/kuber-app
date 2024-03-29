@@ -166,15 +166,15 @@ const EditServiceRequestsView = (props: Props) => {
                 setSelectedFile(modifiedDoc);
                 serviceData?.id
                     ? setServiceData({
-                          ...serviceData,
-                          file: modifiedDoc,
-                          file_paths: doc[0].name
-                      })
+                        ...serviceData,
+                        file: modifiedDoc,
+                        file_paths: doc[0].name
+                    })
                     : setServiceDataInput({
-                          ...serviceDataInput,
-                          file: modifiedDoc,
-                          file_paths: doc[0].name
-                      });
+                        ...serviceDataInput,
+                        file: modifiedDoc,
+                        file_paths: doc[0].name
+                    });
             }
         } catch (err) {
             if (DocumentPicker.isCancel(err))
@@ -316,9 +316,9 @@ const EditServiceRequestsView = (props: Props) => {
                             value={
                                 department.label
                                     ? {
-                                          label: department.label,
-                                          value: department.value
-                                      }
+                                        label: department.label,
+                                        value: department.value
+                                    }
                                     : DeparmentDropDownData[0]
                             }
                             disable={serviceData.id ? true : false}
@@ -329,18 +329,18 @@ const EditServiceRequestsView = (props: Props) => {
 
                                 serviceData?.id
                                     ? setServiceData({
-                                          ...serviceData,
-                                          department: {
-                                              id: +item.value.id,
-                                              dept_code: item.value.dept_code,
-                                              dept_name: item.value.dept_name
-                                          }
-                                      })
+                                        ...serviceData,
+                                        department: {
+                                            id: +item.value.id,
+                                            dept_code: item.value.dept_code,
+                                            dept_name: item.value.dept_name
+                                        }
+                                    })
                                     : setServiceDataInput({
-                                          ...serviceDataInput,
-                                          department: item.value,
-                                          issues: ''
-                                      });
+                                        ...serviceDataInput,
+                                        department: item.value,
+                                        issues: ''
+                                    });
                                 removingError();
                             }}
                         />
@@ -377,13 +377,13 @@ const EditServiceRequestsView = (props: Props) => {
                                 });
                                 serviceData.id
                                     ? setServiceData({
-                                          ...serviceData,
-                                          issues: item.value
-                                      })
+                                        ...serviceData,
+                                        issues: item.value
+                                    })
                                     : setServiceDataInput({
-                                          ...serviceDataInput,
-                                          issues: item.value
-                                      });
+                                        ...serviceDataInput,
+                                        issues: item.value
+                                    });
                                 removingError();
                                 if (
                                     item?.value?.id == '80' &&
@@ -405,8 +405,8 @@ const EditServiceRequestsView = (props: Props) => {
                     </View>
 
                     {requestType?.value?.id == '80' &&
-                    department?.value?.id == '3' &&
-                    drsList.length > 0 ? (
+                        department?.value?.id == '3' &&
+                        drsList.length > 0 ? (
                         <>
                             <View
                                 style={{
@@ -499,9 +499,13 @@ const EditServiceRequestsView = (props: Props) => {
                                     checked === 'drs' &&
                                     drsList && (
                                         <>
+                                        
                                             <RNText style={styles.titleText}>
-                                                DR's List
+                                                DR's List<RNText style={styles.importantSign}>*
                                             </RNText>
+                                            </RNText>
+                                           
+                                            
                                             <Dropdown
                                                 style={[
                                                     styles.dropDown,
@@ -556,7 +560,7 @@ const EditServiceRequestsView = (props: Props) => {
                     ) : null}
 
                     {requestType?.value?.id == '80' &&
-                    department?.value?.id == '3' ? (
+                        department?.value?.id == '3' ? (
                         <>
                             <View>
                                 <View style={styles.ButtonImg}>
@@ -589,7 +593,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                     serviceData.leaveDates
                                                         ?.leave_start_date
                                                         ? serviceData.leaveDates
-                                                              ?.leave_start_date
+                                                            ?.leave_start_date
                                                         : startDate
                                                 ).format('DD/MM/YYYY')}`}
                                                 style={[
@@ -640,7 +644,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                     serviceData.leaveDates
                                                         ?.leave_end_date
                                                         ? serviceData.leaveDates
-                                                              ?.leave_end_date
+                                                            ?.leave_end_date
                                                         : endDate
                                                 ).format('DD/MM/YYYY')}`}
                                                 style={[
@@ -735,13 +739,13 @@ const EditServiceRequestsView = (props: Props) => {
                             onChangeText={(e) => {
                                 serviceData.id
                                     ? setServiceData({
-                                          ...serviceData,
-                                          title: e
-                                      })
+                                        ...serviceData,
+                                        title: e
+                                    })
                                     : setServiceDataInput({
-                                          ...serviceDataInput,
-                                          title: e
-                                      });
+                                        ...serviceDataInput,
+                                        title: e
+                                    });
 
                                 removingError();
                             }}
@@ -771,13 +775,13 @@ const EditServiceRequestsView = (props: Props) => {
                             handelOnChange={(e) => {
                                 serviceData.id
                                     ? setServiceData({
-                                          ...serviceData,
-                                          description: e
-                                      })
+                                        ...serviceData,
+                                        description: e
+                                    })
                                     : setServiceDataInput({
-                                          ...serviceDataInput,
-                                          description: e
-                                      });
+                                        ...serviceDataInput,
+                                        description: e
+                                    });
                                 removingError();
                             }}
                             editable={serviceData.description ? false : true}
@@ -794,7 +798,7 @@ const EditServiceRequestsView = (props: Props) => {
                         )}
                     </View>
                     {requestType?.value?.id == '80' &&
-                    department?.value?.id == '3' ? (
+                        department?.value?.id == '3' ? (
                         <>
                             <View>
                                 <RNText style={styles.projectText}>
@@ -818,13 +822,13 @@ const EditServiceRequestsView = (props: Props) => {
                                     onChangeText={(e) => {
                                         serviceData.id
                                             ? setServiceData({
-                                                  ...serviceData,
-                                                  project_group: e
-                                              })
+                                                ...serviceData,
+                                                project_group: e
+                                            })
                                             : setServiceDataInput({
-                                                  ...serviceDataInput,
-                                                  project_group: e
-                                              });
+                                                ...serviceDataInput,
+                                                project_group: e
+                                            });
                                         removingError();
                                     }}
                                     editable={serviceData.id ? false : true}
@@ -848,7 +852,7 @@ const EditServiceRequestsView = (props: Props) => {
                         </RNText>
                     )}
                     {requestType?.value?.id == 34 &&
-                    department?.value.id == 4 ? (
+                        department?.value.id == 4 ? (
                         <>
                             <View>
                                 <RNText style={styles.projectText}>
@@ -867,13 +871,13 @@ const EditServiceRequestsView = (props: Props) => {
                                     onChangeText={(e) => {
                                         serviceData?.id
                                             ? setServiceData({
-                                                  ...serviceData,
-                                                  amount: e
-                                              })
+                                                ...serviceData,
+                                                amount: e
+                                            })
                                             : setServiceDataInput({
-                                                  ...serviceDataInput,
-                                                  amount: e
-                                              });
+                                                ...serviceDataInput,
+                                                amount: e
+                                            });
                                         removingError();
                                     }}
                                     editable={serviceData.id ? false : true}
@@ -943,8 +947,8 @@ const EditServiceRequestsView = (props: Props) => {
                     </View>
                     {(requestType?.value?.id == '34' &&
                         department?.value.id == '4') ||
-                    (requestType?.value?.id == '89' &&
-                        department?.value.id == '11') ? (
+                        (requestType?.value?.id == '89' &&
+                            department?.value.id == '11') ? (
                         <>
                             <RNText style={styles.statusText}>
                                 {stringText.UploadFile}
@@ -954,7 +958,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 style={{
                                     flexDirection: 'column',
                                     columnGap: 20,
-                                    gap:10
+                                    gap: 10
                                 }}
                             >
                                 <TouchableOpacity
@@ -982,9 +986,9 @@ const EditServiceRequestsView = (props: Props) => {
                                             : '---'}
                                     </RNText>
                                 ) : (
-                                    <RNText style={{paddingLeft:10}}>
+                                    <RNText style={{ paddingLeft: 10 }}>
                                         {selectedFile != null &&
-                                        selectedFile.name
+                                            selectedFile.name
                                             ? selectedFile.name
                                             : 'No File Selected'}
                                     </RNText>
@@ -1032,7 +1036,8 @@ const EditServiceRequestsView = (props: Props) => {
                         <RNButton
                             handelOnPress={() => {
                                 setComment('');
-                                setIsAddCommentOpen(true)}
+                                setIsAddCommentOpen(true)
+                            }
                             }
                             style={styles.addCommentButton}
                         >

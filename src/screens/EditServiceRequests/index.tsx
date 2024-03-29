@@ -473,7 +473,7 @@ const EditServiceRequests = (props: Props) => {
                     const startsWithSpace = /^\s/.test(data[field]);
                     if (!isValidFormat) {
                         newErrors[field] =
-                            'Please enter project group comma-separated.';
+                            'Please enter valid email address.';
                         isValid = false;
                     } else if (startsWithSpace) {
                         newErrors[field] =

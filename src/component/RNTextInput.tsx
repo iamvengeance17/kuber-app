@@ -28,7 +28,7 @@ const RNTextInput: React.FC<Props> = (props) => {
   } = props;
 
   return (
-    <TextInput placeholderTextColor={color.BLACK} editable={editable} keyboardType={keyboardType} placeholder={placeHolder} value={inputValue} onChangeText={handelOnChange} multiline={isMultiline} {...props} style={[styles.inputWrapper,style]}
+    <TextInput editable={editable} keyboardType={keyboardType} placeholder={placeHolder} value={inputValue} onChangeText={handelOnChange} multiline={isMultiline} {...props} style={[styles.inputWrapper,style]}
     />
   );
 };
