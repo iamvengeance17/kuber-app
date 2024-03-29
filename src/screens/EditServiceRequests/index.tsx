@@ -274,6 +274,7 @@ const EditServiceRequests = (props: Props) => {
     }, []);
 
     const getDepartmentById = (departmentId: string | number) => {
+        setFetching(true);
         httpGet(`/type?dept_id=${departmentId}`)
             .then((response: any) => {
                 const requestTypeByID = JSON.parse(response)?.data;
@@ -308,11 +309,7 @@ const EditServiceRequests = (props: Props) => {
         });
     }, [startDate, endDate]);
 
-    useEffect(() => {
-        if (srId) {
-            getSrDataById(srId);
-        }
-    }, [srId]);
+
 
     const handelUpdateServiceData = (
         name: string,
@@ -646,6 +643,7 @@ const EditServiceRequests = (props: Props) => {
                         )
                     ]
                 );
+                getDepartmentById(srData.department.id);
                 setFetching(false);
             })
             .catch((err) => {
@@ -747,3 +745,11 @@ const EditServiceRequests = (props: Props) => {
 };
 
 export default EditServiceRequests;
+function dispatch(arg0: any) {
+    throw new Error('Function not implemented.');
+}
+
+function fetchDRSEmployeeData(arg0: string): any {
+    throw new Error('Function not implemented.');
+}
+

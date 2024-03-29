@@ -52,6 +52,7 @@ const YearlyLeavedDetails: React.FC<{
                     LeavedDetails={leaveAccrualListData.allocatedLeaves}
                     title="Allocated Leaves"
                     total={leaveAccrualListData.totalDeductibleLeaves}
+                    totalTitle="Total Leaves Allocated:"
                 />
             )}
             {isVisible == leaveAccrualListData.financialYear && (
@@ -61,6 +62,7 @@ const YearlyLeavedDetails: React.FC<{
                     }
                     title="Deductible Leaves Availed"
                     total={leaveAccrualListData.totalDeductibleLeaves}
+                    totalTitle="Total Deductible Leaves:"
                 />
             )}
             {isVisible == leaveAccrualListData.financialYear && (
@@ -69,7 +71,8 @@ const YearlyLeavedDetails: React.FC<{
                         leaveAccrualListData.nonDeductibleLeavesAvailed
                     }
                     title="Non Deductible Leaves Availed"
-                    total={leaveAccrualListData.totalDeductibleLeaves}
+                    total={leaveAccrualListData.totalNonDeductibleLeavesAvailed}
+                    totalTitle="Total Non Deductible Leaves:"
                 />
             )}
         </View>

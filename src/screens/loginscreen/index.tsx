@@ -143,7 +143,6 @@ const Login = (props: any) => {
             };
 
             dispatch(fetchData(payload) as any);
-            // httpPost('/login', payload)
             //     .then(async (response: any) => {
             //         const AuthToken = await JSON.parse(response).data.token;
 

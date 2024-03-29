@@ -196,15 +196,9 @@ const EditServiceRequestsView = (props: Props) => {
                             : 'self'
                         : 'self'
                 );
-                getDepartmentById(serviceData.department.id);
-                handelChangeStatusToDRs();
-            }
-
-            if (serviceData.leaveFor == 2) {
-                handelChangeDREmployee({
-                    label: serviceData.leaveDates.id_employee,
-                    value: serviceData.leaveDates.id_employee
-                });
+                if (serviceData.leaveFor == 2) {
+                    handelChangeStatusToDRs();
+                }
             }
         }
     }, [serviceData]);
@@ -225,8 +219,10 @@ const EditServiceRequestsView = (props: Props) => {
     };
     const handelChangeStatusToDRs = () => {
         dispatch(fetchDRSEmployeeData(`users/drs-list`) as any);
-        setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
-        setChecked('drs');
+        if (serviceData.id !== null) {
+            setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
+            setChecked('drs');
+        }
     };
 
     const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
@@ -249,6 +245,16 @@ const EditServiceRequestsView = (props: Props) => {
                 }))
             );
         }
+        if (serviceData.leaveDates) {
+            drsEmployeeData?.DRs?.map((item: any) => {
+                if (item.userId === serviceData.leaveDates.id_employee) {
+                    setEmpdrsSelected({
+                        label: item.employeeName,
+                        value: item.userId
+                    });
+                }
+            });
+        }
     }, [drsEmployeeData]);
 
     const handelChangeDREmployee = (item: any) => {
@@ -256,7 +262,8 @@ const EditServiceRequestsView = (props: Props) => {
             setEmpdrsSelected(item);
             setServiceDataInput({
                 ...serviceDataInput,
-                employeeId: item.value
+                employeeId: item.value,
+                leaveFor: 2
             });
         }
     };
@@ -265,7 +272,8 @@ const EditServiceRequestsView = (props: Props) => {
         if (checked !== 'drs') {
             setServiceDataInput({
                 ...serviceDataInput,
-                employeeId: ''
+                employeeId: '',
+                leaveFor: 1
             });
         }
     }, [checked]);
@@ -318,6 +326,7 @@ const EditServiceRequestsView = (props: Props) => {
                             onChange={(item) => {
                                 setDepartment(item);
                                 getDepartmentById(item.value.id);
+
                                 serviceData?.id
                                     ? setServiceData({
                                           ...serviceData,
@@ -329,7 +338,8 @@ const EditServiceRequestsView = (props: Props) => {
                                       })
                                     : setServiceDataInput({
                                           ...serviceDataInput,
-                                          department: item.value
+                                          department: item.value,
+                                          issues: ''
                                       });
                                 removingError();
                             }}
@@ -942,9 +952,9 @@ const EditServiceRequestsView = (props: Props) => {
                             </RNText>
                             <View
                                 style={{
-                                    flexDirection: 'row',
+                                    flexDirection: 'column',
                                     columnGap: 20,
-                                    alignItems: 'center'
+                                    gap:10
                                 }}
                             >
                                 <TouchableOpacity
@@ -972,7 +982,7 @@ const EditServiceRequestsView = (props: Props) => {
                                             : '---'}
                                     </RNText>
                                 ) : (
-                                    <RNText>
+                                    <RNText style={{paddingLeft:10}}>
                                         {selectedFile != null &&
                                         selectedFile.name
                                             ? selectedFile.name
@@ -1020,7 +1030,10 @@ const EditServiceRequestsView = (props: Props) => {
                 {serviceData.srId && (
                     <View style={styles.buttonContainer}>
                         <RNButton
-                            handelOnPress={() => setIsAddCommentOpen(true)}
+                            handelOnPress={() => {
+                                setComment('');
+                                setIsAddCommentOpen(true)}
+                            }
                             style={styles.addCommentButton}
                         >
                             <RNText style={styles.addCommentText}>
