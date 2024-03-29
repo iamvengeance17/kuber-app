@@ -50,7 +50,6 @@ const EmployeeInfoScreen = () => {
                 const designationData = JSON.parse(response)?.data;
                 if (designationData) {
                     setDesignation(designationData)
-                    // console.log("Designation Data :- ", designationData)
                 }
                 setFetching(false)
             }
@@ -78,7 +77,6 @@ const EmployeeInfoScreen = () => {
                 const designationBandData = JSON.parse(response)?.data;
                 if (designationBandData) {
                     setDesignationBand(designationBandData)
-                    // console.log("Designation Band Data :- ", designationBandData);
 
                 }
                 setFetching(false)
@@ -107,7 +105,6 @@ const EmployeeInfoScreen = () => {
                 const managerData = JSON.parse(response)?.data;
                 if (managerData) {
                     setManager(managerData)
-                    // console.log("Manager Data :- ", managerData);
 
                 }
                 setFetching(false)
@@ -136,7 +133,6 @@ const EmployeeInfoScreen = () => {
                 const agreementData = JSON.parse(response)?.data;
                 if (agreementData) {
                     setAgreement(agreementData)
-                    // console.log("Agreement Data :- ", agreementData);
 
                 }
                 setFetching(false)
@@ -165,7 +161,6 @@ const EmployeeInfoScreen = () => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
                     setEmployeeInfo(employeeInfodata)
-                    // console.log("Employee Information Data :- ", employeeInfodata);
                 }
                 setFetching(false)
             }

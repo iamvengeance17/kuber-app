@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { Modal, View, TouchableOpacity } from 'react-native';
+import { Modal, View, TouchableOpacity, Platform } from 'react-native';
 import { Card } from '@rneui/themed';
 import { stringText } from '../../utils/constants/stringsText';
 import styles from './style';
@@ -43,7 +43,7 @@ const AddCommentModel: FC<Props> = (props) => {
                     <RNText style={styles.commentTitle}>{stringText.AddComment}</RNText>
                     <RNTextInput
                         isMultiline={true}
-                        style={{ width: '100%' ,borderRadius:10, maxHeight:500}}
+                        style={{ width: '100%' ,borderRadius:10, minHeight: 40, paddingTop: 10}}
                         handelOnChange={setComment}
                         inputValue={comment}
                         placeHolder="Enter comment"
