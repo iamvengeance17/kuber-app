@@ -64,96 +64,6 @@ const LoginView = (props: Props) => {
                         style={styles.imageView}
                     />
                     <View style={styles.otherLogo}>
-                        {/* <RNText style={styles.textHead}>
-                            {stringText.EmailText}
-                        </RNText>
-                        <View
-                            style={[
-                                styles.EmailInput,
-                                emailError.length > 0 && {
-                                    borderColor: color.DARK_RED
-                                }
-                            ]}
-                        >
-                            <RNImage
-                                source={require('../../assets/Images/Emailicon.png')}
-                                style={styles.EmailIcon}
-                            />
-                            <TextInput
-                                style={styles.emailId}
-                                selectionColor={color.DARK_BLUE}
-                                returnKeyType="done"
-                                keyboardType="email-address"
-                                onChangeText={(text: string) =>
-                                    getUserName(text)
-                                }
-                                autoCapitalize="none"
-                            />
-                        </View>
-                        {emailError && (
-                            <RNText style={styles.textPass}>
-                                {emailError}
-                            </RNText>
-                        )}
-                        <View style={styles.MarginView}>
-                            <RNText style={styles.textHead}>
-                                {stringText.PasswordText}
-                            </RNText>
-                            <View
-                                style={[
-                                    styles.EmailInput,
-                                    passwordErrorMessage.length > 0 && {
-                                        borderColor: color.DARK_RED
-                                    }
-                                ]}
-                            >
-                                <RNImage
-                                    source={require('../../assets/Images/Passwordicon.png')}
-                                    style={styles.PasswordIcon}
-                                />
-
-                                <TextInput
-                                    style={styles.passWord}
-                                    onChangeText={(passWord: string) =>
-                                        getPassWord(passWord)
-                                    }
-                                    selectionColor={color.DARK_BLUE}
-                                    autoCapitalize="none"
-                                    autoCorrect={false}
-                                    secureTextEntry={!showPassword}
-                                    // secureTextEntry={true}
-                                    returnKeyType="go"
-                                    placeholderTextColor={color.GREY_COLOR}
-                                    onSubmitEditing={() => {
-                                        loggedIn();
-                                    }}
-                                />
-                                <MaterialCommunityIcons
-                                    name={showPassword ? 'eye-off' : 'eye'}
-                                    size={24}
-                                    color="#aaa"
-                                    style={styles.icon}
-                                    onPress={toggleShowPassword}
-                                />
-                            </View>
-                            <View>
-                                {passwordErrorMessage && (
-                                    <RNText style={styles.textPass}>
-                                        {passwordErrorMessage}
-                                    </RNText>
-                                )}
-                            </View>
-                        </View>
-                        <View style={styles.logButton}>
-                            <TouchableOpacity
-                                style={styles.Button}
-                                onPress={() => loggedIn()}
-                            >
-                                <RNText style={styles.textButton}>
-                                    {stringText.LoginText}
-                                </RNText>
-                            </TouchableOpacity>
-                        </View> */}
                         <View style={styles.logInWithGoogleButton}>
                             <TouchableOpacity
                                 style={styles.Button}
@@ -184,7 +94,7 @@ const LoginView = (props: Props) => {
                                                 { color: '#C11728' }
                                             ]}
                                         >
-                                            {stringText.TudipTechnologies}
+                                            {stringText.TudipTechnologies}{` `}
                                         </RNText>
                                     );
                                 }
@@ -201,13 +111,13 @@ const LoginView = (props: Props) => {
                                                 { color: '#C11728' }
                                             ]}
                                         >
-                                            {stringText.PrivacyPolicy}
+                                            {stringText.PrivacyPolicy}{` `}
                                         </RNText>
                                     );
                                 }
                                 return (
                                     <RNText style={styles.copyRightText}>
-                                        {text}
+                                        {text}{` `}
                                     </RNText>
                                 );
                             })}
