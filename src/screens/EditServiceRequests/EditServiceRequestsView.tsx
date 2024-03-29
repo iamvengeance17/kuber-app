@@ -5,7 +5,8 @@ import {
     Text,
     TextInput,
     TouchableOpacity,
-    ScrollView
+    ScrollView,
+    Platform
 } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
@@ -40,10 +41,6 @@ import getDRsList, {
 import RNActivityIndicator from '../../component/Loader';
 import DocumentPicker from 'react-native-document-picker';
 import RNTextInput from '../../component/RNTextInput';
-import RNFetchBlob from 'rn-fetch-blob';
-import { decode } from 'base-64';
-import { IsAny } from '@reduxjs/toolkit/dist/tsHelpers';
-import { Buffer } from 'buffer';
 
 export type Props = {
     isFormValid: () => void;
@@ -249,7 +246,6 @@ const EditServiceRequestsView = (props: Props) => {
                     value: item.userId
                 }))
             );
-            console.log(drsList);
         }
     }, [drsEmployeeData]);
 
@@ -752,7 +748,7 @@ const EditServiceRequestsView = (props: Props) => {
                         <RNTextInput
                             style={[
                                 styles.descriptionTextInput,
-                                { opacity: serviceData.description ? 0.5 : 1 }
+                                { opacity: serviceData.description ? 0.5 : 1 , minHeight: 40, paddingTop: 10 }
                             ]}
                             placeHolder={stringText.EnterShortDescription}
                             isMultiline={true}
