@@ -1009,7 +1009,10 @@ const EditServiceRequestsView = (props: Props) => {
                 {serviceData.srId && (
                     <View style={styles.buttonContainer}>
                         <RNButton
-                            handelOnPress={() => setIsAddCommentOpen(true)}
+                            handelOnPress={() => {
+                                setComment('');
+                                setIsAddCommentOpen(true)}
+                            }
                             style={styles.addCommentButton}
                         >
                             <RNText style={styles.addCommentText}>

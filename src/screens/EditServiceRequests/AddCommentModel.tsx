@@ -43,14 +43,16 @@ const AddCommentModel: FC<Props> = (props) => {
                     <RNText style={styles.commentTitle}>{stringText.AddComment}</RNText>
                     <RNTextInput
                         isMultiline={true}
-                        style={{ width: '100%' ,borderRadius:10, minHeight: 40, paddingTop: 10}}
+                        style={{ width: '100%' ,borderRadius:10, maxHeight:200, paddingTop: 10}}
                         handelOnChange={setComment}
                         inputValue={comment}
                         placeHolder="Enter comment"
                     />
                     <View style={styles.modelButtonView}>
                         <TouchableOpacity
-                            onPress={() => setActionPopupVisibility(!visible)}
+                            onPress={() => {
+                                setComment('');
+                                setActionPopupVisibility(!visible)}}
                             style={styles.addCommentButton}
                         >
                             <RNText style={styles.addCommentText}>
