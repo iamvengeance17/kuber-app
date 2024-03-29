@@ -278,7 +278,8 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Regular',
         flex: 1,
         color: color.BLACK,
-        paddingVertical:6
+        paddingVertical:6,
+        paddingTop:7
     },
 
     //inputWrapper styles

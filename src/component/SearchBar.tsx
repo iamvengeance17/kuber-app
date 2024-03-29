@@ -18,7 +18,7 @@ const SearchBar: React.FC<Props> = (props) => {
 
   return (
     <View style={styles.SearchServiceRequestSearchBar}>
-                <Ionicons name="search" color={color.DARK_BLUE} size={20} />
+                <Ionicons name="search" color={color.DARK_BLUE} size={20} style={{paddingTop:0.1}} />
                 <TextInput
                     placeholder={stringText.SearchByTitle}
                     placeholderTextColor={color.ACCENT_BLUE}
