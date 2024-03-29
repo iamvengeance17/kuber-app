@@ -65,7 +65,7 @@ export const stringText = {
     Action:"Action",
     AreYouSureWantToReject:"Are You Sure Want To Reject",
     AreYouSureWantToAccept:"Are You Sure Want To Accept",
-    Leave:"Leave ?",
+    Leave:"Leave?",
     Cancel:"Cancel",
     Ok:"Ok",
     SelectType:"Select Type",

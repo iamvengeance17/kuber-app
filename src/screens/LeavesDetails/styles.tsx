@@ -71,6 +71,19 @@ const styles = StyleSheet.create({
         flexWrap: 'wrap',
         width: 140
     },
+    tableTotalTitleText: {
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        flexWrap: 'wrap',
+        width: 500
+    },
+    tableTotalCountText: {
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        flexWrap: 'wrap',
+        width: 140,
+        textAlign: 'center',
+    },
     ButtonView: {
         position: 'absolute',
         right: 20,
@@ -81,8 +94,9 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: color.ACCENT_BLUE,
-        borderRadius: 100
+        borderRadius: 100,
     }
+
 });
 
 export default styles;

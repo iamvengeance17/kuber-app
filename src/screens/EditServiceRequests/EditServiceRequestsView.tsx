@@ -92,6 +92,8 @@ export type Props = {
     handelPostComment: () => void;
     fetching: boolean;
     setError: ([]) => void;
+    selectedFile: any;
+    setSelectedFile: (data: any) => void;
 };
 
 const EditServiceRequestsView = (props: Props) => {
@@ -140,10 +142,10 @@ const EditServiceRequestsView = (props: Props) => {
         handelSave,
         handelPostComment,
         fetching,
-        setError
+        setError,
+        selectedFile,
+        setSelectedFile
     } = props;
-
-    const [selectedFile, setSelectedFile] = useState<any>(null);
 
     const selectDoc = async () => {
         try {
@@ -950,9 +952,9 @@ const EditServiceRequestsView = (props: Props) => {
                             </RNText>
                             <View
                                 style={{
-                                    flexDirection: 'row',
+                                    flexDirection: 'column',
                                     columnGap: 20,
-                                    alignItems: 'center'
+                                    gap:10
                                 }}
                             >
                                 <TouchableOpacity
@@ -980,11 +982,16 @@ const EditServiceRequestsView = (props: Props) => {
                                             : '---'}
                                     </RNText>
                                 ) : (
-                                    <RNText>
+                                    <RNText style={{paddingLeft:10}}>
                                         {selectedFile != null &&
                                         selectedFile.name
                                             ? selectedFile.name
                                             : 'No File Selected'}
+                                    </RNText>
+                                )}
+                                {errors.file && (
+                                    <RNText style={styles.errorText}>
+                                        {errors.file}
                                     </RNText>
                                 )}
                             </View>
@@ -1023,7 +1030,10 @@ const EditServiceRequestsView = (props: Props) => {
                 {serviceData.srId && (
                     <View style={styles.buttonContainer}>
                         <RNButton
-                            handelOnPress={() => setIsAddCommentOpen(true)}
+                            handelOnPress={() => {
+                                setComment('');
+                                setIsAddCommentOpen(true)}
+                            }
                             style={styles.addCommentButton}
                         >
                             <RNText style={styles.addCommentText}>

@@ -66,9 +66,10 @@ const styles = StyleSheet.create({
         borderColor: color.BLACK + 40,
         borderRadius: 5,
         color: color.BLACK,
-        height: 40,
         paddingLeft: 10,
-        paddingRight: 10
+        paddingRight: 10,
+        minHeight:40,
+        maxHeight:200
     },
     priorityText: {
         marginTop: 5,
@@ -85,7 +86,7 @@ const styles = StyleSheet.create({
     buttonContainer: {
         flexDirection: 'row',
         justifyContent: 'center',
-        alignItems: 'center',
+        alignItems: 'center'
     },
     createButton: {
         marginTop: 10,
@@ -116,7 +117,6 @@ const styles = StyleSheet.create({
         fontSize: 15,
         padding: 8,
         color: color.DARK_BLUE
-        
     },
     radioBtn: {
         padding: 2,
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     },
     ButtonImg: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        justifyContent: 'space-between'
     },
     calenderView: {
         alignSelf: 'center',
@@ -132,23 +132,24 @@ const styles = StyleSheet.create({
         padding: 10,
         height: 18,
         width: 20,
-        resizeMode: 'contain',
+        resizeMode: 'contain'
     },
     datePickerLableWrapper: {
         alignItems: 'flex-start',
-        width: '48%',
+        width: '48%'
     },
     datePickerWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap:10,
+        // justifyContent: 'center',
+        gap: 10,
         flex: 1,
-        marginVertical:10,
+        marginVertical: 10
     },
     datePickerLable: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: color.BLACK,
+        color: color.BLACK
     },
     inputText: {
         borderWidth: 1,
@@ -156,11 +157,13 @@ const styles = StyleSheet.create({
         borderColor: color.DARK_BLUE,
         borderRadius: 5,
         backgroundColor: color.WHITE,
-        fontSize: 12,
+        fontSize: 14,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
-        padding: 10,
-        paddingHorizontal: 16
+        padding: 6,
+        paddingTop: 12,
+        paddingHorizontal: 16,
+        textAlign: 'center'
     },
     dateCard: {
         padding: 8,
@@ -213,7 +216,7 @@ const styles = StyleSheet.create({
         elevation: 1,
         backgroundColor: color.WHITE
     },
-    projectText:{
+    projectText: {
         marginTop: 5,
         fontSize: 18,
         fontWeight: 'bold',
@@ -245,19 +248,19 @@ const styles = StyleSheet.create({
         gap: 20,
         marginVertical: 20
     },
-    errorText:{
-        fontSize:14,
-        color:color.DARK_RED,
-        marginVertical:4
+    errorText: {
+        fontSize: 14,
+        color: color.DARK_RED,
+        marginVertical: 4
     },
-    uploadBtn:{
-        borderWidth:1,
-        borderRadius:5,
-        width:'40%',
-        padding:10,
-        alignItems:'center',
-        alignContent:'center',
-        backgroundColor:color.ACCENT_BLUE
+    uploadBtn: {
+        borderWidth: 1,
+        borderRadius: 5,
+        width: '40%',
+        padding: 10,
+        alignItems: 'center',
+        alignContent: 'center',
+        backgroundColor: color.ACCENT_BLUE
     }
 });
 
