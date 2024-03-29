@@ -40,7 +40,7 @@ export const stringText = {
     ViewLogs: "View Logs",
     OrderIDText: "Order ID",
     Status: "Status",
-    CopyRightString: "Copyright © 2023 by XXXXX. \n All Rights Reserved.\n YYYYY.",
+    CopyRightString: "Copyright © 2024 by XXXXX. \n All Rights Reserved.\n YYYYY.",
     TudipTechnologies: "Tudip Technologies.",
     PrivacyPolicy: "Privacy Policy.",
     MyRequest:"My Request",

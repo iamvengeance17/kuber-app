@@ -194,15 +194,9 @@ const EditServiceRequestsView = (props: Props) => {
                             : 'self'
                         : 'self'
                 );
-                getDepartmentById(serviceData.department.id);
-                handelChangeStatusToDRs();
-            }
-
-            if (serviceData.leaveFor == 2) {
-                handelChangeDREmployee({
-                    label: serviceData.leaveDates.id_employee,
-                    value: serviceData.leaveDates.id_employee
-                });
+                if (serviceData.leaveFor == 2) {
+                    handelChangeStatusToDRs();
+                }
             }
         }
     }, [serviceData]);
@@ -223,8 +217,10 @@ const EditServiceRequestsView = (props: Props) => {
     };
     const handelChangeStatusToDRs = () => {
         dispatch(fetchDRSEmployeeData(`users/drs-list`) as any);
-        setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
-        setChecked('drs');
+        if (serviceData.id !== null) {
+            setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
+            setChecked('drs');
+        }
     };
 
     const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
@@ -247,6 +243,16 @@ const EditServiceRequestsView = (props: Props) => {
                 }))
             );
         }
+        if (serviceData.leaveDates) {
+            drsEmployeeData?.DRs?.map((item: any) => {
+                if (item.userId === serviceData.leaveDates.id_employee) {
+                    setEmpdrsSelected({
+                        label: item.employeeName,
+                        value: item.userId
+                    });
+                }
+            });
+        }
     }, [drsEmployeeData]);
 
     const handelChangeDREmployee = (item: any) => {
@@ -254,7 +260,8 @@ const EditServiceRequestsView = (props: Props) => {
             setEmpdrsSelected(item);
             setServiceDataInput({
                 ...serviceDataInput,
-                employeeId: item.value
+                employeeId: item.value,
+                leaveFor: 2
             });
         }
     };
@@ -263,7 +270,8 @@ const EditServiceRequestsView = (props: Props) => {
         if (checked !== 'drs') {
             setServiceDataInput({
                 ...serviceDataInput,
-                employeeId: ''
+                employeeId: '',
+                leaveFor: 1
             });
         }
     }, [checked]);
@@ -316,6 +324,7 @@ const EditServiceRequestsView = (props: Props) => {
                             onChange={(item) => {
                                 setDepartment(item);
                                 getDepartmentById(item.value.id);
+
                                 serviceData?.id
                                     ? setServiceData({
                                           ...serviceData,
@@ -327,7 +336,8 @@ const EditServiceRequestsView = (props: Props) => {
                                       })
                                     : setServiceDataInput({
                                           ...serviceDataInput,
-                                          department: item.value
+                                          department: item.value,
+                                          issues: ''
                                       });
                                 removingError();
                             }}
@@ -748,7 +758,11 @@ const EditServiceRequestsView = (props: Props) => {
                         <RNTextInput
                             style={[
                                 styles.descriptionTextInput,
-                                { opacity: serviceData.description ? 0.5 : 1 , minHeight: 40, paddingTop: 10 }
+                                {
+                                    opacity: serviceData.description ? 0.5 : 1,
+                                    minHeight: 40,
+                                    paddingTop: 10
+                                }
                             ]}
                             placeHolder={stringText.EnterShortDescription}
                             isMultiline={true}
