@@ -144,7 +144,7 @@ const ServiceRequestsView: React.FC<Props> = ({
                     data={serviceData}
                     renderItem={renderItem}
                     keyExtractor={(item: ServiceDataTypes) =>
-                        item.id.toString()
+                        item.srId.toString()
                     }
                     onEndReached={handelOnScrollEnd}
                     onEndReachedThreshold={0.6}

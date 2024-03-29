@@ -141,39 +141,7 @@ const Login = (props: any) => {
                 username: userName,
                 password: password
             };
-
             dispatch(fetchData(payload) as any);
-            //     .then(async (response: any) => {
-            //         const AuthToken = await JSON.parse(response).data.token;
-
-            //         if (AuthToken) {
-            //             AsyncStorage.setItem('AuthToken', AuthToken)
-            //                 .then(() => {
-            //                     setLoader(false);
-            //                     navigation.dispatch(
-            //                         StackActions.replace('NavigationDrawer')
-            //                     );
-            //                 })
-            //                 .catch((err) => {
-            //                     setLoader(false);
-            //                 });
-            //         }
-            //     })
-            //     .catch((err: any) => {
-            //         setLoader(false);
-            //         if (
-            //             err?.response?.data?.message !== undefined &&
-            //             err?.response?.data?.message !== null &&
-            //             err?.response?.data?.message !== ''
-            //         ) {
-            //             errorHandlerClicked(true, err?.response?.data?.message);
-            //         } else {
-            //             errorHandlerClicked(
-            //                 true,
-            //                 `${stringText.SomethingWentwrong}`
-            //             );
-            //         }
-            //     });
         }
     };
 
