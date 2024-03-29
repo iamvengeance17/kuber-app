@@ -64,11 +64,11 @@ const styles = StyleSheet.create({
         marginTop: 5,
         borderWidth: 1,
         borderColor: color.BLACK + 40,
-        color: color.BLACK,
         borderRadius: 5,
+        color: color.BLACK,
+        height: 40,
         paddingLeft: 10,
-        paddingRight: 10,
-        paddingVertical: 4
+        paddingRight: 10
     },
     priorityText: {
         marginTop: 5,
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     datePickerLable: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: color.BLACK
+        color: color.BLACK,
     },
     inputText: {
         borderWidth: 1,
@@ -160,8 +160,7 @@ const styles = StyleSheet.create({
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
         padding: 10,
-        paddingHorizontal: 16,
-
+        paddingHorizontal: 16
     },
     dateCard: {
         padding: 8,

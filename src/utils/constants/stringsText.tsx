@@ -45,7 +45,7 @@ export const stringText = {
     PrivacyPolicy: "Privacy Policy.",
     MyRequest:"My Request",
     NewRequest: "New Request",
-    SearchByTitle:"Search By Title",
+    SearchByTitle:"Search",
     Department: "Department",
     RequestType:"Request Type",
     Title: "Title",
@@ -65,7 +65,7 @@ export const stringText = {
     Action:"Action",
     AreYouSureWantToReject:"Are You Sure Want To Reject",
     AreYouSureWantToAccept:"Are You Sure Want To Accept",
-    Leave:"Leave",
+    Leave:"Leave ?",
     Cancel:"Cancel",
     Ok:"Ok",
     SelectType:"Select Type",
@@ -74,7 +74,7 @@ export const stringText = {
     SelectPriority:"Select Priority",
     Save:"SAVE",
     AddComment:"Add Comment",
-    LoginInWithGoogleText:"Log with Tudip Gmail",
+    LoginInWithGoogleText:"Login with Tudip Gmail",
     LeaveFor:"Leave For",
     StartDate:"Start Date",
     EndDate:"End Date",
@@ -118,6 +118,7 @@ export const stringText = {
     ProjectGroup:"Project Group",
     ProjectGroupEmail:"Please enter email addresses seprated by commas.",
     Amount:'Amount',
-    UploadFile:"Upload File"
+    UploadFile:"Upload File",
+    PleaseEnterProjectGroupSeparatedByCommas:"Please enter project group separated by commas."
 
 }
