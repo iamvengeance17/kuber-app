@@ -70,7 +70,13 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            <View style={{ paddingTop: 16, paddingHorizontal: 16,paddingBottom:16 }}>
+            <View
+                style={{
+                    paddingTop: 16,
+                    paddingHorizontal: 16,
+                    paddingBottom: 16
+                }}
+            >
                 <SearchBar
                     handelOnChange={(text) => setSearchQuery(text)}
                     value={searchQuery}
@@ -80,11 +86,11 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
                 <View>
                     {filteredListData.map(
                         (data: EmployeeListType, index: number) => (
-                            <View key={index}>
+                            <View key={data.userId}>
                                 <TouchableOpacity
                                     activeOpacity={0.8}
                                     onPress={() =>
-                                        navigation.navigate(
+                                        navigation.push(
                                             navigationStringText.EmployeeDetails,
                                             { empId: data.userId }
                                         )

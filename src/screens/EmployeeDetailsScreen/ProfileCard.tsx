@@ -13,7 +13,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                     style={styles.profileWrapper}
                 />
             ) : (
-                <View style={[styles.profileWrapper, { elevation: 0 }]}></View>
+                <View style={[styles.profileWrapper]}></View>
             )}
             {empData?.id ? (
                 <RNText style={styles.title}>

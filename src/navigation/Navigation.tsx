@@ -195,7 +195,7 @@ const NavigationDrawer = (props: any) => {
         <Drawer.Navigator
             initialRouteName="DashBoard"
             screenOptions={{
-                unmountOnBlur: true,
+                // unmountOnBlur: true,
                 headerShown: true,
                 swipeEnabled: true,
                 headerStyle: {
@@ -311,6 +311,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.ServiceRequests}
                 component={ServiceRequestsNavigationCardsScreen}
                 options={{
+                    unmountOnBlur:true,
                     drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/SRIcon.png')}
@@ -426,6 +427,7 @@ const NavigationDrawer = (props: any) => {
                         name={navigationStringText.DRsOnLeaveCards}
                         component={DRsOnLeaveCards}
                         options={{
+                            unmountOnBlur:true,
                             drawerIcon: ({ }) => (
                                 <RNDrawer
                                     source={require('../assets/Images/LeavesIcon.png')}
