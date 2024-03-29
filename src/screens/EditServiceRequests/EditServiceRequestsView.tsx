@@ -92,6 +92,8 @@ export type Props = {
     handelPostComment: () => void;
     fetching: boolean;
     setError: ([]) => void;
+    selectedFile: any;
+    setSelectedFile: (data: any) => void;
 };
 
 const EditServiceRequestsView = (props: Props) => {
@@ -140,10 +142,10 @@ const EditServiceRequestsView = (props: Props) => {
         handelSave,
         handelPostComment,
         fetching,
-        setError
+        setError,
+        selectedFile,
+        setSelectedFile
     } = props;
-
-    const [selectedFile, setSelectedFile] = useState<any>(null);
 
     const selectDoc = async () => {
         try {
@@ -748,7 +750,11 @@ const EditServiceRequestsView = (props: Props) => {
                         <RNTextInput
                             style={[
                                 styles.descriptionTextInput,
-                                { opacity: serviceData.description ? 0.5 : 1 , minHeight: 40, paddingTop: 10 }
+                                {
+                                    opacity: serviceData.description ? 0.5 : 1,
+                                    minHeight: 40,
+                                    paddingTop: 10
+                                }
                             ]}
                             placeHolder={stringText.EnterShortDescription}
                             isMultiline={true}
@@ -971,6 +977,11 @@ const EditServiceRequestsView = (props: Props) => {
                                         selectedFile.name
                                             ? selectedFile.name
                                             : 'No File Selected'}
+                                    </RNText>
+                                )}
+                                {errors.file && (
+                                    <RNText style={styles.errorText}>
+                                        {errors.file}
                                     </RNText>
                                 )}
                             </View>

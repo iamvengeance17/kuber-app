@@ -202,6 +202,7 @@ const EditServiceRequests = (props: Props) => {
     const [isAddCommentOpen, setIsAddCommentOpen] = useState<boolean>(false);
     const [comment, setComment] = useState('');
     const [errors, setErrors] = useState<any>({});
+    const [selectedFile, setSelectedFile] = useState<any>(null);
 
     const DeparmentDropDownData = departmentData.map(
         (item: departmentType) => ({
@@ -378,6 +379,17 @@ const EditServiceRequests = (props: Props) => {
         } else {
             requiredFields.filter((item) => item.field !== 'project_group');
         }
+        if (
+            (requestType?.value?.id == '34' && department?.value.id == '4') ||
+            (requestType?.value?.id == '89' && department?.value.id == '11')
+        ) {
+            requiredFields.push({
+                field: 'file',
+                label: 'File'
+            });
+        } else {
+            requiredFields.filter((item) => item.field !== 'file');
+        }
         if (requestType?.value?.id == 34 && department?.value.id == 4) {
             requiredFields.push({ field: 'amount', label: 'Amount' });
         } else {
@@ -388,8 +400,18 @@ const EditServiceRequests = (props: Props) => {
 
         for (const { field, label } of requiredFields) {
             if (!data[field]) {
-                newErrors[field] = `Please fill in ${label}`;
-                isValid = false;
+                if (
+                    (requestType?.value?.id == '34' &&
+                        department?.value.id == '4') ||
+                    (requestType?.value?.id == '89' &&
+                        department?.value.id == '11')
+                ) {
+                    newErrors[field] = `Please select ${label}`;
+                    isValid = false;
+                } else {
+                    newErrors[field] = `Please fill in ${label}`;
+                    isValid = false;
+                }
             }
 
             if (field === 'title' && data[field]) {
@@ -461,6 +483,15 @@ const EditServiceRequests = (props: Props) => {
                             'Project group not start with empty spaces.';
                         isValid = false;
                     }
+                }
+            }
+            if (
+                (requestType?.value?.id == '34' &&
+                    department?.value.id == '4') ||
+                (requestType?.value?.id == '89' && department?.value.id == '11')
+            ) {
+                if (field === 'file' && data[field]) {
+                    //no more validation in upload file field
                 }
             }
             if (requestType?.value?.id == 34 && department?.value.id == 4) {
@@ -703,6 +734,8 @@ const EditServiceRequests = (props: Props) => {
             isAddCommentOpen={isAddCommentOpen}
             setIsAddCommentOpen={setIsAddCommentOpen}
             comment={comment}
+            selectedFile={selectedFile}
+            setSelectedFile={setSelectedFile}
             setComment={setComment}
             handelSave={handelSave}
             serviceDataInput={serviceDataInput}
