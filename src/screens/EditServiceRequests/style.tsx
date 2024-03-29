@@ -68,8 +68,8 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         paddingLeft: 10,
         paddingRight: 10,
-        minHeight:40,
-        maxHeight:200
+        minHeight: 40,
+        maxHeight: 200
     },
     priorityText: {
         marginTop: 5,
@@ -160,10 +160,10 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
-        padding: 6,
-        paddingTop: 12,
-        paddingHorizontal: 16,
-        textAlign: 'center'
+        textAlignVertical: 'center',
+        paddingLeft: 5,
+        paddingTop:2,
+        height: 40
     },
     dateCard: {
         padding: 8,
