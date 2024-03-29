@@ -6,7 +6,8 @@ import {
     TextInput,
     TouchableOpacity,
     ScrollView,
-    Platform
+    Platform,
+    ToastAndroid
 } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
@@ -158,23 +159,31 @@ const EditServiceRequestsView = (props: Props) => {
                 ]
             });
             if (doc) {
-                const modifiedDoc = {
-                    uri: doc[0].uri,
-                    type: doc[0].type,
-                    name: doc[0].name
-                };
-                setSelectedFile(modifiedDoc);
-                serviceData?.id
-                    ? setServiceData({
-                        ...serviceData,
-                        file: modifiedDoc,
-                        file_paths: doc[0].name
-                    })
-                    : setServiceDataInput({
-                        ...serviceDataInput,
-                        file: modifiedDoc,
-                        file_paths: doc[0].name
-                    });
+                if (doc[0] && doc[0].size && doc[0].size > 1024 * 1024) {
+                    ToastAndroid.show(
+                        'File should be less than 1 MB.',
+                        ToastAndroid.SHORT
+                    );
+                }
+                else {
+                    const modifiedDoc = {
+                        uri: doc[0].uri,
+                        type: doc[0].type,
+                        name: doc[0].name
+                    };
+                    setSelectedFile(modifiedDoc);
+                    serviceData?.id
+                        ? setServiceData({
+                            ...serviceData,
+                            file: modifiedDoc,
+                            file_paths: doc[0].name
+                        })
+                        : setServiceDataInput({
+                            ...serviceDataInput,
+                            file: modifiedDoc,
+                            file_paths: doc[0].name
+                        });
+                }
             }
         } catch (err) {
             if (DocumentPicker.isCancel(err))
@@ -1015,11 +1024,19 @@ const EditServiceRequestsView = (props: Props) => {
                                         drsEmpSelected.value != ''
                                     ) {
                                         handelSave(serviceDataInput);
+                                        ToastAndroid.show(
+                                            'Successfully created the SR request',
+                                            ToastAndroid.SHORT
+                                        );
                                     } else {
                                         SetEmployeeError(true);
                                     }
                                 } else {
                                     handelSave(serviceDataInput);
+                                    ToastAndroid.show(
+                                        'Successfully created the SR request',
+                                        ToastAndroid.SHORT
+                                    );
                                 }
                             }}
                             style={styles.createButton}

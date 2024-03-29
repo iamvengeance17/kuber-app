@@ -30,8 +30,10 @@ const styles = StyleSheet.create({
         fontSize: 12,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
-        padding: 10,
-        paddingHorizontal: 16,
+        height:40,
+        textAlignVertical:'center',
+        paddingTop:2,
+        paddingLeft:5
 
     },
     calenderView: {

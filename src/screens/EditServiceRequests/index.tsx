@@ -240,8 +240,7 @@ const EditServiceRequests = (props: Props) => {
         setFetching(true);
         if (srId) {
             getSrDataById(srId);
-        }
-        httpGet(`/department`)
+            httpGet(`/department`)
             .then((response: any) => {
                 const departments = JSON.parse(response)?.data;
                 setDepartmentData(departments);
@@ -249,11 +248,6 @@ const EditServiceRequests = (props: Props) => {
                     ...serviceDataInput,
                     department: departments[0]
                 });
-                if (serviceData?.id) {
-                    getDepartmentById(serviceData.department.id);
-                } else {
-                    getDepartmentById(departments[0].id);
-                }
                 setFetching(false);
             })
             .catch((err) => {
@@ -271,6 +265,34 @@ const EditServiceRequests = (props: Props) => {
                     );
                 }
             });
+        }else{
+        httpGet(`/department`)
+            .then((response: any) => {
+                const departments = JSON.parse(response)?.data;
+                setDepartmentData(departments);
+                setServiceDataInput({
+                    ...serviceDataInput,
+                    department: departments[0]
+                });
+                getDepartmentById(departments[0].id);
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
+        }
     }, []);
 
     const getDepartmentById = (departmentId: string | number) => {
