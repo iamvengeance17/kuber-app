@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     },
     titleText: {
         fontSize: 15,
-        fontWeight: '350',
+        fontWeight: '400',
         color: color.BLACK,
         flexWrap: 'wrap'
     },
