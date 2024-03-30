@@ -23,18 +23,16 @@ const styles = StyleSheet.create({
     },
     inputText: {
         borderWidth: 1,
-        flex: 1,
         borderColor: color.DARK_BLUE,
+        width: 150,
+        paddingTop:10,
+        height: 39,
         borderRadius: 5,
         backgroundColor: color.WHITE,
         fontSize: 12,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
-        height:40,
-        textAlignVertical:'center',
-        paddingTop:2,
-        paddingLeft:5
-
+        paddingLeft:5,
     },
     calenderView: {
         alignSelf: 'center',

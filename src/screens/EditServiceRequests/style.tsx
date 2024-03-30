@@ -153,17 +153,16 @@ const styles = StyleSheet.create({
     },
     inputText: {
         borderWidth: 1,
-        flex: 1,
         borderColor: color.DARK_BLUE,
+        width: 150,
+        paddingTop:10,
+        height: 39,
         borderRadius: 5,
         backgroundColor: color.WHITE,
-        fontSize: 14,
+        fontSize: 12,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
-        textAlignVertical: 'center',
-        paddingLeft: 5,
-        paddingTop:2,
-        height: 40
+        paddingLeft:5,
     },
     dateCard: {
         padding: 8,
