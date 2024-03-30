@@ -49,6 +49,8 @@ const styles = StyleSheet.create({
         fontSize: 18,
         color: color.BLACK,
         fontWeight:'500',
+        // flexWrap:'wrap',
+        width:"80%",
     },
     designationText: {
         fontSize: 14,

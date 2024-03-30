@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
         paddingLeft: 10,
         paddingRight: 10,
         minHeight: 40,
-        maxHeight: 200
+        maxHeight: 2000
     },
     projectTextInput: {
         marginTop: 5,
