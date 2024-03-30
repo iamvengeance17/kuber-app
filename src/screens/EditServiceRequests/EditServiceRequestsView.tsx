@@ -302,7 +302,7 @@ const EditServiceRequestsView = (props: Props) => {
                     >
                         {serviceData?.srId
                             ? serviceData?.srId
-                            : 'Create new Service Request'}
+                            : 'Create New Service Request'}
                     </RNText>
                     <View style={{ gap: 4 }}>
                         <RNText style={styles.departmentTxt}>
@@ -819,7 +819,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 <TextInput
                                     keyboardType="email-address"
                                     style={[
-                                        styles.titleTextInput,
+                                        styles.projectTextInput,
                                         {
                                             opacity: serviceData.project_group
                                                 ? 0.5
