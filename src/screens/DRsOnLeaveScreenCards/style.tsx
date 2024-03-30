@@ -90,9 +90,15 @@ const styles = StyleSheet.create({
         gap: 6,
         justifyContent: 'center'
     },
-    titleText: {
+    nameText: {
         fontSize: 18,
         fontWeight: '500',
+        color: color.BLACK,
+        flexWrap: 'wrap'
+    },
+    titleText: {
+        fontSize: 15,
+        fontWeight: '350',
         color: color.BLACK,
         flexWrap: 'wrap'
     },

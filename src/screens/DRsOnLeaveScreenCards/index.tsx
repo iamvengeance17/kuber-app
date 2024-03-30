@@ -20,6 +20,7 @@ interface LeaveDataType {
     name: string;
     service_request_id: number;
     status: number;
+    service_request_title:string;
 }
 
 
