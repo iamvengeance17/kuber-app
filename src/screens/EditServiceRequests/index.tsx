@@ -425,10 +425,10 @@ const EditServiceRequests = (props: Props) => {
                     (requestType?.value?.id == '89' &&
                         department?.value.id == '11')
                 ) {
-                    newErrors[field] = `Please select ${label}`;
+                    newErrors[field] = `Please select the ${label}`;
                     isValid = false;
                 } else {
-                    newErrors[field] = `Please fill in ${label}`;
+                    newErrors[field] = `Please select the ${label}`;
                     isValid = false;
                 }
             }
@@ -462,7 +462,7 @@ const EditServiceRequests = (props: Props) => {
             }
 
             if (field === 'issues' && !data[field].id) {
-                newErrors[field] = `Please Select ${label}`;
+                newErrors[field] = `Please select Request Type`;
                 isValid = false;
             }
             if (field === 'leaveDates') {
@@ -495,11 +495,11 @@ const EditServiceRequests = (props: Props) => {
                     const startsWithSpace = /^\s/.test(data[field]);
                     if (!isValidFormat) {
                         newErrors[field] =
-                            'Please enter project group comma-separated.';
+                            'Please enter valid email address.';
                         isValid = false;
                     } else if (startsWithSpace) {
                         newErrors[field] =
-                            'Project group not start with empty spaces.';
+                            'Project group should not start with empty spaces.';
                         isValid = false;
                     }
                 }
@@ -518,7 +518,7 @@ const EditServiceRequests = (props: Props) => {
                     const startsWithSpace = /^\s/.test(data[field]);
                     if (startsWithSpace) {
                         newErrors[field] =
-                            'Amount not start with empty spaces.';
+                            'Amount should not start with empty spaces.';
                         isValid = false;
                     }
                 }

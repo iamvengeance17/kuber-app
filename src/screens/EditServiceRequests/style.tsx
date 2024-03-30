@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         height: 40,
         paddingLeft: 10,
-        paddingRight: 10
+        paddingRight: 10,
     },
     descriptionText: {
         marginTop: 5,
@@ -70,6 +70,17 @@ const styles = StyleSheet.create({
         paddingRight: 10,
         minHeight: 40,
         maxHeight: 200
+    },
+    projectTextInput: {
+        marginTop: 5,
+        borderWidth: 1,
+        borderColor: color.BLACK + 40,
+        borderRadius: 5,
+        color: color.BLACK,
+        paddingLeft: 10,
+        paddingRight: 10,
+        minHeight: 40,
+        maxHeight: 500
     },
     priorityText: {
         marginTop: 5,

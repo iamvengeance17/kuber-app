@@ -85,6 +85,7 @@ const DrsOnLeaveView = (props: Props) => {
                             style={styles.dropdown}
                             data={statusDropDownData}
                             maxHeight={600}
+                            
                             placeholderStyle={{ color: color.BLACK }}
                             itemTextStyle={{ color: color.BLACK }}
                             selectedTextStyle={{ color: color.BLACK }}

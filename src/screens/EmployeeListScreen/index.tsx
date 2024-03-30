@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, ScrollView, TextInput, View } from 'react-native';
+import { SafeAreaView, FlatList, View, TouchableOpacity } from 'react-native'; // Updated import
 import EmpListCard from './EmployeeListCard';
 import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
@@ -7,9 +7,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import styles from './styles';
 import { color } from '../../utils/constants/color';
 import RNText from '../../component/RNText';
-
 import RNActivityIndicator from '../../component/Loader';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import EmployeeDetailsScreen from '../EmployeeDetailsScreen';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
@@ -36,8 +34,8 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
     const [listData, setListData] = useState<EmployeeListType[]>([]);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [currentPage, setCurrentPage] = useState<number>(1);
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -49,7 +47,8 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`/users`)
+        const startIndex = (currentPage - 1) * 10;
+        httpGet(`/users?start=${startIndex}&limit=${10}`)
             .then((response: any) => {
                 const empList = JSON.parse(response)?.data?.data;
                 if (empList) {
@@ -64,9 +63,32 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
             });
     }, []);
 
-    const filteredListData = listData.filter((item) =>
-        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+    const handlePageChange = (pageNumber: number) => {
+        setCurrentPage(pageNumber);
+    };
+    
+    const renderItem = ({ item }: { item: EmployeeListType }) => (
+        <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() =>
+                navigation.push(navigationStringText.EmployeeDetails, { empId: item.userId })
+            }
+        >
+            <EmpListCard
+                mobileNumber={item.mobileNumber}
+                email={item.email}
+                userId={item.userId}
+                designation={item.designation}
+                name={item.name}
+                employeeId={item.employeeId}
+                image={item.image}
+                manager={item.manager}
+                isActive={item.isActive}
+            />
+        </TouchableOpacity>
     );
+
+    const keyExtractor = (item: EmployeeListType) => item.userId.toString(); // Assuming userId is unique
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -82,37 +104,13 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
                     value={searchQuery}
                 />
             </View>
-            <ScrollView>
-                <View>
-                    {filteredListData.map(
-                        (data: EmployeeListType, index: number) => (
-                            <View key={data.userId}>
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    onPress={() =>
-                                        navigation.push(
-                                            navigationStringText.EmployeeDetails,
-                                            { empId: data.userId }
-                                        )
-                                    }
-                                >
-                                    <EmpListCard
-                                        mobileNumber={data.mobileNumber}
-                                        email={data.email}
-                                        userId={data.userId}
-                                        designation={data.designation}
-                                        name={data.name}
-                                        employeeId={data.employeeId}
-                                        image={data.image}
-                                        manager={data.manager}
-                                        isActive={data.isActive}
-                                    />
-                                </TouchableOpacity>
-                            </View>
-                        )
-                    )}
-                </View>
-            </ScrollView>
+            <FlatList // Replaced ScrollView with FlatList
+                data={listData.filter((item) =>
+                    item.name.toLowerCase().includes(searchQuery.toLowerCase())
+                )}
+                renderItem={renderItem}
+                keyExtractor={keyExtractor}
+            />
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );

@@ -161,7 +161,7 @@ const EditServiceRequestsView = (props: Props) => {
             if (doc) {
                 if (doc[0] && doc[0].size && doc[0].size > 1024 * 1024) {
                     ToastAndroid.show(
-                        'File should be less than 1 MB.',
+                        'File size should be less than 1 MB.',
                         ToastAndroid.SHORT
                     );
                 }
@@ -302,7 +302,7 @@ const EditServiceRequestsView = (props: Props) => {
                     >
                         {serviceData?.srId
                             ? serviceData?.srId
-                            : 'Create new Service Request'}
+                            : 'Create New Service Request'}
                     </RNText>
                     <View style={{ gap: 4 }}>
                         <RNText style={styles.departmentTxt}>
@@ -508,9 +508,13 @@ const EditServiceRequestsView = (props: Props) => {
                                     checked === 'drs' &&
                                     drsList && (
                                         <>
+                                        
                                             <RNText style={styles.titleText}>
-                                                DR's List
+                                                DR's List<RNText style={styles.importantSign}>*
                                             </RNText>
+                                            </RNText>
+                                           
+                                            
                                             <Dropdown
                                                 style={[
                                                     styles.dropDown,
@@ -815,7 +819,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 <TextInput
                                     keyboardType="email-address"
                                     style={[
-                                        styles.titleTextInput,
+                                        styles.projectTextInput,
                                         {
                                             opacity: serviceData.project_group
                                                 ? 0.5
@@ -1021,7 +1025,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     ) {
                                         handelSave(serviceDataInput);
                                         ToastAndroid.show(
-                                            'Successfully created the SR request',
+                                            'Successfully created the Service Request.',
                                             ToastAndroid.SHORT
                                         );
                                     } else {
@@ -1030,7 +1034,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 } else {
                                     handelSave(serviceDataInput);
                                     ToastAndroid.show(
-                                        'Successfully created the SR request',
+                                        'Successfully created the Service Request.',
                                         ToastAndroid.SHORT
                                     );
                                 }

@@ -23,6 +23,7 @@ export type Props = {
         name: string;
         service_request_id: number;
         status: number;
+        service_request_title:string
         
     };
     postLeaveStatus: (leaveId: number, leaveStatus: number) => void;
@@ -80,7 +81,8 @@ const DRsOnLeavesCard = (props: Props) => {
                         </View>
                     </View>
                     <View style={styles.srTitleWrapper}>
-                        <RNText style={styles.titleText}>{data.name}</RNText>
+                        <RNText style={styles.nameText}>{data.name}</RNText>
+                        <RNText style={styles.titleText}>{data.service_request_title}</RNText>
                         <RNText style={styles.srTypeText}>
                             Start: {data.leave_start_date
                                 .slice(0, 10)
