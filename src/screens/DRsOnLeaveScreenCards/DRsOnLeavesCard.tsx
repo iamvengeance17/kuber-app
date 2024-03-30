@@ -82,7 +82,7 @@ const DRsOnLeavesCard = (props: Props) => {
                     </View>
                     <View style={styles.srTitleWrapper}>
                         <RNText style={styles.nameText}>{data.name}</RNText>
-                        <RNText style={styles.titleText}>{data.service_request_title}</RNText>
+                        {/* <RNText style={styles.titleText}>{data.service_request_title}</RNText> */}
                         <RNText style={styles.srTypeText}>
                             Start: {data.leave_start_date
                                 .slice(0, 10)
