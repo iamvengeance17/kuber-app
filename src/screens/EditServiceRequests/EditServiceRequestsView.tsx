@@ -161,7 +161,7 @@ const EditServiceRequestsView = (props: Props) => {
             if (doc) {
                 if (doc[0] && doc[0].size && doc[0].size > 1024 * 1024) {
                     ToastAndroid.show(
-                        'File should be less than 1 MB.',
+                        'File size should be less than 1 MB.',
                         ToastAndroid.SHORT
                     );
                 }
@@ -1025,7 +1025,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     ) {
                                         handelSave(serviceDataInput);
                                         ToastAndroid.show(
-                                            'Successfully created the SR request',
+                                            'Successfully created the Service Request.',
                                             ToastAndroid.SHORT
                                         );
                                     } else {
@@ -1034,7 +1034,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 } else {
                                     handelSave(serviceDataInput);
                                     ToastAndroid.show(
-                                        'Successfully created the SR request',
+                                        'Successfully created the Service Request.',
                                         ToastAndroid.SHORT
                                     );
                                 }
