@@ -29,15 +29,14 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
         width: 150,
+        paddingTop:10,
         height: 39,
         borderRadius: 5,
         backgroundColor: color.WHITE,
         fontSize: 12,
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
-        textAlignVertical:'center',
         paddingLeft:5,
-        paddingTop:2
     },
     TextImg: {
         flexDirection: 'row',
