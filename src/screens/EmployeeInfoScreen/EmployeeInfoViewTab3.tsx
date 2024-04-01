@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SafeAreaView, ScrollView, View } from "react-native";
 import RNText from "../../component/RNText";
 import styles from "../EmployeeInfoScreen/styles";
@@ -7,6 +7,7 @@ import { RadioButton } from 'react-native-paper';
 import { Dropdown } from "react-native-element-dropdown";
 import { color } from "../../utils/constants/color";
 import AntDesign from "react-native-vector-icons/AntDesign"
+import { httpGet } from "../../utils/http";
 
 type EmployeeInfoScreen = {
     navigation: any
@@ -22,11 +23,6 @@ const designationData = [
 const designationBandData = [
     { label: 'L1', value: '1' },
     { label: 'L2', value: '2' }
-]
-
-const managerData = [
-    { label: 'Mangesh Shinde', value: '1' },
-    { label: 'Sarang Sah', value: '2' }
 ]
 
 const WeekendData = [
@@ -46,144 +42,37 @@ const agreementData = [
 ]
 
 const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
-    const [designation, setDesignation] = useState('')
-    const [designationBand, setDesignationBand] = useState('')
+    const [managerDropDown, setManagerDropDown] = useState<[]>([])
     const [manager, setManager] = useState('')
-    const [firstWeekend, setFirstWeekend] = useState('')
-    const [secondWeekend, setSecondWeekend] = useState('')
-    const [experience, setExperience] = useState('')
-    const [agreement, setAgreement] = useState('')
-    const [notice, setNotice] = useState('')
-    const [typeOfRelieving, setTypeOfRelieving] = useState('')
-    const [referredBy, setReferredBy] = useState('')
+    const [referredBy, setReferredBy] = useState(null)
     const [tShirtSize, setTShirtSize] = useState('')
 
+    const [firstPerfomance, setFirstPerfomance] = useState('')
+    const [idCard, setIdCard] = useState('')
+    const [mediclaim, setMediclaim] = useState('')
+    const [underPerformance, setUnderPerformance] = useState('')
+    const [underMaternity, setUnderMaternity] = useState('')
 
-
-    const [pfChecked, setPfChecked] = useState('Yes')
-    const [underNotice, setUnderNotice] = useState('No')
-    const [firstPerfomance, setFirstPerfomance] = useState('No')
-    const [idCard, setIdCard] = useState('No')
-    const [mediclaim, setMediclaim] = useState('No')
-    const [underPerformance, setunderPerformance] = useState('No')
-    const [underMaternity, setUnderMaternity] = useState('No')
-
-
-    const [isFocusDesignation, setIsFocusDesignation] = useState(false);
-    const [isFocusDesignationBand, setIsFocusDesignationBand] = useState(false);
-    const [isFocusManager, setIsFocusManager] = useState(false)
-    const [isFocusFirstWeekend, setIsFocusFirstWeekend] = useState(false)
-    const [isFocusSecondWeekend, setIsFocusSecondWeekend] = useState(false)
-    const [isFocusExperience, setIsFocusExperience] = useState(false)
-    const [isFocusAgreement, setIsFocusAgreement] = useState(false)
-    const [isFocusNotice, setIsFocusNotice] = useState(false)
-    const [isFocusTypeRelieving, setIsFocusTypeRelieving] = useState(false)
     const [isFocusTShirtSize, setIsFocusTShirtSize] = useState(false)
     const [isFocusReferredBy, setIsFocusReferredBy] = useState(false)
 
-    const RenderDesignation = () => {
-        if (designation || isFocusDesignation) {
-            return (
-                <RNText style={[styles.label, isFocusDesignation && { color: color.ACCENT_BLUE }]}>
-                    Designation
-                </RNText>
-            );
-        }
-        return null;
-    };
+    const [fetching, setFetching] = useState<boolean>(false);
+    const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [employeeInfo, setEmployeeInfo] = useState<any>('')
 
-    const RenderDesignationBand = () => {
-        if (designationBand || isFocusDesignationBand) {
-            return (
-                <RNText style={[styles.label, isFocusDesignationBand && { color: color.ACCENT_BLUE }]}>
-                    Designation Band
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderManger = () => {
-        if (designation || isFocusManager) {
-            return (
-                <RNText style={[styles.label, isFocusManager && { color: color.ACCENT_BLUE }]}>
-                    Manager
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderFirstWeekend = () => {
-        if (designation || isFocusFirstWeekend) {
-            return (
-                <RNText style={[styles.label, isFocusFirstWeekend && { color: color.ACCENT_BLUE }]}>
-                    First Weekend
-                </RNText>
-            );
-        }
-        return null;
+    const errorHandlerClicked = (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => {
+        setErrorHandlerVisibility(errorHandlerVisibility);
+        setErrorHandlerMessage(errorHandlerMessage);
     };
 
 
-    const RenderSecondWeekend = () => {
-        if (designation || isFocusSecondWeekend) {
-            return (
-                <RNText style={[styles.label, isFocusSecondWeekend && { color: color.ACCENT_BLUE }]}>
-                    Second Weekend
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-
-    const RenderExperienceWhileJoining = () => {
-        if (designation || isFocusExperience) {
-            return (
-                <RNText style={[styles.label, isFocusExperience && { color: color.ACCENT_BLUE }]}>
-                    Experience While Joining
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderServiceAgreementPeriod = () => {
-        if (designation || isFocusAgreement) {
-            return (
-                <RNText style={[styles.label, isFocusAgreement && { color: color.ACCENT_BLUE }]}>
-                    Service Agreement Period
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderNoticePeriod = () => {
-        if (designation || isFocusNotice) {
-            return (
-                <RNText style={[styles.label, isFocusNotice && { color: color.ACCENT_BLUE }]}>
-                    Notice Period
-                </RNText>
-            );
-        }
-        return null;
-    };
-
-    const RenderTypeOfRelieving = () => {
-        if (designation || isFocusTypeRelieving) {
-            return (
-                <RNText style={[styles.label, isFocusTypeRelieving && { color: color.ACCENT_BLUE }]}>
-                    Type Of Relieving
-                </RNText>
-            );
-        }
-        return null;
-    };
 
     const RenderTShirtSize = () => {
-        if (designation || isFocusTShirtSize) {
+        if (tShirtSize || isFocusTShirtSize) {
             return (
                 <RNText style={[styles.label, isFocusTShirtSize && { color: color.ACCENT_BLUE }]}>
                     T-Shirt Size
@@ -194,7 +83,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderReferredBy = () => {
-        if (designation || isFocusReferredBy) {
+        if (referredBy || isFocusReferredBy) {
             return (
                 <RNText style={[styles.label, isFocusReferredBy && { color: color.ACCENT_BLUE }]}>
                     Referred By
@@ -204,6 +93,67 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
         return null;
     };
 
+    useEffect(() => {
+        setFetching(true)
+        httpGet(`/users/emp-info`)
+            .then((response: any) => {
+                const employeeInfodata = JSON.parse(response)?.data;
+                if (employeeInfodata) {
+                    setEmployeeInfo(employeeInfodata);
+                    setFirstPerfomance(employeeInfodata.first_performance_review.toString());
+                    setIdCard(employeeInfodata.id_card_issued.toString());
+                    setMediclaim(employeeInfodata.mediclaim_issued.toString());
+                    setUnderMaternity(employeeInfodata.under_maternity.toString());
+                    setUnderPerformance(employeeInfodata.under_performance_review.toString());
+                    setReferredBy(employeeInfodata.referred_by)
+                }  
+                setFetching(false)
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    }, [])
+
+    // Get All Employee
+    useEffect(() => {
+        setFetching(true)
+        httpGet(`/users/getAllEmployees`)
+            .then((response: any) => {
+                const managerData = JSON.parse(response)?.data;
+                if (managerData) {
+                    setManagerDropDown(managerData)
+                    // console.log("Manager Data :- ", managerData);
+                }
+                setFetching(false)
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    }, []);
 
     return (
         <SafeAreaView>
@@ -213,96 +163,96 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                         {/* <RNText style={styles.employeeTxt}>
                             Employee Information
                         </RNText> */}
-                        <RNText>
-                            {stringText.FirstPerformanceReview}
-                        </RNText>
-                        <RadioButton.Group
-                            onValueChange={newValue => setFirstPerfomance(newValue)}
-                            value={firstPerfomance}
-                        >
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="yes" />
-                                <RNText>Yes</RNText>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="no" />
-                                <RNText>No</RNText>
-                            </View>
-                        </RadioButton.Group>
-                        <RNText>
-                            {stringText.IdCardIssued}
-                        </RNText>
-                        <RadioButton.Group
-                            onValueChange={newValue => setIdCard(newValue)}
-                            value={idCard}
-                        >
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="yes" />
-                                <RNText>Yes</RNText>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="no" />
-                                <RNText>No</RNText>
-                            </View>
-                        </RadioButton.Group>
-                        <RNText>
-                            {stringText.MediclaimIssued}
-                        </RNText>
-                        <RadioButton.Group
-                            onValueChange={newValue => setMediclaim(newValue)}
-                            value={mediclaim}
-                        >
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="yes" />
-                                <RNText>Yes</RNText>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="no" />
-                                <RNText>No</RNText>
-                            </View>
-                        </RadioButton.Group>
-                        <RNText>
-                            {stringText.underPIP}
-                        </RNText>
-                        <RadioButton.Group
-                            onValueChange={newValue => setunderPerformance(newValue)}
-                            value={underPerformance}
-                        >
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="yes" />
-                                <RNText>Yes</RNText>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="no" />
-                                <RNText>No</RNText>
-                            </View>
-                        </RadioButton.Group>
-                        <RNText>
-                            {stringText.UnderMetrnity}
-                        </RNText>
-                        <RadioButton.Group
-                            onValueChange={newValue => setUnderMaternity(newValue)}
-                            value={underMaternity}
-                        >
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="yes" />
-                                <RNText>Yes</RNText>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="no" />
-                                <RNText>No</RNText>
-                            </View>
-                        </RadioButton.Group>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.FirstPerformanceReview}
+                            </RNText>
+                            <RadioButton.Group
+                                onValueChange={newValue => setFirstPerfomance(newValue)}
+                                value={firstPerfomance}
+                            >
+                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                    <RadioButton value="1" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RadioButton value="0" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                </View>
+                            </RadioButton.Group>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.IdCardIssued}
+                            </RNText>
+                            <RadioButton.Group
+                                onValueChange={newValue => setIdCard(newValue)}
+                                value={idCard}
+                            >
+                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                    <RadioButton value="1" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RadioButton value="0" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                </View>
+                            </RadioButton.Group>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.MediclaimIssued}
+                            </RNText>
+                            <RadioButton.Group
+                                onValueChange={newValue => setMediclaim(newValue)}
+                                value={mediclaim}
+                            >
+                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                    <RadioButton value="1" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RadioButton value="0" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                </View>
+                            </RadioButton.Group>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.underPIP}
+                            </RNText>
+                            <RadioButton.Group
+                                onValueChange={newValue => setUnderPerformance(newValue)}
+                                value={underPerformance}
+                            >
+                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                    <RadioButton value="1" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RadioButton value="0" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                </View>
+                            </RadioButton.Group>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.UnderMetrnity}
+                            </RNText>
+                            <RadioButton.Group
+                                onValueChange={newValue => setUnderMaternity(newValue)}
+                                value={underMaternity}
+                            >
+                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                    <RadioButton value="1" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RadioButton value="0" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                </View>
+                            </RadioButton.Group>
+                        </View>
                         <RNText>
                             {stringText.MediclaimNumber}
                         </RNText>
                         <RNText style={styles.infoField}>
-                            GJH546F53HD2543H4GF34W
+                            {employeeInfo.mediclaim_no}
                         </RNText>
                         <View style={{ position: 'relative' }}>
                             <RenderTShirtSize />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusTShirtSize && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
@@ -310,7 +260,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusTShirtSize ? 'T-Shirt Size' : '...'}
                                 value={tShirtSize}
                                 onFocus={() => setIsFocusTShirtSize(true)}
                                 onBlur={() => setIsFocusTShirtSize(false)}
@@ -321,17 +271,17 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                             />
                         </View>
                         <View style={{ position: 'relative' }}>
-                            <RenderTypeOfRelieving />
+                            <RenderReferredBy />
                             <Dropdown
-                                style={[styles.dropdown, isFocusDesignationBand && { borderColor: color.DARK_BLUE }]}
+                                style={[styles.dropdown, isFocusReferredBy && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={managerData}
-                                maxHeight={300}
+                                data={managerDropDown.map(item => ({ label: item.info, value: item.id }))}
+                                maxHeight={150}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusDesignationBand ? 'Select item' : '...'}
+                                placeholder={!isFocusReferredBy ? 'Referred By' : '...'}
                                 value={referredBy}
                                 onFocus={() => setIsFocusReferredBy(true)}
                                 onBlur={() => setIsFocusReferredBy(false)}
