@@ -6,46 +6,26 @@ import { stringText } from "../../utils/constants/stringsText";
 import { RadioButton } from 'react-native-paper';
 import { Dropdown } from "react-native-element-dropdown";
 import { color } from "../../utils/constants/color";
-import AntDesign from "react-native-vector-icons/AntDesign"
 import { httpGet } from "../../utils/http";
 
 type EmployeeInfoScreen = {
     navigation: any
 }
 
-const designationData = [
-    { label: 'Technical Training Manager', value: '1' },
-    { label: 'Associate Software Developer', value: '2' },
-    { label: 'Account Manager (Telco Partner Manager)', value: '3' },
-    { label: 'Senior System Maintenance Specialist', value: '4' },
-]
-
-const designationBandData = [
-    { label: 'L1', value: '1' },
-    { label: 'L2', value: '2' }
-]
-
-const WeekendData = [
-    { label: 'Sunday', value: 'Sunday' },
-    { label: 'Monday', value: 'Monday' },
-    { label: 'Tuesday', value: 'Tuesday' },
-    { label: 'Wednesday', value: 'Wednesday' },
-    { label: 'Thursday', value: 'Thursday' },
-    { label: 'Friday', value: 'Friday' },
-    { label: 'Saturday', value: 'Saturday' }
-]
-
-const agreementData = [
-    { label: '24', value: '1' },
-    { label: '18', value: '2' },
-    { label: '12', value: '3' },
+const getAllTshirtSize = [
+    { label: "Select", value: 0 },
+    { label: "S", value: 1 },
+    { label: "M", value: 2 },
+    { label: "L", value: 3 },
+    { label: "XL", value: 4 },
+    { label: "XXL", value: 5 },
+    { label: "XXXL", value: 6 }
 ]
 
 const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     const [managerDropDown, setManagerDropDown] = useState<[]>([])
-    const [manager, setManager] = useState('')
     const [referredBy, setReferredBy] = useState(null)
-    const [tShirtSize, setTShirtSize] = useState('')
+    const [tShirtSize, setTShirtSize] = useState(null)
 
     const [firstPerfomance, setFirstPerfomance] = useState('')
     const [idCard, setIdCard] = useState('')
@@ -69,10 +49,8 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-
-
     const RenderTShirtSize = () => {
-        if (tShirtSize || isFocusTShirtSize) {
+        if (tShirtSize != null || isFocusTShirtSize) {
             return (
                 <RNText style={[styles.label, isFocusTShirtSize && { color: color.ACCENT_BLUE }]}>
                     T-Shirt Size
@@ -105,8 +83,9 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                     setMediclaim(employeeInfodata.mediclaim_issued.toString());
                     setUnderMaternity(employeeInfodata.under_maternity.toString());
                     setUnderPerformance(employeeInfodata.under_performance_review.toString());
-                    setReferredBy(employeeInfodata.referred_by)
-                }  
+                    setReferredBy(employeeInfodata.referred_by.toString())
+                    setTShirtSize(employeeInfodata.tshirt_size)
+                }
                 setFetching(false)
             })
             .catch((err) => {
@@ -126,7 +105,6 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
             })
     }, [])
 
-    // Get All Employee
     useEffect(() => {
         setFetching(true)
         httpGet(`/users/getAllEmployees`)
@@ -134,7 +112,6 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                 const managerData = JSON.parse(response)?.data;
                 if (managerData) {
                     setManagerDropDown(managerData)
-                    // console.log("Manager Data :- ", managerData);
                 }
                 setFetching(false)
             }
@@ -160,9 +137,6 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
             <ScrollView>
                 <View style={styles.container}>
                     <View style={styles.Info}>
-                        {/* <RNText style={styles.employeeTxt}>
-                            Employee Information
-                        </RNText> */}
                         <View style={{ gap: 5 }}>
                             <RNText>
                                 {stringText.FirstPerformanceReview}
@@ -243,20 +217,23 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 </View>
                             </RadioButton.Group>
                         </View>
-                        <RNText>
-                            {stringText.MediclaimNumber}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {employeeInfo.mediclaim_no}
-                        </RNText>
-                        <View style={{ position: 'relative' }}>
+                        <View style={{ gap: 5, marginBottom:10 }}>
+                            <RNText>
+                                {stringText.MediclaimNumber}
+                            </RNText>
+                            <RNText style={styles.infoField}>
+                                {employeeInfo.mediclaim_no}
+                            </RNText>
+                        </View>
+                        <View style={{ position: 'relative', marginBottom:10}}>
                             <RenderTShirtSize />
                             <Dropdown
                                 style={[styles.dropdown, isFocusTShirtSize && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={designationBandData}
+                                data={getAllTshirtSize}
+                                disable={true}
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
@@ -264,7 +241,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 value={tShirtSize}
                                 onFocus={() => setIsFocusTShirtSize(true)}
                                 onBlur={() => setIsFocusTShirtSize(false)}
-                                onChange={item => {
+                                onChange={(item: any) => {
                                     setTShirtSize(item.value);
                                     setIsFocusTShirtSize(false);
                                 }}
@@ -277,12 +254,13 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={managerDropDown.map(item => ({ label: item.info, value: item.id }))}
+                                data={managerDropDown?.map((data: any) => ({ label: data.info, value: data.userId }))}
+                                disable={true}
                                 maxHeight={150}
                                 labelField="label"
                                 valueField="value"
                                 placeholder={!isFocusReferredBy ? 'Referred By' : '...'}
-                                value={referredBy}
+                                value={{ label: managerDropDown[managerDropDown?.findIndex((set: any) => set.userId === employeeInfo.referred_by)]?.info, value: managerDropDown[managerDropDown?.findIndex((set: any) => set.userId === employeeInfo.referred_by)]?.userId }}
                                 onFocus={() => setIsFocusReferredBy(true)}
                                 onBlur={() => setIsFocusReferredBy(false)}
                                 onChange={item => {
@@ -291,7 +269,6 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 }}
                             />
                         </View>
-
                     </View>
                 </View>
             </ScrollView>
