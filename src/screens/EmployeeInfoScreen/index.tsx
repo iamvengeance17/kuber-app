@@ -161,6 +161,8 @@ const EmployeeInfoScreen = () => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
                     setEmployeeInfo(employeeInfodata)
+                    // console.log(employeeInfodata);
+
                 }
                 setFetching(false)
             }
@@ -183,9 +185,9 @@ const EmployeeInfoScreen = () => {
 
     return (
         <Tab.Navigator>
-            <Tab.Screen name="Tab1" component={EmployeeInfoView} />
-            <Tab.Screen name="Tab2" component={EmployeeInfoViewTab2} />
-            <Tab.Screen name="Tab3" component={EmployeeInfoViewTab3} />
+            <Tab.Screen name="Basic" component={EmployeeInfoView} />
+            <Tab.Screen name="Professional" component={EmployeeInfoViewTab2} />
+            <Tab.Screen name="Other" component={EmployeeInfoViewTab3} />
         </Tab.Navigator>
     )
 }

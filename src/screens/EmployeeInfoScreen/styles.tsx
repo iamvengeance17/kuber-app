@@ -17,7 +17,8 @@ const styles = StyleSheet.create({
     backgroundColor: color.WHITE,
     padding: 10,
     borderRadius: 5,
-    rowGap: 15
+    rowGap: 15,
+    paddingVertical:20
   },
   infoField: {
     borderWidth: 1,
