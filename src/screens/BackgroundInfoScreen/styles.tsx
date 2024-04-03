@@ -1,5 +1,5 @@
-import { StyleSheet } from "react-native";
-import { color } from "../../utils/constants/color";
+import { StyleSheet } from 'react-native';
+import { color } from '../../utils/constants/color';
 
 export const styles = StyleSheet.create({
     parentContainer: {
@@ -7,14 +7,23 @@ export const styles = StyleSheet.create({
         paddingHorizontal: 10,
         borderRadius: 5,
         rowGap: 15,
-        // margin: 10
+        flex: 1
+    },
+    tableTopTitleTextWrapper: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        padding: 6,
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        columnGap: 10,
+        paddingHorizontal: 16
     },
     title: {
         fontSize: 20,
         fontWeight: '800',
-        textAlign: "center",
+        textAlign: 'center',
         marginVertical: 10,
-        color: color.ACCENT_BLUE,
+        color: color.ACCENT_BLUE
     },
     mainContainer: {
         flex: 1,
@@ -22,20 +31,27 @@ export const styles = StyleSheet.create({
         rowGap: 15
     },
     cardContainer: {
-        backgroundColor: color.WHITE,
+        backgroundColor: color.ACCENT_BLUE,
         padding: 10,
-        paddingVertical: 20,
         borderRadius: 5,
         rowGap: 15,
         elevation: 5,
-        marginVertical: 5,
+        marginVertical: 4
+    },
+    seletedCard: {
+        backgroundColor: color.WHITE,
+        padding: 10,
+        borderRadius: 5,
+        rowGap: 15,
+        elevation: 5,
+        marginVertical: 4
+        // marginTop: -6
     },
     cardTitle: {
         color: color.BLACK,
         textAlign: 'center',
         fontSize: 16,
-        fontWeight: '600',
-        marginBottom: 10
+        fontWeight: '600'
     },
     lebelStyle: {
         marginLeft: 5,
@@ -46,17 +62,17 @@ export const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: color.BLACK,
         padding: 10,
-        borderRadius: 8,
+        borderRadius: 8
     },
     dropdown: {
         height: 50,
         borderColor: color.ACCENT_BLUE,
         borderWidth: 1,
         borderRadius: 10,
-        padding: 15,
+        padding: 15
     },
     icon: {
-        marginRight: 5,
+        marginRight: 5
     },
     label: {
         position: 'absolute',
@@ -65,16 +81,16 @@ export const styles = StyleSheet.create({
         top: -10,
         zIndex: 999,
         paddingHorizontal: 4,
-        fontSize: 14,
+        fontSize: 14
     },
     placeholderStyle: {
-        fontSize: 16,
+        fontSize: 16
     },
     selectedTextStyle: {
-        fontSize: 16,
+        fontSize: 16
     },
     iconStyle: {
         width: 20,
-        height: 20,
+        height: 20
     }
-})
+});
