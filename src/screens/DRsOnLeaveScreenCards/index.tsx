@@ -3,8 +3,8 @@ import DrsOnLeaveView from "./DRsOnLeaveView";
 import { httpGet } from "../../utils/http";
 import { httpPost } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
-import { SafeAreaView, ToastAndroid } from "react-native";
-import RNActivityIndicator from "../../component/Loader";
+import { ToastAndroid } from "react-native";
+import { log } from "react-native-reanimated";
 
 export type Props = {
     navigation: any;
@@ -20,7 +20,6 @@ interface LeaveDataType {
     name: string;
     service_request_id: number;
     status: number;
-    service_request_title:string;
 }
 
 
@@ -114,8 +113,8 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         httpGet(`/leaves/underlings?status=${status.value}&tID=${month.value}`)
             .then((response: any) => {
                 const data = JSON.parse(response);
-                setLeaveData(data.data)
-                setFetching(false);
+                setLeaveData(data.data.leaveData);
+                // setLeaveData(data.data);
             })
             .catch((err: any) => {
                 setFetching(false);
@@ -177,26 +176,22 @@ const DRsOnLeaveScreenCards = (props: Props) => {
     );
 
     return (
-        <SafeAreaView style={{ flex: 1 }}>
-            <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
-                monthDropDownData={monthDropDownData}
-                handelChangeMonth={handelChangeMonth}
-                handelChangeStatus={handelChangeStatus}
-                postLeaveStatus={postLeaveStatus}
-                status={status}
-                month={month}
-                errorHandlerClicked={errorHandlerClicked}
-                errorHandlerMessage={errorHandlerMessage}
-                errorHandlerVisibility={errorHandlerVisibility}
-                isVisible={actionPopupVisibility}
-                actionButtonClicked={actionButtonClicked}
-                navigation={navigation}
-                setActionPopupVisibility={setActionPopupVisibility}
-                leavdata={filteredListData}
-            />
-            <RNActivityIndicator animating={fetching} />
-        </SafeAreaView>
-
+        <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
+            monthDropDownData={monthDropDownData}
+            handelChangeMonth={handelChangeMonth}
+            handelChangeStatus={handelChangeStatus}
+            postLeaveStatus={postLeaveStatus}
+            status={status}
+            month={month}
+            errorHandlerClicked={errorHandlerClicked}
+            errorHandlerMessage={errorHandlerMessage}
+            errorHandlerVisibility={errorHandlerVisibility}
+            isVisible={actionPopupVisibility}
+            actionButtonClicked={actionButtonClicked}
+            navigation={navigation}
+            setActionPopupVisibility={setActionPopupVisibility}
+            leavdata={filteredListData}
+        />
     );
 };
 

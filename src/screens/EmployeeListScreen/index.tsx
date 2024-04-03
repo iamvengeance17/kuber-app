@@ -104,7 +104,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
                     value={searchQuery}
                 />
             </View>
-            <FlatList // Replaced ScrollView with FlatList
+            <FlatList 
                 data={listData.filter((item) =>
                     item.name.toLowerCase().includes(searchQuery.toLowerCase())
                 )}

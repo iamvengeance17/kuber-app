@@ -233,7 +233,20 @@ const EditServiceRequestsView = (props: Props) => {
             setChecked('drs');
         }
     };
-
+    const formatDate = (inputDate: string) => {
+        const date = new Date(inputDate);
+      
+        const day = date.getUTCDate();
+        const month = date.getUTCMonth() + 1;
+        const year = date.getUTCFullYear();
+      
+        const formattedDay = day < 10 ? `0${day}` : day;
+        const formattedMonth = month < 10 ? `0${month}` : month;
+      
+        const formattedDate = `${formattedDay}/${formattedMonth}/${year}`;
+      
+        return formattedDate;
+      }
     const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
     const [drsList, setDrsList] = useState<any>([]);
 
@@ -244,7 +257,6 @@ const EditServiceRequestsView = (props: Props) => {
 
     const [employeeError, SetEmployeeError] = useState<boolean>(false);
     const [projecGroupError, setProjectGroupError] = useState<boolean>(false);
-
     useEffect(() => {
         if (drsEmployeeData) {
             setDrsList(
@@ -508,13 +520,13 @@ const EditServiceRequestsView = (props: Props) => {
                                     checked === 'drs' &&
                                     drsList && (
                                         <>
-                                        
+
                                             <RNText style={styles.titleText}>
                                                 DR's List<RNText style={styles.importantSign}>*
+                                                </RNText>
                                             </RNText>
-                                            </RNText>
-                                           
-                                            
+
+
                                             <Dropdown
                                                 style={[
                                                     styles.dropDown,
@@ -806,6 +818,27 @@ const EditServiceRequestsView = (props: Props) => {
                             </RNText>
                         )}
                     </View>
+                    {serviceData?.id && (
+                        <>
+                            <View >
+                                <RNText style={styles.projectText}>
+                                    Created Date
+                                    <RNText style={styles.importantSign}>
+                                        *
+                                    </RNText>
+
+                                </RNText>
+                                <RNText style={[
+                                    styles.descriptionTextInput,
+                                    {
+                                        opacity: serviceData.description ? 0.5 : 1,
+                                        minHeight: 40,
+                                        paddingTop: 10
+                                    }
+                                ]}>{formatDate(serviceData?.created_at)}</RNText>
+                            </View>
+                        </>
+                    )}
                     {requestType?.value?.id == '80' &&
                         department?.value?.id == '3' ? (
                         <>

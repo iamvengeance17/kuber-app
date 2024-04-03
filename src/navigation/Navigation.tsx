@@ -15,7 +15,6 @@ import { useRoute } from '@react-navigation/native';
 import Login from '../screens/loginscreen/index';
 import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
-import ServiceRequests from '../screens/ServiceRequestScreens/ServiceRequestsScreen';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
 import { TouchableOpacity, View, Platform, Keyboard } from 'react-native';
@@ -37,7 +36,6 @@ import { stringText } from '../utils/constants/stringsText';
 import AttendanceHistoryScreen from '../screens/AttendanceHistoryScreen';
 import ViewAttendanceLogsScreen from '../screens/ViewAttendanceLogScreen/index';
 import EditServiceRequests from '../screens/EditServiceRequests';
-import ServiceRequestsScreen2 from '../screens/ServiceRequestScreens/ServiceRequestScreen2';
 import ServiceRequestsScreenCards from '../screens/ServiceRequestScreens/ServiceRequestsScreenCards/';
 import LeavesDetailsScreen from '../screens/LeavesDetails';
 import EmplyeeTreeScreen from '../screens/EmplyeeTreeScreen';
@@ -340,51 +338,6 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-            {/* <Drawer.Screen
-                name={navigationStringText.ServiceRequests}
-                component={ServiceRequestsNavigation}
-                options={{
-                    drawerIcon: ({}) => (
-                        <RNDrawer
-                            source={require('../assets/Images/SRIcon.png')}
-                        />
-                    ),
-                    headerShown: false,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [
-                        {
-                            fontSize: 14,
-                            fontFamily: 'Poppins-Regular'
-                        },
-                        Platform.OS === 'ios' && { fontWeight: '400' }
-                    ]
-                }}
-            /> */}
-            {/* <Drawer.Screen
-                name={navigationStringText.ServiceRequests2}
-                component={ServiceRequestsNavigation2}
-                options={{
-                    drawerIcon: ({ }) => (
-                        <RNDrawer
-                            source={require('../assets/Images/SRIcon.png')}
-                        />
-                    ),
-                    headerShown: false,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [{
-                        fontSize: 14,
-                        fontFamily: 'Poppins-Regular'
-                    }, Platform.OS === 'ios' && { fontWeight: '400' }]
-                }}
-            /> */}
             {DRSCount > 0 &&
                 <>
                     <Drawer.Screen
@@ -459,7 +412,7 @@ const NavigationDrawer = (props: any) => {
                 </>
             }
 
-            {/* <Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
@@ -490,7 +443,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
             <Drawer.Screen
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
@@ -523,7 +476,7 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-            {/* <Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.BackgroundInfo}
                 component={BackgroundInfo}
                 options={{
@@ -554,9 +507,9 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
 
-            {/* <Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.AssetDetails}
                 component={AssetDetails}
                 options={{
@@ -587,11 +540,11 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
 
-            {/* <Drawer.Screen
-                name={navigationStringText.DRsOnLeave}
-                component={DRsOnLeave}
+            <Drawer.Screen
+                name={navigationStringText.LeavesDetails}
+                component={LeaveAccrualReport}
                 options={{
                     drawerIcon: ({}) => (
                         <RNDrawer
@@ -612,7 +565,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
 
         </Drawer.Navigator>
     );
@@ -1105,6 +1058,7 @@ const ServiceRequestsNavigationCardsScreen = (props: any) => {
 // />;
 //     );
 //  };
+
 const EmployeeTreeDetails = (props: any) => {
     const { navigation } = props;
 
@@ -1219,6 +1173,7 @@ const EmployeeTreeDetails = (props: any) => {
 //         </Stack.Navigator>
 //     );
 // };
+
 const DRsOnLeaveCards = (props: any) => {
     const { navigation } = props;
 
@@ -1406,6 +1361,45 @@ const AssetDetails = (props: any) => {
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.AssetDetails}
+                            </RNText>
+                        </View>
+                    )
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
+const LeaveAccrualReport = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name={navigationStringText.LeavesDetails}
+                component={LeavesDetailsScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => {
+                                navigation.openDrawer(), Keyboard.dismiss();
+                            }}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo
+                                name="menu"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: (props) => (
+                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.LeavesDetails}
                             </RNText>
                         </View>
                     )

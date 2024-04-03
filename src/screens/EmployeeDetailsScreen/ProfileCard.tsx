@@ -5,6 +5,7 @@ import styles from './styles';
 import RNImage from '../../component/RNImage';
 
 const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
+
     return (
         <View style={styles.cardWrapper}>
             {empData?.image_path ? (
@@ -27,9 +28,9 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                     ]}
                 ></View>
             )}
-            {empData?.employee_id ? (
+            {empData?.DRSEmployees?.userDetails?.designation ? (
                 <RNText style={styles.subTitle}>
-                    Emp ID: {empData?.employee_id}
+                     {empData?.DRSEmployees?.userDetails?.designation}
                 </RNText>
             ) : (
                 <View
@@ -50,9 +51,9 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 }}
             >
                 <View style={styles.placeHolderValueWrapper}>
-                    {empData?.email ? (
+                    {empData?.DRSEmployees?.userDetails?.email ? (
                         <RNText style={styles.PlaceValue}>
-                            {empData?.email}
+                            {empData?.DRSEmployees?.userDetails?.email}
                         </RNText>
                     ) : (
                         <View
