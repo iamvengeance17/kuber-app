@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
         backgroundColor: color.OFF_WHITE
     },
     proileImgWrapper: {
-        width: 80,
+        width: "25%",
         height: 80,
         borderRadius: 200,
         overflow: 'hidden',
@@ -73,7 +73,8 @@ const styles = StyleSheet.create({
     designationText: {
         fontSize: 14,
         color: color.BLACK,
-        fontStyle: 'italic'
+        fontStyle: 'italic',
+        width:'80%'
     },
     iconDetailsWrapper:{
         flexDirection:'row',

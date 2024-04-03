@@ -32,7 +32,7 @@ const EmployeeCard: React.FC<{
                         />
                     )}
                 </View>
-                <View style={{ gap: 6 }}>
+                <View style={{ gap: 6,width:"75%" }}>
                     <RNText style={styles.nameText}>{name}</RNText>
                     <RNText style={styles.designationText}>
                         Emp ID: {empId}
@@ -56,7 +56,7 @@ const EmployeeCard: React.FC<{
                             size={16}
                             color={color.BLACK + 60}
                         />
-                        <RNText style={styles.designationText}>
+                        <RNText style={[styles.designationText,]}>
                             {email}
                         </RNText>
                     </View>

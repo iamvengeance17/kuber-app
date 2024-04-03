@@ -426,7 +426,10 @@ const EditServiceRequests = (props: Props) => {
                 ) {
                     newErrors[field] = `Please select the ${label}`;
                     isValid = false;
-                } else {
+                } else if(field==='title' || field === 'description'){
+                    newErrors[field]= `Please enter the ${label}`;
+
+                }else {
                     newErrors[field] = `Please select the ${label}`;
                     isValid = false;
                 }
