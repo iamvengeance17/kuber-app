@@ -8,12 +8,20 @@ import Ionic from 'react-native-vector-icons/FontAwesome5';
 import { httpGet } from '../../../utils/http';
 import { stringText } from '../../../utils/constants/stringsText';
 
+const statusData = [
+    { label: "Open", value: 1 },
+    { label: "In progress", value: 2 },
+    { label: "Won't fix", value: 4 },
+    { label: "Closed", value: 5 },
+    { label: "Re-open", value: 6 }
+];
+
 const ServiceRequestCard: React.FC<{
     serviceRequestData: ServiceDataTypes;
     GoToEditServiceRequests: (srId: string) => void;
 }> = ({ serviceRequestData, GoToEditServiceRequests }) => {
 
-    
+
     return (
         <View
             key={serviceRequestData?.id}
@@ -32,14 +40,14 @@ const ServiceRequestCard: React.FC<{
                                 {serviceRequestData?.priority == 0
                                     ? 'Low'
                                     : serviceRequestData?.priority == 1
-                                    ? 'Normal'
-                                    : serviceRequestData?.priority == 2
-                                    ? 'High'
-                                    : serviceRequestData?.priority == 3
-                                    ? 'Urgent'
-                                    : serviceRequestData?.priority == 4
-                                    ? 'Immediate'
-                                    : 'NA'}
+                                        ? 'Normal'
+                                        : serviceRequestData?.priority == 2
+                                            ? 'High'
+                                            : serviceRequestData?.priority == 3
+                                                ? 'Urgent'
+                                                : serviceRequestData?.priority == 4
+                                                    ? 'Immediate'
+                                                    : 'NA'}
                             </RNText>
                         </View>
                     </View>
@@ -57,29 +65,30 @@ const ServiceRequestCard: React.FC<{
                 </View>
                 <View style={styles.lineBreak} />
                 <View style={styles.serviceRequestsCardRightContent}>
-                    
+
                     <View
                         style={[
                             styles.priorityWrapper,
                             {
                                 opacity:
-                                    serviceRequestData?.status == 1 ? 0.4 : 1
+                                    serviceRequestData?.status != 1 ? 0.4 : 1
                             }
                         ]}
                     >
                         <RNText style={styles.priorityText}>
-                            {serviceRequestData?.status == 0 ? 'Open' : 'Closed'}
+                            {/* {serviceRequestData?.status == 1 ? 'Open' : 'Closed'} */}
+                            {statusData[statusData.findIndex((val: any)=> val.value == serviceRequestData?.status)].label}
                         </RNText>
                     </View>
                     <TouchableOpacity
-                    activeOpacity={0.8}
-                    onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
-                        style={{gap:10,paddingHorizontal:12}}
+                        activeOpacity={0.8}
+                        onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
+                        style={{ gap: 10, paddingHorizontal: 12 }}
                     >
-                    <View style={[styles.flexRow, { opacity: 0.6,marginTop:8}]}>
-                        <RNText style={styles.createdAtText}>View More</RNText>
-                        <Ionic name="greater-than" color={color.ACCENT_BLUE} />
-                    </View>
+                        <View style={[styles.flexRow, { opacity: 0.6, marginTop: 8 }]}>
+                            <RNText style={styles.createdAtText}>View More</RNText>
+                            <Ionic name="greater-than" color={color.ACCENT_BLUE} />
+                        </View>
                     </TouchableOpacity>
                 </View>
             </View>

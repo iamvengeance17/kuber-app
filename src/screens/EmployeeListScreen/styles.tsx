@@ -43,14 +43,15 @@ const styles = StyleSheet.create({
         fontSize:16,
     },
     detailsWrapper:{
-        margin:10
+        margin:10,
+        width:'70%'
     },
     nameText: {
         fontSize: 18,
         color: color.BLACK,
         fontWeight:'500',
         // flexWrap:'wrap',
-        width:"80%",
+        width:"95%",
     },
     designationText: {
         fontSize: 14,

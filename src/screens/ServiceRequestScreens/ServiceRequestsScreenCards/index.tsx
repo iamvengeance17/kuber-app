@@ -165,7 +165,6 @@ const ServiceRequestsScreenCards = (props: Props) => {
             httpGet(url)
                 .then((response: any) => {
                     const srData = JSON.parse(response)?.data?.data;
-
                     setFilteredData((prevData) => [...prevData, ...srData]);
                     setPage(nextPage);
                     setFetchingLoadMore(false);

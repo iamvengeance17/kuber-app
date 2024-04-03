@@ -51,7 +51,7 @@ const EmployeeTreeView = (props: Props) => {
                         profile={drsData.managerDetails.imagePath}
                         isAdmin={true}
                     />
-                )}
+                )}                
                 {drsData.managerDetails.employeeId && (
                     <EmployeeCard
                         GoToLeavesScreen={GoToLeavesScreen}

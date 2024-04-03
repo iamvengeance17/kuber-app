@@ -83,8 +83,11 @@ const priorityData = [
 ];
 
 const statusData = [
-    { label: 'Open', value: '0' },
-    { label: 'Close', value: '1' }
+    { label: "Open", value: 1 },
+    { label: "In progress", value: 2 },
+    { label: "Won't fix", value: 4 },
+    { label: "Closed", value: 5 },
+    { label: "Re-open", value: 6 }
 ];
 
 const EditServiceRequests = (props: Props) => {
@@ -241,57 +244,57 @@ const EditServiceRequests = (props: Props) => {
         if (srId) {
             getSrDataById(srId);
             httpGet(`/department`)
-            .then((response: any) => {
-                const departments = JSON.parse(response)?.data;
-                setDepartmentData(departments);
-                setServiceDataInput({
-                    ...serviceDataInput,
-                    department: departments[0]
+                .then((response: any) => {
+                    const departments = JSON.parse(response)?.data;
+                    setDepartmentData(departments);
+                    setServiceDataInput({
+                        ...serviceDataInput,
+                        department: departments[0]
+                    });
+                    setFetching(false);
+                })
+                .catch((err) => {
+                    setFetching(false);
+                    if (
+                        err?.response?.data?.message !== undefined &&
+                        err?.response?.data?.message !== null &&
+                        err?.response?.data?.message !== ''
+                    ) {
+                        errorHandlerClicked(true, err?.response?.data?.message);
+                    } else {
+                        errorHandlerClicked(
+                            true,
+                            `${stringText.SomethingWentwrong}`
+                        );
+                    }
                 });
-                setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
-                } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            });
-        }else{
-        httpGet(`/department`)
-            .then((response: any) => {
-                const departments = JSON.parse(response)?.data;
-                setDepartmentData(departments);
-                setServiceDataInput({
-                    ...serviceDataInput,
-                    department: departments[0]
+        } else {
+            httpGet(`/department`)
+                .then((response: any) => {
+                    const departments = JSON.parse(response)?.data;
+                    setDepartmentData(departments);
+                    setServiceDataInput({
+                        ...serviceDataInput,
+                        department: departments[0]
+                    });
+                    getDepartmentById(departments[0].id);
+                    setFetching(false);
+                })
+                .catch((err) => {
+                    setFetching(false);
+                    if (
+                        err?.response?.data?.message !== undefined &&
+                        err?.response?.data?.message !== null &&
+                        err?.response?.data?.message !== ''
+                    ) {
+                        errorHandlerClicked(true, err?.response?.data?.message);
+                    } else {
+                        errorHandlerClicked(
+                            true,
+                            `${stringText.SomethingWentwrong}`
+                        );
+                    }
                 });
-                getDepartmentById(departments[0].id);
-                setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
-                } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            });
         }
     }, []);
 
@@ -361,21 +364,17 @@ const EditServiceRequests = (props: Props) => {
         } else if (monthsDiff >= 1) {
             return `${monthsDiff} ${monthsDiff === 1 ? 'month' : 'months'} ago`;
         } else if (weeksDiff >= 1) {
-            return `${Math.floor(weeksDiff)} ${
-                Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
-            } ago`;
+            return `${Math.floor(weeksDiff)} ${Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
+                } ago`;
         } else if (daysDiff >= 1) {
-            return `${Math.floor(daysDiff)} ${
-                Math.floor(daysDiff) === 1 ? 'day' : 'days'
-            } ago`;
+            return `${Math.floor(daysDiff)} ${Math.floor(daysDiff) === 1 ? 'day' : 'days'
+                } ago`;
         } else if (hoursDiff >= 1) {
-            return `${Math.floor(hoursDiff)} ${
-                Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
-            } ago`;
+            return `${Math.floor(hoursDiff)} ${Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
+                } ago`;
         } else if (minutesDiff >= 1) {
-            return `${Math.floor(minutesDiff)} ${
-                Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
-            } ago`;
+            return `${Math.floor(minutesDiff)} ${Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
+                } ago`;
         } else {
             return 'Just now';
         }
@@ -640,7 +639,6 @@ const EditServiceRequests = (props: Props) => {
             refresh: true
         });
     };
-
     const getSrDataById = (srId: string) => {
         setFetching(true);
         httpGet(`service-request?id=${srId}`)
@@ -649,20 +647,20 @@ const EditServiceRequests = (props: Props) => {
                 setServiceData(srData);
                 setPriority(
                     priorityData[
-                        priorityData.findIndex(
-                            (item) =>
-                                item.value.toString() ===
-                                srData.priority.toString()
-                        )
+                    priorityData.findIndex(
+                        (item) =>
+                            item.value.toString() ===
+                            srData.priority.toString()
+                    )
                     ]
                 );
                 setCurrentStatus(
                     statusData[
-                        statusData.findIndex(
-                            (item) =>
-                                item.value.toString() ===
-                                srData?.status.toString()
-                        )
+                    statusData.findIndex(
+                        (item) =>
+                            item.value.toString() ===
+                            srData?.status.toString()
+                    )
                     ]
                 );
                 getDepartmentById(srData.department.id);

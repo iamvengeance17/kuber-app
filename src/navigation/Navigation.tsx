@@ -412,7 +412,7 @@ const NavigationDrawer = (props: any) => {
                 </>
             }
 
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
@@ -443,7 +443,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />
+            /> */}
             <Drawer.Screen
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
@@ -458,6 +458,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
+                    unmountOnBlur:true,
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -476,7 +477,7 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name={navigationStringText.BackgroundInfo}
                 component={BackgroundInfo}
                 options={{
@@ -565,7 +566,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />
+            /> */}
 
         </Drawer.Navigator>
     );

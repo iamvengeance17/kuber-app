@@ -20,8 +20,11 @@ import RNText from '../../../component/RNText';
 
 const statusTypeData = [
     { label: 'All', value: -1 },
-    { label: 'Closed', value: 1 },
-    { label: 'Open', value: 0 }
+    { label: "Open", value: 1 },
+    { label: "In progress", value: 2 },
+    { label: "Won't fix", value: 4 },
+    { label: "Closed", value: 5 },
+    { label: "Re-open", value: 6 }
 ];
 
 const priorityTypeData = [

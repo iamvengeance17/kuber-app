@@ -383,8 +383,9 @@ const EditServiceRequestsView = (props: Props) => {
                             ]}
                             data={requestTypeDataFromDB}
                             placeholderStyle={{ color: color.BLACK }}
-                            itemTextStyle={{ color: color.BLACK }}
+                            itemTextStyle={{ color: color.BLACK}}
                             selectedTextStyle={{ color: color.BLACK }}
+                            selectedTextProps={{numberOfLines:1}}
                             maxHeight={600}
                             labelField="label"
                             valueField="value"
@@ -750,7 +751,7 @@ const EditServiceRequestsView = (props: Props) => {
                                 { opacity: serviceData.title ? 0.5 : 1 }
                             ]}
                             placeholder={stringText.EnterTitle}
-                            numberOfLines={1}
+                            multiline={true}
                             editable={serviceData.title ? false : true}
                             value={
                                 serviceData.id

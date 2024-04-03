@@ -30,7 +30,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
             )}
             {empData?.DRSEmployees?.userDetails?.designation ? (
                 <RNText style={styles.subTitle}>
-                     {empData?.DRSEmployees?.userDetails?.designation}
+                    {empData?.DRSEmployees?.userDetails?.designation}
                 </RNText>
             ) : (
                 <View
@@ -92,6 +92,26 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 }}
             >
                 <View style={styles.placeHolderValueWrapper}>
+                    {empData?.employee_id ? (
+                        <>
+                            <RNText style={styles.placeHolder}>
+                                Employee ID
+                            </RNText>
+                            <RNText style={styles.PlaceValue}>
+                                {empData?.employee_id}
+                            </RNText>
+                        </>
+                    ) : (
+                        <View
+                            style={[
+                                styles.titleSkeleton,
+                                { padding: 12, width: '40%' }
+                            ]}
+                        ></View>
+                    )}
+                </View>
+                <View style={styles.placeHolderValueWrapper}>
+
                     {empData?.officeTime ? (
                         <>
                             <RNText style={styles.placeHolder}>
@@ -126,7 +146,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                                 Office Location
                             </RNText>
                             <RNText style={styles.PlaceValue}>
-                                {empData?.companyLocationName===null ?'-': empData?.companyLocationName}
+                                {empData?.companyLocationName === null ? '-' : empData?.companyLocationName}
                             </RNText>
                         </>
                     ) : (
@@ -182,7 +202,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                             </RNText>
                             <RNText style={styles.PlaceValue}>
                                 {new Date(
-                                    empData?.official_birth_date === null || empData?.official_birth_date == undefined ? '-': empData.official_birth_date
+                                    empData?.official_birth_date === null || empData?.official_birth_date == undefined ? '-' : empData.official_birth_date
                                 ).toLocaleDateString()}
                             </RNText>
                         </>
@@ -211,7 +231,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                             </RNText>
                             <RNText style={styles.PlaceValue}>
                                 {new Date(
-                                    empData?.birth_date === null || empData?.birth_date == undefined? '-': empData.birth_date
+                                    empData?.birth_date === null || empData?.birth_date == undefined ? '-' : empData.birth_date
                                 ).toLocaleDateString()}
                             </RNText>
                         </>
