@@ -383,7 +383,7 @@ const EditServiceRequestsView = (props: Props) => {
                             ]}
                             data={requestTypeDataFromDB}
                             placeholderStyle={{ color: color.BLACK }}
-                            itemTextStyle={{ color: color.BLACK}}
+                            itemTextStyle={{ color: color.BLACK,}}
                             selectedTextStyle={{ color: color.BLACK }}
                             selectedTextProps={{numberOfLines:1}}
                             maxHeight={600}

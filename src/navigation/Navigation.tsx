@@ -130,12 +130,12 @@ const NavigationDrawer = (props: any) => {
         return (
             <View style={styles.mainView}>
                 <View style={styles.viewImg}>
-                    <View>
+                    <View style={{alignSelf:'center'}}>
                         <RNImage source={{ uri: empImg }} style={styles.Img} />
                     </View>
                     <View style={styles.TextView}>
                         <RNText style={styles.textname}>
-                            {namedisplay} {surnamedisplay}
+                           {`${namedisplay} ${surnamedisplay}`}
                         </RNText>
                         <RNText style={styles.textname1}>
                             {stringText.EmpText} {empdisplay}

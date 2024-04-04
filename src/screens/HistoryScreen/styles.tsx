@@ -12,6 +12,7 @@ const styles = StyleSheet.create({
         gap:10,
         flex: 1,
         marginVertical:10,
+        width: '50%'
     },
     containerView: {
         flexDirection: 'row'
@@ -28,7 +29,7 @@ const styles = StyleSheet.create({
     inputText: {
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
-        width: 150,
+        width: '80%',
         paddingTop:10,
         height: 39,
         borderRadius: 5,
@@ -37,6 +38,7 @@ const styles = StyleSheet.create({
         color: color.GREY_COLOR,
         fontFamily: 'Poppins-Regular',
         paddingLeft:5,
+        
     },
     TextImg: {
         flexDirection: 'row',
@@ -46,7 +48,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         gap:20,
-        paddingHorizontal:16
+        paddingHorizontal:16,
+        flexWrap:'wrap',
+        width:'100%'
     },
     TextImg1: {
         flexDirection: 'row',

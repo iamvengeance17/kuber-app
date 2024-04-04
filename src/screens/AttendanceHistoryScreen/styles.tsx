@@ -15,6 +15,7 @@ const styles = StyleSheet.create({
         gap:10,
         flex: 1,
         marginVertical:10,
+        width:'50%'
     },
     datePickerLable: {
         fontSize: 18,
@@ -24,7 +25,7 @@ const styles = StyleSheet.create({
     inputText: {
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
-        width: 150,
+        width: "80%",
         paddingTop:10,
         height: 39,
         borderRadius: 5,
@@ -74,7 +75,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         gap:20,
-        paddingHorizontal:16
+        paddingHorizontal:16,
+        flexWrap:'wrap'
     },
     TextImg1: {
         flexDirection: 'row',

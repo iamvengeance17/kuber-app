@@ -23,7 +23,8 @@ const styles = StyleSheet.create({
     TextView: {
         textAlign: 'center',
         marginTop: 20,
-        marginLeft: 20
+        marginLeft: 6,
+        width:'70%',
     },
     drawerImg: {
         marginHorizontal: -15
@@ -52,7 +53,8 @@ const styles = StyleSheet.create({
     textname: {
         color: color.GREY_COLOR,
         fontSize: 14,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',
+        width:'100%',
     },
     textname1: {
         color: color.GREAYSCALE,

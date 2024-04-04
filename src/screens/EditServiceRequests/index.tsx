@@ -215,7 +215,7 @@ const EditServiceRequests = (props: Props) => {
     );
 
     const requestTypeDataFromDB = requestTypeData.map((item: requestType) => ({
-        label: item.title,
+        label: item.title?.replace(/\n/g,''),
         value: item
     }));
 

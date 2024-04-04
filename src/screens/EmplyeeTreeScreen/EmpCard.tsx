@@ -46,7 +46,7 @@ const EmployeeCard: React.FC<{
                             size={16}
                             color={color.BLACK + 60}
                         />
-                        <RNText style={styles.designationText}>
+                        <RNText style={styles.contactText}>
                             {phone}
                         </RNText>
                     </View>
@@ -56,7 +56,7 @@ const EmployeeCard: React.FC<{
                             size={16}
                             color={color.BLACK + 60}
                         />
-                        <RNText style={[styles.designationText,]}>
+                        <RNText style={[styles.contactText,]}>
                             {email}
                         </RNText>
                     </View>

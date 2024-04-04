@@ -74,7 +74,13 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: color.BLACK,
         fontStyle: 'italic',
-        width:'80%'
+        width:'95%',
+    },
+    contactText: {
+        fontSize: 14,
+        color: color.BLACK,
+        fontStyle: 'italic',
+        width:'85%',
     },
     iconDetailsWrapper:{
         flexDirection:'row',

@@ -77,7 +77,7 @@ const ServiceRequestCard: React.FC<{
                     >
                         <RNText style={styles.priorityText}>
                             {/* {serviceRequestData?.status == 1 ? 'Open' : 'Closed'} */}
-                            {statusData[statusData.findIndex((val: any)=> val.value == serviceRequestData?.status)].label}
+                            {statusData[statusData.findIndex((val: any)=> val.value == serviceRequestData?.status)]?.label}
                         </RNText>
                     </View>
                     <TouchableOpacity
