@@ -183,9 +183,9 @@ const EmployeeInfoScreen = () => {
 
     return (
         <Tab.Navigator>
-            <Tab.Screen name="Tab1" component={EmployeeInfoView} />
-            <Tab.Screen name="Tab2" component={EmployeeInfoViewTab2} />
-            <Tab.Screen name="Tab3" component={EmployeeInfoViewTab3} />
+            <Tab.Screen name="Basic Information" component={EmployeeInfoView} />
+            <Tab.Screen name="Professional Information" component={EmployeeInfoViewTab2} />
+            <Tab.Screen name="Other Information" component={EmployeeInfoViewTab3} />
         </Tab.Navigator>
     )
 }
