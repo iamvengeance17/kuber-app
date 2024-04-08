@@ -436,7 +436,7 @@ const EditServiceRequests = (props: Props) => {
             }
 
             if (field === 'title' && data[field]) {
-                const regex = /^[a-zA-Z0-9\s]+$/;
+                const regex = /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                 const isValidFormat = regex.test(data[field]);
                 const startsWithSpace = /^\s/.test(data[field]);
 
