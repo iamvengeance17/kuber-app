@@ -17,7 +17,7 @@ import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
-import { TouchableOpacity, View, Platform, Keyboard } from 'react-native';
+import { TouchableOpacity, View, Platform, Keyboard, LayoutAnimation } from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -63,15 +63,15 @@ const NavigationDrawer = (props: any) => {
     const [empdisplay, setEmpisplay] = useState<string | null>();
     const [empImg, setEmpImg] = useState<string>();
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
-    const [logoutPopupVisibility, setLogoutPopupVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [logoutPopupVisibility, setLogoutPopupVisibility] = useState<boolean>(false);
     const [DRSCount, setDRSCount] = useState<number>(0);
+    const [menuOption, setMenuOption] = useState<boolean>(false)
 
     const logoutButtonClicked = (isVisible: boolean) => {
         setLogoutPopupVisibility(!isVisible);
     };
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -79,6 +79,7 @@ const NavigationDrawer = (props: any) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+
     useEffect(() => {
         httpGet('/users/user')
             .then(async (response: any) => {
@@ -127,6 +128,26 @@ const NavigationDrawer = (props: any) => {
             }
         };
 
+        const menuList = [
+            {
+                title: navigationStringText.EmployeeInfo,
+                icon: require('../assets/Images/EmployeeInfo.png'),
+                route: EmployeeInfo,
+                screenName: navigationStringText.EmployeeInfoScreen
+            },
+            {
+                title: navigationStringText.EmployeeList,
+                icon: require('../assets/Images/EmployeeList.png'),
+                route: EmployeeList,
+                screenName: navigationStringText.EmployeeListScreen
+            },
+            {
+                title: navigationStringText.BackgroundInfo,
+                icon: require('../assets/Images/BackgrundInfo.png'),
+                route: BackgroundInfo,
+                screenName: navigationStringText.BackgroundInfoScreen
+            }
+        ]
         return (
             <View style={styles.mainView}>
                 <View style={styles.viewImg}>
@@ -149,7 +170,60 @@ const NavigationDrawer = (props: any) => {
                     }}
                 >
                     <DrawerItemList {...props} />
+
+
+                    <TouchableOpacity
+                        onPress={() => {
+                            setMenuOption(!menuOption)
+                        }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', }}>
+                            <RNDrawer
+                                source={require('../assets/Images/EmployeeInfo.png')}
+                                style={{
+                                    opacity: calculateOpacity(
+                                        navigationStringText.EmployeeInfo
+                                    ),
+                                    padding: 18
+                                }}
+                            />
+                            <RNText style={{
+                                fontSize: 14,
+                                fontFamily: 'Poppins-Regular',
+                                paddingHorizontal: 15,
+                                opacity: calculateOpacity(
+                                    navigationStringText.EmployeeInfo
+                                )
+                            }}>
+                                {navigationStringText.EmployeePortal}
+                            </RNText>
+                        </View>
+
+                        {menuOption == true &&
+                            (menuList.map((subMenu, index) => (
+                                <TouchableOpacity key={index}
+                                    onPress={() => {
+                                        navigation.navigate(subMenu.title);
+                                    }}>
+                                    <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 30, gap: 15 }}>
+                                        <RNDrawer
+                                            source={subMenu.icon}
+                                            style={{
+                                                opacity: calculateOpacity(
+                                                    subMenu.title
+                                                ),
+                                                padding: 18
+                                            }}
+                                        />
+                                        <RNText >{subMenu.title}</RNText>
+                                    </View>
+                                </TouchableOpacity>
+                            ))
+                            )
+                        }
+
+                    </TouchableOpacity>
                 </DrawerContentScrollView>
+
 
                 <View style={styles.viewLogOut}>
                     <TouchableOpacity
@@ -178,7 +252,7 @@ const NavigationDrawer = (props: any) => {
                     navigation={navigation}
                     setLogoutPopupVisibility={setLogoutPopupVisibility}
                 />
-            </View>
+            </View >
         );
     }
 
@@ -309,7 +383,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.ServiceRequests}
                 component={ServiceRequestsNavigationCardsScreen}
                 options={{
-                    unmountOnBlur:true,
+                    unmountOnBlur: true,
                     drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/SRIcon.png')}
@@ -380,7 +454,7 @@ const NavigationDrawer = (props: any) => {
                         name={navigationStringText.DRsOnLeaveCards}
                         component={DRsOnLeaveCards}
                         options={{
-                            unmountOnBlur:true,
+                            unmountOnBlur: true,
                             drawerIcon: ({ }) => (
                                 <RNDrawer
                                     source={require('../assets/Images/LeavesIcon.png')}
@@ -412,7 +486,7 @@ const NavigationDrawer = (props: any) => {
                 </>
             }
 
-            <Drawer.Screen
+            {false && <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
@@ -443,7 +517,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />
+            />}
             <Drawer.Screen
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
@@ -547,7 +621,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.LeavesDetails}
                 component={LeaveAccrualReport}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/LeavesIcon.png')}
                         />
@@ -598,6 +672,21 @@ const Navigation = (navigation: any) => {
                     component={EmployeeDetailsScreen}
                     options={{ headerShown: false }}
                 />
+                {/* <Stack.Screen
+                    name={navigationStringText.EmployeeInfo}
+                    component={EmployeeInfo}
+                    options={{ headerShown: false}}
+                />
+                <Stack.Screen
+                    name={navigationStringText.EmployeeList}
+                    component={EmployeeList}
+                    options={{ headerShown: false}}
+                />
+                <Stack.Screen
+                    name={navigationStringText.BackgroundInfo}
+                    component={BackgroundInfo}
+                    options={{ headerShown: false}}
+                /> */}
             </Stack.Navigator>
         </NavigationContainer>
     );

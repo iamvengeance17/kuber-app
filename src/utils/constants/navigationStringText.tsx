@@ -28,10 +28,11 @@ export const navigationStringText = {
     EmployeeList:"Employee List",
     EmployeeListScreen:"EmployeeListScreen",
     EmployeeInfo:"Employee Info",
-    EmployeeInfoScreen:"Employee Info",
+    EmployeeInfoScreen:"EmployeeInfoScreen",
     BackgroundInfo:"Background Info",
     BackgroundInfoScreen:"BackgroundInfoScreen",
     AssetDetails:"Asset Details",
     AssetDetailsScreen:"AssetDetailsScreen",
     EmployeeDetails:"Employee Details",
+    EmployeePortal: "Employee Portal",
 }
