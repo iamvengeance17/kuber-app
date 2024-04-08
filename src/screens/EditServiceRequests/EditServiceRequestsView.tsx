@@ -1055,19 +1055,17 @@ const EditServiceRequestsView = (props: Props) => {
                                         drsEmpSelected.value != ''
                                     ) {
                                         handelSave(serviceDataInput);
-                                        ToastAndroid.show(
-                                            'Successfully created the Service Request.',
-                                            ToastAndroid.SHORT
-                                        );
+                                        successToast(
+                                            'Successfully created the Service Request.');
+                                            
                                     } else {
                                         SetEmployeeError(true);
                                     }
                                 } else {
                                     handelSave(serviceDataInput);
-                                    ToastAndroid.show(
-                                        'Successfully created the Service Request.',
-                                        ToastAndroid.SHORT
-                                    );
+                                    successToast(
+                                        'Successfully created the Service Request.');
+                                  
                                 }
                             }}
                             style={styles.createButton}
