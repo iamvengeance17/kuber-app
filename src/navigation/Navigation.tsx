@@ -412,7 +412,7 @@ const NavigationDrawer = (props: any) => {
                 </>
             }
 
-            {/* <Drawer.Screen
+             {/* <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
@@ -508,7 +508,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />
+            /> 
 
             <Drawer.Screen
                 name={navigationStringText.AssetDetails}

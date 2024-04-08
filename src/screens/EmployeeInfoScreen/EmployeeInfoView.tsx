@@ -25,7 +25,7 @@ const EmployeeInfoView: React.FC = () => {
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [pfChecked, setPfChecked] = useState<string>('')
     const [employeeInfo, setEmployeeInfo] = useState<any>('')
-    
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -60,7 +60,7 @@ const EmployeeInfoView: React.FC = () => {
                     );
                 }
             })
-    }, [])    
+    }, [])
 
     return (
         <SafeAreaView>
@@ -70,59 +70,66 @@ const EmployeeInfoView: React.FC = () => {
                         {/* <RNText style={styles.employeeTxt}>
                             Employee Information
                         </RNText> */}
-                        <RNText>
-                            {stringText.AaadharNumber}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {employeeInfo.aadhaar_card_no}
-                        </RNText>
-                        <RNText>
-                            {stringText.PanNumber}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {employeeInfo.pan_card_no}
-                        </RNText>
-                        <RNText>
-                            {stringText.PassportNumber}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {employeeInfo.passport_no}
-                        </RNText>
-                        <RNText>
-                            {stringText.PfApplicable}
-                        </RNText>
-                        
-                        <RadioButton.Group
-                            onValueChange={newValue => setPfChecked(newValue)}
-                            value={pfChecked}
-                           
-                        >
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="1" disabled={true}/>
-                                <RNText>Yes</RNText>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <RadioButton value="0" disabled={true}/>
-                                <RNText>No</RNText>
-                            </View>
-                        </RadioButton.Group>
-                        
-                        <RNText>
-                            {stringText.PfNumber}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {employeeInfo.pf_no}
-                        </RNText>
-                        <RNText>
-                            {stringText.UanNumber}
-                        </RNText>
-                        <RNText style={styles.infoField}>
-                            {employeeInfo.uan_no}
-                        </RNText>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.AaadharNumber}
+                            </RNText>
+                            <RNText style={styles.infoField}>
+                                {employeeInfo.aadhaar_card_no}
+                            </RNText>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.PanNumber}
+                            </RNText>
+                            <RNText style={styles.infoField}>
+                                {employeeInfo.pan_card_no}
+                            </RNText>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.PassportNumber}
+                            </RNText>
+                            <RNText style={styles.infoField}>
+                                {employeeInfo.passport_no}
+                            </RNText>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.PfApplicable}
+                            </RNText>
+                            <RadioButton.Group
+                                onValueChange={newValue => setPfChecked(newValue)}
+                                value={pfChecked}
+                            >
+                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                    <RadioButton value="1" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RadioButton value="0" disabled={true} />
+                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                </View>
+                            </RadioButton.Group>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.PfNumber}
+                            </RNText>
+                            <RNText style={styles.infoField}>
+                                {employeeInfo.pf_no}
+                            </RNText>
+                        </View>
+                        <View style={{ gap: 5 }}>
+                            <RNText>
+                                {stringText.UanNumber}
+                            </RNText>
+                            <RNText style={styles.infoField}>
+                                {employeeInfo.uan_no}
+                            </RNText>
+                        </View>
                     </View>
                 </View>
-            </ScrollView>
-        </SafeAreaView>
+        </ScrollView >
+        </SafeAreaView >
     )
 }
 
