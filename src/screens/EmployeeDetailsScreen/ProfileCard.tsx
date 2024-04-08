@@ -12,6 +12,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 <RNImage
                     source={{ uri: empData?.image_path }}
                     style={styles.profileWrapper}
+                    resizeMode="contain"
                 />
             ) : (
                 <View style={[styles.profileWrapper]}></View>

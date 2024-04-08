@@ -24,8 +24,8 @@ const styles = StyleSheet.create({
         elevation: 10
     },
     laptopIcon: {
-        height: 90,
-        width: 90
+        height: "100%",
+        width: "35%"
     }
 
 })

@@ -41,6 +41,7 @@ const DRListCard: React.FC<{ empData: any; handelSetId: any }> = ({
                               <RNImage
                                   source={{ uri: data?.imagePath }}
                                   style={styles.manegerProfileWrapper}
+                                  resizeMode="contain"
                               />
                               <View style={{ gap: 4 }}>
                                   <RNText style={styles.smallTitle}>

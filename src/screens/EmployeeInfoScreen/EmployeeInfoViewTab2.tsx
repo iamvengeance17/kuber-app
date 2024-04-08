@@ -310,7 +310,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
                     setEmployeeInfo(employeeInfodata)
-                    console.log("Employee Information Data :- ", employeeInfodata);
                 }
                 setFetching(false)
             }

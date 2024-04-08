@@ -25,12 +25,10 @@ const AssetDetailsCard: React.FC<{
                 <ScrollView>
                     <View style={styles.container}>
                             <View  style={styles.laptopContainer}>
-                                <View style={{alignContent:'center',justifyContent:'center',alignItems:'center'}}>
                                     <RNImage 
-                                        source={require('../../assets/Images/laptopIcon.png')}
+                                        source={require('../../assets/Images/AssetIcon.jpg')}
                                         style={styles.laptopIcon}
                                     />
-                                </View>
                                 <View style={{marginTop:6,rowGap:3}}>
                                     <RNText>{stringText.LaptopId} : {laptop_model_no}</RNText>
                                     <RNText>{stringText.Ram} : {ram_size}</RNText>
