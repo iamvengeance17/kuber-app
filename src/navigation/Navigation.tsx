@@ -477,11 +477,7 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-<<<<<<< HEAD
              {/* <Drawer.Screen
-=======
-            <Drawer.Screen
->>>>>>> 078be40 (worked on employee info screen)
                 name={navigationStringText.BackgroundInfo}
                 component={BackgroundInfo}
                 options={{
