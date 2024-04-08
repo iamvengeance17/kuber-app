@@ -2,7 +2,7 @@ export const stringText = {
     EmailText: "Email",
     PasswordText: "Password",
     DashboardTittle: "Tudipversaries &",
-    DashboardTittleBirthday: "Birthday’s",
+    DashboardTittleBirthday: "Birthdays",
     AnniversaryGreeting: "Happy Tudipversary!",
     BirthdayGreeting: "Happy Birthday Tudipians!",
     HolidaysText:"Upcoming Holidays!",

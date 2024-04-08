@@ -745,7 +745,9 @@ const EditServiceRequestsView = (props: Props) => {
                         <TextInput
                             style={[
                                 styles.titleTextInput,
-                                { opacity: serviceData.title ? 0.5 : 1 }
+                                {  opacity: serviceData.title ? 0.5 : 1,
+                                    minHeight: 40,
+                                    paddingTop: 10 }
                             ]}
                             placeholder={stringText.EnterTitle}
                             multiline={true}
@@ -854,7 +856,9 @@ const EditServiceRequestsView = (props: Props) => {
                                         {
                                             opacity: serviceData.project_group
                                                 ? 0.5
-                                                : 1
+                                                : 1,
+                                                minHeight: 40,
+                                                paddingTop: 10
                                         }
                                     ]}
                                     placeholder={stringText.ProjectGroupEmail}
