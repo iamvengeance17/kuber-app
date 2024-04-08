@@ -7,7 +7,6 @@ import {
     TouchableOpacity,
     ScrollView,
     Platform,
-    ToastAndroid
 } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
@@ -42,6 +41,7 @@ import getDRsList, {
 import RNActivityIndicator from '../../component/Loader';
 import DocumentPicker from 'react-native-document-picker';
 import RNTextInput from '../../component/RNTextInput';
+import { successToast } from '../../component/SuccessToast';
 
 export type Props = {
     isFormValid: () => void;
@@ -160,10 +160,7 @@ const EditServiceRequestsView = (props: Props) => {
             });
             if (doc) {
                 if (doc[0] && doc[0].size && doc[0].size > 1024 * 1024) {
-                    ToastAndroid.show(
-                        'File size should be less than 1 MB.',
-                        ToastAndroid.SHORT
-                    );
+                    successToast("File size should be less than 1 MB.")
                 }
                 else {
                     const modifiedDoc = {

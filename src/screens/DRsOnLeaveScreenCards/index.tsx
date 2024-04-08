@@ -3,8 +3,8 @@ import DrsOnLeaveView from "./DRsOnLeaveView";
 import { httpGet } from "../../utils/http";
 import { httpPost } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
-import { ToastAndroid } from "react-native";
 import { log } from "react-native-reanimated";
+import { successToast } from "../../component/SuccessToast";
 
 export type Props = {
     navigation: any;
@@ -142,7 +142,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
 
         httpPost('/leaves/statusUpdate', payload)
             .then((response: any) => {
-                ToastAndroid.show("Status updated Sucessfully", ToastAndroid.SHORT)
+                successToast("Status updated Sucessfully");
                 fetchData();
             })
             .catch((err: any) => {

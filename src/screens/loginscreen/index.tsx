@@ -10,7 +10,9 @@ import { navigationStringText } from '../../utils/constants/navigationStringText
 
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchData, selectUser } from '../../services/slice/loginSlice';
-import { ToastAndroid } from 'react-native';
+import { Platform, ToastAndroid } from 'react-native';
+import Toast from 'react-native-root-toast';
+import { successToast } from '../../component/SuccessToast';
 
 const Login = (props: any) => {
     const dispatch = useDispatch();
@@ -71,10 +73,7 @@ const Login = (props: any) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
                 const responseData = JSON.parse(response).data;
-                ToastAndroid.show(
-                    'User SuccessFully Authenticated',
-                    ToastAndroid.SHORT
-                );
+                successToast('User SuccessFully Authenticated');
                 AsyncStorage.setItem(
                     'AuthToken',
                     responseData.access_token
