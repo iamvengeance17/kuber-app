@@ -26,7 +26,6 @@ const EmpListCard: React.FC<{
                     <RNImage
                         source={{ uri: image }}
                         style={styles.proileImg}
-                        resizeMode="contain"
                     />
                 )}
                 <RNText style={styles.empIdText}>
