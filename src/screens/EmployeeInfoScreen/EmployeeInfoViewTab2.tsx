@@ -343,9 +343,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
             .then((response: any) => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
-<<<<<<< HEAD
-                    setEmployeeInfo(employeeInfodata)
-=======
                     setEmployeeInfo(employeeInfodata);
                     setDesignation(employeeInfodata.id_grade);
                     setDesignationBand(employeeInfodata.designation_band);
@@ -357,7 +354,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                     setUnderNotice(employeeInfodata.underNotice.toString());
                     setNoticePeriod(employeeInfodata.noticePeriod);
                     setTypeOfRelieving(employeeInfodata.termination_type);
->>>>>>> employee_information
                 }
                 setFetching(false);
             }

@@ -27,11 +27,6 @@ type Props = {
     qualificationSkill: any;
 };
 
-// const graduateData = [
-//     { label: 'YES', value: '1' },
-//     { label: 'NO', value: '2' }
-// ];
-
 const BackgroundInfoView: React.FC<Props> = ({
     data,
     fetching,
@@ -88,6 +83,11 @@ const BackgroundInfoView: React.FC<Props> = ({
                                             ]?.qualification
                                         }
                                     </RNText>
+                                    <Ionicons
+                                        name={selectedFieldIndex !== null ? 'chevron-up' : 'chevron-down'}
+                                        size={20}
+                                        color={color.BLACK}
+                                    />
                                 </TouchableOpacity>
                                 {selectedFieldIndex === index && (
                                     <>

@@ -16,7 +16,8 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         flexWrap: 'wrap',
         columnGap: 10,
-        paddingHorizontal: 16
+        paddingHorizontal: 16,
+        marginTop:5
     },
     title: {
         fontSize: 20,
@@ -27,7 +28,7 @@ export const styles = StyleSheet.create({
     },
     mainContainer: {
         flex: 1,
-        padding: 5,
+        padding: 14,
         rowGap: 15
     },
     cardContainer: {
@@ -45,13 +46,13 @@ export const styles = StyleSheet.create({
         rowGap: 15,
         elevation: 5,
         marginVertical: 4
-        // marginTop: -6
     },
     cardTitle: {
         color: color.BLACK,
         textAlign: 'center',
         fontSize: 16,
-        fontWeight: '600'
+        fontWeight: '600',
+        padding:8
     },
     lebelStyle: {
         marginLeft: 5,
