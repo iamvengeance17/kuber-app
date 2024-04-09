@@ -1115,6 +1115,9 @@ const EditServiceRequestsView = (props: Props) => {
                             ))}
                     </View>
                 )}
+                {
+                    serviceData.srId ? <View/>:<View style={{height:100}}/>
+                }
             </ScrollView>
             <AddCommentModel
                 navigation={navigation}
