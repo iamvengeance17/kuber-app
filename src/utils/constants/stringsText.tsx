@@ -119,6 +119,12 @@ export const stringText = {
     ProjectGroupEmail:"Please enter email addresses separated by commas.",
     Amount:'Amount',
     UploadFile:"Upload File",
-    PleaseEnterProjectGroupSeparatedByCommas:"Please enter project group separated by commas."
+    PleaseEnterProjectGroupSeparatedByCommas:"Please enter project group separated by commas.",
+    QualificationOrSkillset:"Qualification Or Skillset",
+    Graduated:"Graduated",
+    PassingYear:"Passing Year",
+    CollegeUniversity:"College/University",
+    BranchSubject:"Branch/Subject",
+    PercentageCgpa:"Percentage/CGPA"
 
 }

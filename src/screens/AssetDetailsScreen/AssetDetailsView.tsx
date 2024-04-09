@@ -15,11 +15,11 @@ type AssetDetailsScreen = {
 
 const AssetDetailsCard: React.FC<{
     laptopName: string;
-    laptop_model_no:string;
+    laptop_no:string;
     ram_size: string;
     hard_disk_size: string;
     assigned_on:string;
-}> = ({laptopName,laptop_model_no,ram_size,hard_disk_size,assigned_on}) => {
+}> = ({laptopName,laptop_no,ram_size,hard_disk_size,assigned_on}) => {
         return (
             <SafeAreaView>
                 <ScrollView>
@@ -30,7 +30,7 @@ const AssetDetailsCard: React.FC<{
                                         style={styles.laptopIcon}
                                     />
                                 <View style={{marginTop:6,rowGap:3}}>
-                                    <RNText>{stringText.LaptopId} : {laptop_model_no}</RNText>
+                                    <RNText>{stringText.LaptopId} : {laptop_no}</RNText>
                                     <RNText>{stringText.Ram} : {ram_size}</RNText>
                                     <RNText>{stringText.HardDisk} : {hard_disk_size}</RNText>
                                     <RNText>{stringText.Make} : {laptopName}</RNText>

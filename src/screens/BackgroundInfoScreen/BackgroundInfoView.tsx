@@ -13,6 +13,7 @@ import RNText from '../../component/RNText';
 import { styles } from './styles';
 import { color } from '../../utils/constants/color';
 import { Dropdown } from 'react-native-element-dropdown';
+import { stringText } from '../../utils/constants/stringsText';
 
 type Props = {
     data: any;
@@ -59,7 +60,6 @@ const BackgroundInfoView: React.FC<Props> = ({
                             <View key={index}>
                                 <TouchableOpacity
                                     onPress={() => handleFieldClick(index)}
-                                    // style={styles.cardContainer}
                                     style={[
                                         styles.tableTopTitleTextWrapper,
                                         {
@@ -96,7 +96,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                                 <RNText
                                                     style={styles.lebelStyle}
                                                 >
-                                                    Qualification Or Skillset
+                                                    {stringText.QualificationOrSkillset}
                                                 </RNText>
                                                 <RNText
                                                     style={styles.infoField}
@@ -118,7 +118,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                                 <RNText
                                                     style={styles.lebelStyle}
                                                 >
-                                                    Graduated
+                                                    {stringText.Graduated}
                                                 </RNText>
                                                 <RNText
                                                     style={styles.infoField}
@@ -131,7 +131,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                                 <RNText
                                                     style={styles.lebelStyle}
                                                 >
-                                                    Passing Year
+                                                    {stringText.PassingYear}
                                                 </RNText>
                                                 <RNText
                                                     style={styles.infoField}
@@ -144,7 +144,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                                 <RNText
                                                     style={styles.lebelStyle}
                                                 >
-                                                    College/University
+                                                    {stringText.CollegeUniversity}
                                                 </RNText>
                                                 <RNText
                                                     style={styles.infoField}
@@ -157,7 +157,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                                 <RNText
                                                     style={styles.lebelStyle}
                                                 >
-                                                    Branch/Subject
+                                                    {stringText.BranchSubject}
                                                 </RNText>
                                                 <RNText
                                                     style={styles.infoField}
@@ -170,12 +170,11 @@ const BackgroundInfoView: React.FC<Props> = ({
                                                 <RNText
                                                     style={styles.lebelStyle}
                                                 >
-                                                    Percentage/CGPA
+                                                    {stringText.PercentageCgpa}
                                                 </RNText>
                                                 <RNText
                                                     style={styles.infoField}
-                                                >
-                                                    {eduData.percentage}
+                                                >   {eduData.percentage}
                                                 </RNText>
                                             </View>
                                         </View>

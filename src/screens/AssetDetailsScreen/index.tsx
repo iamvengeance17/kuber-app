@@ -14,7 +14,7 @@ export type Props = {
 
 export type AssetDetailsType = {
     laptopName: string;
-    laptop_model_no: string;
+    laptop_no: string;
     ram_size: string;
     hard_disk_size: string;
     assigned_on: string;
@@ -67,7 +67,6 @@ const AssetDetailsScreen = (props: Props) => {
         //     .then((response: any) => {
         //         const assetData = JSON.parse(response)?.data;
         //         if (assetData) {
-
         //             setAssetDetails(assetData.map((asset: AssetDetailsType) => ({
         //                 ...asset,
         //                 assigned_on: assignedOnDate(asset.assigned_on)
@@ -110,7 +109,7 @@ const AssetDetailsScreen = (props: Props) => {
                         <View key={index}>
                             <AssetDetailsView
                                 laptopName={data.laptopName}
-                                laptop_model_no={data.laptop_model_no}
+                                laptop_no={data.laptop_no}
                                 ram_size={data.ram_size}
                                 hard_disk_size={data.hard_disk_size}
                                 assigned_on={data.assigned_on}
