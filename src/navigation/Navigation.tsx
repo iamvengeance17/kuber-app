@@ -132,20 +132,14 @@ const NavigationDrawer = (props: any) => {
             {
                 title: navigationStringText.EmployeeInfo,
                 icon: require('../assets/Images/EmployeeInfo.png'),
-                route: EmployeeInfo,
-                screenName: navigationStringText.EmployeeInfoScreen
             },
             {
                 title: navigationStringText.EmployeeList,
                 icon: require('../assets/Images/EmployeeList.png'),
-                route: EmployeeList,
-                screenName: navigationStringText.EmployeeListScreen
             },
             {
                 title: navigationStringText.BackgroundInfo,
                 icon: require('../assets/Images/BackgrundInfo.png'),
-                route: BackgroundInfo,
-                screenName: navigationStringText.BackgroundInfoScreen
             }
         ]
         return (
@@ -178,10 +172,10 @@ const NavigationDrawer = (props: any) => {
                         }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', }}>
                             <RNDrawer
-                                source={require('../assets/Images/EmployeeInfo.png')}
+                                source={require('../assets/Images/employeePortal.png')}
                                 style={{
-                                    opacity: calculateOpacity(navigationStringText.EmployeePortal),
-                                    color: calculateColor(navigationStringText.EmployeePortal),
+                                    color: menuOption ? color.DARK_BLUE : color.GREY_COLOR,
+                                opacity: menuOption ? 1 : 0.5,
                                     padding: 18
                                 }}
                             />
@@ -530,7 +524,7 @@ const NavigationDrawer = (props: any) => {
                             source={require('../assets/Images/LeavesIcon.png')}
                             style={{
                                 opacity: calculateOpacity(
-                                    navigationStringText.AssetDetails
+                                    navigationStringText.LeavesDetails
                                 )
                             }}
                         />

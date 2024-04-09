@@ -126,7 +126,8 @@ const LeavesDetailsScreen = (props: Props) => {
                 .then((response: any) => {
                     const data =
                         JSON.parse(response)?.data
-
+                    console.log(response);
+                    
                     setUserLeavesDetails(data);
                     setFetching(false);
 
