@@ -56,7 +56,7 @@ const LeavesDetailsScreen = (props: Props) => {
     };
 
     const [fetching, setFetching] = useState<boolean>(false);
-    const [userLeavesDetails,setUserLeavesDetails] = useState<userLeavesDetailsType>(
+    const [userLeavesDetails, setUserLeavesDetails] = useState<userLeavesDetailsType>(
         {
             employeeId: '',
             employeeName: '',
@@ -77,7 +77,7 @@ const LeavesDetailsScreen = (props: Props) => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] =
         useState<boolean>(false);
-        const [drsData,setDrsData] = useState<any>();
+    const [drsData, setDrsData] = useState<any>();
 
 
 
@@ -91,44 +91,45 @@ const LeavesDetailsScreen = (props: Props) => {
 
     useEffect(() => {
         setFetching(true);
-            httpGet(
-                `/users/drs-list`
-            )
-                .then((response: any) => {
-                    const drsData =
-                        JSON.parse(response)?.data
-                        setDrsData(drsData)
-                    setFetching(false);
-                })
-                .catch((err) => {
-                    setFetching(false);
-                    if (
-                        err?.response?.data?.message !== undefined &&
-                        err?.response?.data?.message !== null &&
-                        err?.responsesetDrsData?.data?.message !== ''
-                    ) {
-                        errorHandlerClicked(true, err?.response?.data?.message);
-                    } else {
-                        errorHandlerClicked(
-                            true,
-                            `${stringText.SomethingWentwrong}`
-                        );
-                    }
-                });
-    }, []); 
+        httpGet(
+            `/users/drs-list`
+        )
+            .then((response: any) => {
+                const drsData =
+                    JSON.parse(response)?.data
+                setDrsData(drsData)
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.responsesetDrsData?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
+    }, []);
 
     useEffect(() => {
         setFetching(true);
+        if (drsData) {
             httpGet(
-                `/leaves?userId=${props.route.params?.userId ? props.route.params ?.userId : drsData?.userDetails.userId}`
+                `/leaves?userId=${props?.route?.params?.userId ? props?.route?.params?.userId : drsData?.userDetails.userId}`
             )
                 .then((response: any) => {
                     const data =
                         JSON.parse(response)?.data
-                        
-                        setUserLeavesDetails(data);
+
+                    setUserLeavesDetails(data);
                     setFetching(false);
-                    
+
                 })
                 .catch((err) => {
                     setFetching(false);
@@ -145,7 +146,8 @@ const LeavesDetailsScreen = (props: Props) => {
                         );
                     }
                 });
-    }, []);
+        }
+    }, [drsData]);
 
     return (
         <LeavesDetailsView

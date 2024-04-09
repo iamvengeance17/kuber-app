@@ -136,7 +136,8 @@ const styles = StyleSheet.create({
     },
     ButtonImg: {
         flexDirection: 'row',
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
+        width:'95%'
     },
     calenderView: {
         alignSelf: 'center',
@@ -156,7 +157,8 @@ const styles = StyleSheet.create({
         // justifyContent: 'center',
         gap: 10,
         flex: 1,
-        marginVertical: 10
+        marginVertical: 10,
+        width:"80%"
     },
     datePickerLable: {
         fontSize: 18,
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
     inputText: {
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
-        width: 150,
+        width: '100%',
         paddingTop:10,
         height: 39,
         borderRadius: 5,
