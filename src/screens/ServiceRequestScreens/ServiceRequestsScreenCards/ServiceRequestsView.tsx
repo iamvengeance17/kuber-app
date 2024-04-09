@@ -2,6 +2,7 @@ import React, { Ref } from 'react';
 import {
     ActivityIndicator,
     FlatList,
+    Keyboard,
     SafeAreaView,
     TouchableOpacity,
     View
@@ -116,8 +117,10 @@ const ServiceRequestsView: React.FC<Props> = ({
                         labelField="label"
                         valueField="value"
                         placeholder={stringText.FilterStatus}
-                        onChange={(item) =>
+                        onChange={(item) =>{
+                            Keyboard.dismiss();
                             handelOnChangeStatus(item.label, Number(item.value))
+                        }
                         }
                     />
                     <Dropdown
@@ -131,11 +134,13 @@ const ServiceRequestsView: React.FC<Props> = ({
                         labelField="label"
                         valueField="value"
                         placeholder={stringText.FilterPriority}
-                        onChange={(item) =>
+                        onChange={(item) =>{
+                            Keyboard.dismiss();
                             handelOnChangePriority(
                                 item.label,
                                 Number(item.value)
                             )
+                        }
                         }
                     />
                 </View>

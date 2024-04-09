@@ -39,6 +39,8 @@
 		</dict>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>The app requires location access to validate the office location.</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>The app requires location access to validate the office location.</string>
 		<key>UIAppFonts</key>
 		<array>
 			<string>AntDesign.ttf</string>

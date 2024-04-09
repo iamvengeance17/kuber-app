@@ -82,6 +82,9 @@ const styles = StyleSheet.create({
         textAlign:'center'
     },
     priorityWrapper: {
+        shadowOffset: { width: 4, height: 4 },
+        shadowOpacity:0.2,
+        shadowColor: 'black',
         padding: 4,
         borderRadius: 6,
         borderWidth: 1,

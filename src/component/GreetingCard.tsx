@@ -97,7 +97,7 @@ const GreetingCard = (props: Props) => {
                             // />
                         )}
                     </View>
-                    <RNImage source={{ uri: item?.profile_image }} style={styles.ImgPro} resizeMode="contain"/>
+                    <RNImage source={{ uri: item?.profile_image }} style={styles.ImgPro}/>
 
                     <View style={styles.textContainer}>
                         <View

@@ -7,7 +7,6 @@ import {
     TouchableOpacity,
     ScrollView,
     Platform,
-    ToastAndroid
 } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
@@ -42,6 +41,7 @@ import getDRsList, {
 import RNActivityIndicator from '../../component/Loader';
 import DocumentPicker from 'react-native-document-picker';
 import RNTextInput from '../../component/RNTextInput';
+import { successToast } from '../../component/SuccessToast';
 
 export type Props = {
     isFormValid: () => void;
@@ -160,10 +160,7 @@ const EditServiceRequestsView = (props: Props) => {
             });
             if (doc) {
                 if (doc[0] && doc[0].size && doc[0].size > 1024 * 1024) {
-                    ToastAndroid.show(
-                        'File size should be less than 1 MB.',
-                        ToastAndroid.SHORT
-                    );
+                    successToast("File size should be less than 1 MB.")
                 }
                 else {
                     const modifiedDoc = {
@@ -748,7 +745,9 @@ const EditServiceRequestsView = (props: Props) => {
                         <TextInput
                             style={[
                                 styles.titleTextInput,
-                                { opacity: serviceData.title ? 0.5 : 1 }
+                                {  opacity: serviceData.title ? 0.5 : 1,
+                                    minHeight: 40,
+                                    paddingTop: 10 }
                             ]}
                             placeholder={stringText.EnterTitle}
                             multiline={true}
@@ -857,7 +856,9 @@ const EditServiceRequestsView = (props: Props) => {
                                         {
                                             opacity: serviceData.project_group
                                                 ? 0.5
-                                                : 1
+                                                : 1,
+                                                minHeight: 40,
+                                                paddingTop: 10
                                         }
                                     ]}
                                     placeholder={stringText.ProjectGroupEmail}
@@ -1058,19 +1059,17 @@ const EditServiceRequestsView = (props: Props) => {
                                         drsEmpSelected.value != ''
                                     ) {
                                         handelSave(serviceDataInput);
-                                        ToastAndroid.show(
-                                            'Successfully created the Service Request.',
-                                            ToastAndroid.SHORT
-                                        );
+                                        successToast(
+                                            'Successfully created the Service Request.');
+                                            
                                     } else {
                                         SetEmployeeError(true);
                                     }
                                 } else {
                                     handelSave(serviceDataInput);
-                                    ToastAndroid.show(
-                                        'Successfully created the Service Request.',
-                                        ToastAndroid.SHORT
-                                    );
+                                    successToast(
+                                        'Successfully created the Service Request.');
+                                  
                                 }
                             }}
                             style={styles.createButton}
@@ -1116,6 +1115,9 @@ const EditServiceRequestsView = (props: Props) => {
                             ))}
                     </View>
                 )}
+                {
+                    serviceData.srId ? <View/>:<View style={{height:100}}/>
+                }
             </ScrollView>
             <AddCommentModel
                 navigation={navigation}

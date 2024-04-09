@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
     proileImg: {
         width: '100%',
         height: '100%',
+        backgroundColor:color.WHITE
     },
     nameText: {
         fontSize: 18,

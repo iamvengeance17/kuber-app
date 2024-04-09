@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
         marginTop: 10,
         borderWidth: 1,
         backgroundColor: color.DARK_BLUE,
-        width: 150,
+        width: "45%",
         height: 40,
         borderRadius: 10,
         borderColor: color.DARK_BLUE
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
         marginTop: 10,
         borderWidth: 2,
         backgroundColor: color.WHITE,
-        width: 150,
+        width: "35%",
         height: 40,
         borderRadius: 10,
         borderColor: color.DARK_BLUE
@@ -136,19 +136,20 @@ const styles = StyleSheet.create({
     },
     ButtonImg: {
         flexDirection: 'row',
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
+        width:"95%"
     },
     calenderView: {
         alignSelf: 'center',
         justifyContent: 'center',
         padding: 10,
         height: 18,
-        width: 20,
+        width: "15%",
         resizeMode: 'contain'
     },
     datePickerLableWrapper: {
         alignItems: 'flex-start',
-        width: '48%'
+        width: '49%'
     },
     datePickerWrapper: {
         flexDirection: 'row',
@@ -156,7 +157,8 @@ const styles = StyleSheet.create({
         // justifyContent: 'center',
         gap: 10,
         flex: 1,
-        marginVertical: 10
+        marginVertical: 10,
+        width:"80%"
     },
     datePickerLable: {
         fontSize: 18,
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
     inputText: {
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
-        width: 150,
+        width: "100%",
         paddingTop:10,
         height: 39,
         borderRadius: 5,

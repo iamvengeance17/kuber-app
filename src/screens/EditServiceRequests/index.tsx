@@ -8,6 +8,7 @@ import { Alert, ToastAndroid } from 'react-native';
 import moment from 'moment';
 import config from '../../utils/config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { successToast } from '../../component/SuccessToast';
 
 export type Props = {
     navigation: any;
@@ -436,7 +437,7 @@ const EditServiceRequests = (props: Props) => {
             }
 
             if (field === 'title' && data[field]) {
-                const regex = /^[a-zA-Z0-9\s]+$/;
+                const regex = /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                 const isValidFormat = regex.test(data[field]);
                 const startsWithSpace = /^\s/.test(data[field]);
 
@@ -692,10 +693,8 @@ const EditServiceRequests = (props: Props) => {
             request_status: serviceData.status
         })
             .then((res) => {
-                ToastAndroid.show(
-                    'Comment Added Successfully',
-                    ToastAndroid.SHORT
-                );
+                successToast(
+                     'Comment Added Successfully');
                 setComment('');
                 getSrDataById(srId);
             })

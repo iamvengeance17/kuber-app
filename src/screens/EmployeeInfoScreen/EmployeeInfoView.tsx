@@ -131,7 +131,6 @@ const EmployeeInfoView: React.FC = () => {
                 </View>
         </ScrollView >
         <RNActivityIndicator animating={fetching}/>
-
         </SafeAreaView >
     )
 }

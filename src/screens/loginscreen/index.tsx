@@ -10,7 +10,9 @@ import { navigationStringText } from '../../utils/constants/navigationStringText
 
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchData, selectUser } from '../../services/slice/loginSlice';
-import { ToastAndroid } from 'react-native';
+import { Platform, ToastAndroid } from 'react-native';
+import Toast from 'react-native-root-toast';
+import { successToast } from '../../component/SuccessToast';
 
 const Login = (props: any) => {
     const dispatch = useDispatch();
@@ -63,18 +65,15 @@ const Login = (props: any) => {
         } catch (error: any) {
             // setErrorMsg(JSON.stringify(error));
             console.error('Google Sign-In Error:', error);
-            ToastAndroid.show(error.toString(), ToastAndroid.SHORT);
+            successToast(error.toString());
         }
     };
 
     const UserTokenAPI = (token) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
-                const responseData = JSON.parse(response).data;
-                ToastAndroid.show(
-                    'User SuccessFully Authenticated',
-                    ToastAndroid.SHORT
-                );
+                const responseData = JSON.parse(response).data;  
+                successToast('User SuccessFully Authenticated');
                 AsyncStorage.setItem(
                     'AuthToken',
                     responseData.access_token
@@ -89,7 +88,7 @@ const Login = (props: any) => {
             .catch((err: any) => {
                 GoogleSignin.revokeAccess();
                 GoogleSignin.signOut();
-                ToastAndroid.show(err.toString(), ToastAndroid.SHORT);
+                successToast(err.toString());
                 errorHandlerClicked(true, `${err}`);
                 //   AsyncStorage.clear();
             });
