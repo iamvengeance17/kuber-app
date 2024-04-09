@@ -65,14 +65,14 @@ const Login = (props: any) => {
         } catch (error: any) {
             // setErrorMsg(JSON.stringify(error));
             console.error('Google Sign-In Error:', error);
-            ToastAndroid.show(error.toString(), ToastAndroid.SHORT);
+            successToast(error.toString());
         }
     };
 
     const UserTokenAPI = (token) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
-                const responseData = JSON.parse(response).data;
+                const responseData = JSON.parse(response).data;  
                 successToast('User SuccessFully Authenticated');
                 AsyncStorage.setItem(
                     'AuthToken',
@@ -88,7 +88,7 @@ const Login = (props: any) => {
             .catch((err: any) => {
                 GoogleSignin.revokeAccess();
                 GoogleSignin.signOut();
-                ToastAndroid.show(err.toString(), ToastAndroid.SHORT);
+                successToast(err.toString());
                 errorHandlerClicked(true, `${err}`);
                 //   AsyncStorage.clear();
             });
