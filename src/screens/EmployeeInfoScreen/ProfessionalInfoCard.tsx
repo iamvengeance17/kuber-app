@@ -429,7 +429,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                             <Dropdown
                                 style={[styles.dropdown, isFocusManager && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
-                                selectedTextStyle={[styles.selectedTextStyle,{height:60, paddingVertical:10}]}
+                                selectedTextStyle={[styles.selectedTextStyle,{height:60, paddingVertical:10, textAlignVertical:'center'}]}
                                 iconStyle={styles.iconStyle}
                                 data={managerDropDown.map((item: any) => ({ label: item.info, value: item.userId }))}
                                 maxHeight={300}
