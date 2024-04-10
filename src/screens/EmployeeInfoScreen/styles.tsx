@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
   },
   infoField: {
     borderWidth: 0.5,
-    borderColor: color.ACCENT_BLUE,
+    borderColor: color.GREAYSCALE,
     padding: 10,
     borderRadius: 8,
     color:color.BLACK,
@@ -30,10 +30,8 @@ const styles = StyleSheet.create({
     verticalAlign:'middle'
   },
   dropdown: {
-    // minHeight: 40,
-    maxHeight:70,
     height:50,
-    borderColor: color.ACCENT_BLUE,
+    borderColor: color.GREAYSCALE,
     borderWidth: 0.5,
     borderRadius: 8,
     padding: 15,
