@@ -1,10 +1,10 @@
 import react, { useState, useEffect } from "react";
 import { httpGet } from "../../utils/http";
-import EmployeeInfoView from "./EmployeeInfoView";
 import RNText from "../../component/RNText";
 import { SafeAreaView } from "react-native";
-import EmployeeInfoViewTab2 from "./EmployeeInfoViewTab2";
-import EmployeeInfoViewTab3 from "./EmployeeInfoViewTab3";
+import EmployeeInfoView from "./BasicInfoCard";
+import EmployeeInfoViewTab2 from "./ProfessionalInfoCard";
+import EmployeeInfoViewTab3 from "./OtherInfoCard";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { stringText } from "../../utils/constants/stringsText";
 

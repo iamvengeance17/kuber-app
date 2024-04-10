@@ -48,7 +48,7 @@ import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
 import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
-import EmployeeInfoView from '../screens/EmployeeInfoScreen/EmployeeInfoView';
+import EmployeeInfoView from '../screens/EmployeeInfoScreen/BasicInfoCard';
 import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 
 const Stack = createNativeStackNavigator();
@@ -188,6 +188,14 @@ const NavigationDrawer = (props: any) => {
                             }}>
                                 {navigationStringText.EmployeePortal}
                             </RNText>
+                            <Ionicons
+                                        name={menuOption ? 'chevron-up' : 'chevron-down'}
+                                        size={18}
+                                        color ={ menuOption ? color.DARK_BLUE : color.GREY_COLOR}
+                                        style={{
+                                            opacity : menuOption ? 1 : 0.5
+                                        }}
+                                    />
                         </View>
 
                         {menuOption == true &&
