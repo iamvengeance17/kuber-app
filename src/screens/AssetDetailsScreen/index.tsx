@@ -94,7 +94,7 @@ const AssetDetailsScreen = (props: Props) => {
     const assignedOnDate = (dateString: string): string => {
         const date = new Date(dateString);
         const day = date.getDate();
-        const month = date.getMonth() + 1;
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
         const year = date.getFullYear();
         return `${day}/${month}/${year}`;
     };

@@ -42,17 +42,21 @@ export const styles = StyleSheet.create({
     seletedCard: {
         backgroundColor: color.WHITE,
         padding: 10,
-        borderRadius: 5,
+        borderTopRightRadius:0,
+        borderTopLeftRadius:0,
+        borderBottomRightRadius:5,
+        borderBottomLeftRadius:5,
         rowGap: 15,
-        elevation: 5,
-        marginVertical: 4
+        elevation: 5
     },
     cardTitle: {
         color: color.BLACK,
-        textAlign: 'center',
         fontSize: 16,
         fontWeight: '600',
-        padding:8
+        paddingVertical:8,
+        width:"95%",
+        paddingLeft:0
+        
     },
     lebelStyle: {
         marginLeft: 5,

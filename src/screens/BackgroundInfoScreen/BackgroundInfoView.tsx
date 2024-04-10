@@ -67,27 +67,31 @@ const BackgroundInfoView: React.FC<Props> = ({
                                             borderRadius: 6,
                                             borderTopLeftRadius: 6,
                                             borderTopRightRadius: 6,
+                                            borderBottomRightRadius:selectedFieldIndex === index ? 0 : 6,
+                                            borderBottomLeftRadius:selectedFieldIndex === index ? 0 : 6,
                                             elevation: 2
                                         }
                                     ]}
                                     activeOpacity={0.6}
                                 >
-                                    <RNText style={styles.cardTitle}>
-                                        {
-                                            qualificationSet[
-                                                qualificationSet.findIndex(
-                                                    (set: any) =>
-                                                        set.id ===
-                                                        eduData.id_qualification_set
-                                                )
-                                            ]?.qualification
-                                        }
-                                    </RNText>
-                                    <Ionicons
-                                        name={selectedFieldIndex !== null ? 'chevron-up' : 'chevron-down'}
-                                        size={20}
-                                        color={color.BLACK}
-                                    />
+                                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                        <RNText style={styles.cardTitle}>
+                                            {
+                                                qualificationSet[
+                                                    qualificationSet.findIndex(
+                                                        (set: any) =>
+                                                            set.id ===
+                                                            eduData.id_qualification_set
+                                                    )
+                                                ]?.qualification
+                                            }
+                                        </RNText>
+                                        <Ionicons
+                                            name={selectedFieldIndex === index ? 'chevron-up' : 'chevron-down'}
+                                            size={20}
+                                            color={color.BLACK}
+                                        />
+                                    </View>
                                 </TouchableOpacity>
                                 {selectedFieldIndex === index && (
                                     <>

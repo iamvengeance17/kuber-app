@@ -119,12 +119,12 @@ const LeavesDetailsScreen = (props: Props) => {
 
     useEffect(() => {
         setFetching(true);
-            httpGet(
-                `/leaves?userId=${props.route.params?.userId ? props.route.params ?.userId : drsData?.userDetails.userId}`
+            if(drsData) {
+                httpGet(`/leaves?userId=${props.route.params?.userId ? props.route.params ?.userId : drsData?.userDetails.userId}`
             )
                 .then((response: any) => {
                     const data =
-                        JSON.parse(response)?.data
+                        JSON.parse(response)?.data 
                         
                         setUserLeavesDetails(data);
                     setFetching(false);
@@ -145,7 +145,8 @@ const LeavesDetailsScreen = (props: Props) => {
                         );
                     }
                 });
-    }, []);
+            };
+    }, [drsData]);
 
     return (
         <LeavesDetailsView
