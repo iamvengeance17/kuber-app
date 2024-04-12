@@ -62,13 +62,22 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     };
 
     const RenderReferredBy = () => {
-        if (referredBy==null || referredBy || isFocusReferredBy) {
+        if (referredBy == null || referredBy || isFocusReferredBy) {
             return (
                 <RNText style={[styles.label, isFocusReferredBy && { color: color.ACCENT_BLUE }]}>
                     Referred By
                 </RNText>
             );
         }
+        return null;
+    };
+
+    const RenderMediclaimNumber = () => {
+        return (
+            <RNText style={[styles.label, isFocusReferredBy && { color: color.ACCENT_BLUE }]}>
+                {stringText.MediclaimNumber}
+            </RNText>
+        );
         return null;
     };
 
@@ -85,7 +94,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                     setUnderMaternity(employeeInfodata.under_maternity.toString());
                     setUnderPerformance(employeeInfodata.under_performance_review.toString());
                     setReferredBy(employeeInfodata.referred_by);
-                    setTShirtSize(employeeInfodata.tshirt_size);   
+                    setTShirtSize(employeeInfodata.tshirt_size);
                 }
                 setFetching(false)
             })
@@ -139,7 +148,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                 <View style={styles.container}>
                     <View style={styles.Info}>
                         <View style={{ gap: 5 }}>
-                            <RNText>
+                            <RNText style={styles.titleText}>
                                 {stringText.FirstPerformanceReview}
                             </RNText>
                             <RadioButton.Group
@@ -148,14 +157,14 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                     <RadioButton value="1" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RNText style={styles.radioButton}>Yes</RNText>
                                     <RadioButton value="0" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                    <RNText style={styles.radioButton}>No</RNText>
                                 </View>
                             </RadioButton.Group>
                         </View>
                         <View style={{ gap: 5 }}>
-                            <RNText>
+                            <RNText style={styles.titleText}>
                                 {stringText.IdCardIssued}
                             </RNText>
                             <RadioButton.Group
@@ -164,14 +173,14 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                     <RadioButton value="1" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RNText style={styles.radioButton}>Yes</RNText>
                                     <RadioButton value="0" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                    <RNText style={styles.radioButton}>No</RNText>
                                 </View>
                             </RadioButton.Group>
                         </View>
                         <View style={{ gap: 5 }}>
-                            <RNText>
+                            <RNText style={styles.titleText}>
                                 {stringText.MediclaimIssued}
                             </RNText>
                             <RadioButton.Group
@@ -180,14 +189,14 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                     <RadioButton value="1" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RNText style={styles.radioButton}>Yes</RNText>
                                     <RadioButton value="0" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                    <RNText style={styles.radioButton}>No</RNText>
                                 </View>
                             </RadioButton.Group>
                         </View>
                         <View style={{ gap: 5 }}>
-                            <RNText>
+                            <RNText style={styles.titleText}>
                                 {stringText.underPIP}
                             </RNText>
                             <RadioButton.Group
@@ -196,14 +205,14 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                     <RadioButton value="1" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RNText style={styles.radioButton}>Yes</RNText>
                                     <RadioButton value="0" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                    <RNText style={styles.radioButton}>No</RNText>
                                 </View>
                             </RadioButton.Group>
                         </View>
                         <View style={{ gap: 5 }}>
-                            <RNText>
+                            <RNText style={styles.titleText}>
                                 {stringText.UnderMetrnity}
                             </RNText>
                             <RadioButton.Group
@@ -212,21 +221,21 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                     <RadioButton value="1" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RNText style={styles.radioButton}>Yes</RNText>
                                     <RadioButton value="0" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                    <RNText style={styles.radioButton}>No</RNText>
                                 </View>
                             </RadioButton.Group>
                         </View>
-                        <View style={{ gap: 5, marginBottom:10 }}>
-                            <RNText>
+                        <View style={{ gap: 5, marginBottom: 10 }}>
+                            <RNText style={styles.label}>
                                 {stringText.MediclaimNumber}
                             </RNText>
                             <RNText style={styles.infoField}>
                                 {employeeInfo.mediclaim_no ? employeeInfo.mediclaim_no : "NA"}
                             </RNText>
                         </View>
-                        <View style={{ position: 'relative', marginBottom:10}}>
+                        <View style={{ position: 'relative', marginBottom: 10 }}>
                             <RenderTShirtSize />
                             <Dropdown
                                 style={[styles.dropdown, isFocusTShirtSize && { borderColor: color.DARK_BLUE }]}
@@ -260,7 +269,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={150}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={referredBy!=null ? 'Referred By' : 'NA'}
+                                placeholder={referredBy != null ? 'Referred By' : 'NA'}
                                 value={{ label: managerDropDown[managerDropDown?.findIndex((set: any) => set.userId === employeeInfo.referred_by)]?.info, value: managerDropDown[managerDropDown?.findIndex((set: any) => set.userId === employeeInfo.referred_by)]?.userId }}
                                 onFocus={() => setIsFocusReferredBy(true)}
                                 onBlur={() => setIsFocusReferredBy(false)}
@@ -273,7 +282,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                     </View>
                 </View>
             </ScrollView>
-        <RNActivityIndicator animating={fetching} />
+            <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     )
 }

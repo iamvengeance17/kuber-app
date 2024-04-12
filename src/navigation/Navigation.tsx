@@ -17,7 +17,7 @@ import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
-import { TouchableOpacity, View, Platform, Keyboard } from 'react-native';
+import { TouchableOpacity, View, Platform, Keyboard, LayoutAnimation } from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -48,7 +48,7 @@ import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
 import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
-import EmployeeInfoView from '../screens/EmployeeInfoScreen/EmployeeInfoView';
+import EmployeeInfoView from '../screens/EmployeeInfoScreen/BasicInfoCard';
 import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 
 const Stack = createNativeStackNavigator();
@@ -63,15 +63,15 @@ const NavigationDrawer = (props: any) => {
     const [empdisplay, setEmpisplay] = useState<string | null>();
     const [empImg, setEmpImg] = useState<string>();
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] =
-        useState<boolean>(false);
-    const [logoutPopupVisibility, setLogoutPopupVisibility] =
-        useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [logoutPopupVisibility, setLogoutPopupVisibility] = useState<boolean>(false);
     const [DRSCount, setDRSCount] = useState<number>(0);
+    const [menuOption, setMenuOption] = useState<boolean>(false)
 
     const logoutButtonClicked = (isVisible: boolean) => {
         setLogoutPopupVisibility(!isVisible);
     };
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -79,6 +79,7 @@ const NavigationDrawer = (props: any) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+
     useEffect(() => {
         httpGet('/users/user')
             .then(async (response: any) => {
@@ -127,6 +128,20 @@ const NavigationDrawer = (props: any) => {
             }
         };
 
+        const menuList = [
+            {
+                title: navigationStringText.EmployeeInfo,
+                icon: require('../assets/Images/EmployeeInfo.png'),
+            },
+            {
+                title: navigationStringText.EmployeeList,
+                icon: require('../assets/Images/EmployeeList.png'),
+            },
+            {
+                title: navigationStringText.BackgroundInfo,
+                icon: require('../assets/Images/BackgrundInfo.png'),
+            }
+        ]
         return (
             <View style={styles.mainView}>
                 <View style={styles.viewImg}>
@@ -149,7 +164,70 @@ const NavigationDrawer = (props: any) => {
                     }}
                 >
                     <DrawerItemList {...props} />
+
+
+                    <TouchableOpacity
+                        onPress={() => {
+                            setMenuOption(!menuOption)
+                        }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', }}>
+                            <RNDrawer
+                                source={require('../assets/Images/employeePortal.png')}
+                                style={{
+                                    color: menuOption ? color.DARK_BLUE : color.GREY_COLOR,
+                                opacity: menuOption ? 1 : 0.5,
+                                    padding: 18
+                                }}
+                            />
+                            <RNText style={{
+                                fontSize: 14,
+                                fontFamily: 'Poppins-Regular',
+                                paddingHorizontal: 15,
+                                color: menuOption ? color.DARK_BLUE : color.GREY_COLOR,
+                                opacity: menuOption ? 1 : 0.5
+                            }}>
+                                {navigationStringText.EmployeePortal}
+                            </RNText>
+                            <Ionicons
+                                        name={menuOption ? 'chevron-up' : 'chevron-down'}
+                                        size={18}
+                                        color ={ menuOption ? color.DARK_BLUE : color.GREY_COLOR}
+                                        style={{
+                                            opacity : menuOption ? 1 : 0.5
+                                        }}
+                                    />
+                        </View>
+
+                        {menuOption == true &&
+                            (menuList.map((subMenu, index) => (
+                                <TouchableOpacity key={index}
+                                    onPress={() => {
+                                        navigation.navigate(subMenu.title);
+                                    }}>
+                                    <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 30, gap: 15 }}>
+                                        <RNDrawer
+                                            source={subMenu.icon}
+                                            style={{
+                                                opacity: calculateOpacity(subMenu.title),
+                                                color: calculateColor(subMenu.title),
+                                                padding: 18
+                                            }}
+                                        />
+                                        <RNText style={{
+                                            fontSize: 14,
+                                            fontFamily: 'Poppins-Regular',
+                                            opacity: calculateOpacity(subMenu.title),
+                                            color: calculateColor(subMenu.title)
+                                        }}>{subMenu.title}</RNText>
+                                    </View>
+                                </TouchableOpacity>
+                            ))
+                            )
+                        }
+
+                    </TouchableOpacity>
                 </DrawerContentScrollView>
+
 
                 <View style={styles.viewLogOut}>
                     <TouchableOpacity
@@ -178,7 +256,7 @@ const NavigationDrawer = (props: any) => {
                     navigation={navigation}
                     setLogoutPopupVisibility={setLogoutPopupVisibility}
                 />
-            </View>
+            </View >
         );
     }
 
@@ -187,6 +265,9 @@ const NavigationDrawer = (props: any) => {
 
     const calculateOpacity = (routeName: string) => {
         return activeRouteName === routeName ? 1 : 0.5;
+    };
+    const calculateColor = (routeName: string) => {
+        return activeRouteName === routeName ? color.DARK_BLUE : color.GREY_COLOR;
     };
 
     return (
@@ -258,7 +339,6 @@ const NavigationDrawer = (props: any) => {
                     ]
                 })}
             />
-
             <Drawer.Screen
                 name={navigationStringText.Attendance}
                 component={AttendanceNavigation}
@@ -427,105 +507,6 @@ const NavigationDrawer = (props: any) => {
                     />
                 </>
             )}
-
-            <Drawer.Screen
-                name={navigationStringText.EmployeeInfo}
-                component={EmployeeInfo}
-                options={{
-                    drawerIcon: ({ }) => (
-                        <RNDrawer
-                            source={require('../assets/Images/EmployeeInfo.png')}
-                            style={{
-                                opacity: calculateOpacity(
-                                    navigationStringText.EmployeeInfo
-                                )
-                            }}
-                        />
-                    ),
-                    headerShown: false,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [
-                        {
-                            fontSize: 14,
-                            fontFamily: 'Poppins-Regular',
-                            opacity: calculateOpacity(
-                                navigationStringText.EmployeeInfo
-                            )
-                        },
-                        Platform.OS === 'ios' && { fontWeight: '400' }
-                    ]
-                }}
-            />
-            <Drawer.Screen
-                name={navigationStringText.EmployeeList}
-                component={EmployeeList}
-                options={{
-                    drawerIcon: ({}) => (
-                        <RNDrawer
-                            source={require('../assets/Images/EmployeeList.png')}
-                            style={{
-                                opacity: calculateOpacity(
-                                    navigationStringText.EmployeeList
-                                )
-                            }}
-                        />
-                    ),
-                    unmountOnBlur: true,
-                    headerShown: false,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [
-                        {
-                            fontSize: 14,
-                            fontFamily: 'Poppins-Regular',
-                            opacity: calculateOpacity(
-                                navigationStringText.EmployeeList
-                            )
-                        },
-                        Platform.OS === 'ios' && { fontWeight: '400' }
-                    ]
-                }}
-            />
-            {/* <Drawer.Screen
-                name={navigationStringText.BackgroundInfo}
-                component={BackgroundInfo}
-                options={{
-                    drawerIcon: ({ }) => (
-                        <RNDrawer
-                            source={require('../assets/Images/BackgrundInfo.png')}
-                            style={{
-                                opacity: calculateOpacity(
-                                    navigationStringText.BackgroundInfo
-                                )
-                            }}
-                        />
-                    ),
-                    headerShown: false,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [
-                        {
-                            fontSize: 14,
-                            fontFamily: 'Poppins-Regular',
-                            opacity: calculateOpacity(
-                                navigationStringText.BackgroundInfo
-                            )
-                        },
-                        Platform.OS === 'ios' && { fontWeight: '400' }
-                    ]
-                }}
-            /> 
-
             <Drawer.Screen
                 name={navigationStringText.AssetDetails}
                 component={AssetDetails}
@@ -557,15 +538,19 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
-
-            {/* <Drawer.Screen
+            />
+            <Drawer.Screen
                 name={navigationStringText.LeavesDetails}
                 component={LeaveAccrualReport}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/LeavesIcon.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.LeavesDetails
+                                )
+                            }}
                         />
                     ),
                     headerShown: false,
@@ -577,12 +562,115 @@ const NavigationDrawer = (props: any) => {
                     drawerLabelStyle: [
                         {
                             fontSize: 14,
-                            fontFamily: 'Poppins-Regular'
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.LeavesDetails
+                            )
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            />  */}
+            />
+            <Drawer.Screen
+                name={navigationStringText.EmployeeInfo}
+                component={EmployeeInfo}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/EmployeeInfo.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.EmployeeInfo
+                                )
+                            }}
+                        />
+                    ),
+                    drawerItemStyle: {display:'none'},
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.EmployeeInfo
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
+            <Drawer.Screen
+                name={navigationStringText.EmployeeList}
+                component={EmployeeList}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/EmployeeList.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.EmployeeList
+                                )
+                            }}
+                        />
+                    ),
+                    drawerItemStyle: {display:'none'},
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.EmployeeList
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
+            <Drawer.Screen
+                name={navigationStringText.BackgroundInfo}
+                component={BackgroundInfo}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/BackgrundInfo.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.BackgroundInfo
+                                )
+                            }}
+                        />
+                    ),
+                    drawerItemStyle: {display:'none'},
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.BackgroundInfo
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
+
         </Drawer.Navigator>
     );
 };
@@ -613,6 +701,21 @@ const Navigation = (navigation: any) => {
                     component={EmployeeDetailsScreen}
                     options={{ headerShown: false }}
                 />
+                {/* <Stack.Screen
+                    name={navigationStringText.EmployeeInfo}
+                    component={EmployeeInfo}
+                    options={{ headerShown: false}}
+                /> */}
+                {/* <Stack.Screen
+                    name={navigationStringText.EmployeeList}
+                    component={EmployeeList}
+                    options={{ headerShown: false}}
+                /> */}
+                {/* <Stack.Screen
+                    name={navigationStringText.BackgroundInfo}
+                    component={BackgroundInfo}
+                    options={{ headerShown: false}}
+                /> */}
             </Stack.Navigator>
         </NavigationContainer>
     );

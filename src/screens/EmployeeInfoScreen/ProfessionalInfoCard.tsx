@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { SafeAreaView, ScrollView, View } from "react-native";
 import RNText from "../../component/RNText";
-import styles from "../EmployeeInfoScreen/styles";
+import styles from "./styles";
 import { stringText } from "../../utils/constants/stringsText";
 import { RadioButton } from 'react-native-paper';
 import { Dropdown } from "react-native-element-dropdown";
@@ -429,7 +429,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                             <Dropdown
                                 style={[styles.dropdown, isFocusManager && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}
-                                selectedTextStyle={styles.selectedTextStyle}
+                                selectedTextStyle={[styles.selectedTextStyle,{height:60, paddingVertical:10, textAlignVertical:'center'}]}
                                 iconStyle={styles.iconStyle}
                                 data={managerDropDown.map((item: any) => ({ label: item.info, value: item.userId }))}
                                 maxHeight={300}
@@ -491,7 +491,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                             />
                         </View>
                         <View style={{ gap: 5 }}>
-                        <RNText>
+                        <RNText style={styles.label}>
                             {stringText.HireData}
                         </RNText>
                         <RNText style={styles.infoField}>
@@ -543,7 +543,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                             />
                         </View>
                         <View style={{ gap: 5 }}>
-                            <RNText>
+                            <RNText style={styles.label}>
                                 {stringText.ServiceAgreementAmount}
                             </RNText>
                             <RNText style={styles.infoField}>
@@ -551,7 +551,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                             </RNText>
                         </View>
                         <View style={{ gap: 5 }}>
-                            <RNText>
+                            <RNText style={styles.titleText}>
                                 {stringText.UnderNotice}
                             </RNText>
                             <RadioButton.Group
@@ -560,9 +560,9 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                     <RadioButton value="1" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>Yes</RNText>
+                                    <RNText style={styles.radioButton}>Yes</RNText>
                                     <RadioButton value="0" disabled={true} />
-                                    <RNText style={{ marginRight: 20 }}>No</RNText>
+                                    <RNText style={styles.radioButton}>No</RNText>
                                 </View>
                             </RadioButton.Group>
                         </View>

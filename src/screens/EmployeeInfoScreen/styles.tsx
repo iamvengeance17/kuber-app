@@ -17,18 +17,21 @@ const styles = StyleSheet.create({
     backgroundColor: color.WHITE,
     padding: 10,
     borderRadius: 5,
-    rowGap: 15,
+    rowGap: 20,
     paddingVertical:20
   },
   infoField: {
-    borderWidth: 1,
-    borderColor: color.BLACK,
+    borderWidth: 0.5,
+    borderColor: color.GREAYSCALE,
     padding: 10,
     borderRadius: 8,
+    color:color.BLACK,
+    height:50,
+    verticalAlign:'middle'
   },
   dropdown: {
-    height: 50,
-    borderColor: color.ACCENT_BLUE,
+    height:50,
+    borderColor: color.GREAYSCALE,
     borderWidth: 0.5,
     borderRadius: 8,
     padding: 15,
@@ -44,13 +47,16 @@ const styles = StyleSheet.create({
     zIndex: 999,
     paddingHorizontal: 4,
     fontSize: 14,
+    color:color.GREAYSCALE
 
   },
   placeholderStyle: {
     fontSize: 16,
+    color:color.BLACK
   },
   selectedTextStyle: {
     fontSize: 16,
+    color:color.BLACK
   },
   iconStyle: {
     width: 20,
@@ -59,6 +65,13 @@ const styles = StyleSheet.create({
   inputSearchStyle: {
     height: 40,
     fontSize: 16,
+  },
+  titleText:{
+    color:color.GREAYSCALE
+  },
+  radioButton:{
+    color:color.GREAYSCALE,
+    marginRight: 20 
   }
 })
 
