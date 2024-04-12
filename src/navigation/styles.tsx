@@ -35,15 +35,17 @@ const styles = StyleSheet.create({
         justifyContent: 'center'
     },
     logOutText: {
-        color: color.GREY_COLOR,
+        color: color.DARK_RED,
         fontSize: 14,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',
+        paddingLeft:16
     },
     viewLogOut: {
         justifyContent: 'flex-start',
         flexDirection: 'row',
-        marginBottom: 68,
-        marginLeft: 16
+        // marginBottom: 68,
+        marginLeft: 16,
+        marginTop:13
     },
     ImglogOut: {
         right: 0,

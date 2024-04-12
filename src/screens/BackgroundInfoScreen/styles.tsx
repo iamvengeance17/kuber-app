@@ -17,27 +17,17 @@ export const styles = StyleSheet.create({
         flexWrap: 'wrap',
         columnGap: 10,
         paddingHorizontal: 16,
-        marginTop:5
-    },
-    title: {
-        fontSize: 20,
-        fontWeight: '800',
-        textAlign: 'center',
-        marginVertical: 10,
-        color: color.ACCENT_BLUE
+        marginTop:5,
+        backgroundColor: color.WHITE,
+        borderRadius: 6,
+        borderTopLeftRadius: 6,
+        borderTopRightRadius: 6,
+        elevation: 5
     },
     mainContainer: {
         flex: 1,
         padding: 14,
         rowGap: 15
-    },
-    cardContainer: {
-        backgroundColor: color.ACCENT_BLUE,
-        padding: 10,
-        borderRadius: 5,
-        rowGap: 15,
-        elevation: 5,
-        marginVertical: 4
     },
     seletedCard: {
         backgroundColor: color.WHITE,
@@ -47,7 +37,8 @@ export const styles = StyleSheet.create({
         borderBottomRightRadius:5,
         borderBottomLeftRadius:5,
         rowGap: 15,
-        elevation: 5
+        elevation: 5,
+        paddingVertical:20
     },
     cardTitle: {
         color: color.BLACK,
@@ -56,7 +47,6 @@ export const styles = StyleSheet.create({
         paddingVertical:8,
         width:"95%",
         paddingLeft:0
-        
     },
     lebelStyle: {
         marginLeft: 5,
@@ -69,33 +59,4 @@ export const styles = StyleSheet.create({
         padding: 10,
         borderRadius: 8
     },
-    dropdown: {
-        height: 50,
-        borderColor: color.ACCENT_BLUE,
-        borderWidth: 1,
-        borderRadius: 10,
-        padding: 15
-    },
-    icon: {
-        marginRight: 5
-    },
-    label: {
-        position: 'absolute',
-        backgroundColor: color.WHITE,
-        left: 10,
-        top: -10,
-        zIndex: 999,
-        paddingHorizontal: 4,
-        fontSize: 14
-    },
-    placeholderStyle: {
-        fontSize: 16
-    },
-    selectedTextStyle: {
-        fontSize: 16
-    },
-    iconStyle: {
-        width: 20,
-        height: 20
-    }
 });

@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     },
     proileImgWrapper: {
         width: "25%",
-        height: 80,
+        aspectRatio:1/1,
         borderRadius: 200,
         overflow: 'hidden',
         elevation: 2,

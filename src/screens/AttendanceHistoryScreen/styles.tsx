@@ -11,11 +11,9 @@ const styles = StyleSheet.create({
     },
     datePickerWrapper: {
         flexDirection: 'row',
-        alignItems: 'center',
         gap:10,
         flex: 1,
-        marginVertical:10,
-        width:'50%'
+        width:'50%',
     },
     datePickerLable: {
         fontSize: 18,

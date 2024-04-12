@@ -31,13 +31,14 @@ const styles = StyleSheet.create({
         width:"25%",
         justifyContent:'center',
         alignItems:'center',
+        borderRadius:10,
         backgroundColor:color.WHITE
     },
     proileImg: {
         height: 80,
         width: 80,
         borderRadius: 40,
-        backgroundColor:color.WHITE
+        backgroundColor:color.WHITE,
     },
     empIdText:{
         fontWeight:'bold',

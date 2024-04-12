@@ -66,7 +66,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
     const handlePageChange = (pageNumber: number) => {
         setCurrentPage(pageNumber);
     };
-    
+
     const renderItem = ({ item }: { item: EmployeeListType }) => (
         <TouchableOpacity
             activeOpacity={0.8}
@@ -74,6 +74,8 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
                 navigation.push(navigationStringText.EmployeeDetails, { empId: item.userId })
             }
         >
+
+
             <EmpListCard
                 mobileNumber={item.mobileNumber}
                 email={item.email}
@@ -104,13 +106,27 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
                     value={searchQuery}
                 />
             </View>
-            <FlatList 
-                data={listData.filter((item) =>
-                    item.name.toLowerCase().includes(searchQuery.toLowerCase())
-                )}
-                renderItem={renderItem}
-                keyExtractor={keyExtractor}
-            />
+            {listData.filter((item) =>
+                item.name.toLowerCase().includes(searchQuery.toLowerCase())
+            ).length === 0 ? (
+                <View
+                    style={{
+                        flex: 1,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <RNText style={styles.titleText}>No Data Found</RNText>
+                </View>
+            ) : (
+                <FlatList
+                    data={listData.filter((item) =>
+                        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+                    )}
+                    renderItem={renderItem}
+                    keyExtractor={keyExtractor}
+                />
+            )}
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );

@@ -47,10 +47,8 @@ const styles = StyleSheet.create({
         elevation: 4,
         borderRadius: 6,
         paddingVertical: 16,
-        flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'center',
-        position: 'relative'
+       
     },
     flexCenter: {
         alignItems: 'center',
@@ -88,7 +86,7 @@ const styles = StyleSheet.create({
         padding: 4,
         borderRadius: 6,
         borderWidth: 1,
-        elevation: 1,
+        elevation: 0.5,
         backgroundColor: color.WHITE,
         borderColor: color.BLACK + 10,
         width: '100%',
@@ -116,7 +114,7 @@ const styles = StyleSheet.create({
         color: color.BLACK
     },
     srTypeText: {
-        fontSize: 12,
+        fontSize: 14,
         fontWeight: '400',
         color: color.BLACK
     },
@@ -126,9 +124,7 @@ const styles = StyleSheet.create({
         backgroundColor:color.BLACK+20
     },
     serviceRequestsCardRightContent: {
-        
-        flex: 1,
-        paddingHorizontal: 12,
+        paddingHorizontal: 4,
         alignItems:'center',
     },
     createdByText: {

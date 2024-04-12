@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
         color: color.GREY_COLOR,
         fontSize: 16,
         fontFamily: 'Poppins-Regular',
-        // width: '90%',
+        width: '90%',
      
     },
     tableWrapper: {

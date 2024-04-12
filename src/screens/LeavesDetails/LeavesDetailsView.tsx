@@ -87,7 +87,10 @@ const LeavesDetailsView = (props: Props) => {
                                         </View>
                                         <View
                                             style={[
-                                                styles.tableValueTextWrapper
+                                                styles.tableValueTextWrapper,
+                                                {
+                                                    paddingRight:5
+                                                }
                                             ]}
                                         >
                                             <RNText

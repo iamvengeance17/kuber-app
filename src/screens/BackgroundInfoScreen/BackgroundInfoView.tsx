@@ -1,7 +1,5 @@
 import React, { Ref, useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    FlatList,
     SafeAreaView,
     ScrollView,
     TouchableOpacity,
@@ -12,7 +10,6 @@ import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import RNText from '../../component/RNText';
 import { styles } from './styles';
 import { color } from '../../utils/constants/color';
-import { Dropdown } from 'react-native-element-dropdown';
 import { stringText } from '../../utils/constants/stringsText';
 
 type Props = {
@@ -63,13 +60,8 @@ const BackgroundInfoView: React.FC<Props> = ({
                                     style={[
                                         styles.tableTopTitleTextWrapper,
                                         {
-                                            backgroundColor: color.WHITE,
-                                            borderRadius: 6,
-                                            borderTopLeftRadius: 6,
-                                            borderTopRightRadius: 6,
                                             borderBottomRightRadius:selectedFieldIndex === index ? 0 : 6,
                                             borderBottomLeftRadius:selectedFieldIndex === index ? 0 : 6,
-                                            elevation: 2
                                         }
                                     ]}
                                     activeOpacity={0.6}

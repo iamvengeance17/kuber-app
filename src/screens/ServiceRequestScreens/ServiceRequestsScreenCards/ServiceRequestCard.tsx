@@ -28,7 +28,15 @@ const ServiceRequestCard: React.FC<{
             style={{ paddingHorizontal: 16 }}
         >
             <View style={styles.serviceRequestsCard}>
-                <View style={styles.serviceRequestsCardLeftContent}>
+                <RNText style={[styles.titleText,{paddingLeft:12,paddingBottom:5}]}>
+                   {serviceRequestData?.title} 
+                </RNText>
+                <View style={{
+                    flexDirection: 'row', flex: 1, gap: 10,
+                    paddingHorizontal: 12,
+                    paddingTop:5,
+                    alignItems: 'center',
+                }}>
                     <View style={styles.flexCenter}>
                         <View style={styles.srIdWrapper}>
                             <RNText style={styles.srIdText}>
@@ -51,10 +59,9 @@ const ServiceRequestCard: React.FC<{
                             </RNText>
                         </View>
                     </View>
+
+                    <View style={styles.lineBreak} />
                     <View style={styles.srTitleWrapper}>
-                        <RNText style={styles.titleText}>
-                            {serviceRequestData?.title}
-                        </RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.department?.dept_name}
                         </RNText>
@@ -62,34 +69,34 @@ const ServiceRequestCard: React.FC<{
                             {serviceRequestData?.issues?.title}
                         </RNText>
                     </View>
-                </View>
-                <View style={styles.lineBreak} />
-                <View style={styles.serviceRequestsCardRightContent}>
+                    <View style={styles.lineBreak} />
+                    <View style={styles.serviceRequestsCardRightContent}>
 
-                    <View
-                        style={[
-                            styles.priorityWrapper,
-                            {
-                                opacity:
-                                    serviceRequestData?.status != 1 ? 0.4 : 1
-                            }
-                        ]}
-                    >
-                        <RNText style={styles.priorityText}>
-                            {/* {serviceRequestData?.status == 1 ? 'Open' : 'Closed'} */}
-                            {statusData[statusData.findIndex((val: any)=> val.value == serviceRequestData?.status)]?.label}
-                        </RNText>
-                    </View>
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
-                        style={{ gap: 10, paddingHorizontal: 12 }}
-                    >
-                        <View style={[styles.flexRow, { opacity: 0.6, marginTop: 8 }]}>
-                            <RNText style={styles.createdAtText}>View More</RNText>
-                            <Ionic name="greater-than" color={color.ACCENT_BLUE} />
+                        <View
+                            style={[
+                                styles.priorityWrapper,
+                                {
+                                    opacity:
+                                        serviceRequestData?.status != 1 ? 0.4 : 1
+                                }
+                            ]}
+                        >
+                            <RNText style={styles.priorityText}>
+                                {/* {serviceRequestData?.status == 1 ? 'Open' : 'Closed'} */}
+                                {statusData[statusData.findIndex((val: any) => val.value == serviceRequestData?.status)]?.label}
+                            </RNText>
                         </View>
-                    </TouchableOpacity>
+                        <TouchableOpacity
+                            activeOpacity={0.8}
+                            onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
+                            style={{ gap: 10, paddingHorizontal: 12 }}
+                        >
+                            <View style={[styles.flexRow, { opacity: 0.6, marginTop: 8 }]}>
+                                <RNText style={styles.createdAtText}>View More</RNText>
+                                <Ionic name="greater-than" color={color.ACCENT_BLUE} />
+                            </View>
+                        </TouchableOpacity>
+                    </View>
                 </View>
             </View>
         </View>

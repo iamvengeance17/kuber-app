@@ -194,7 +194,7 @@ const EditServiceRequests = (props: Props) => {
 
     const [currentStatus, setCurrentStatus] = useState<currentStatusType>({
         label: 'Open',
-        value: '0'
+        value: 1
     });
 
     const buttons = ['Self', 'DRs'];
