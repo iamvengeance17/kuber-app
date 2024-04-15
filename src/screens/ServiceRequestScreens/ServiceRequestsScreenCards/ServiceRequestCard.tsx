@@ -52,21 +52,21 @@ const ServiceRequestCard: React.FC<{
                 <View style={styles.horizantolLowerLineBreak} />
 
                 <View style={styles.srDetails}>
-                    <View style={{ width: '37%', alignItems: 'center' }}>
+                    <View style={{ width: '30%', alignItems: 'center' }}>
                         <RNText style={styles.srDetailsLabel}>Department</RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.department?.dept_name}
                         </RNText>
                     </View>
                     <View style={styles.lineBreak} />
-                    <View style={{ width: '37%', alignItems: 'center' }}>
+                    <View style={{ width: '30%', alignItems: 'center' }}>
                         <RNText style={styles.srDetailsLabel}>Type</RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.issues?.title}
                         </RNText>
                     </View>
                     <View style={styles.lineBreak} />
-                    <View style={{ width: '26%', alignItems: 'center' }}>
+                    <View style={{ width: '30%', alignItems: 'center' }}>
                         <RNText style={styles.srDetailsLabel}>Priority</RNText>
                         <RNText style={styles.priorityText}>
                             {serviceRequestData?.priority == 0
