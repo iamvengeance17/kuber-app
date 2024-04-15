@@ -53,7 +53,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 <View style={styles.placeHolderValueWrapper}>
                     {empData?.id ? (
                         <RNText style={styles.PlaceValue}>
-                            {empData?.use}
+                            {empData?.DRSEmployees?.userDetails?.email}
                         </RNText>
                     ) : (
                         <View
