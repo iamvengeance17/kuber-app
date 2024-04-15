@@ -28,7 +28,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                     ]}
                 ></View>
             )}
-            {empData?.DRSEmployees?.userDetails?.designation ? (
+            {empData?.id ? (
                 <RNText style={styles.subTitle}>
                     {empData?.DRSEmployees?.userDetails?.designation}
                 </RNText>
@@ -51,9 +51,9 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 }}
             >
                 <View style={styles.placeHolderValueWrapper}>
-                    {empData?.DRSEmployees?.userDetails?.email ? (
+                    {empData?.id ? (
                         <RNText style={styles.PlaceValue}>
-                            {empData?.DRSEmployees?.userDetails?.email}
+                            {empData?.username}
                         </RNText>
                     ) : (
                         <View
@@ -65,7 +65,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                     )}
                 </View>
                 <View style={styles.placeHolderValueWrapper}>
-                    {empData?.mobile_no ? (
+                    {empData?.id ? (
                         <RNText style={styles.PlaceValue}>
                             {empData?.mobile_no}
                         </RNText>
@@ -92,7 +92,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 }}
             >
                 <View style={styles.placeHolderValueWrapper}>
-                    {empData?.employee_id ? (
+                    {empData?.id ? (
                         <>
                             <RNText style={styles.placeHolder}>
                                 Employee ID

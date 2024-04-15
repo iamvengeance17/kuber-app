@@ -36,7 +36,8 @@ const styles = StyleSheet.create({
         flex: 1,
         borderRadius: 5,
         padding: 5,
-        marginBottom: 20
+        marginBottom: 20,
+        backgroundColor:color.WHITE
     },
 
     // Service Requests Card style

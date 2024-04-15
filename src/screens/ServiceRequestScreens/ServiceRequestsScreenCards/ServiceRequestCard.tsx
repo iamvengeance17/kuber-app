@@ -5,8 +5,6 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { View } from 'react-native';
 import { color } from '../../../utils/constants/color';
 import Ionic from 'react-native-vector-icons/FontAwesome5';
-import { httpGet } from '../../../utils/http';
-import { stringText } from '../../../utils/constants/stringsText';
 
 const statusData = [
     { label: "Open", value: 1 },
@@ -18,7 +16,7 @@ const statusData = [
 
 const ServiceRequestCard: React.FC<{
     serviceRequestData: ServiceDataTypes;
-    GoToEditServiceRequests: (srId: string) => void;
+    GoToEditServiceRequests: (srId: string | number | null) => void;
 }> = ({ serviceRequestData, GoToEditServiceRequests }) => {
 
 
@@ -28,75 +26,73 @@ const ServiceRequestCard: React.FC<{
             style={{ paddingHorizontal: 16 }}
         >
             <View style={styles.serviceRequestsCard}>
-                <RNText style={[styles.titleText,{paddingLeft:12,paddingBottom:5}]}>
-                   {serviceRequestData?.title} 
-                </RNText>
-                <View style={{
-                    flexDirection: 'row', flex: 1, gap: 10,
-                    paddingHorizontal: 12,
-                    paddingTop:5,
-                    alignItems: 'center',
-                }}>
-                    <View style={styles.flexCenter}>
-                        <View style={styles.srIdWrapper}>
-                            <RNText style={styles.srIdText}>
-                                {serviceRequestData?.srId}
-                            </RNText>
-                        </View>
-                        <View style={[styles.priorityWrapper]}>
-                            <RNText style={styles.priorityText}>
-                                {serviceRequestData?.priority == 0
-                                    ? 'Low'
-                                    : serviceRequestData?.priority == 1
-                                        ? 'Normal'
-                                        : serviceRequestData?.priority == 2
-                                            ? 'High'
-                                            : serviceRequestData?.priority == 3
-                                                ? 'Urgent'
-                                                : serviceRequestData?.priority == 4
-                                                    ? 'Immediate'
-                                                    : 'NA'}
-                            </RNText>
-                        </View>
+                <View style={{ justifyContent: 'space-between', flexDirection: 'row', marginBottom: 10, paddingHorizontal: 20 }}>
+                    <RNText style={styles.srIdText}>
+                        {serviceRequestData?.srId}
+                    </RNText>
+                    <View
+                        style={[
+                            styles.priorityWrapper,
+                            {
+                                opacity:
+                                    serviceRequestData?.status != 1 ? 1 : 1
+                            }
+                        ]}
+                    >
+                        <RNText style={styles.priorityText}>
+                            {statusData[statusData.findIndex((val: any) => val.value == serviceRequestData?.status)]?.label}
+                        </RNText>
                     </View>
+                </View>
 
-                    <View style={styles.lineBreak} />
-                    <View style={styles.srTitleWrapper}>
+                <View style={styles.horizantolUpperLineBreak} />
+                <RNText style={styles.titleText}>
+                    {serviceRequestData?.title}
+                </RNText>
+                <View style={styles.horizantolLowerLineBreak} />
+
+                <View style={styles.srDetails}>
+                    <View style={{ width: '37%', alignItems: 'center' }}>
+                        <RNText style={styles.srDetailsLabel}>Department</RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.department?.dept_name}
                         </RNText>
+                    </View>
+                    <View style={styles.lineBreak} />
+                    <View style={{ width: '37%', alignItems: 'center' }}>
+                        <RNText style={styles.srDetailsLabel}>Type</RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.issues?.title}
                         </RNText>
                     </View>
                     <View style={styles.lineBreak} />
-                    <View style={styles.serviceRequestsCardRightContent}>
-
-                        <View
-                            style={[
-                                styles.priorityWrapper,
-                                {
-                                    opacity:
-                                        serviceRequestData?.status != 1 ? 0.4 : 1
-                                }
-                            ]}
-                        >
-                            <RNText style={styles.priorityText}>
-                                {/* {serviceRequestData?.status == 1 ? 'Open' : 'Closed'} */}
-                                {statusData[statusData.findIndex((val: any) => val.value == serviceRequestData?.status)]?.label}
-                            </RNText>
-                        </View>
-                        <TouchableOpacity
-                            activeOpacity={0.8}
-                            onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
-                            style={{ gap: 10, paddingHorizontal: 12 }}
-                        >
-                            <View style={[styles.flexRow, { opacity: 0.6, marginTop: 8 }]}>
-                                <RNText style={styles.createdAtText}>View More</RNText>
-                                <Ionic name="greater-than" color={color.ACCENT_BLUE} />
-                            </View>
-                        </TouchableOpacity>
+                    <View style={{ width: '26%', alignItems: 'center' }}>
+                        <RNText style={styles.srDetailsLabel}>Priority</RNText>
+                        <RNText style={styles.priorityText}>
+                            {serviceRequestData?.priority == 0
+                                ? 'Low'
+                                : serviceRequestData?.priority == 1
+                                    ? 'Normal'
+                                    : serviceRequestData?.priority == 2
+                                        ? 'High'
+                                        : serviceRequestData?.priority == 3
+                                            ? 'Urgent'
+                                            : serviceRequestData?.priority == 4
+                                                ? 'Immediate'
+                                                : 'NA'}
+                        </RNText>
                     </View>
+                </View>
+
+                <View style={{ gap: 10, paddingHorizontal: 20, alignItems: 'flex-end' }}>
+                    <TouchableOpacity
+                        activeOpacity={0.8}
+                        onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
+                        style={[styles.flexRow, { opacity: 1, marginTop: 18 }]}
+                    >
+                        <RNText style={styles.createdAtText}>View More</RNText>
+                        {/* <Ionic name="greater-than" color={color.ACCENT_BLUE} /> */}
+                    </TouchableOpacity>
                 </View>
             </View>
         </View>

@@ -270,10 +270,11 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         paddingHorizontal: 10,
         borderRadius: 5,
-        borderColor: color.DARK_BLUE,
+        borderColor: color.BLACK,
         flexDirection: 'row',
         alignItems: 'center',
         columnGap: 10,
+        backgroundColor:color.WHITE
     },
     ServiceRequestSearchText: {
         textAlign: 'left',

@@ -107,6 +107,7 @@ const ServiceRequestsView: React.FC<Props> = ({
                 <SearchBar handelOnChange={handelOnChange} value={queryStr} />
                 <View style={styles.filterWrapper}>
                     <Dropdown
+                        // containerStyle={{backgroundColor:color.WHITE}}
                         style={styles.dropDown}
                         data={statusTypeData}
                         placeholderStyle={{ color: color.BLACK }}

@@ -18,10 +18,10 @@ const SearchBar: React.FC<Props> = (props) => {
 
   return (
     <View style={styles.SearchServiceRequestSearchBar}>
-                <Ionicons name="search" color={color.DARK_BLUE} size={16} style={{paddingBottom:1}} />
+                <Ionicons name="search" color={color.BLACK} size={16} style={{paddingBottom:1}} />
                 <TextInput
                     placeholder={stringText.SearchByTitle}
-                    placeholderTextColor={color.ACCENT_BLUE}
+                    placeholderTextColor={color.BLACK}
                     style={styles.ServiceRequestSearchText}
                     onChangeText={(e)=>handelOnChange(e)}
                     value={value}

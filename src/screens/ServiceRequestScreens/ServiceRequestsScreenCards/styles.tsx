@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
 
     filterWrapper: {
         flexDirection: 'row',
-        marginVertical:8,
+        marginTop:8,
         gap:20,
     },
 
@@ -21,7 +21,8 @@ const styles = StyleSheet.create({
         paddingLeft: 10,
         paddingRight: 10,
         borderRadius: 5,
-        height: 40
+        height: 40,
+        backgroundColor:color.WHITE
     },
     serviceRequestsCardWrapper: {
         marginVertical: 10,
@@ -46,9 +47,8 @@ const styles = StyleSheet.create({
         marginVertical: 6,
         elevation: 4,
         borderRadius: 6,
-        paddingVertical: 16,
         justifyContent: 'space-between',
-       
+        paddingVertical:12
     },
     flexCenter: {
         alignItems: 'center',
@@ -65,36 +65,31 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12,
         maxWidth: '70%',
     },
-    srIdWrapper: {
-        padding: 10,
-        borderRadius: 6,
-        backgroundColor: color.DARK_BLUE,
-        maxWidth:120,
-    },
+    // srIdWrapper: {
+    //     padding: 10,
+    //     borderRadius: 6,
+    //     backgroundColor: color.DARK_BLUE,
+    //     maxWidth:120,
+    // },
     srIdText: {
-        fontSize: 14,
-        fontWeight: '500',
+        fontSize: 16,
+        fontWeight: 'bold',
         letterSpacing: 2,
-        color: color.WHITE,
+        color: color.BLACK,
         flexWrap:'wrap',
-        textAlign:'center'
+        // textAlign:'center',
+        width:'60%'
     },
     priorityWrapper: {
         shadowOffset: { width: 4, height: 4 },
         shadowOpacity:0.2,
         shadowColor: 'black',
-        padding: 4,
-        borderRadius: 6,
-        borderWidth: 1,
-        elevation: 0.5,
-        backgroundColor: color.WHITE,
-        borderColor: color.BLACK + 10,
-        width: '100%',
-        alignItems: 'center'
+        alignItems: 'flex-end',
+        width:'30%'
     },
     priorityText: {
         fontSize: 14,
-        fontWeight: '500',
+        fontWeight: '400',
         color: color.BLACK
     },
     srTitleWrapper: {
@@ -103,10 +98,22 @@ const styles = StyleSheet.create({
         justifyContent:'center'
     },
     titleText: {
-        fontSize: 18,
+        fontSize: 16,
         fontWeight: '500',
         color: color.BLACK,
-        flexWrap: 'wrap'
+        flexWrap: 'wrap',
+        padding:12,
+        paddingHorizontal:20
+    },
+    srDetails:{
+        marginTop:20,
+        flexDirection:'row',
+        justifyContent:'space-between',
+    },
+    srDetailsLabel:{
+        fontSize:14,
+        fontWeight:'800',
+        color: color.BLACK,marginBottom:2
     },
     departmentText: {
         fontSize: 14,
@@ -116,12 +123,26 @@ const styles = StyleSheet.create({
     srTypeText: {
         fontSize: 14,
         fontWeight: '400',
-        color: color.BLACK
+        color: color.BLACK,
+        paddingHorizontal:5
     },
     lineBreak:{
         width:1,
         height:'100%',
         backgroundColor:color.BLACK+20
+    },
+    horizantolLowerLineBreak:{
+        height:1,
+        width:'96%',
+        backgroundColor:color.BLACK+20,
+        alignSelf:'center',
+    },
+    horizantolUpperLineBreak:{
+        height:1,
+        width:'96%',
+        backgroundColor:color.BLACK,
+        alignSelf:'center',
+        // marginHorizontal:8
     },
     serviceRequestsCardRightContent: {
         paddingHorizontal: 4,
@@ -135,8 +156,9 @@ const styles = StyleSheet.create({
     createdAtText: {
         fontSize: 12,
         fontWeight: 'bold',
-        color: color.ACCENT_BLUE,
+        color: color.DARK_BLUE,
         textAlign: 'center',
+        textDecorationLine:'underline'
     },
     activityIndicatorContainerSR: {
         width: '100%',

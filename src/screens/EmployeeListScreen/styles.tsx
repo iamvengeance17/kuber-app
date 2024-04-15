@@ -71,6 +71,14 @@ const styles = StyleSheet.create({
         fontStyle: 'italic',
         marginLeft:5
     },
+    titleText: {
+        fontSize: 16,
+        fontWeight: '500',
+        color: color.BLACK,
+        flexWrap: 'wrap',
+        padding:12,
+        paddingHorizontal:20
+    }
 
 })
 
