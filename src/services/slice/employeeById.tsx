@@ -17,7 +17,7 @@ export const fetchUserEmployeeData = createAsyncThunk(
   'user/employeeData',
   async (id:any, { rejectWithValue }) => {
     try {
-      const response : any  = await httpGet(`users/basic-info?userId=${id}`);
+      const response : any  = await httpGet(`users/basic-info?userId=${id}&isGlobal=true`);
       return JSON.parse(response).data;
     } catch (error: any) {
       if (error.response && error.response.data) {
