@@ -52,6 +52,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
 
     useEffect(() => {
         if (employeeData) {
+            console.log(employeeData);
             setEmpData(employeeData);
         }
     }, [employeeData]);
