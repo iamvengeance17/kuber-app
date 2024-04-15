@@ -91,7 +91,6 @@ const ServiceRequestCard: React.FC<{
                         style={[styles.flexRow, { opacity: 1, marginTop: 18 }]}
                     >
                         <RNText style={styles.createdAtText}>View More</RNText>
-                        {/* <Ionic name="greater-than" color={color.ACCENT_BLUE} /> */}
                     </TouchableOpacity>
                 </View>
             </View>

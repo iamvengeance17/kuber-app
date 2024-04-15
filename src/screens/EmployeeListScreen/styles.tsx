@@ -32,7 +32,8 @@ const styles = StyleSheet.create({
         justifyContent:'center',
         alignItems:'center',
         borderRadius:10,
-        backgroundColor:color.WHITE
+        backgroundColor:color.WHITE,
+        marginLeft:10
     },
     proileImg: {
         height: 80,

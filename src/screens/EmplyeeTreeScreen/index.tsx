@@ -52,33 +52,33 @@ const EmplyeeTreeScreen = (props: Props) => {
 
     const [fetching, setFetching] = useState<boolean>(false);
     const [drsData,setDrsData] = useState<DRSType>({managerDetails: {
-        phone: "",
-        email: "",
-        userId:'',
-        designation: "",
-        employeeName: "",
-        employeeId: "",
-        imagePath: "",
-    },
-    userDetails: {
-        phone: "",
-        userId:'',
-        email: "",
-        designation: "",
-        employeeName: "",
-        employeeId: "",
-        imagePath: "",
-    },
-    DRs: [{
-        phone: "",
-        userId: "",
-        email: "",
-        designation:"",
-        employeeName: "",
-        employeeId: "",
-        imagePath: "",
-    }]
-})
+            phone: "",
+            email: "",
+            userId:'',
+            designation: "",
+            employeeName: "",
+            employeeId: "",
+            imagePath: "",
+        },
+        userDetails: {
+            phone: "",
+            userId:'',
+            email: "",
+            designation: "",
+            employeeName: "",
+            employeeId: "",
+            imagePath: "",
+        },
+        DRs: [{
+            phone: "",
+            userId: "",
+            email: "",
+            designation:"",
+            employeeName: "",
+            employeeId: "",
+            imagePath: "",
+        }]
+    })
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] =
         useState<boolean>(false);
@@ -95,44 +95,44 @@ const EmplyeeTreeScreen = (props: Props) => {
 
     useEffect(() => {
         setFetching(true);
-            httpGet(
-                `/users/drs-list`
-            )
-                .then((response: any) => {
-                    const drsData =
-                        JSON.parse(response)?.data
-                        setDrsData(drsData)
-                    setFetching(false);
-                })
-                .catch((err) => {
-                    setFetching(false);
-                    if (
-                        err?.response?.data?.message !== undefined &&
-                        err?.response?.data?.message !== null &&
-                        err?.responsesetDrsData?.data?.message !== ''
-                    ) {
-                        errorHandlerClicked(true, err?.response?.data?.message);
-                    } else {
-                        errorHandlerClicked(
-                            true,
-                            `${stringText.SomethingWentwrong}`
-                        );
-                    }
-                });
+        httpGet(
+            `/users/drs-list`
+        )
+            .then((response: any) => {
+                const drsData =
+                    JSON.parse(response)?.data
+                setDrsData(drsData)
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.responsesetDrsData?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
 
-                const unsubscribe = navigation.addListener('blur', () => {
-                    if (scrollViewRef.current) {
-                      scrollViewRef.current.scrollTo({ y: 0, animated: false });
-                    }
-                  });
-              
-                  return unsubscribe;
+        const unsubscribe = navigation.addListener('blur', () => {
+            if (scrollViewRef.current) {
+                scrollViewRef.current.scrollTo({ y: 0, animated: false });
+            }
+        });
+
+        return unsubscribe;
     }, []);
 
-    
+
     return (
         <EmployeeTreeView
-        scrollViewRef={scrollViewRef}
+            scrollViewRef={scrollViewRef}
             GoToLeavesScreen={GoToLeavesScreen}
             drsData={drsData}
             fetching={fetching}

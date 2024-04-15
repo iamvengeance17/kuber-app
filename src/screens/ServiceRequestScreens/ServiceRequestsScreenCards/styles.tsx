@@ -133,13 +133,13 @@ const styles = StyleSheet.create({
     },
     horizantolLowerLineBreak:{
         height:1,
-        width:'96%',
+        width:'100%',
         backgroundColor:color.BLACK+20,
         alignSelf:'center',
     },
     horizantolUpperLineBreak:{
         height:1,
-        width:'96%',
+        width:'100%',
         backgroundColor:color.BLACK,
         alignSelf:'center',
         // marginHorizontal:8
