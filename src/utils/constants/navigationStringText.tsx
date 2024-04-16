@@ -35,4 +35,5 @@ export const navigationStringText = {
     AssetDetailsScreen:"AssetDetailsScreen",
     EmployeeDetails:"Employee Details",
     EmployeePortal: "Employee Portal",
+    HolidayList: "Holiday List",
 }

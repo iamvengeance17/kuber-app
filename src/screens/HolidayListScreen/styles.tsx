@@ -1,0 +1,67 @@
+import { StyleSheet } from "react-native";
+import { color } from "../../utils/constants/color";
+
+const styles = StyleSheet.create({
+    dropDown: {
+        flex:1,
+        marginTop: 5,
+        borderWidth: 1,
+        borderColor: color.BLACK,
+        justifyContent: 'center',
+        paddingLeft: 10,
+        paddingRight: 10,
+        borderRadius: 5,
+        height: 40,
+        backgroundColor:color.WHITE
+    },
+    parentCard:{
+        flex:1,
+        margin:10,
+        backgroundColor:'red', 
+        alignSelf:'center',
+        flexDirection:'row',
+        borderRadius:10,
+        elevation:5
+    },
+    dateBlock:{
+        width:'25%',
+        aspectRatio:1/1,
+        backgroundColor: color.ACCENT_BLUE,
+        alignItems:'center',
+        justifyContent:'center',
+        rowGap:-10,
+        borderTopLeftRadius:10,
+        borderBottomLeftRadius:10,
+    },
+    titleBlock:{
+        width:'75%',
+        aspectRatio:3/1,
+        backgroundColor: color.WHITE,
+        justifyContent:'center',
+        paddingLeft:10,
+        borderTopRightRadius:10,
+        borderBottomRightRadius:10,
+    },
+    dayText:{
+        fontSize:32,
+        color:color.WHITE,
+        fontWeight:'500',
+    },
+    monthText:{
+        fontSize:20,
+        color:color.WHITE,
+        fontWeight:'500',
+    },
+    titleText:{
+        fontSize:20,
+        color:color.ACCENT_BLUE,
+        fontWeight:'800',
+    },
+    weekDayText:{
+        fontSize:20,
+        color:color.ACCENT_BLUE,
+        fontWeight:'400',
+    }
+})
+
+export default styles;
