@@ -50,6 +50,7 @@ import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
 import EmployeeInfoView from '../screens/EmployeeInfoScreen/BasicInfoCard';
 import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
+import BankInfoScreen from '../screens/BankInfoScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -166,7 +167,7 @@ const NavigationDrawer = (props: any) => {
                     <DrawerItemList {...props} />
 
 
-                    {/* <TouchableOpacity
+                    <TouchableOpacity
                         onPress={() => {
                             setMenuOption(!menuOption)
                         }}>
@@ -225,7 +226,7 @@ const NavigationDrawer = (props: any) => {
                             )
                         }
 
-                    </TouchableOpacity> */}
+                    </TouchableOpacity>
 
 
                     <View style={styles.viewLogOut}>
@@ -270,15 +271,15 @@ const NavigationDrawer = (props: any) => {
         return activeRouteName === routeName ? color.DARK_BLUE : color.GREY_COLOR;
     };
 
-    // useEffect(()=>{
-    //     if(
-    //         !(activeRouteName === navigationStringText.EmployeeInfo || 
-    //             activeRouteName === navigationStringText.EmployeeList || 
-    //             activeRouteName === navigationStringText.BackgroundInfo)
-    //         ){
-    //         setMenuOption(false)
-    //     }
-    // },[route])
+    useEffect(()=>{
+        if(
+            !(activeRouteName === navigationStringText.EmployeeInfo || 
+                activeRouteName === navigationStringText.EmployeeList || 
+                activeRouteName === navigationStringText.BackgroundInfo)
+            ){
+            setMenuOption(false)
+        }
+    },[route])
 
     return (
         <Drawer.Navigator
@@ -517,7 +518,7 @@ const NavigationDrawer = (props: any) => {
                     />
                 </>
             )}
-            {/* <Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.AssetDetails}
                 component={AssetDetails}
                 options={{
@@ -548,8 +549,8 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
-            {/* <Drawer.Screen
+            />
+            <Drawer.Screen
                 name={navigationStringText.LeavesDetails}
                 component={LeaveAccrualReport}
                 options={{
@@ -580,8 +581,8 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
-            {/* <Drawer.Screen
+            />
+            <Drawer.Screen
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
@@ -613,7 +614,7 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
             <Drawer.Screen
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
@@ -628,7 +629,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    // drawerItemStyle: {display:'none'},
+                    drawerItemStyle: {display:'none'},
                     unmountOnBlur: true,
                     headerShown: false,
                     drawerStyle: {
@@ -648,7 +649,7 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-            {/* <Drawer.Screen
+            <Drawer.Screen
                 name={navigationStringText.BackgroundInfo}
                 component={BackgroundInfo}
                 options={{
@@ -680,7 +681,40 @@ const NavigationDrawer = (props: any) => {
                         Platform.OS === 'ios' && { fontWeight: '400' }
                     ]
                 }}
-            /> */}
+            />
+            <Drawer.Screen
+                name={navigationStringText.BankInfo}
+                component={BankInfo}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/EmployeeList.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.BankInfo
+                                )
+                            }}
+                        />
+                    ),
+                    unmountOnBlur: true,
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.BankInfo
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
 
         </Drawer.Navigator>
     );
@@ -712,21 +746,6 @@ const Navigation = (navigation: any) => {
                     component={EmployeeDetailsScreen}
                     options={{ headerShown: false }}
                 />
-                {/* <Stack.Screen
-                    name={navigationStringText.EmployeeInfo}
-                    component={EmployeeInfo}
-                    options={{ headerShown: false}}
-                /> */}
-                {/* <Stack.Screen
-                    name={navigationStringText.EmployeeList}
-                    component={EmployeeList}
-                    options={{ headerShown: false}}
-                /> */}
-                {/* <Stack.Screen
-                    name={navigationStringText.BackgroundInfo}
-                    component={BackgroundInfo}
-                    options={{ headerShown: false}}
-                /> */}
             </Stack.Navigator>
         </NavigationContainer>
     );
@@ -1266,43 +1285,6 @@ const EmployeeTreeDetails = (props: any) => {
     );
 };
 
-// const DRsOnLeave = (props: any) => {
-//     const { navigation } = props;
-
-//     return (
-//         <Stack.Navigator>
-//             <Stack.Screen
-//                 name={navigationStringText.EmployeeTreeDetailsScreen}
-//                 component={DRsOnLeaveScreen}
-//                 options={{
-//                     headerTitleAlign: 'left',
-//                     headerShadowVisible: true,
-//                     headerLeft: () => (
-//                         <TouchableOpacity
-//                             onPress={() => navigation.openDrawer()}
-//                             style={{ marginRight: 24 }}
-//                         >
-//                             <Entypo
-//                                 name="menu"
-//                                 color={color.DARK_BLUE}
-//                                 size={24}
-//                             />
-//                         </TouchableOpacity>
-//                     ),
-//                     headerTitleStyle: styles.headerStyles,
-//                     headerBackVisible: false,
-//                     headerTitle: (props) => (
-//                         <View style={{ flex: 1, flexDirection: 'row' }}>
-//                             <RNText style={styles.headerStyles}>
-//                                 {navigationStringText.DRsOnLeave}
-//                             </RNText>
-//                         </View>
-//                     )
-//                 }}
-//             />
-//         </Stack.Navigator>
-//     );
-// };
 
 const DRsOnLeaveCards = (props: any) => {
     const { navigation } = props;
@@ -1413,6 +1395,45 @@ const EmployeeList = (props: any) => {
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.EmployeeList}
+                            </RNText>
+                        </View>
+                    )
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
+const BankInfo = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name={navigationStringText.BankInfo}
+                component={BankInfoScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => {
+                                navigation.openDrawer(), Keyboard.dismiss();
+                            }}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo
+                                name="menu"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: (props) => (
+                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.BankInfo}
                             </RNText>
                         </View>
                     )
