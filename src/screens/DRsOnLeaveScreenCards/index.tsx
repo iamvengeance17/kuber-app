@@ -5,6 +5,7 @@ import { httpPost } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
 import { log } from "react-native-reanimated";
 import { successToast } from "../../component/SuccessToast";
+import config from "../../utils/config";
 
 export type Props = {
     navigation: any;
@@ -113,7 +114,9 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         httpGet(`/leaves/underlings?status=${status.value}&tID=${month.value}`)
             .then((response: any) => {
                 const data = JSON.parse(response);
-                setLeaveData(data.data.leaveData);
+                config.BASE_URL == 'https://dev-kuber-v2-api.tudip.uk' ?
+                    setLeaveData(data.data) :
+                    setLeaveData(data.data.leaveData);
                 // setLeaveData(data.data);
             })
             .catch((err: any) => {
@@ -171,7 +174,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
-    const filteredListData = leaveData.filter((item) =>
+    const filteredListData = leaveData && leaveData.length > 0 && leaveData.filter((item) =>
         item.name.toLowerCase().includes(searchText.toLowerCase())
     );
 
