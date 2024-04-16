@@ -270,6 +270,16 @@ const NavigationDrawer = (props: any) => {
         return activeRouteName === routeName ? color.DARK_BLUE : color.GREY_COLOR;
     };
 
+    // useEffect(()=>{
+    //     if(
+    //         !(activeRouteName === navigationStringText.EmployeeInfo || 
+    //             activeRouteName === navigationStringText.EmployeeList || 
+    //             activeRouteName === navigationStringText.BackgroundInfo)
+    //         ){
+    //         setMenuOption(false)
+    //     }
+    // },[route])
+
     return (
         <Drawer.Navigator
             initialRouteName="DashBoard"

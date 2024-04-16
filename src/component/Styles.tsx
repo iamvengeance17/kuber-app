@@ -267,14 +267,13 @@ const styles = StyleSheet.create({
 
     // Search bar styles
     SearchServiceRequestSearchBar: {
-        borderWidth: 1,
         paddingHorizontal: 10,
         borderRadius: 5,
-        borderColor: color.BLACK,
         flexDirection: 'row',
         alignItems: 'center',
         columnGap: 10,
-        backgroundColor:color.WHITE
+        backgroundColor:color.WHITE,
+        elevation: 4
     },
     ServiceRequestSearchText: {
         textAlign: 'left',
