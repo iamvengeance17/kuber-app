@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
         elevation:5
     },
     dateBlock:{
-        width:'25%',
+        width:'20%',
         aspectRatio:1/1,
         backgroundColor: color.ACCENT_BLUE,
         alignItems:'center',
@@ -34,8 +34,8 @@ const styles = StyleSheet.create({
         borderBottomLeftRadius:10,
     },
     titleBlock:{
-        width:'75%',
-        aspectRatio:3/1,
+        width:'80%',
+        aspectRatio:4/1,
         backgroundColor: color.WHITE,
         justifyContent:'center',
         paddingLeft:10,
@@ -43,15 +43,15 @@ const styles = StyleSheet.create({
         borderBottomRightRadius:10,
     },
     dayText:{
-        fontSize:32,
+        fontSize:22,
         color:color.WHITE,
         fontWeight:'500',
     },
     monthText:{
-        fontSize:20,
+        fontSize:18,
         color:color.WHITE,
         fontWeight:'500',
-    },
+    }, 
     titleText:{
         fontSize:20,
         color:color.ACCENT_BLUE,

@@ -31,12 +31,12 @@ const HolidayListCard: React.FC<{
     const dateObj = new Date(date);
     const formattedDate = `${dateObj.getMonth() + 1}/${dateObj.getDate()}/${dateObj.getFullYear()}`;
     const DateDay = `${dateObj.getDate()}`;
-    const DateMonth = `${dateObj.getMonth()}`;
+    const DateMonth = `${dateObj.getMonth()+1}`;
     const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const dayIndex = dateObj.getDay();
-    const dayOfWeek = daysOfWeek[dayIndex];
+    const dayOfWeek = daysOfWeek[dayIndex-1];
     return (
-        <SafeAreaView>
+        <SafeAreaView style={{flex:1}}>
             <View style={styles.parentCard}>
                 <View style={styles.dateBlock}>
                     <RNText style={styles.dayText}>{DateDay}</RNText>

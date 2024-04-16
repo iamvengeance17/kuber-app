@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Keyboard, SafeAreaView, View } from 'react-native';
 import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
+import RNActivityIndicator from '../../component/Loader';
+import HolidayListCard from './HolidayListCard';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { color } from '../../utils/constants/color';
 import RNText from '../../component/RNText';
-import RNActivityIndicator from '../../component/Loader';
-import HolidayListCard from './HolidayListCard';
 import styles from './styles';
 import { Dropdown } from 'react-native-element-dropdown';
 
@@ -55,7 +55,6 @@ const HolidayListScreen = () => {
                 const holidayList = JSON.parse(response)?.data;
                 if (holidayList) {
                     setHolidayData(holidayList);
-                    console.log(holidayData[0].name);
                 }
                 setFetching(false);
             })
@@ -65,6 +64,7 @@ const HolidayListScreen = () => {
                 errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
             });
     }, []);
+    console.log(holidayData[0]);
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -75,7 +75,7 @@ const HolidayListScreen = () => {
                     paddingBottom: 16
                 }}
             >
-                <Dropdown
+                {/* <Dropdown
                     // containerStyle={{backgroundColor:color.WHITE}}
                     style={styles.dropDown}
                     data={statusTypeData}
@@ -92,19 +92,19 @@ const HolidayListScreen = () => {
                         // handelOnChangeStatus(item.label, Number(item.value))
                     }
                     }
-                />
+                /> */}
             </View>
 
-            {holidayData && holidayData.map((holiday: any, index: number) => {
-                <View>
-                <HolidayListCard
-                    title={holidayData[0].name}
-                    description={holidayData[0].desc}
-                    date={"2024-12-25T00:00:00.000Z"}
-                    day={"2024-12-25T00:00:00.000Z"}
-                />
+            {holidayData && holidayData.map((holiday: any, index: number) => (
+                <View key={index}>
+                    <HolidayListCard
+                        title={holidayData[index].name}
+                        description={holidayData[index].desc}
+                        date={holidayData[index].date}
+                        day={holidayData[index].date}
+                    />
                 </View>
-            })}
+            ))}
 
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
