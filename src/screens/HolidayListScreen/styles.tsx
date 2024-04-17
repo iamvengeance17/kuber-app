@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
         backgroundColor: color.ACCENT_BLUE,
         alignItems:'center',
         justifyContent:'center',
-        rowGap:-10,
+        rowGap:-5,
         borderTopLeftRadius:10,
         borderBottomLeftRadius:10,
     },
@@ -41,6 +41,8 @@ const styles = StyleSheet.create({
         paddingLeft:10,
         borderTopRightRadius:10,
         borderBottomRightRadius:10,
+        // borderWidth:2,
+        // borderColor:color.ACCENT_BLUE
     },
     dayText:{
         fontSize:22,
@@ -58,10 +60,9 @@ const styles = StyleSheet.create({
         fontWeight:'800',
     },
     weekDayText:{
-        fontSize:20,
+        fontSize:16,
         color:color.ACCENT_BLUE,
         fontWeight:'400',
     }
 })
-
 export default styles;
