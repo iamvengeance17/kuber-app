@@ -51,7 +51,7 @@ const YearlyLeavedDetails: React.FC<{
                 <LeavedDetailsTable
                     LeavedDetails={leaveAccrualListData.allocatedLeaves}
                     title="Allocated Leaves"
-                    total={leaveAccrualListData.totalDeductibleLeaves}
+                    total={leaveAccrualListData.totalLeaveCount}
                     totalTitle="Total Leaves Allocated:"
                 />
             )}
