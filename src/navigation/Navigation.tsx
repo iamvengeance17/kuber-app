@@ -50,6 +50,7 @@ import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
 import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
 import EmployeeInfoView from '../screens/EmployeeInfoScreen/BasicInfoCard';
 import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
+import SplashScreenView from '../screens/SplashScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -690,11 +691,18 @@ const Navigation = (navigation: any) => {
     return (
         <NavigationContainer independent={true} ref={navigationRef}>
             <Stack.Navigator
-                initialRouteName={navigationStringText.Login}
+                initialRouteName={navigationStringText.SplashScreen}
                 screenOptions={{
                     orientation: 'portrait'
                 }}
             >
+                <Stack.Screen
+                    name={navigationStringText.SplashScreen}
+                    component={SplashScreenView}
+                    options={{
+                        headerShown: false
+                    }}
+                />
                 <Stack.Screen
                     name={navigationStringText.Login}
                     component={Login}

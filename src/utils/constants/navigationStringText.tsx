@@ -6,6 +6,7 @@ export const navigationStringText = {
     ServiceRequests2:"Service Requests 2",
     EmployeeTreeDetails:"Employee Tree Details",
     Login:"Login",
+    SplashScreen:"SplashScreen",
     NavigationDrawer:"NavigationDrawer",
     FoodMenu:"Food Menu",
     History:"History",
