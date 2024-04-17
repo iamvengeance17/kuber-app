@@ -59,7 +59,7 @@ const Login = (props: any) => {
                 } else {
                     GoogleSignin.revokeAccess();
                     GoogleSignin.signOut();
-                    errorHandlerClicked(true, 'Please use tudip email only');
+                    errorHandlerClicked(true, 'Please use Tudip email only');
                 }
             }
         } catch (error: any) {
@@ -73,7 +73,7 @@ const Login = (props: any) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
                 const responseData = JSON.parse(response).data;  
-                successToast('User SuccessFully Authenticated');
+                successToast('User Successfully Authenticated');
                 AsyncStorage.setItem(
                     'AuthToken',
                     responseData.access_token

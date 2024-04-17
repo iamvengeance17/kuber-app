@@ -119,7 +119,16 @@ const styles = StyleSheet.create({
         marginTop: 10,
         borderWidth: 2,
         backgroundColor: color.WHITE,
-        width: "35%",
+        paddingHorizontal:20,
+        height: 40,
+        borderRadius: 10,
+        borderColor: color.DARK_BLUE
+    },
+    cancelBtn:{
+        marginTop: 10,
+        borderWidth: 2,
+        backgroundColor: color.WHITE,
+        width: "45%",
         height: 40,
         borderRadius: 10,
         borderColor: color.DARK_BLUE
