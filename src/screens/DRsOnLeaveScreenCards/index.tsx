@@ -118,6 +118,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
                     setLeaveData(data.data) :
                     setLeaveData(data.data.leaveData);
                 // setLeaveData(data.data);
+                setFetching(false);
             })
             .catch((err: any) => {
                 setFetching(false);
@@ -179,22 +180,26 @@ const DRsOnLeaveScreenCards = (props: Props) => {
     );
 
     return (
-        <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
-            monthDropDownData={monthDropDownData}
-            handelChangeMonth={handelChangeMonth}
-            handelChangeStatus={handelChangeStatus}
-            postLeaveStatus={postLeaveStatus}
-            status={status}
-            month={month}
-            errorHandlerClicked={errorHandlerClicked}
-            errorHandlerMessage={errorHandlerMessage}
-            errorHandlerVisibility={errorHandlerVisibility}
-            isVisible={actionPopupVisibility}
-            actionButtonClicked={actionButtonClicked}
-            navigation={navigation}
-            setActionPopupVisibility={setActionPopupVisibility}
-            leavdata={filteredListData}
-        />
+        <>
+            <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
+                monthDropDownData={monthDropDownData}
+                handelChangeMonth={handelChangeMonth}
+                handelChangeStatus={handelChangeStatus}
+                postLeaveStatus={postLeaveStatus}
+                status={status}
+                month={month}
+                fetching={fetching}
+                setFetching={setFetching}
+                errorHandlerClicked={errorHandlerClicked}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerVisibility={errorHandlerVisibility}
+                isVisible={actionPopupVisibility}
+                actionButtonClicked={actionButtonClicked}
+                navigation={navigation}
+                setActionPopupVisibility={setActionPopupVisibility}
+                leavdata={filteredListData}
+            />
+        </>
     );
 };
 

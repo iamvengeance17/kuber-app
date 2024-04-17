@@ -53,7 +53,7 @@ const AddCommentModel: FC<Props> = (props) => {
                             onPress={() => {
                                 setComment('');
                                 setActionPopupVisibility(!visible)}}
-                            style={styles.addCommentButton}
+                            style={styles.cancelBtn}
                         >
                             <RNText style={styles.addCommentText}>
                                 {stringText.Cancel}

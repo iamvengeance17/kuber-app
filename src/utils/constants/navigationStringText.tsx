@@ -17,7 +17,7 @@ export const navigationStringText = {
     ServiceRequestsScreen:"Service Requests Screen",
     ServiceRequestsScreen2:"Service Requests Screen 2",
     ServiceRequestsScreenCards:"Service Requests Screen Cards",
-    EditServiceRequests:"Edit Service Requests",
+    EditServiceRequests:"Service Requests",
     AddServiceRequests:"Add Service Requests",
     EmployeeTreeDetailsScreen:"Employee Tree Details Screen",
     LeavesDetails:"Leaves Details",

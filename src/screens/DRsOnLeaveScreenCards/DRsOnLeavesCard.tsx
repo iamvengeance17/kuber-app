@@ -123,7 +123,7 @@ const DRsOnLeavesCard = (props: Props) => {
                                 name="check"
                                 style={{
                                     color: color.DARK_GREEN,
-                                    marginRight: 2
+                                    marginRight: 10
                                 }}
                                 size={20}
                             />
