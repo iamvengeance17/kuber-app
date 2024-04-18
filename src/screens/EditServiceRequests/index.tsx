@@ -431,13 +431,14 @@ const EditServiceRequests = (props: Props) => {
                     isValid = false;
                 } else if (field === 'title' || field === 'description') {
                     newErrors[field] = `Please enter the ${label}`;
+                    isValid = false;
                 } else {
                     newErrors[field] = `Please select the ${label}`;
                     isValid = false;
                 }
             }
 
-            if (field === 'title' && data[field]) {
+            if (field === 'title' ) {
                 const regex =
                     /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                 const isValidFormat = regex.test(data[field]);
@@ -454,7 +455,7 @@ const EditServiceRequests = (props: Props) => {
                 }
             }
 
-            if (field === 'description' && data[field]) {
+            if (field === 'description') {
                 const regex = /^[a-zA-Z0-9\s@.]+$/;
                 const isValidFormat = regex.test(data[field]);
                 const startsWithSpace = /^\s/.test(data[field]);
