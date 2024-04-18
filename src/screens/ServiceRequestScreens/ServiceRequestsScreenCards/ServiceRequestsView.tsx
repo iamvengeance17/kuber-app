@@ -118,7 +118,7 @@ const ServiceRequestsView: React.FC<Props> = ({
                         labelField="label"
                         valueField="value"
                         placeholder={stringText.FilterStatus}
-                        onChange={(item) =>{
+                        onChange={(item) => {
                             Keyboard.dismiss();
                             handelOnChangeStatus(item.label, Number(item.value))
                         }
@@ -135,7 +135,7 @@ const ServiceRequestsView: React.FC<Props> = ({
                         labelField="label"
                         valueField="value"
                         placeholder={stringText.FilterPriority}
-                        onChange={(item) =>{
+                        onChange={(item) => {
                             Keyboard.dismiss();
                             handelOnChangePriority(
                                 item.label,
@@ -164,6 +164,9 @@ const ServiceRequestsView: React.FC<Props> = ({
                     ListFooterComponent={renderFooter}
                 />
             ) : (
+
+                !fetching &&
+
                 <View
                     style={{
                         flex: 1,
@@ -173,6 +176,8 @@ const ServiceRequestsView: React.FC<Props> = ({
                 >
                     <RNText style={styles.titleText}>No Data Found</RNText>
                 </View>
+
+
             )}
 
             <TouchableOpacity

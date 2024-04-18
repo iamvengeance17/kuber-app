@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">TudipCare</string>
-    <string name="server_client_id">741974248997-s468sfvsfc9bh40rn3q5f5h8clhbif69.apps.googleusercontent.com</string>
+    <!-- debug-->
+    <!-- <string name="server_client_id">741974248997-s468sfvsfc9bh40rn3q5f5h8clhbif69.apps.googleusercontent.com</string> -->
+    <!-- production -->
+    <string name="server_client_id">741974248997-c0nftv1a8nnqqk808amghs4miof3d8k3.apps.googleusercontent.com</string>
 </resources>

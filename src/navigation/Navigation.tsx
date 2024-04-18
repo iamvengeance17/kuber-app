@@ -40,7 +40,6 @@ import ServiceRequestsScreenCards from '../screens/ServiceRequestScreens/Service
 import LeavesDetailsScreen from '../screens/LeavesDetails';
 import EmplyeeTreeScreen from '../screens/EmplyeeTreeScreen';
 import { navigationStringText } from '../utils/constants/navigationStringText';
-import DRsOnLeaveScreen from '../screens/DRsOnLeaveScreen';
 import DRsOnLeaveScreenCards from '../screens/DRsOnLeaveScreenCards';
 import { removeUser } from '../services/slice/loginSlice';
 import { useDispatch } from 'react-redux';
@@ -51,6 +50,7 @@ import BackgroundInfoScreen from '../screens/BackgroundInfoScreen';
 import EmployeeInfoView from '../screens/EmployeeInfoScreen/BasicInfoCard';
 import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
+import SplashScreenView from '../screens/SplashScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -724,11 +724,18 @@ const Navigation = (navigation: any) => {
     return (
         <NavigationContainer independent={true} ref={navigationRef}>
             <Stack.Navigator
-                initialRouteName={navigationStringText.Login}
+                initialRouteName={navigationStringText.SplashScreen}
                 screenOptions={{
                     orientation: 'portrait'
                 }}
             >
+                <Stack.Screen
+                    name={navigationStringText.SplashScreen}
+                    component={SplashScreenView}
+                    options={{
+                        headerShown: false
+                    }}
+                />
                 <Stack.Screen
                     name={navigationStringText.Login}
                     component={Login}
@@ -1069,145 +1076,6 @@ const ServiceRequestsNavigationCardsScreen = (props: any) => {
     );
 };
 
-// const ServiceRequestsNavigation = (props: any) => {
-//     const { navigation } = props;
-
-//     return (
-//         <Stack.Navigator>
-//             <Stack.Screen
-//                 name={navigationStringText.ServiceRequestsScreen}
-//                 component={ServiceRequests}
-//                 options={{
-//                     headerTitleAlign: 'left',
-//                     headerShadowVisible: true,
-//                     headerLeft: () => (
-//                         <TouchableOpacity
-//                             onPress={() => navigation.openDrawer()}
-//                             style={{ marginRight: 24 }}
-//                         >
-//                             <Entypo
-//                                 name="menu"
-//                                 color={color.DARK_BLUE}
-//                                 size={24}
-//                             />
-//                         </TouchableOpacity>
-//                     ),
-//                     headerTitleStyle: styles.headerStyles,
-//                     headerBackVisible: false,
-//                     headerTitle: (props) => (
-//                         <View style={{ flex: 1, flexDirection: 'row' }}>
-//                             <RNText style={styles.headerStyles}>
-//                                 {navigationStringText.ServiceRequests}
-//                             </RNText>
-//                         </View>
-//                     )
-//                 }}
-//             />
-//             <Stack.Screen
-//                 name={navigationStringText.EditServiceRequests}
-//                 component={EditServiceRequests}
-//                 initialParams={{}}
-//                 options={({ route }) => ({
-//                     headerShown: true,
-//                     headerLeft: () => (
-//                         <TouchableOpacity
-//                             onPress={() =>
-//                                 navigation.navigate(
-//                                     navigationStringText.ServiceRequestsScreen
-//                                 )
-//                             }
-//                             style={{ marginVertical: 10, marginRight: 20 }}
-//                         >
-//                             <Entypo
-//                                 name="chevron-left"
-//                                 color={color.DARK_BLUE}
-//                                 size={24}
-//                             />
-//                         </TouchableOpacity>
-//                     ),
-//                     headerTitleStyle: styles.headerStyles,
-//                     headerTitleAlign: 'left',
-//                     headerStyle: { backgroundColor: color.WHITE },
-//                     headerBackVisible: false,
-//                     headerTitle: () => (
-//                         <View style={{ flex: 1, flexDirection: 'row' }}>
-//                             <RNText style={styles.headerStyles}>
-//                                 {route.params?.srData?.srId
-//                                     ? 'Edit Service Request'
-//                                     : navigationStringText.AddServiceRequests}
-//                             </RNText>
-//                         </View>
-//                     )
-//                 })}
-//             />
-//         </Stack.Navigator>
-//     );
-// };
-
-// const ServiceRequestsNavigation2 = (props: any) => {
-//     const { navigation } = props;
-
-//     return (
-//         <Stack.Navigator>
-//             <Stack.Screen
-//                 name={navigationStringText.ServiceRequestsScreen2}
-//                 component={ServiceRequestsScreen2}
-//                 options={{
-//                     headerTitleAlign: 'left',
-//                     headerShadowVisible: true,
-//                     headerLeft: () => (
-//                         <TouchableOpacity
-//                             onPress={() => navigation.openDrawer()}
-//                             style={{ marginRight: 24 }}
-//                         >
-//                             <Entypo name="menu" color={color.DARK_BLUE} size={24} />
-//                         </TouchableOpacity>
-//                     ),
-//                     headerTitleStyle: styles.headerStyles,
-//                     headerBackVisible: false,
-//                     headerTitle: props => (
-//                         <View style={{ flex: 1, flexDirection: "row" }}>
-//                             <RNText style={styles.headerStyles}>{navigationStringText.ServiceRequests}</RNText>
-//                         </View>
-//                     ),
-//                 }}
-//             />
-//  <Stack.Screen
-//     name={navigationStringText.EditServiceRequests}
-//     component={EditServiceRequests}
-//     initialParams={{}}
-//     options={({ route }) => ({
-//         headerShown: true,
-//         headerLeft: () => (
-//             <TouchableOpacity
-//                 onPress={() =>
-//                     navigation.navigate(
-//                         navigationStringText.ServiceRequestsScreen2
-//                     )
-//                 }
-//                 style={{ marginVertical: 10, marginRight: 20 }}
-//             >
-//                 <Entypo name="chevron-left" color={color.DARK_BLUE} size={24} />
-//             </TouchableOpacity>
-//         ),
-//         headerTitleStyle: styles.headerStyles,
-//         headerTitleAlign: 'left',
-//         headerStyle: { backgroundColor: color.WHITE },
-//         headerBackVisible: false,
-//         headerTitle: () => (
-//             <View style={{ flex: 1, flexDirection: 'row' }}>
-//                 <RNText style={styles.headerStyles}>
-//                     {route.params?.srData?.srId
-//                         ? 'Edit Service Request'
-//                         : navigationStringText.AddServiceRequests}
-//                 </RNText>
-//             </View>
-//         )
-//     })}
-// />;
-//     );
-//  };
-
 const EmployeeTreeDetails = (props: any) => {
     const { navigation } = props;
 
@@ -1285,43 +1153,6 @@ const EmployeeTreeDetails = (props: any) => {
     );
 };
 
-// const DRsOnLeave = (props: any) => {
-//     const { navigation } = props;
-
-//     return (
-//         <Stack.Navigator>
-//             <Stack.Screen
-//                 name={navigationStringText.EmployeeTreeDetailsScreen}
-//                 component={DRsOnLeaveScreen}
-//                 options={{
-//                     headerTitleAlign: 'left',
-//                     headerShadowVisible: true,
-//                     headerLeft: () => (
-//                         <TouchableOpacity
-//                             onPress={() => navigation.openDrawer()}
-//                             style={{ marginRight: 24 }}
-//                         >
-//                             <Entypo
-//                                 name="menu"
-//                                 color={color.DARK_BLUE}
-//                                 size={24}
-//                             />
-//                         </TouchableOpacity>
-//                     ),
-//                     headerTitleStyle: styles.headerStyles,
-//                     headerBackVisible: false,
-//                     headerTitle: (props) => (
-//                         <View style={{ flex: 1, flexDirection: 'row' }}>
-//                             <RNText style={styles.headerStyles}>
-//                                 {navigationStringText.DRsOnLeave}
-//                             </RNText>
-//                         </View>
-//                     )
-//                 }}
-//             />
-//         </Stack.Navigator>
-//     );
-// };
 
 const DRsOnLeaveCards = (props: any) => {
     const { navigation } = props;

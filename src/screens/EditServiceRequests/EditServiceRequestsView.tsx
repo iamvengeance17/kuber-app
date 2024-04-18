@@ -232,18 +232,18 @@ const EditServiceRequestsView = (props: Props) => {
     };
     const formatDate = (inputDate: string) => {
         const date = new Date(inputDate);
-      
+
         const day = date.getUTCDate();
         const month = date.getUTCMonth() + 1;
         const year = date.getUTCFullYear();
-      
+
         const formattedDay = day < 10 ? `0${day}` : day;
         const formattedMonth = month < 10 ? `0${month}` : month;
-      
+
         const formattedDate = `${formattedDay}/${formattedMonth}/${year}`;
-      
+
         return formattedDate;
-      }
+    }
     const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
     const [drsList, setDrsList] = useState<any>([]);
 
@@ -380,9 +380,9 @@ const EditServiceRequestsView = (props: Props) => {
                             ]}
                             data={requestTypeDataFromDB}
                             placeholderStyle={{ color: color.BLACK }}
-                            itemTextStyle={{ color: color.BLACK,}}
+                            itemTextStyle={{ color: color.BLACK, }}
                             selectedTextStyle={{ color: color.BLACK }}
-                            selectedTextProps={{numberOfLines:1}}
+                            selectedTextProps={{ numberOfLines: 1 }}
                             maxHeight={600}
                             labelField="label"
                             valueField="value"
@@ -745,9 +745,11 @@ const EditServiceRequestsView = (props: Props) => {
                         <TextInput
                             style={[
                                 styles.titleTextInput,
-                                {  opacity: serviceData.title ? 0.5 : 1,
+                                {
+                                    opacity: serviceData.title ? 0.5 : 1,
                                     minHeight: 40,
-                                    paddingTop: 10 }
+                                    paddingTop: 10
+                                }
                             ]}
                             placeholder={stringText.EnterTitle}
                             multiline={true}
@@ -857,8 +859,8 @@ const EditServiceRequestsView = (props: Props) => {
                                             opacity: serviceData.project_group
                                                 ? 0.5
                                                 : 1,
-                                                minHeight: 40,
-                                                paddingTop: 10
+                                            minHeight: 40,
+                                            paddingTop: 10
                                         }
                                     ]}
                                     placeholder={stringText.ProjectGroupEmail}
@@ -1000,9 +1002,10 @@ const EditServiceRequestsView = (props: Props) => {
                             </RNText>
                             <View
                                 style={{
-                                    flexDirection: 'column',
+                                    flexDirection: serviceData.id ? 'row' : 'column',
                                     columnGap: 20,
-                                    gap: 10
+                                    gap: 10,
+
                                 }}
                             >
                                 <TouchableOpacity
@@ -1024,10 +1027,11 @@ const EditServiceRequestsView = (props: Props) => {
                                     </RNText>
                                 </TouchableOpacity>
                                 {serviceData.id ? (
-                                    <RNText>
-                                        {serviceData.file_paths
-                                            ? serviceData.file_paths
-                                            : '---'}
+                                    <RNText style={{ paddingTop: serviceData.id ? 20 : 0 }}>
+                                        {
+                                            serviceData.id ? '---' :
+                                                serviceData.file_paths
+                                        }
                                     </RNText>
                                 ) : (
                                     <RNText style={{ paddingLeft: 10 }}>
@@ -1061,7 +1065,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         handelSave(serviceDataInput);
                                         successToast(
                                             'Successfully created the Service Request.');
-                                            
+
                                     } else {
                                         SetEmployeeError(true);
                                     }
@@ -1069,7 +1073,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     handelSave(serviceDataInput);
                                     successToast(
                                         'Successfully created the Service Request.');
-                                  
+
                                 }
                             }}
                             style={styles.createButton}
@@ -1116,7 +1120,7 @@ const EditServiceRequestsView = (props: Props) => {
                     </View>
                 )}
                 {
-                    serviceData.srId ? <View/>:<View style={{height:100}}/>
+                    serviceData.srId ? <View /> : <View style={{ height: 100 }} />
                 }
             </ScrollView>
             <AddCommentModel
