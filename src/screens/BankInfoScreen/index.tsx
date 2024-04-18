@@ -32,10 +32,6 @@ const BankInfoScreen = (props:Props) => {
     const [states, setStates] = useState<String>('');
     const [accountType, setAccountType] = useState<String>('');
 
-useEffect(()=>{
-    console.log(bankInfo.bank_name);
-    
-},[bankInfo]);
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -52,7 +48,6 @@ useEffect(()=>{
         httpGet(`/bank-info`)
             .then((response: any) => {
                 const employeeBankInfoData = JSON.parse(response)?.data;
-                console.log(employeeBankInfoData);
                 if (employeeBankInfoData) {
                     setBankInfo(employeeBankInfoData)
                 }
