@@ -427,9 +427,9 @@ const EditServiceRequests = (props: Props) => {
                     (requestType?.value?.id == '89' &&
                         department?.value.id == '11')
                 ) {
-                    newErrors[field] = `Please select the ${label}`;
+                    newErrors[field] = `Please ${field==='title' || field==='description' || field==='amount' ? 'enter' : 'select'} the ${label}`;
                     isValid = false;
-                } else if (field === 'title' || field === 'description') {
+                } else if (field === 'title' || field === 'description' || field === 'project_group') {
                     newErrors[field] = `Please enter the ${label}`;
                     isValid = false;
                 } else {
@@ -438,7 +438,7 @@ const EditServiceRequests = (props: Props) => {
                 }
             }
 
-            if (field === 'title' ) {
+            if (field === 'title' && data[field] ) {
                 const regex =
                     /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                 const isValidFormat = regex.test(data[field]);
@@ -455,7 +455,7 @@ const EditServiceRequests = (props: Props) => {
                 }
             }
 
-            if (field === 'description') {
+            if (field === 'description' && data[field]) {
                 const regex = /^[a-zA-Z0-9\s@.]+$/;
                 const isValidFormat = regex.test(data[field]);
                 const startsWithSpace = /^\s/.test(data[field]);
