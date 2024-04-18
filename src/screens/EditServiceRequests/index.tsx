@@ -84,11 +84,11 @@ const priorityData = [
 ];
 
 const statusData = [
-    { label: "Open", value: 1 },
-    { label: "In progress", value: 2 },
+    { label: 'Open', value: 1 },
+    { label: 'In progress', value: 2 },
     { label: "Won't fix", value: 4 },
-    { label: "Closed", value: 5 },
-    { label: "Re-open", value: 6 }
+    { label: 'Closed', value: 5 },
+    { label: 'Re-open', value: 6 }
 ];
 
 const EditServiceRequests = (props: Props) => {
@@ -106,7 +106,7 @@ const EditServiceRequests = (props: Props) => {
         title: '',
         description: '',
         priority: 0,
-        status: 0,
+        status: 1,
         project_group: '',
         id_issue_type: 0,
         amount: null,
@@ -145,7 +145,7 @@ const EditServiceRequests = (props: Props) => {
         title: '',
         description: '',
         priority: 0,
-        status: 0,
+        status: 1,
         project_group: '',
         id_issue_type: 0,
         amount: null,
@@ -216,7 +216,7 @@ const EditServiceRequests = (props: Props) => {
     );
 
     const requestTypeDataFromDB = requestTypeData.map((item: requestType) => ({
-        label: item.title?.replace(/\n/g,''),
+        label: item.title?.replace(/\n/g, ''),
         value: item
     }));
 
@@ -335,8 +335,6 @@ const EditServiceRequests = (props: Props) => {
         });
     }, [startDate, endDate]);
 
-
-
     const handelUpdateServiceData = (
         name: string,
         value: string | number | object
@@ -365,17 +363,21 @@ const EditServiceRequests = (props: Props) => {
         } else if (monthsDiff >= 1) {
             return `${monthsDiff} ${monthsDiff === 1 ? 'month' : 'months'} ago`;
         } else if (weeksDiff >= 1) {
-            return `${Math.floor(weeksDiff)} ${Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
-                } ago`;
+            return `${Math.floor(weeksDiff)} ${
+                Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
+            } ago`;
         } else if (daysDiff >= 1) {
-            return `${Math.floor(daysDiff)} ${Math.floor(daysDiff) === 1 ? 'day' : 'days'
-                } ago`;
+            return `${Math.floor(daysDiff)} ${
+                Math.floor(daysDiff) === 1 ? 'day' : 'days'
+            } ago`;
         } else if (hoursDiff >= 1) {
-            return `${Math.floor(hoursDiff)} ${Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
-                } ago`;
+            return `${Math.floor(hoursDiff)} ${
+                Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
+            } ago`;
         } else if (minutesDiff >= 1) {
-            return `${Math.floor(minutesDiff)} ${Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
-                } ago`;
+            return `${Math.floor(minutesDiff)} ${
+                Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
+            } ago`;
         } else {
             return 'Just now';
         }
@@ -427,17 +429,17 @@ const EditServiceRequests = (props: Props) => {
                 ) {
                     newErrors[field] = `Please select the ${label}`;
                     isValid = false;
-                } else if(field==='title' || field === 'description'){
-                    newErrors[field]= `Please enter the ${label}`;
-
-                }else {
+                } else if (field === 'title' || field === 'description') {
+                    newErrors[field] = `Please enter the ${label}`;
+                } else {
                     newErrors[field] = `Please select the ${label}`;
                     isValid = false;
                 }
             }
 
             if (field === 'title' && data[field]) {
-                const regex = /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
+                const regex =
+                    /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                 const isValidFormat = regex.test(data[field]);
                 const startsWithSpace = /^\s/.test(data[field]);
 
@@ -497,8 +499,7 @@ const EditServiceRequests = (props: Props) => {
                     const isValidFormat = regex.test(data[field]);
                     const startsWithSpace = /^\s/.test(data[field]);
                     if (!isValidFormat) {
-                        newErrors[field] =
-                            'Please enter valid email address.';
+                        newErrors[field] = 'Please enter valid email address.';
                         isValid = false;
                     } else if (startsWithSpace) {
                         newErrors[field] =
@@ -550,7 +551,6 @@ const EditServiceRequests = (props: Props) => {
             amount: serviceDataInput.amount,
             file: serviceDataInput.file
         });
-
         setFetching(true);
         if (requestType?.value?.id == '34' && department?.value.id == '4') {
             const formData = new FormData();
@@ -610,6 +610,7 @@ const EditServiceRequests = (props: Props) => {
             );
         } else {
             try {
+
                 await httpPost(`/service-requests`, {
                     id_department: serviceDataInput.department.id,
                     priority: serviceDataInput.priority,
@@ -651,20 +652,20 @@ const EditServiceRequests = (props: Props) => {
                 setServiceData(srData);
                 setPriority(
                     priorityData[
-                    priorityData.findIndex(
-                        (item) =>
-                            item.value.toString() ===
-                            srData.priority.toString()
-                    )
+                        priorityData.findIndex(
+                            (item) =>
+                                item.value.toString() ===
+                                srData.priority.toString()
+                        )
                     ]
                 );
                 setCurrentStatus(
                     statusData[
-                    statusData.findIndex(
-                        (item) =>
-                            item.value.toString() ===
-                            srData?.status.toString()
-                    )
+                        statusData.findIndex(
+                            (item) =>
+                                item.value.toString() ===
+                                srData?.status.toString()
+                        )
                     ]
                 );
                 getDepartmentById(srData.department.id);
@@ -693,8 +694,7 @@ const EditServiceRequests = (props: Props) => {
             request_status: serviceData.status
         })
             .then((res) => {
-                successToast(
-                     'Comment Added Successfully');
+                successToast('Comment Added Successfully');
                 setComment('');
                 getSrDataById(srId);
             })
@@ -774,4 +774,3 @@ function dispatch(arg0: any) {
 function fetchDRSEmployeeData(arg0: string): any {
     throw new Error('Function not implemented.');
 }
-
