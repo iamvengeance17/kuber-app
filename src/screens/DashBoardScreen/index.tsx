@@ -7,14 +7,16 @@ import { stringText } from '../../utils/constants/stringsText';
 import { useDispatch, useSelector } from "react-redux";
 import { fetchtudipversaryData, dashboardTudipversaryData } from '../../services/slice/dashBoardTudipversarySlice';
 import { fetchtudipBirthdayData, dashboardTudipBirthData } from '../../services/slice/dashBoardTudipianBirthdaySlice';
+import ForceUpdatePopup from '../../component/ForceUpdatePopup';
+import { SafeAreaView } from 'react-native';
 
 
-const DashBoardScreen:React.FC<{navigation:any}> = ({navigation}) => {
+const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
     const dispatch = useDispatch();
-    const {isAnniversaryLoading,errorAnniversary, tudipversaryData } = useSelector(dashboardTudipversaryData);
-    const {isBirthdayLoading,errorBirthday, tudipBirthdayData } = useSelector(dashboardTudipBirthData);
-    
+    const { isAnniversaryLoading, errorAnniversary, tudipversaryData } = useSelector(dashboardTudipversaryData);
+    const { isBirthdayLoading, errorBirthday, tudipBirthdayData } = useSelector(dashboardTudipBirthData);
+
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
     const [fetching, setFetching] = useState<boolean>(false);
@@ -23,6 +25,7 @@ const DashBoardScreen:React.FC<{navigation:any}> = ({navigation}) => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [refreshing, setRefreshing] = useState<boolean>(false);
+    const [updated, setUpdated] = useState<boolean>(false);
     const [expandedCards, setExpandedCards] = useState(Array(datamonthbirth.length).fill(false));
 
 
@@ -41,28 +44,28 @@ const DashBoardScreen:React.FC<{navigation:any}> = ({navigation}) => {
             setDatamonth(tudipversaryData);
             setFetching(isAnniversaryLoading);
         }
-    }, [tudipversaryData,isAnniversaryLoading])
+    }, [tudipversaryData, isAnniversaryLoading])
 
-    useEffect(()=>{
-        if(errorAnniversary){
+    useEffect(() => {
+        if (errorAnniversary) {
 
-            errorHandlerClicked(true,errorAnniversary?.message)
+            errorHandlerClicked(true, errorAnniversary?.message)
         }
-    },[errorAnniversary])
+    }, [errorAnniversary])
 
     useEffect(() => {
         if (tudipBirthdayData) {
             setDatamonthbirth(tudipBirthdayData);
             setFetching(isBirthdayLoading);
         }
-    }, [tudipBirthdayData,isBirthdayLoading])
+    }, [tudipBirthdayData, isBirthdayLoading])
 
-    useEffect(()=>{
-        if (errorBirthday){
+    useEffect(() => {
+        if (errorBirthday) {
 
-            errorHandlerClicked(true,errorBirthday?.message)
+            errorHandlerClicked(true, errorBirthday?.message)
         }
-    },[errorBirthday])
+    }, [errorBirthday])
 
     const getBirthDate = () => {
         dispatch(fetchtudipBirthdayData(`/users/birthday_anniversary?fetch_type=birthday&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`) as any)
@@ -171,19 +174,25 @@ const DashBoardScreen:React.FC<{navigation:any}> = ({navigation}) => {
     };
 
     return (
-        <DashBoardView
-            refreshing={refreshing}
-            datamonth={datamonth}
-            datamonthbirth={datamonthbirth}
-            fetching={fetching}
-            errorHandlerVisibility={errorHandlerVisibility}
-            errorHandlerMessage={errorHandlerMessage}
-            errorHandlerClicked={errorHandlerClicked}
-            onRefresh={onRefresh}
-            anniversaryColorFinder={anniversaryColorFinder}
-            birthdayColorFinder={birthdayColorFinder}
-            navigation={navigation}
-        />
+
+        <SafeAreaView style={{ flex: 1 }}>
+            {updated ?
+                <ForceUpdatePopup /> :
+                <DashBoardView
+                    refreshing={refreshing}
+                    datamonth={datamonth}
+                    datamonthbirth={datamonthbirth}
+                    fetching={fetching}
+                    errorHandlerVisibility={errorHandlerVisibility}
+                    errorHandlerMessage={errorHandlerMessage}
+                    errorHandlerClicked={errorHandlerClicked}
+                    onRefresh={onRefresh}
+                    anniversaryColorFinder={anniversaryColorFinder}
+                    birthdayColorFinder={birthdayColorFinder}
+                    navigation={navigation}
+                />
+            }
+        </SafeAreaView>
     );
 };
 
