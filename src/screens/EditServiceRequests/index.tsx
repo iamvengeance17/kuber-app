@@ -9,6 +9,7 @@ import moment from 'moment';
 import config from '../../utils/config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { successToast } from '../../component/SuccessToast';
+import { SRFieldName } from './FieldNames';
 
 export type Props = {
     navigation: any;
@@ -363,26 +364,177 @@ const EditServiceRequests = (props: Props) => {
         } else if (monthsDiff >= 1) {
             return `${monthsDiff} ${monthsDiff === 1 ? 'month' : 'months'} ago`;
         } else if (weeksDiff >= 1) {
-            return `${Math.floor(weeksDiff)} ${
-                Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
-            } ago`;
+            return `${Math.floor(weeksDiff)} ${Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
+                } ago`;
         } else if (daysDiff >= 1) {
-            return `${Math.floor(daysDiff)} ${
-                Math.floor(daysDiff) === 1 ? 'day' : 'days'
-            } ago`;
+            return `${Math.floor(daysDiff)} ${Math.floor(daysDiff) === 1 ? 'day' : 'days'
+                } ago`;
         } else if (hoursDiff >= 1) {
-            return `${Math.floor(hoursDiff)} ${
-                Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
-            } ago`;
+            return `${Math.floor(hoursDiff)} ${Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
+                } ago`;
         } else if (minutesDiff >= 1) {
-            return `${Math.floor(minutesDiff)} ${
-                Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
-            } ago`;
+            return `${Math.floor(minutesDiff)} ${Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
+                } ago`;
         } else {
             return 'Just now';
         }
     }
+    const formValidation = (type: any, data:any) => {
+        console.log(type, data);
+        let isValid = true;
+        const newErrors: any = errors;
+        console.log(type);
+        switch (type) {
+            case SRFieldName.Department:
+                if(!data){
+                    newErrors[SRFieldName.Department] = `Please select Department`;
+                    isValid = false;
+                }else{
+                    newErrors[SRFieldName.Department]='';
+                }
+                setErrors(newErrors);
+                break;
+            case SRFieldName.Issue:
+                if (!data) {
+                    newErrors[SRFieldName.Issue] = `Please select Request Type`;
+                    isValid = false;
+                }else{
+                    newErrors[SRFieldName.Issue]='';
+                }
+                setErrors(newErrors);
+                break;
 
+            case SRFieldName.Priority:
+                if (!data) {
+                    newErrors[SRFieldName.Priority] = `Please select Priority`;
+                    isValid = false;
+                }
+                else{
+                    newErrors[SRFieldName.Priority]='';
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.Title:
+                
+                if (!data) {
+                    newErrors[SRFieldName.Title] = `Please enter the title`;
+                    isValid = false;
+                   
+                } else {
+                    const regex = /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
+                    const isValidFormat = regex.test(data);
+                    const startsWithSpace = /^\s/.test(data);                    
+                    if (!isValidFormat) {
+                        newErrors[SRFieldName.Title] = 'Title must contain only strings and numbers.';
+                        isValid = false;
+                       } else if (startsWithSpace) {
+                        newErrors[SRFieldName.Title] = 'Title should not start with empty spaces.';
+                        isValid = false;
+                       
+                    }else{
+                        newErrors[SRFieldName.Title]='';
+                    }
+                }                
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.Description:
+                if (!data) {
+                    newErrors[SRFieldName.Description] = `Please enter the description`;
+                    isValid = false;
+                } else {
+                    const regex = /^[a-zA-Z0-9\s@.]+$/;
+                    const isValidFormat = regex.test(data);
+                    const startsWithSpace = /^\s/.test(data);
+
+                    if (startsWithSpace) {
+                        newErrors[SRFieldName.Description] =
+                            'Description should not start with empty spaces.';
+                        isValid = false;
+                    }else{
+                        newErrors[SRFieldName.Description] = '';
+                    }
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.LeaveDates:
+                const startDate = new Date(data.leave_start_date);
+                const endDate = new Date(data.leave_end_date);
+                const today = new Date();
+                if (
+                    startDate.toISOString() < today.toISOString() &&
+                    startDate.toDateString() !== today.toDateString()
+                ) {
+                    newErrors[SRFieldName.LeaveDates] = 'Start date must be a future date';
+                    isValid = false;
+                }
+                if (endDate < startDate) {
+                    newErrors[SRFieldName.LeaveDates] = 'End date cannot be smaller than the start date';
+                    isValid = false;
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.Project_group:
+                if (
+                    requestType?.value?.id == '80' &&
+                    department?.value?.id == '3'
+                ) {
+                    if (!data) {
+                        newErrors[SRFieldName.Project_group] = `Please enter the Project Group`;
+                        isValid = false;
+                    } else {
+                        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+(?:\s*,\s*[^\s@]+@[^\s@]+\.[^\s@]+)*$/g;
+                        const isValidFormat = regex.test(data);
+                        const startsWithSpace = /^\s/.test(data);
+                        if (!isValidFormat) {
+                            newErrors[SRFieldName.Project_group] = 'Please enter valid email address.';
+                            isValid = false;
+                        } else if (startsWithSpace) {
+                            newErrors[SRFieldName.Project_group] = 'Project group should not start with empty spaces.';
+                            isValid = false;
+                        } else {
+                            newErrors[SRFieldName.Project_group] = '';
+                        }
+                    }
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.File:
+                if (
+                    (requestType?.value?.id == '34' && department?.value.id == '4' ) ||
+                    (requestType?.value?.id == '89' && department?.value.id == '11')
+                ) {
+                    newErrors[SRFieldName.File] = `Please select the File`;
+                    isValid = false;
+                } else {
+                    newErrors[SRFieldName.File] = '';
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.Amount:
+                if (requestType?.value?.id == 34 && department?.value.id == 4) {
+                        const startsWithSpace = /^\s/.test(data);
+                        if (startsWithSpace) {
+                            newErrors[SRFieldName.Amount] = 'Amount should not start with empty spaces.';
+                            isValid = false;
+                        } else {
+                            newErrors[SRFieldName.Amount] = '';
+                        }
+                } else {
+                    newErrors[SRFieldName.Amount] = '';
+                }
+                setErrors(newErrors);
+                break;
+            default:
+                break;
+        }
+        return isValid;
+    }
     const isFormValid = (data: any) => {
         const requiredFields = [
             { field: 'department', label: 'Department' },
@@ -427,7 +579,7 @@ const EditServiceRequests = (props: Props) => {
                     (requestType?.value?.id == '89' &&
                         department?.value.id == '11')
                 ) {
-                    newErrors[field] = `Please ${field==='title' || field==='description' || field==='amount' ? 'enter' : 'select'} the ${label}`;
+                    newErrors[field] = `Please ${field === 'title' || field === 'description' || field === 'amount' ? 'enter' : 'select'} the ${label}`;
                     isValid = false;
                 } else if (field === 'title' || field === 'description' || field === 'project_group') {
                     newErrors[field] = `Please enter the ${label}`;
@@ -437,8 +589,11 @@ const EditServiceRequests = (props: Props) => {
                     isValid = false;
                 }
             }
-
-            if (field === 'title' && data[field] ) {
+            if (field === 'issues' && !data[field].id) {
+                newErrors[field] = `Please select Request Type`;
+                isValid = false;
+            }
+            if (field === 'title' && data[field]) {
                 const regex =
                     /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                 const isValidFormat = regex.test(data[field]);
@@ -467,10 +622,7 @@ const EditServiceRequests = (props: Props) => {
                 }
             }
 
-            if (field === 'issues' && !data[field].id) {
-                newErrors[field] = `Please select Request Type`;
-                isValid = false;
-            }
+            
             if (field === 'leaveDates') {
                 const { leave_start_date, leave_end_date } = data[field];
                 const startDate = new Date(leave_start_date);
@@ -653,20 +805,20 @@ const EditServiceRequests = (props: Props) => {
                 setServiceData(srData);
                 setPriority(
                     priorityData[
-                        priorityData.findIndex(
-                            (item) =>
-                                item.value.toString() ===
-                                srData.priority.toString()
-                        )
+                    priorityData.findIndex(
+                        (item) =>
+                            item.value.toString() ===
+                            srData.priority.toString()
+                    )
                     ]
                 );
                 setCurrentStatus(
                     statusData[
-                        statusData.findIndex(
-                            (item) =>
-                                item.value.toString() ===
-                                srData?.status.toString()
-                        )
+                    statusData.findIndex(
+                        (item) =>
+                            item.value.toString() ===
+                            srData?.status.toString()
+                    )
                     ]
                 );
                 getDepartmentById(srData.department.id);
@@ -717,6 +869,7 @@ const EditServiceRequests = (props: Props) => {
         <EditServiceRequestsView
             setError={setErrors}
             isFormValid={isFormValid}
+            formValidation={formValidation}
             navigation={navigation}
             errorHandlerClicked={errorHandlerClicked}
             setServiceData={setServiceData}

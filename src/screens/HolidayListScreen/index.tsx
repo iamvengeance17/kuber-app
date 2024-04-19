@@ -53,6 +53,8 @@ const HolidayListScreen = () => {
         httpGet(`/holidays`)
             .then((response: any) => {
                 const holidayList = JSON.parse(response)?.data;
+                console.log(holidayList);
+                
                 if (holidayList) {
                     setHolidayData(holidayList);
                 }
