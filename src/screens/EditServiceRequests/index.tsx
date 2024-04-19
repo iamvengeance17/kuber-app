@@ -427,17 +427,18 @@ const EditServiceRequests = (props: Props) => {
                     (requestType?.value?.id == '89' &&
                         department?.value.id == '11')
                 ) {
-                    newErrors[field] = `Please select the ${label}`;
+                    newErrors[field] = `Please ${field==='title' || field==='description' || field==='amount' ? 'enter' : 'select'} the ${label}`;
                     isValid = false;
-                } else if (field === 'title' || field === 'description') {
+                } else if (field === 'title' || field === 'description' || field === 'project_group') {
                     newErrors[field] = `Please enter the ${label}`;
+                    isValid = false;
                 } else {
                     newErrors[field] = `Please select the ${label}`;
                     isValid = false;
                 }
             }
 
-            if (field === 'title' && data[field]) {
+            if (field === 'title' && data[field] ) {
                 const regex =
                     /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                 const isValidFormat = regex.test(data[field]);
