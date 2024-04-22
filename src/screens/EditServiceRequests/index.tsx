@@ -379,18 +379,16 @@ const EditServiceRequests = (props: Props) => {
             return 'Just now';
         }
     }
-    const formValidation = (type: any, data:any) => {
-        console.log(type, data);
+    const formValidation = (type: any, data: any) => {
         let isValid = true;
         const newErrors: any = errors;
-        console.log(type);
         switch (type) {
             case SRFieldName.Department:
-                if(!data){
+                if (!data) {
                     newErrors[SRFieldName.Department] = `Please select Department`;
                     isValid = false;
-                }else{
-                    newErrors[SRFieldName.Department]='';
+                } else {
+                    newErrors[SRFieldName.Department] = '';
                 }
                 setErrors(newErrors);
                 break;
@@ -398,8 +396,8 @@ const EditServiceRequests = (props: Props) => {
                 if (!data) {
                     newErrors[SRFieldName.Issue] = `Please select Request Type`;
                     isValid = false;
-                }else{
-                    newErrors[SRFieldName.Issue]='';
+                } else {
+                    newErrors[SRFieldName.Issue] = '';
                 }
                 setErrors(newErrors);
                 break;
@@ -409,33 +407,33 @@ const EditServiceRequests = (props: Props) => {
                     newErrors[SRFieldName.Priority] = `Please select Priority`;
                     isValid = false;
                 }
-                else{
-                    newErrors[SRFieldName.Priority]='';
+                else {
+                    newErrors[SRFieldName.Priority] = '';
                 }
                 setErrors(newErrors);
                 break;
 
             case SRFieldName.Title:
-                
+
                 if (!data) {
                     newErrors[SRFieldName.Title] = `Please enter the title`;
                     isValid = false;
-                   
+
                 } else {
                     const regex = /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                     const isValidFormat = regex.test(data);
-                    const startsWithSpace = /^\s/.test(data);                    
+                    const startsWithSpace = /^\s/.test(data);
                     if (!isValidFormat) {
                         newErrors[SRFieldName.Title] = 'Title must contain only strings and numbers.';
                         isValid = false;
-                       } else if (startsWithSpace) {
+                    } else if (startsWithSpace) {
                         newErrors[SRFieldName.Title] = 'Title should not start with empty spaces.';
                         isValid = false;
-                       
-                    }else{
-                        newErrors[SRFieldName.Title]='';
+
+                    } else {
+                        newErrors[SRFieldName.Title] = '';
                     }
-                }                
+                }
                 setErrors(newErrors);
                 break;
 
@@ -452,7 +450,7 @@ const EditServiceRequests = (props: Props) => {
                         newErrors[SRFieldName.Description] =
                             'Description should not start with empty spaces.';
                         isValid = false;
-                    }else{
+                    } else {
                         newErrors[SRFieldName.Description] = '';
                     }
                 }
@@ -486,7 +484,7 @@ const EditServiceRequests = (props: Props) => {
                         newErrors[SRFieldName.Project_group] = `Please enter the Project Group`;
                         isValid = false;
                     } else {
-                        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+(?:\s*,\s*[^\s@]+@[^\s@]+\.[^\s@]+)*$/g;
+                        const regex = /^\s*[^,\s@]+@[^\s@]+\.[^\s@]+(?:\s*,\s*[^,\s@]+@[^\s@]+\.[^\s@]+)*\s*$/;
                         const isValidFormat = regex.test(data);
                         const startsWithSpace = /^\s/.test(data);
                         if (!isValidFormat) {
@@ -505,26 +503,28 @@ const EditServiceRequests = (props: Props) => {
 
             case SRFieldName.File:
                 if (
-                    (requestType?.value?.id == '34' && department?.value.id == '4' ) ||
+                    (requestType?.value?.id == '34' && department?.value.id == '4') ||
                     (requestType?.value?.id == '89' && department?.value.id == '11')
                 ) {
-                    newErrors[SRFieldName.File] = `Please select the File`;
-                    isValid = false;
-                } else {
-                    newErrors[SRFieldName.File] = '';
+                    if (!data) {
+                        newErrors[SRFieldName.File] = `Please select the File`;
+                        isValid = false;
+                    } else {
+                        newErrors[SRFieldName.File] = '';
+                    }
                 }
                 setErrors(newErrors);
                 break;
 
             case SRFieldName.Amount:
                 if (requestType?.value?.id == 34 && department?.value.id == 4) {
-                        const startsWithSpace = /^\s/.test(data);
-                        if (startsWithSpace) {
-                            newErrors[SRFieldName.Amount] = 'Amount should not start with empty spaces.';
-                            isValid = false;
-                        } else {
-                            newErrors[SRFieldName.Amount] = '';
-                        }
+                    const startsWithSpace = /^\s/.test(data);
+                    if (startsWithSpace) {
+                        newErrors[SRFieldName.Amount] = 'Amount should not start with empty spaces.';
+                        isValid = false;
+                    } else {
+                        newErrors[SRFieldName.Amount] = '';
+                    }
                 } else {
                     newErrors[SRFieldName.Amount] = '';
                 }
@@ -622,7 +622,7 @@ const EditServiceRequests = (props: Props) => {
                 }
             }
 
-            
+
             if (field === 'leaveDates') {
                 const { leave_start_date, leave_end_date } = data[field];
                 const startDate = new Date(leave_start_date);

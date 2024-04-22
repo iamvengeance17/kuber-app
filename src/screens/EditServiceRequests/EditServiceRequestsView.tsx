@@ -600,7 +600,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 serviceData.id
                                                     ? ''
                                                     : setStartDateOpen(true);
-                                                props.formValidation(SRFieldName.LeaveDates, e)
+                                                // props.formValidation(SRFieldName.LeaveDates, )
                                             }}
                                             style={[
                                                 styles.datePickerWrapper,
@@ -652,7 +652,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 serviceData.id
                                                     ? ''
                                                     : setEndDateOpen(true)
-                                                props.formValidation(SRFieldName.LeaveDates, e)
+                                                // props.formValidation(SRFieldName.LeaveDates, e)
                                             }}
                                             style={[
                                                 styles.datePickerWrapper,
@@ -1026,7 +1026,10 @@ const EditServiceRequestsView = (props: Props) => {
                                 }}
                             >
                                 <TouchableOpacity
-                                    onPress={selectDoc}
+                                    onPress={(e)=>{
+                                        selectDoc();
+                                        props.formValidation(SRFieldName.File, e);
+                                    }}
                                     style={{
                                         borderWidth: 1,
                                         borderRadius: 20,
