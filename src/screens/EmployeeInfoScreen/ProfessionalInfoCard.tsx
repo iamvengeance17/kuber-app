@@ -83,6 +83,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     const [designationBandDropDown, setDesignationBandDropDown] = useState<[]>([])
     const [manager, setManager] = useState('')
     const [managerDropDown, setManagerDropDown] = useState<[]>([])
+    const [currentManager , setCurrentManger] = useState<string>('')
     const [firstWeekend, setFirstWeekend] = useState('')
     const [secondWeekend, setSecondWeekend] = useState('')
     const [experience, setExperience] = useState(null)
@@ -371,8 +372,34 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-            })
+            })        
     }, [])
+
+    useEffect(()=>{
+        httpGet(`/users/user-by-id/${manager}`)
+            .then((response: any) => {
+                const managerName = JSON.parse(response)?.data;
+                if (managerName) {
+                    setCurrentManger(managerName.name)
+                }
+                setFetching(false);
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    },[manager])
 
     return (
         <SafeAreaView>
@@ -424,7 +451,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 }}
                             />
                         </View>
-                        <View style={{ position: 'relative' }}>
+                        {/* <View style={{ position: 'relative' }}>
                             <RenderManger />
                             <Dropdown
                                 style={[styles.dropdown, isFocusManager && { borderColor: color.DARK_BLUE }]}
@@ -445,6 +472,14 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                     setIsFocusManager(false);
                                 }}
                             />
+                        </View> */}
+                        <View style={{ gap: 5 }}>
+                            <RNText style={styles.label}>
+                                {stringText.Manager}
+                            </RNText>
+                            <RNText style={styles.infoField}>
+                                {currentManager}
+                            </RNText>
                         </View>
                         <View style={{ position: 'relative' }}>
                             <RenderFirstWeekend />
@@ -567,7 +602,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                             </RadioButton.Group>
                         </View>
                         <View style={{ position: 'relative' }}>
-                            <RenderNoticePeriod />
+                            <RenderNoticePeriod/>
                             <Dropdown
                                 style={[styles.dropdown, isFocusNoticePeriod && { borderColor: color.DARK_BLUE }]}
                                 placeholderStyle={styles.placeholderStyle}

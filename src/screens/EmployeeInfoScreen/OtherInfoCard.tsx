@@ -26,6 +26,7 @@ const getAllTshirtSize = [
 const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     const [managerDropDown, setManagerDropDown] = useState<[]>([])
     const [referredBy, setReferredBy] = useState(null)
+    const [referredByName,setReferredByName] =useState('')
     const [tShirtSize, setTShirtSize] = useState(null)
 
     const [firstPerfomance, setFirstPerfomance] = useState('')
@@ -142,6 +143,39 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
             })
     }, []);
 
+    useEffect(()=>{
+        httpGet(`/users/user-by-id/${referredBy}`)
+            .then((response: any) => {
+                const referredByName = JSON.parse(response)?.data;
+                console.log(referredByName);
+                
+                if (referredByName) {
+                    setReferredByName(referredByName.name)
+                    console.log(referredByName.name);
+                    
+                }
+                setFetching(false);
+            }
+            ).catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            })
+    },[referredBy])
+
+
+
+
     return (
         <SafeAreaView>
             <ScrollView>
@@ -257,7 +291,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 }}
                             />
                         </View>
-                        <View style={{ position: 'relative' }}>
+                        {/* <View style={{ position: 'relative' }}>
                             <RenderReferredBy />
                             <Dropdown
                                 style={[styles.dropdown, isFocusReferredBy && { borderColor: color.DARK_BLUE }]}
@@ -278,6 +312,15 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                     setIsFocusReferredBy(false);
                                 }}
                             />
+                        </View> */}
+
+                        <View style={{ gap: 5, marginBottom: 10 }}>
+                            <RNText style={styles.label}>
+                                {stringText.ReferredBy}
+                            </RNText>
+                            <RNText style={styles.infoField}>
+                                {referredByName}
+                            </RNText>
                         </View>
                     </View>
                 </View>
