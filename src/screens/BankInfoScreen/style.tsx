@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
         zIndex: 999,
         paddingHorizontal: 4,
         fontSize: 14,
-        color: color.BLACK
+        color: color.GREAYSCALE
     },
     infoField: {
         borderWidth: 0.5,
