@@ -51,6 +51,7 @@ import EmployeeInfoView from '../screens/EmployeeInfoScreen/BasicInfoCard';
 import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 import BankInfoScreen from '../screens/BankInfoScreen';
 import SplashScreenView from '../screens/SplashScreen';
+import HolidayListScreen from '../screens/HolidayListScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -176,7 +177,7 @@ const NavigationDrawer = (props: any) => {
                                 source={require('../assets/Images/employeePortal.png')}
                                 style={{
                                     color: menuOption ? color.DARK_BLUE : color.GREY_COLOR,
-                                opacity: menuOption ? 1 : 0.5,
+                                    opacity: menuOption ? 1 : 0.5,
                                     padding: 18
                                 }}
                             />
@@ -190,13 +191,13 @@ const NavigationDrawer = (props: any) => {
                                 {navigationStringText.EmployeePortal}
                             </RNText>
                             <Ionicons
-                                        name={menuOption ? 'chevron-up' : 'chevron-down'}
-                                        size={18}
-                                        color ={ menuOption ? color.DARK_BLUE : color.GREY_COLOR}
-                                        style={{
-                                            opacity : menuOption ? 1 : 0.5
-                                        }}
-                                    />
+                                name={menuOption ? 'chevron-up' : 'chevron-down'}
+                                size={18}
+                                color={menuOption ? color.DARK_BLUE : color.GREY_COLOR}
+                                style={{
+                                    opacity: menuOption ? 1 : 0.5
+                                }}
+                            />
                         </View>
 
                         {menuOption == true &&
@@ -271,15 +272,15 @@ const NavigationDrawer = (props: any) => {
         return activeRouteName === routeName ? color.DARK_BLUE : color.GREY_COLOR;
     };
 
-    useEffect(()=>{
-        if(
-            !(activeRouteName === navigationStringText.EmployeeInfo || 
-                activeRouteName === navigationStringText.EmployeeList || 
+    useEffect(() => {
+        if (
+            !(activeRouteName === navigationStringText.EmployeeInfo ||
+                activeRouteName === navigationStringText.EmployeeList ||
                 activeRouteName === navigationStringText.BackgroundInfo)
-            ){
+        ) {
             setMenuOption(false)
         }
-    },[route])
+    }, [route])
 
     return (
         <Drawer.Navigator
@@ -596,7 +597,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: {display:'none'},
+                    drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -629,7 +630,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: {display:'none'},
+                    drawerItemStyle: { display: 'none' },
                     unmountOnBlur: true,
                     headerShown: false,
                     drawerStyle: {
@@ -663,7 +664,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: {display:'none'},
+                    drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -709,6 +710,40 @@ const NavigationDrawer = (props: any) => {
                             fontFamily: 'Poppins-Regular',
                             opacity: calculateOpacity(
                                 navigationStringText.BankInfo
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
+
+            <Drawer.Screen
+                name={navigationStringText.HolidayList}
+                component={HolidayList}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/EmployeeList.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.HolidayList
+                                )
+                            }}
+                        />
+                    ),
+                    unmountOnBlur: true,
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.HolidayList
                             )
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
@@ -1419,6 +1454,45 @@ const LeaveAccrualReport = (props: any) => {
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.LeavesDetails}
+                            </RNText>
+                        </View>
+                    )
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
+const HolidayList = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name={navigationStringText.HolidayList}
+                component={HolidayListScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => {
+                                navigation.openDrawer(), Keyboard.dismiss();
+                            }}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo
+                                name="menu"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: (props) => (
+                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.HolidayList}
                             </RNText>
                         </View>
                     )
