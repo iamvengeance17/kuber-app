@@ -42,9 +42,11 @@ import RNActivityIndicator from '../../component/Loader';
 import DocumentPicker from 'react-native-document-picker';
 import RNTextInput from '../../component/RNTextInput';
 import { successToast } from '../../component/SuccessToast';
+import { SRFieldName } from './FieldNames';
 
 export type Props = {
     isFormValid: () => void;
+    formValidation: () => void | boolean;
     navigation: any;
     serviceData: ServiceDataTypes;
     departmentData: departmentType[];
@@ -399,7 +401,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         issues: item.value
                                     });
-                                removingError();
+                                props.formValidation(SRFieldName.Issue, item);
                                 if (
                                     item?.value?.id == '80' &&
                                     department?.value?.id == '3'
@@ -555,6 +557,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 // onFocus={() => setIsFocus(true)}
                                                 onChange={(item) => {
                                                     SetEmployeeError(false);
+                                                    // props.formValidation(SRFieldName., e)
                                                     handelChangeDREmployee(
                                                         item
                                                     );
@@ -589,11 +592,12 @@ const EditServiceRequestsView = (props: Props) => {
                                             </RNText>
                                         </RNText>
                                         <TouchableOpacity
-                                            onPress={() =>
+                                            onPress={() => {
                                                 serviceData.id
                                                     ? ''
-                                                    : setStartDateOpen(true)
-                                            }
+                                                    : setStartDateOpen(true);
+                                                // props.formValidation(SRFieldName.LeaveDates, )
+                                            }}
                                             style={[
                                                 styles.datePickerWrapper,
                                                 {
@@ -640,11 +644,12 @@ const EditServiceRequestsView = (props: Props) => {
                                             </RNText>
                                         </RNText>
                                         <TouchableOpacity
-                                            onPress={() =>
+                                            onPress={() => {
                                                 serviceData.id
                                                     ? ''
                                                     : setEndDateOpen(true)
-                                            }
+                                                // props.formValidation(SRFieldName.LeaveDates, e)
+                                            }}
                                             style={[
                                                 styles.datePickerWrapper,
                                                 {
@@ -756,6 +761,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     : serviceDataInput.title
                             }
                             onChangeText={(e) => {
+
                                 serviceData.id
                                     ? setServiceData({
                                         ...serviceData,
@@ -765,7 +771,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         title: e
                                     });
-
+                                props.formValidation(SRFieldName.Title, e)
                                 removingError();
                             }}
                         />
@@ -801,6 +807,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         description: e
                                     });
+                                props.formValidation(SRFieldName.Description, e)
                                 removingError();
                             }}
                             editable={serviceData.description ? false : true}
@@ -871,6 +878,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 ...serviceDataInput,
                                                 project_group: e
                                             });
+                                        props.formValidation(SRFieldName.Project_group, e)
                                         removingError();
                                     }}
                                     editable={serviceData.id ? false : true}
@@ -920,6 +928,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 ...serviceDataInput,
                                                 amount: e
                                             });
+                                        props.formValidation(SRFieldName.Amount, e)
                                         removingError();
                                     }}
                                     editable={serviceData.id ? false : true}
@@ -957,7 +966,15 @@ const EditServiceRequestsView = (props: Props) => {
                             disable={serviceData.id ? true : false}
                             placeholder={stringText.Priority}
                             value={priority}
-                            onChange={handleChange}
+                            onChange={(e) => {
+                               
+                                setPriority(e);
+                                setServiceDataInput({
+                                    ...serviceDataInput,
+                                    priority: e.value
+                                });
+                                props.formValidation(SRFieldName.Priority, e);
+                            }}
                         />
                         {errors.priority && (
                             <RNText style={styles.errorText}>
@@ -1005,7 +1022,10 @@ const EditServiceRequestsView = (props: Props) => {
                                 }}
                             >
                                 <TouchableOpacity
-                                    onPress={selectDoc}
+                                    onPress={(e)=>{
+                                        selectDoc();
+                                        props.formValidation(SRFieldName.File, e);
+                                    }}
                                     style={{
                                         borderWidth: 1,
                                         borderRadius: 20,
@@ -1133,7 +1153,7 @@ const EditServiceRequestsView = (props: Props) => {
                 visible={errorHandlerVisibility}
             />
             <Spinner animating={fetching} />
-        </SafeAreaView>
+        </SafeAreaView >
     );
 };
 

@@ -295,6 +295,51 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         color:color.BLACK,
         columnGap: 10,
+    },
+    updateParentView: { 
+        flex: 1, 
+        backgroundColor: 'lightgray', 
+        justifyContent: 'center',
+        position:'absolute',
+        zIndex:10,
+        height:'100%',
+        width:'100%'
+    },
+    updateView: { 
+        backgroundColor: 'white', 
+        width: '90%', 
+        alignSelf: 'center', 
+        alignItems: 'center', 
+        borderRadius: 20, 
+        padding:20 
+    },
+    updateTitleText: {
+        textAlign: 'center',
+        fontSize: 20,
+        color: 'black',
+        fontWeight: '500',
+        paddingHorizontal: 45,
+    },
+    updateMessageText: {
+        textAlign: 'center',
+        fontSize: 18,
+        color: 'black',
+        paddingHorizontal: 20,
+        paddingVertical: 5,
+        borderRadius: 10,
+        width: '90%'
+    },
+    updateButtonText: {
+        textAlign: 'center',
+        fontSize: 18,
+        color: 'black',
+        fontWeight: '500',
+        paddingHorizontal: 45,
+        backgroundColor: 'lightblue',
+        paddingVertical: 10,
+        borderRadius: 10,
+        marginTop: 20,
+        width: '80%'
     }
 });
 

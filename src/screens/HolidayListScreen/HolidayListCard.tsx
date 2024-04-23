@@ -20,18 +20,18 @@ const getAllMonth = [
 
 const HolidayListCard: React.FC<{
     title: string;
-    description: string;
     date: string;
-}> = ({ title, description, date }) => {
+}> = ({ title, date }) => {
     const dateObj = new Date(date);
     // const formattedDate = `${dateObj.getMonth() + 1}/${dateObj.getDate()}/${dateObj.getFullYear()}`;
     const DateDay = `${dateObj.getDate()}`;
     const DateMonth = `${dateObj.getMonth() + 1}`;
     const daysOfWeek = [ "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const dayIndex = dateObj.getDay();
-    const dayOfWeek = daysOfWeek[dayIndex - 1];
+    const dayOfWeek = daysOfWeek[dayIndex];
+    
     return (
-        <SafeAreaView style={{ flex: 1 }}>
+        <SafeAreaView>
             <View style={styles.parentCard}>
                 <View style={styles.dateBlock}>
                     <RNText style={styles.dayText}>{DateDay}</RNText>
@@ -43,7 +43,7 @@ const HolidayListCard: React.FC<{
                 </View>
             </View>
         </SafeAreaView>
-    )
-}
+    );
+};
 
 export default HolidayListCard;
