@@ -6,11 +6,11 @@ import styles from './Styles';
 
 const RNDrawer = (props: any) => {
 
-    const { label, source } = props;
+    const { label, source,style } = props;
 
     return (
-        <View style={styles.RNDrawerItemContainer}>
-            <RNImage style={ Platform.OS === 'android' ? { height: 20, width: 20 } : { height: 24, width: 24  }} source={source} />
+        <View style={[styles.RNDrawerItemContainer,style]}>
+            <RNImage style={ Platform.OS === 'android' ? { height: 20, width: 20 } : { height: 24, width: 24  }} source={source}/>
             <RNText style={styles.RNDrawerTextStyle}>{label}</RNText>
         </View>
     );

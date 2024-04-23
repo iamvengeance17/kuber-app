@@ -1,8 +1,11 @@
-import React, { FC } from "react";
-import { Modal, View, Text, TouchableOpacity } from "react-native";
-import CardView from "react-native-cardview";
-import { stringText } from "../utils/constants/stringsText";
-import styles from "./Styles";
+import React, { FC } from 'react';
+import { Modal, View, Text, TouchableOpacity } from 'react-native';
+// import CardView from "react-native-cardview";
+import { Card, Icon } from '@rneui/themed';
+import { stringText } from '../utils/constants/stringsText';
+import styles from './Styles';
+import { navigationStringText } from '../utils/constants/navigationStringText';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 type Props = {
     visible?: boolean;
@@ -17,15 +20,8 @@ const LogoutPopup: FC<Props> = (props) => {
 
     return (
         <Modal transparent={visible} visible={visible} animationType="fade">
-            <View
-                style={styles.LogOutPopup}
-            >
-                <CardView
-                    style={styles.LogOutPopUpCardView}
-                    cardElevation={4}
-                    cardMaxElevation={2}
-                    cornerRadius={4}
-                >
+            <View style={styles.LogOutPopup}>
+                 <Card wrapperStyle={{alignItems:'center'}} containerStyle={[styles.LogOutPopUpCardView, { elevation:4,padding:0,borderRadius:4,margin:0 }]}>
                     <Text
                         style={styles.LogOutTextPopup}
                     >
@@ -35,7 +31,7 @@ const LogoutPopup: FC<Props> = (props) => {
                         <TouchableOpacity
                             onPress={() => {
                                 setLogoutPopupVisibility(!visible);
-                                navigation.goBack('Dashboard');
+                                navigation.goBack(navigationStringText.Dashboard);
                             }}
                             style={styles.NoTextView}
                         >
@@ -48,6 +44,8 @@ const LogoutPopup: FC<Props> = (props) => {
                         <TouchableOpacity
                             onPress={() => {
                                 setLogoutPopupVisibility(!visible);
+                                GoogleSignin.revokeAccess();
+                                GoogleSignin.signOut();
                                 removeData()
                             }}
                             style={styles.LogOutPopUpYesView}
@@ -59,7 +57,7 @@ const LogoutPopup: FC<Props> = (props) => {
                             </Text>
                         </TouchableOpacity>
                     </View>
-                </CardView>
+                </Card>
             </View>
         </Modal>
     );

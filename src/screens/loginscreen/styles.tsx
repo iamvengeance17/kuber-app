@@ -44,6 +44,10 @@ const styles = StyleSheet.create({
     logButton: {
         marginTop: 75
     },
+    logInWithGoogleButton:{
+        marginTop:'20%',
+        marginBottom:'30%'
+    },
     textHead: {
         marginBottom: 6,
         color: color.GREY_COLOR,

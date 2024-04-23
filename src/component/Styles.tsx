@@ -93,7 +93,8 @@ const styles = StyleSheet.create({
         height: 36,
         // backgroundColor: color.LIGHT_BLUE,
         borderTopRightRadius: 4,
-        borderBottomRightRadius: 8,
+        borderBottomRightRadius: 0,
+        borderBottomLeftRadius:8,
         // justifyContent: 'center',
         // alignItems: 'center'
     },
@@ -101,7 +102,8 @@ const styles = StyleSheet.create({
         fontSize: 11,
         fontFamily: 'Poppins-SemiBold',
         color: color.WHITE,
-        textAlign: 'center'
+        textAlign: 'center',
+        paddingTop:3
     },
     firstNameAndMessageView: {
         justifyContent: 'center',
@@ -135,7 +137,8 @@ const styles = StyleSheet.create({
         height: 36,
         // backgroundColor: "red",
         borderTopRightRadius: 4,
-        borderBottomRightRadius: 8,
+        borderBottomRightRadius: 0,
+        borderBottomLeftRadius:8,
         // justifyContent: 'center',
         // alignItems: 'center',
 
@@ -158,7 +161,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 9
     },
     GrettingCardImage: {
-        top: -20,
+        top: -25,
         left: -5,
         // backgroundColor:'red',
         height:25,
@@ -260,6 +263,38 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         fontSize: 15,
         fontFamily: 'Poppins-Regular',
+    },
+
+    // Search bar styles
+    SearchServiceRequestSearchBar: {
+        paddingHorizontal: 10,
+        borderRadius: 5,
+        flexDirection: 'row',
+        alignItems: 'center',
+        columnGap: 10,
+        backgroundColor:color.WHITE,
+        elevation: 4
+    },
+    ServiceRequestSearchText: {
+        textAlign: 'left',
+        fontSize: 15,
+        fontFamily: 'Poppins-Regular',
+        flex: 1,
+        color: color.BLACK,
+        paddingVertical:6,
+        paddingTop:7
+    },
+
+    //inputWrapper styles
+    inputWrapper:{
+        borderWidth: 1,
+        paddingHorizontal: 10,
+        borderRadius: 5,
+        borderColor: color.DARK_BLUE,
+        flexDirection: 'row',
+        alignItems: 'center',
+        color:color.BLACK,
+        columnGap: 10,
     }
 });
 

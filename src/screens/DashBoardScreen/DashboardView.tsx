@@ -8,6 +8,7 @@ import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 
 export type Props = {
+    navigation:any;
     refreshing: boolean;
     datamonth: Array<any>;
     datamonthbirth: Array<any>;
@@ -27,7 +28,7 @@ export type Props = {
 const DashBoardView = (props: Props) => {
     let ListviewRef;
 
-    const { refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
+    const { navigation,refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
         errorHandlerMessage, errorHandlerClicked, onRefresh, anniversaryColorFinder,
         birthdayColorFinder } = props;
 
@@ -78,6 +79,7 @@ const DashBoardView = (props: Props) => {
                                         index={index}
                                         isBirthdayCard={false}
                                         anniversaryColorFinder={anniversaryColorFinder}
+                                        navigation={navigation}
                                     />
                                 }
                                 data={datamonth}
@@ -102,6 +104,8 @@ const DashBoardView = (props: Props) => {
                                         index={index}
                                         birthdayColorFinder={birthdayColorFinder}
                                         isBirthdayCard={true}
+                                        navigation={navigation}
+
                                     />
                                 }
                                 data={datamonthbirth}
@@ -112,7 +116,7 @@ const DashBoardView = (props: Props) => {
                             />
                         </>
                     )}
-                    <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
+                    {/* <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
                         {stringText.HolidaysText}
                     </RNText>
                     <View style={styles.mainViewHolidayStyles}>
@@ -137,7 +141,7 @@ const DashBoardView = (props: Props) => {
                                 </RNText>
                             </View>
                         </ImageBackground>
-                    </View>
+                    </View> */}
                 </ScrollView>
             </SafeAreaView>
             <Spinner animating={fetching} />

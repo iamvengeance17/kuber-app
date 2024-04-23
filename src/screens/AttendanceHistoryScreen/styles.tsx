@@ -9,33 +9,72 @@ const styles = StyleSheet.create({
     containerView: {
         flexDirection: 'row'
     },
-    calenderView: {
+    datePickerWrapper: {
+        flexDirection: 'row',
+        gap:10,
         flex: 1,
-        alignSelf: 'center',
-        justifyContent: 'center',
-        padding: 10,
-        height: 18,
-        width: 20,
-        resizeMode: 'contain'
+        width:'50%',
+    },
+    datePickerLable: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: color.BLACK
     },
     inputText: {
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
-        width: 99,
+        width: "80%",
+        paddingTop:10,
         height: 39,
         borderRadius: 5,
         backgroundColor: color.WHITE,
         fontSize: 12,
         color: color.GREY_COLOR,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',
+        paddingLeft:5,
     },
+    calenderView: {
+        alignSelf: 'center',
+        justifyContent: 'center',
+        padding: 10,
+        height: 18,
+        width: 20,
+        resizeMode: 'contain',
+    },
+    datePickerLableWrapper: {
+        alignItems: 'flex-start',
+        width: '48%',
+    },
+    // calenderView: {
+    //     flex: 1,
+    //     alignSelf: 'center',
+    //     justifyContent: 'center',
+    //     padding: 10,
+    //     height: 18,
+    //     width: 20,
+    //     resizeMode: 'contain'
+    // },
+    // inputText: {
+    //     borderWidth: 1,
+    //     borderColor: color.DARK_BLUE,
+    //     width: 99,
+    //     height: 39,
+    //     borderRadius: 5,
+    //     backgroundColor: color.WHITE,
+    //     fontSize: 12,
+    //     color: color.GREY_COLOR,
+    //     fontFamily: 'Poppins-Regular'
+    // },
     TextImg: {
         flexDirection: 'row',
         justifyContent: 'space-around'
     },
     ButtonImg: {
         flexDirection: 'row',
-        justifyContent: 'space-around'
+        justifyContent: 'space-around',
+        gap:20,
+        paddingHorizontal:16,
+        flexWrap:'wrap'
     },
     TextImg1: {
         flexDirection: 'row',

@@ -6,11 +6,19 @@ const styles = StyleSheet.create({
         backgroundColor: color.OFF_WHITE,
         flex: 1
     },
+    datePickerWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap:10,
+        flex: 1,
+        marginVertical:10,
+        width: '50%'
+    },
     containerView: {
         flexDirection: 'row'
     },
     calenderView: {
-        flex: 1,
+        // flex: 1,
         alignSelf: 'center',
         justifyContent: 'center',
         padding: 10,
@@ -21,13 +29,16 @@ const styles = StyleSheet.create({
     inputText: {
         borderWidth: 1,
         borderColor: color.DARK_BLUE,
-        width: 99,
+        width: '80%',
+        paddingTop:10,
         height: 39,
         borderRadius: 5,
         backgroundColor: color.WHITE,
         fontSize: 12,
         color: color.GREY_COLOR,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',
+        paddingLeft:5,
+        
     },
     TextImg: {
         flexDirection: 'row',
@@ -35,7 +46,11 @@ const styles = StyleSheet.create({
     },
     ButtonImg: {
         flexDirection: 'row',
-        justifyContent: 'space-around'
+        justifyContent: 'space-around',
+        gap:20,
+        paddingHorizontal:16,
+        flexWrap:'wrap',
+        width:'100%'
     },
     TextImg1: {
         flexDirection: 'row',

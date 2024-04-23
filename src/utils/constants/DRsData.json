@@ -1,0 +1,118 @@
+{
+    "statusCode": 200,
+    "message": "Users DRS details fetched successfully!",
+    "data": {
+    "managerDetails": {
+    "userId": 432,
+    "employeeId": "1",
+    "employeeName": "Dipti Agrawal",
+    "designation": "Director",
+    "email": "admin@tudip.com",
+    "phone": "2222222222",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/mam.JPG",
+    "workStation": "NA"
+    },
+    "userDetails": {
+    "userId": 440,
+    "employeeId": "14",
+    "employeeName": "Jaydip Vidhate",
+    "designation": "Software Engineer",
+    "email": "nirmalchandra.behera@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/photo (5).jpg",
+    "workStation": "WS-01"
+    },
+    "DRs": [
+    {
+    "userId": 457,
+    "employeeId": "103",
+    "employeeName": "Roshan Kumar",
+    "designation": "Software Engineer",
+    "email": "457@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/1 (1).jpg",
+    "workStation": "WS-42"
+    },
+    {
+    "userId": 818,
+    "employeeId": "403",
+    "employeeName": "Shashank Saurav",
+    "designation": "Software Engineer",
+    "email": "818@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/Shashank_Saurav.png",
+    "workStation": "WS-51"
+    },
+    {
+    "userId": 947,
+    "employeeId": "510",
+    "employeeName": "Deepak Kumar",
+    "designation": "Associate Project Engineer",
+    "email": "947@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/Deepak_Kumar.jpg",
+    "workStation": "WS-47"
+    },
+    {
+    "userId": 1076,
+    "employeeId": "606",
+    "employeeName": "Shrihari Wankhade",
+    "designation": "Associate Project Engineer",
+    "email": "1076@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/Shrihari_Wankhade.jpg",
+    "workStation": "WS-46"
+    },
+    {
+    "userId": 1099,
+    "employeeId": "617",
+    "employeeName": "Akashdeep Dungdung",
+    "designation": "Associate Project Engineer",
+    "email": "1099@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/Akashdeep_Dungdung.jpg",
+    "workStation": "WS-75"
+    },
+    {
+    "userId": 1173,
+    "employeeId": "647",
+    "employeeName": "Karishma Rajani",
+    "designation": "Associate Project Engineer",
+    "email": "1173@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/Karishma_Rajani.jpg",
+    "workStation": "WS-38"
+    },
+    {
+    "userId": 1092,
+    "employeeId": "661",
+    "employeeName": "Panshul Sharma",
+    "designation": "Associate Project Engineer",
+    "email": "1092@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/default.png",
+    "workStation": "WS-49"
+    },
+    {
+    "userId": 1117,
+    "employeeId": "676",
+    "employeeName": "Sayali Kuchekar ",
+    "designation": "Associate Project Engineer",
+    "email": "1117@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/Sayali_Kuchekar.jpg",
+    "workStation": "WS-37"
+    },
+    {
+    "userId": 1203,
+    "employeeId": "702",
+    "employeeName": "Vikas Agarwal",
+    "designation": "Senior Software Engineer",
+    "email": "1203@tudip.com",
+    "phone": "1111111111",
+    "imagePath": "https://kuber.tudip.com/images/profile_images/Vikas_Agarwal.jpg",
+    "workStation": "WS-50"
+    }
+    ]
+    }
+    }

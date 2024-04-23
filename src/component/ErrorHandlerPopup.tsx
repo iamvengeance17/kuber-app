@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 import { Modal, View } from "react-native";
-import CardView from "react-native-cardview";
+// import CardView from "react-native-cardview";
+import { Card } from '@rneui/themed';
 import Feather from "react-native-vector-icons/Feather";
 import { color } from '../utils/constants/color';
 import RNText from './RNText';
@@ -28,14 +29,10 @@ const ErrorHandlerPopup: FC<Props> = (props) => {
         >
             <View
                 style={styles.Errorstyle}>
-                <CardView
-                    style={styles.ErrorCardView}
-                    cardElevation={4}
-                    cardMaxElevation={2}
-                    cornerRadius={4}>
-                    <Feather name="alert-circle" color={color.DARK_RED} size={24} />
+               <Card wrapperStyle={{alignItems:'center'}} containerStyle={[styles.ErrorCardView, { elevation:4,padding:0,borderRadius:4,margin:0 }]}>
+                <Feather name="alert-circle" color={color.DARK_RED} size={24} />
                     <RNText style={styles.ErrorHandlerText}>{errorHandlerMessage}</RNText>
-                </CardView>
+                </Card>
             </View>
         </Modal>
     )

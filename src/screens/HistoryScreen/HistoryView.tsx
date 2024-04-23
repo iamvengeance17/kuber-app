@@ -46,42 +46,37 @@ const HistoryView = (props: Props) => {
                     <RNText style={styles.textK}>{stringText.orderDate}</RNText>
                 </View>
                 <View style={styles.ButtonImg}>
-                    <View style={styles.TextImg}>
-                        <TextInput
-                            value={`${moment(datesearch).format('DD/MM/YYYY')}`}
-                            placeholder={stringText.SelectDate}
-                            textAlign="center"
+                    <TouchableOpacity
+                        onPress={() => setOpenSearch(true)}
+                        style={[styles.datePickerWrapper]}
+                    >
+                        <RNText
+                            children={`${moment(datesearch).format(
+                                'DD/MM/YYYY'
+                            )}`}
                             style={styles.inputText}
-                            onPressIn={() => setOpenSearch(true)}
                         />
-                        <TouchableOpacity
-                            onPress={() => setOpenSearch(true)}
-                            style={styles.ImgView}
-                        >
-                            <RNImage
-                                source={require('../../assets/Images/calender.png')}
-                                style={styles.calenderView}
-                            />
-                        </TouchableOpacity>
-                    </View>
-                    <View style={styles.TextImg1}>
-                        <TextInput
-                            value={`${moment(datelast).format('DD/MM/YYYY')}`}
-                            placeholder={stringText.LastDate}
-                            textAlign="center"
+                        <RNImage
+                            source={require('../../assets/Images/calender.png')}
+                            style={styles.calenderView}
+                        />
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                        onPress={() => setOpenlast(true)}
+                        style={[styles.datePickerWrapper]}
+                    >
+                        <RNText
+                            children={`${moment(datelast).format(
+                                'DD/MM/YYYY'
+                            )}`}
                             style={styles.inputText}
-                            onPressIn={() => setOpenlast(true)}
                         />
-                        <TouchableOpacity
-                            onPress={() => setOpenlast(true)}
-                            style={styles.ImgView}
-                        >
-                            <RNImage
-                                source={require('../../assets/Images/calender.png')}
-                                style={styles.calenderView}
-                            />
-                        </TouchableOpacity>
-                    </View>
+                        <RNImage
+                            source={require('../../assets/Images/calender.png')}
+                            style={styles.calenderView}
+                        />
+                    </TouchableOpacity>
                 </View>
                 <DatePicker
                     modal

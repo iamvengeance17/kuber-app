@@ -12,7 +12,8 @@ const styles = StyleSheet.create({
         height: 56,
         width: 56,
         borderRadius: 100,
-        margin: 10
+        margin: 10,
+        backgroundColor:color.BLACK+10
     },
     viewImg: {
         flexDirection: 'row',
@@ -22,7 +23,8 @@ const styles = StyleSheet.create({
     TextView: {
         textAlign: 'center',
         marginTop: 20,
-        marginLeft: 20
+        marginLeft: 6,
+        width:'70%',
     },
     drawerImg: {
         marginHorizontal: -15
@@ -33,15 +35,17 @@ const styles = StyleSheet.create({
         justifyContent: 'center'
     },
     logOutText: {
-        color: color.GREY_COLOR,
+        color: color.DARK_RED,
         fontSize: 14,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',
+        paddingLeft:16
     },
     viewLogOut: {
         justifyContent: 'flex-start',
         flexDirection: 'row',
-        marginBottom: 68,
-        marginLeft: 16
+        // marginBottom: 68,
+        marginLeft: 16,
+        marginTop:13
     },
     ImglogOut: {
         right: 0,
@@ -51,7 +55,8 @@ const styles = StyleSheet.create({
     textname: {
         color: color.GREY_COLOR,
         fontSize: 14,
-        fontFamily: 'Poppins-Regular'
+        fontFamily: 'Poppins-Regular',
+        width:'100%',
     },
     textname1: {
         color: color.GREAYSCALE,
