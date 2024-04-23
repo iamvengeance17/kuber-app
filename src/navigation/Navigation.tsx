@@ -689,7 +689,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer
-                            source={require('../assets/Images/EmployeeList.png')}
+                            source={require('../assets/Images/bankInfo.png')}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.BankInfo
