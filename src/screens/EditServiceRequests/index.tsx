@@ -379,7 +379,7 @@ const EditServiceRequests = (props: Props) => {
             return 'Just now';
         }
     }
-    const formValidation = (type: any, data: any) => {
+    const formValidation = (type: any, data?: any) => {   
         let isValid = true;
         const newErrors: any = errors;
         switch (type) {
@@ -457,20 +457,22 @@ const EditServiceRequests = (props: Props) => {
                 setErrors(newErrors);
                 break;
 
-            case SRFieldName.LeaveDates:
-                const startDate = new Date(data.leave_start_date);
-                const endDate = new Date(data.leave_end_date);
+            case SRFieldName.StartLeaveDates:
+            case SRFieldName.EndLeaveDates:
+                const startDateCase = new Date(type==SRFieldName.StartLeaveDates ? data : startDate);
+                const endDateCase = new Date(type==SRFieldName.EndLeaveDates ? data : endDate);
                 const today = new Date();
                 if (
-                    startDate.toISOString() < today.toISOString() &&
-                    startDate.toDateString() !== today.toDateString()
+                    startDateCase.toISOString() < today.toISOString() &&
+                    startDateCase.toDateString() !== today.toDateString()
                 ) {
-                    newErrors[SRFieldName.LeaveDates] = 'Start date must be a future date';
+                    newErrors[SRFieldName.StartLeaveDates] = 'Start date must be a future date';
                     isValid = false;
-                }
-                if (endDate < startDate) {
-                    newErrors[SRFieldName.LeaveDates] = 'End date cannot be smaller than the start date';
+                }else if (endDateCase < startDateCase) {
+                    newErrors[SRFieldName.StartLeaveDates] = 'End date cannot be smaller than the start date';
                     isValid = false;
+                }else{
+                    newErrors[SRFieldName.StartLeaveDates] = '';
                 }
                 setErrors(newErrors);
                 break;

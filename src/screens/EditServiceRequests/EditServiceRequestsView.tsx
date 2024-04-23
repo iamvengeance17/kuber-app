@@ -522,8 +522,8 @@ const EditServiceRequestsView = (props: Props) => {
                                         <>
 
                                             <RNText style={styles.titleText}>
-                                                DR's List<RNText style={styles.importantSign}>*
-                                                </RNText>
+                                                DR's List
+                                                <RNText style={styles.importantSign}>*</RNText>
                                             </RNText>
 
 
@@ -561,7 +561,6 @@ const EditServiceRequestsView = (props: Props) => {
                                                 // onFocus={() => setIsFocus(true)}
                                                 onChange={(item) => {
                                                     SetEmployeeError(false);
-                                                    // props.formValidation(SRFieldName., e)
                                                     handelChangeDREmployee(
                                                         item
                                                     );
@@ -571,6 +570,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 <RNText
                                                     style={styles.errorText}
                                                 >
+                                                    {errors.DRName}
                                                     Please Select Employee
                                                 </RNText>
                                             )}
@@ -600,7 +600,6 @@ const EditServiceRequestsView = (props: Props) => {
                                                 serviceData.id
                                                     ? ''
                                                     : setStartDateOpen(true);
-                                                // props.formValidation(SRFieldName.LeaveDates, )
                                             }}
                                             style={[
                                                 styles.datePickerWrapper,
@@ -623,10 +622,10 @@ const EditServiceRequestsView = (props: Props) => {
                                                     styles.inputText,
                                                     {
                                                         borderColor:
-                                                            errors.leaveDates
+                                                            errors.startLeaveDates
                                                                 ? color.DARK_RED
                                                                 : color.GREY_COLOR,
-                                                        color: errors.leaveDates
+                                                        color: errors.startLeaveDates
                                                             ? color.DARK_RED
                                                             : color.GREY_COLOR
                                                     }
@@ -652,7 +651,6 @@ const EditServiceRequestsView = (props: Props) => {
                                                 serviceData.id
                                                     ? ''
                                                     : setEndDateOpen(true)
-                                                // props.formValidation(SRFieldName.LeaveDates, e)
                                             }}
                                             style={[
                                                 styles.datePickerWrapper,
@@ -675,10 +673,10 @@ const EditServiceRequestsView = (props: Props) => {
                                                     styles.inputText,
                                                     {
                                                         borderColor:
-                                                            errors.leaveDates
+                                                            errors.startLeaveDates
                                                                 ? color.DARK_RED
                                                                 : color.GREY_COLOR,
-                                                        color: errors.leaveDates
+                                                        color: errors.startLeaveDates
                                                             ? color.DARK_RED
                                                             : color.GREY_COLOR
                                                     }
@@ -692,9 +690,9 @@ const EditServiceRequestsView = (props: Props) => {
                                     </View>
                                 </View>
 
-                                {errors.leaveDates && (
+                                {errors.startLeaveDates && (
                                     <RNText style={styles.errorText}>
-                                        {errors.leaveDates}
+                                        {errors.startLeaveDates}
                                     </RNText>
                                 )}
 
@@ -705,6 +703,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     onConfirm={(date) => {
                                         setStartDateOpen(false);
                                         setStartDate(date);
+                                         props.formValidation(SRFieldName.StartLeaveDates, date)
                                         // setServiceDataInput({
                                         //     ...serviceDataInput,
                                         //     leaveDates: {
@@ -725,7 +724,8 @@ const EditServiceRequestsView = (props: Props) => {
                                     onConfirm={(date) => {
                                         setEndDateOpen(false);
                                         setEndDate(date);
-                                        // setServiceDataInput({
+                                         props.formValidation(SRFieldName.EndLeaveDates, date)
+                                         // setServiceDataInput({
                                         //     ...serviceDataInput,
                                         //     leaveDates: {
                                         //         ...serviceDataInput.leaveDates,
@@ -971,7 +971,7 @@ const EditServiceRequestsView = (props: Props) => {
                             placeholder={stringText.Priority}
                             value={priority}
                             onChange={(e) => {
-                               
+
                                 setPriority(e);
                                 setServiceDataInput({
                                     ...serviceDataInput,
