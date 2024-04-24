@@ -319,7 +319,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 {stringText.ReferredBy}
                             </RNText>
                             <RNText style={styles.infoField}>
-                                {referredByName}
+                                {referredByName ? referredByName : "NA"}
                             </RNText>
                         </View>
                     </View>

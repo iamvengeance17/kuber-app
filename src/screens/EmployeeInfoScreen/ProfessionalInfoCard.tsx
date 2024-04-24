@@ -637,6 +637,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 valueField="value"
                                 placeholder={!isFocusTypeRelieving ? 'Type Of Relieving' : '...'}
                                 value={typeOfRelieving}
+                                disable={true}
                                 onFocus={() => setIsFocusTypeRelieving(true)}
                                 onBlur={() => setIsFocusTypeRelieving(false)}
                                 onChange={(item: any) => {

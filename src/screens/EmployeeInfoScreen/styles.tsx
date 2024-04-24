@@ -67,7 +67,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   titleText:{
-    color:color.GREAYSCALE
+    color:color.GREAYSCALE,
+    paddingLeft:5
   },
   radioButton:{
     color:color.GREAYSCALE,

@@ -136,12 +136,28 @@ const NavigationDrawer = (props: any) => {
                 icon: require('../assets/Images/EmployeeInfo.png'),
             },
             {
+                title: navigationStringText.BackgroundInfo,
+                icon: require('../assets/Images/BackgrundInfo.png'),
+            },
+            {
+                title: navigationStringText.BankInfo,
+                icon: require('../assets/Images/bankInfo.png'),
+            },
+            {
+                title: navigationStringText.LeavesDetails,
+                icon: require('../assets/Images/LeavesIcon.png'),
+            },
+            {
+                title: navigationStringText.AssetDetails,
+                icon: require('../assets/Images/AssetDetails.png'),
+            },
+            {
                 title: navigationStringText.EmployeeList,
                 icon: require('../assets/Images/EmployeeList.png'),
             },
             {
-                title: navigationStringText.BackgroundInfo,
-                icon: require('../assets/Images/BackgrundInfo.png'),
+                title: navigationStringText.HolidayList,
+                icon: require('../assets/Images/EmployeeList.png'),
             }
         ]
         return (
@@ -276,7 +292,12 @@ const NavigationDrawer = (props: any) => {
         if (
             !(activeRouteName === navigationStringText.EmployeeInfo ||
                 activeRouteName === navigationStringText.EmployeeList ||
-                activeRouteName === navigationStringText.BackgroundInfo)
+                activeRouteName === navigationStringText.BackgroundInfo ||
+                activeRouteName === navigationStringText.BankInfo ||
+                activeRouteName === navigationStringText.LeavesDetails ||
+                activeRouteName === navigationStringText.AssetDetails ||
+                activeRouteName === navigationStringText.HolidayList
+                )
         ) {
             setMenuOption(false)
         }
@@ -533,6 +554,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
+                    drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -565,6 +587,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
+                    drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -697,6 +720,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
+                    drawerItemStyle: { display: 'none' },
                     unmountOnBlur: true,
                     headerShown: false,
                     drawerStyle: {
@@ -716,7 +740,6 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-
             <Drawer.Screen
                 name={navigationStringText.HolidayList}
                 component={HolidayList}
@@ -731,6 +754,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
+                    drawerItemStyle: { display: 'none' },
                     unmountOnBlur: true,
                     headerShown: false,
                     drawerStyle: {

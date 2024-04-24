@@ -84,9 +84,9 @@ const BankInfoView: React.FC<BankInfoProps> = ({
   return (
     <ScrollView>
       <View style={styles.container}>
-        <RNText style={styles.title}>{stringText.EmployeeBankInformation}</RNText>
+        {/* <RNText style={styles.title}>{stringText.EmployeeBankInformation}</RNText> */}
 
-        <View style={{ gap: 5, marginTop: 18 }}>
+        <View style={{ gap: 5, marginTop: 15 }}>
           <RNText style={styles.textLabel}>{stringText.EmployeeBankName}</RNText>
           <RNText style={styles.infoField}>{bank_name ? bank_name : "NA"}</RNText>
         </View>

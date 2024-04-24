@@ -88,7 +88,7 @@ export const stringText = {
     AssignedOn:"ASSIGNED ON",
     AaadharNumber:"Aaadhar Number",
     PanNumber:"PAN Number",
-    PassportNumber :" Passport Number",
+    PassportNumber :"Passport Number",
     PfApplicable:"PF Applicable",
     PfNumber:"PF Number",
     UanNumber :"UAN Number",

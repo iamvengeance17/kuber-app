@@ -47,7 +47,7 @@ const BackgroundInfoView: React.FC<Props> = ({
             setSelectedFieldIndex(index);
         }
     };
-
+    
     return (
         <SafeAreaView>
             <ScrollView>
@@ -169,7 +169,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                                     {stringText.PercentageCgpa}
                                                 </RNText>
                                                 <RNText
-                                                    style={styles.infoField}
+                                                    style={[styles.infoField,{paddingLeft:0}]}
                                                 >   {eduData.percentage}
                                                 </RNText>
                                             </View>
