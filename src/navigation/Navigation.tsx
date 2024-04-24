@@ -157,7 +157,7 @@ const NavigationDrawer = (props: any) => {
             },
             {
                 title: navigationStringText.HolidayList,
-                icon: require('../assets/Images/EmployeeList.png'),
+                icon: require('../assets/Images/holidayList.png'),
             }
         ]
         return (
@@ -512,7 +512,7 @@ const NavigationDrawer = (props: any) => {
                             unmountOnBlur: true,
                             drawerIcon: ({ }) => (
                                 <RNDrawer
-                                    source={require('../assets/Images/LeavesIcon.png')}
+                                    source={require('../assets/Images/DRsLeave.png')}
                                     style={{
                                         opacity: calculateOpacity(
                                             navigationStringText.DRsOnLeaveCards
@@ -746,7 +746,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({ }) => (
                         <RNDrawer
-                            source={require('../assets/Images/EmployeeList.png')}
+                            source={require('../assets/Images/holidayList.png')}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.HolidayList
