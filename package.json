@@ -39,6 +39,7 @@
     "react-native-linear-gradient": "^2.6.2",
     "react-native-pager-view": "^6.2.3",
     "react-native-paper": "^5.4.1",
+    "react-native-permissions": "^4.1.5",
     "react-native-radio-buttons-group": "^2.3.2",
     "react-native-reanimated": "^2.14.4",
     "react-native-rename": "^3.2.12",

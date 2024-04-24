@@ -43,6 +43,9 @@ import DocumentPicker from 'react-native-document-picker';
 import RNTextInput from '../../component/RNTextInput';
 import { successToast } from '../../component/SuccessToast';
 import { SRFieldName } from './FieldNames';
+import { PERMISSIONS, request, check, RESULTS } from 'react-native-permissions';
+import { result } from 'validate.js';
+
 
 export type Props = {
     isFormValid: () => void;
@@ -149,6 +152,84 @@ const EditServiceRequestsView = (props: Props) => {
         selectedFile,
         setSelectedFile
     } = props;
+
+    const askForPermission = (permission: any) => {
+        request(permission).then(result => {
+            console.log(result);
+            if (result === 'granted') {
+                selectDoc();
+            } else if (result === 'blocked'){
+                successToast("Access blocked")
+                // console.log("Access blocked");
+            } else if (result === 'denied'){
+                successToast("Permission denied")
+                // console.log("Permission denied"); 
+            }
+        }).catch(error => {
+            console.log("Error requesting permission:", error);
+        });
+    };
+ 
+
+
+    // const showActionSheet = () => {
+    //     if (Platform.OS === 'ios') {
+    //       Permissions.request(PERMISSIONS.IOS.PHOTO_LIBRARY).then(responsePhoto => {
+    //         if (responsePhoto === 'blocked') {
+    //           setPermissionMessage(
+    //             strings.ALLOW_PHOTO_PERMISSION_POP_UP_MESSAGE,
+    //           );
+    //           setIsCameraPermissionAlertVisible(true);
+    //         }else {
+    //           selectDoc();
+    //         }
+    //       });
+    //     } else {
+    //       if (Platform.Version >= 33) {
+    //         requestMultiple([
+    //           Platform.Version >= 33
+    //             ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES
+    //             : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
+    //         ]).then((statuses) => {
+    //           const mediaStatus =
+    //             statuses[
+    //               Platform.Version >= 33
+    //                 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES
+    //                 : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE
+    //             ];
+    //           if (
+    //             mediaStatus === RESULTS.BLOCKED
+    //           ) {
+    //            setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
+    //            setIsCameraPermissionAlertVisible(true);
+    //           } else if (mediaStatus === RESULTS.DENIED) {
+    //              setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
+    //              setIsCameraPermissionAlertVisible(true);
+    //           }else if (mediaStatus === RESULTS.UNAVAILABLE) {
+    //              setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
+    //              setIsCameraPermissionAlertVisible(true);
+    //          }else {
+    //             selectDoc();
+    //           }
+    //         });
+    //       }else{
+    //       PermissionsAndroid.requestMultiple([
+    //         PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
+    //       ]).then(result => {
+    //         if (
+    //           result['android.permission.READ_EXTERNAL_STORAGE'] ===
+    //           'never_ask_again' ||
+    //           result['android.permission.READ_EXTERNAL_STORAGE'] === 'denied'
+    //         ) {
+    //           setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE);
+    //           setIsCameraPermissionAlertVisible(true);
+    //         } else {
+    //           selectDoc();
+    //         }
+    //       });
+    //     }
+    //   }
+    // };
 
     const selectDoc = async () => {
         try {
@@ -1022,10 +1103,14 @@ const EditServiceRequestsView = (props: Props) => {
                                 }}
                             >
                                 <TouchableOpacity
-                                    onPress={(e)=>{
-                                        selectDoc();
-                                        props.formValidation(SRFieldName.File, e);
+                                    onPress={() => {
+                                        if (Platform.OS == 'ios') {
+                                            askForPermission(PERMISSIONS.IOS.MEDIA_LIBRARY)
+                                        } else {
+                                            askForPermission(PERMISSIONS.ANDROID.READ_MEDIA_IMAGES)
+                                        }
                                     }}
+
                                     style={{
                                         borderWidth: 1,
                                         borderRadius: 20,
