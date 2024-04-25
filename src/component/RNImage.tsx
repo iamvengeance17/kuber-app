@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image } from 'react-native';
+import FastImage from 'react-native-fast-image';
 
 export type Props = {
     source: any,
@@ -12,7 +12,7 @@ const RNImage: React.FC<Props> = (props) => {
     const { source, style } = props;
 
     return (
-        <Image {...props} />
+        <FastImage {...props} />
     );
 };
 

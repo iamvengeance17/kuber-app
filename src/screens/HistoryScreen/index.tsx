@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import moment from 'moment';
 import { httpGet, httpPost } from '../../utils/http';
 import HistoryView from './HistoryView';
@@ -9,6 +9,7 @@ import { color } from '../../utils/constants/color';
 import { OrderStatus } from '../../utils/enumConstants';
 import { useDispatch, useSelector } from "react-redux";
 import { fetchUserFoodHistory, userFoodHistory } from '../../services/slice/foodHistorySlice';
+import RNImage from '../../component/RNImage';
 
 const History = () => {
 
@@ -159,7 +160,7 @@ const History = () => {
                         onPress={() => cancelOrderButtonFunction(id)}
                         style={{ position: 'absolute', right: 10 }}
                     >
-                        <Image
+                        <RNImage
                             source={require('../../assets/Images/CancelIcon.png')}
                             style={{
                                 height: 15,

@@ -1,5 +1,5 @@
 import React from "react"
-import { Image, View } from "react-native"
+import { View } from "react-native"
 import RNText from "../../component/RNText"
 import FontAwesome from "react-native-vector-icons/FontAwesome"
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"

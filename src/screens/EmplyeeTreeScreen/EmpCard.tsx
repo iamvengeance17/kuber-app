@@ -1,10 +1,11 @@
 import React from "react";
-import { Image, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import styles from "./styles";
 import RNText from "../../component/RNText";
 import FontAwesome from "react-native-vector-icons/FontAwesome"
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"
 import { color } from "../../utils/constants/color";
+import RNImage from "../../component/RNImage";
 const EmployeeCard: React.FC<{
     userId: string;
     isAdmin?: boolean;
@@ -26,7 +27,7 @@ const EmployeeCard: React.FC<{
             <View style={styles.empCardWrapper}>
                 <View style={styles.proileImgWrapper}>
                     {profile && (
-                        <Image
+                        <RNImage
                             source={{ uri: profile }}
                             style={styles.proileImg}
                         />
