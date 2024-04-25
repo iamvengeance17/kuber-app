@@ -43,7 +43,7 @@ export type userLeavesDetailsType = {
             desc: string;
             totalDeductibleLeaves: number;
         }[];
-        allocatedLeaves: any[]; // Replace `any[]` with a specific type if available
+        allocatedLeaves: any[]; 
         totalDeductibleLeaves: number;
         totalNonDeductibleLeavesAvailed: number;
     }[];

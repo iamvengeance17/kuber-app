@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import moment from 'moment';
 import { httpGet } from '../../utils/http';
 import AttendanceHistoryView from './AttendanceHistoryView';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View, FlatList } from 'react-native'; 
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import { color } from '../../utils/constants/color';
 import styles from './styles';
@@ -88,22 +88,39 @@ const AttendanceHistoryScreen = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    return (
+    const renderItem = ({ item }: { item: any }) => (
         <AttendanceHistoryView
-            navigation={navigation}
-            datesearch={datesearch}
-            setOpenSearch={setOpenSearch}
-            datelast={datelast}
-            setOpenlast={setOpenlast}
-            opensearch={opensearch}
-            setDateSearch={setDateSearch}
-            openlast={openlast}
-            setDateLast={setDateLast}
-            tableData={tableData}
-            fetching={fetching}
-            errorHandlerVisibility={errorHandlerVisibility}
-            errorHandlerMessage={errorHandlerMessage}
-            errorHandlerClicked={errorHandlerClicked}
+            date={item[0]}
+            inTime={item[1]}
+            outTime={item[2]}
+            totalHrs={item[3]}
+            logs={item[4]}
+        />
+    );
+
+    return (
+        <FlatList
+            data={tableData?.tableData || []}
+            renderItem={renderItem}
+            ListHeaderComponent={() => (
+                <AttendanceHistoryView
+                    navigation={navigation}
+                    datesearch={datesearch}
+                    setOpenSearch={setOpenSearch}
+                    datelast={datelast}
+                    setOpenlast={setOpenlast}
+                    opensearch={opensearch}
+                    setDateSearch={setDateSearch}
+                    openlast={openlast}
+                    setDateLast={setDateLast}
+                    tableData={tableData}
+                    fetching={fetching}
+                    errorHandlerVisibility={errorHandlerVisibility}
+                    errorHandlerMessage={errorHandlerMessage}
+                    errorHandlerClicked={errorHandlerClicked}
+                />
+            )}
+            keyExtractor={(item, index) => index.toString()}
         />
     );
 };
