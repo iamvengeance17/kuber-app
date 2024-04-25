@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { SafeAreaView, ScrollView, View, TouchableOpacity } from 'react-native';
+import { SafeAreaView, ScrollView, View, TouchableOpacity, FlatList } from 'react-native';
 import { DataTable } from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { FlatList } from 'react-native-gesture-handler';
 import styles from './styles';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
@@ -13,6 +12,7 @@ import YearlyLeavedDetails from './YearlyLeavedDetails';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import Spinner from '../../component/Loader';
 import { userLeavesDetailsType } from '.';
+
 export type Props = {
     GoToEditServiceRequests: () => void;
     userLeavesDetails: userLeavesDetailsType;
@@ -42,16 +42,21 @@ const LeavesDetailsView = (props: Props) => {
     };
 
     const [isVisible, setIsVisible] = useState<string>('');
+
     const handelToggal = (year: string) =>
         setIsVisible(isVisible === year ? '' : year);
+
+    const renderItem = ({ item }: { item: any }) => (
+        <YearlyLeavedDetails
+            handelToggal={handelToggal}
+            isVisible={isVisible}
+            leaveAccrualListData={item}
+        />
+    );
 
     return (
         <SafeAreaView style={styles.mainSafeAreaView}>
             <ScrollView showsVerticalScrollIndicator={false}>
-                {/* <RNText style={styles.textHead}>
-                    
-                </RNText> */}
-
                 {userLeavesDetails && (
                     <View style={{ padding: 10 }}>
                         <DataTable
@@ -352,20 +357,16 @@ const LeavesDetailsView = (props: Props) => {
                                     </RNText>
                                 </View>
                             </View>
-                            
                         </DataTable>
                     </View>
                 )}
 
-                {userLeavesDetails?.leaveAccrualList?.map(
-                    (leaveAccrualListData, index) => (
-                        <YearlyLeavedDetails
-                            key={index}
-                            handelToggal={handelToggal}
-                            isVisible={isVisible}
-                            leaveAccrualListData={leaveAccrualListData}
-                        />
-                    )
+                {userLeavesDetails?.leaveAccrualList && (
+                    <FlatList
+                        data={userLeavesDetails.leaveAccrualList}
+                        renderItem={renderItem}
+                        keyExtractor={(item, index) => index.toString()}
+                    />
                 )}
             </ScrollView>
             <Spinner animating={fetching} />
