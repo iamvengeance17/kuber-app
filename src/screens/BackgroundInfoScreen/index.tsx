@@ -1,29 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
-import RNText from '../../component/RNText';
-import { useDispatch, useSelector } from 'react-redux';
-import backgroundInfoSlice, {
-    backgroundInfoData,
-    getBackgroundInfo
-} from '../../services/slice/backgroundInfoSlice';
 import apiConstant from '../../utils/constants/apiConstant';
 import BackgroundInfoView from './BackgroundInfoView';
-import { getSkill, skillData } from '../../services/slice/skillsSlice';
-import { getSets, setsData } from '../../services/slice/setSlice';
 import { styles } from './styles';
 import RNActivityIndicator from '../../component/Loader';
+import { httpGet } from '../../utils/http';
+import { stringText } from '../../utils/constants/stringsText';
 
 type BackgroundInfoScreen = {
     navigation: any;
 };
 
 const BackgroundInfoScreen: React.FC<BackgroundInfoScreen> = () => {
-    const dispatch = useDispatch();
-    const { error, isLoading, backgroundInfo } =
-        useSelector(backgroundInfoData);
-    const { skill } = useSelector(skillData);
-    const { sets } = useSelector(setsData);
-
     const [data, setData] = useState<any>([]);
     const [qualificationSet, setQualificationSet] = useState<any>([]);
     const [qualificationSkill, setQualificationSkill] = useState([]);
@@ -33,33 +21,58 @@ const BackgroundInfoScreen: React.FC<BackgroundInfoScreen> = () => {
         useState<boolean>(false);
 
     useEffect(() => {
-        dispatch(getBackgroundInfo(apiConstant.BACKGROUNDINFOGET) as any);
-        dispatch(getSkill(apiConstant.skill) as any);
-        dispatch(getSets(apiConstant.set) as any)
+        getBackgroundInfo();
+        getSkill();
+        getSets();
     }, []);
-
-    useEffect(() => {
-        if (backgroundInfo) {
-            setData(backgroundInfo);
-        }
-        if (error) {
-            errorHandlerClicked(true, error);
-        }
-        setFetching(isLoading);
-    }, [backgroundInfo, error, isLoading]);
-
-    useEffect(() => {
-        if (skill) {
-            setQualificationSkill(skill);
-        }
-    }, [skill]);
-
-    useEffect(() => {
-        if (sets) {
-            setQualificationSet(sets);
-        }
-    }, [sets]);
-
+    const getBackgroundInfo = () => {
+        setFetching(true);
+        httpGet(apiConstant.BACKGROUNDINFOGET)
+            .then((response: any) => {
+                setData(JSON.parse(response).data);
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                errorHandlerClicked(
+                    true,
+                    err?.response?.data?.message ||
+                        stringText.SomethingWentwrong
+                );
+            });
+    };
+    const getSkill = () => {
+        setFetching(true);
+        httpGet(apiConstant.skill)
+            .then((response: any) => {
+                setQualificationSkill(JSON.parse(response).data);
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                errorHandlerClicked(
+                    true,
+                    err?.response?.data?.message ||
+                        stringText.SomethingWentwrong
+                );
+            });
+    };
+    const getSets = () => {
+        setFetching(true);
+        httpGet(apiConstant.set)
+            .then((response: any) => {
+                setQualificationSet(JSON.parse(response).data);
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                errorHandlerClicked(
+                    true,
+                    err?.response?.data?.message ||
+                        stringText.SomethingWentwrong
+                );
+            });
+    };
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -70,7 +83,7 @@ const BackgroundInfoScreen: React.FC<BackgroundInfoScreen> = () => {
     };
 
     return (
-        <SafeAreaView style={{flex:1}}>
+        <SafeAreaView style={{ flex: 1 }}>
             <View style={styles.parentContainer}>
                 <BackgroundInfoView
                     data={data}
@@ -81,7 +94,7 @@ const BackgroundInfoScreen: React.FC<BackgroundInfoScreen> = () => {
                     errorHandlerVisibility={errorHandlerVisibility}
                     fetching={fetching}
                 />
-                <RNActivityIndicator animating={fetching}/>
+                <RNActivityIndicator animating={fetching} />
             </View>
         </SafeAreaView>
     );
