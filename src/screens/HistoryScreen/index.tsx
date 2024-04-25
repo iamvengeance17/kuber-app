@@ -7,13 +7,9 @@ import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 import { color } from '../../utils/constants/color';
 import { OrderStatus } from '../../utils/enumConstants';
-import { useDispatch, useSelector } from "react-redux";
-import { fetchUserFoodHistory, userFoodHistory } from '../../services/slice/foodHistorySlice';
+
 
 const History = () => {
-
-    const dispatch = useDispatch();
-    const { isLoading, error, foodHistoryData } = useSelector(userFoodHistory)
 
     const [datesearch, setDateSearch] = useState(new Date());
     const [datelast, setDateLast] = useState(new Date());
@@ -33,44 +29,6 @@ const History = () => {
         LoadHistory();
     }, [datesearch, datelast]);
 
-    useEffect(() => {
-        const tableColumn: Array<any> = [];
-        if (foodHistoryData?.length > 0) {
-            foodHistoryData?.map(
-                (item: any, index: number) => {
-                    // const tempDate = item?.order_date
-                    //     ?.split(' ')?.[0]
-                    //     ?.split('-');
-                    // const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
-                    const date = item.date;
-                    const innerItem = [
-                        date,
-                        getOrderIdViewCell(
-                            todaydate,
-                            date,
-                            item?.id,
-                            item?.status
-                        ),
-                        getOrderStatusViewCell(item?.status)
-                    ];
-                    tableColumn?.push(innerItem);
-                }
-            );
-        }
-        const tableData = {
-            tableHead: [`${stringText.DateText}`, `${stringText.OrderIDText}`, `${stringText.Status}`],
-            tableData: tableColumn
-        };
-        setTableData(tableData);
-        setFetching(isLoading);
-    }, [foodHistoryData,error ,isLoading])
-
-    useEffect(() => {
-        if (error) {
-            errorHandlerClicked(true, error?.message)
-        }
-    }, [error])
-
     const LoadHistory = () => {
         if (datesearch?.valueOf() > datelast?.valueOf()) {
             errorHandlerClicked(
@@ -79,60 +37,58 @@ const History = () => {
             );
         } else {
             setFetching(true);
-            dispatch(fetchUserFoodHistory(`/food_order_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`) as any)
-            // httpGet(
-            //     `/food_order_history?order_type=2&from_date=${moment(
-            //         datesearch
-            //     ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
-            //         'YYYY-MM-DD'
-            //     )}`
-            // )
-            // .then((response: any) => {
-            //     const tableColumn: Array<any> = [];
-            //     if (JSON.parse(response)?.data?.length > 0) {
-            //         JSON.parse(response)?.data?.map(
-            //             (item: any, index: number) => {
-            //                 const tempDate = item?.order_date
-            //                     ?.split(' ')?.[0]
-            //                     ?.split('-');
-            //                 const date = `${tempDate?.[2]}/${tempDate?.[1]}/${tempDate?.[0]}`;
-            //                 const innerItem = [
-            //                     date,
-            //                     getOrderIdViewCell(
-            //                         todaydate,
-            //                         date,
-            //                         item?.id,
-            //                         item?.status
-            //                     ),
-            //                     getOrderStatusViewCell(item?.status)
-            //                 ];
-            //                 tableColumn?.push(innerItem);
-            //             }
-            //         );
-            //     }
+            httpGet(
+                `/food_order_history?order_type=2&from_date=${moment(
+                    datesearch
+                ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
+                    'YYYY-MM-DD'
+                )}`
+            )
+            .then((response: any) => {
+                const tableColumn: Array<any> = [];
+                if (JSON.parse(response)?.data?.length > 0) {
+                    JSON.parse(response)?.data?.map(
+                        (item: any, index: number) => {
+                            const date = item.date
+                            console.log(date);
+                            
+                            const innerItem = [
+                                date,
+                                getOrderIdViewCell(
+                                    todaydate,
+                                    date,
+                                    item?.id,
+                                    item?.status
+                                ),
+                                getOrderStatusViewCell(item?.status)
+                            ];
+                            tableColumn?.push(innerItem);
+                        }
+                    );
+                }
 
-            //     const tableData = {
-            //         tableHead: [`${stringText.DateText}`, `${stringText.OrderIDText}`, `${stringText.Status}`],
-            //         tableData: tableColumn
-            //     };
-            //     setTableData(tableData);
-            //     setFetching(false);
-            // })
-            // .catch((err) => {
-            //     setFetching(false);
-            //     if (
-            //         err?.response?.data?.message !== undefined &&
-            //         err?.response?.data?.message !== null &&
-            //         err?.response?.data?.message !== ''
-            //     ) {
-            //         errorHandlerClicked(true, err?.response?.data?.message);
-            //     } else {
-            //         errorHandlerClicked(
-            //             true,
-            //             `${stringText.SomethingWentwrong}`
-            //         );
-            //     }
-            // });
+                const tableData = {
+                    tableHead: [`${stringText.DateText}`, `${stringText.OrderIDText}`, `${stringText.Status}`],
+                    tableData: tableColumn
+                };
+                setTableData(tableData);
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
         }
     };
 
