@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, ScrollView, View } from 'react-native';
+import { SafeAreaView, View, FlatList } from 'react-native';
 import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
 import RNActivityIndicator from '../../component/Loader';
@@ -8,6 +8,7 @@ import SearchBar from '../../component/SearchBar';
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './styles';
 import RNText from '../../component/RNText';
+import { color } from '../../utils/constants/color';
 
 export type Props = {
     navigation: any;
@@ -52,12 +53,11 @@ const HolidayListScreen = (props: Props) => {
                 const holidayList = JSON.parse(response)?.data;
 
                 if (holidayList) {
-                    setHolidayData(holidayList);
                     holidayList.sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
                     setHolidayData(holidayList);
                     const years = holidayList
                         .map((value: any, i: number) => new Date(value.date).getFullYear().toString())
-                        .filter((val:string, id:string, array:any) => array.indexOf(val) === id)
+                        .filter((val: string, id: string, array: any) => array.indexOf(val) === id)
                         .sort((a: any, b: any) => b - a);
                     setShowYears(years);
                     setYear(years[0]);
@@ -74,26 +74,38 @@ const HolidayListScreen = (props: Props) => {
     const yearCheck = (inputString: string, index: number) => {
         const dateObj = new Date(inputString);
         const dateYear = `${dateObj.getFullYear()}`;
-        return dateYear
+        return dateYear;
     };
 
     const handleYearChange = (year: any) => {
         setYear(year.label);
     };
 
-    const filterByTitle = (holiday: any) => {
+    const filterByYear = (holiday: HolidayListType) => {
+        return year ? yearCheck(holiday.date, 0) === year : true;
+    };
+
+    const filterByTitle = (holiday: HolidayListType) => {
         return holiday.name.toLowerCase().includes(queryStr.toLowerCase());
     };
 
+    const renderHolidayItem = ({ item }: { item: HolidayListType }) => (
+        <HolidayListCard
+            title={item.name}
+            date={item.date}
+        />
+    );
+
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            <View
-                style={styles.searchView}
-            >
+            <View style={styles.searchView}>
                 <SearchBar handelOnChange={(searchStr) => { setQueryStr(searchStr) }} value={queryStr} />
                 <Dropdown
                     placeholder={year ? year : 'Select Year'}
                     style={styles.dropDown}
+                    placeholderStyle={{ color: color.BLACK }}
+                    itemTextStyle={{ color: color.BLACK }}
+                    selectedTextStyle={{ color: color.BLACK }}
                     data={showYears.map((year: any) => ({ label: year, value: year }))}
                     value={year}
                     labelField="label"
@@ -101,21 +113,11 @@ const HolidayListScreen = (props: Props) => {
                     onChange={(value: any) => handleYearChange(value)}
                 />
             </View>
-            <ScrollView>
-                {holidayData && holidayData
-                    .filter(filterByTitle)
-                    .map((holiday: any, index: number) => (
-                        <View key={index}>
-                            {
-                                yearCheck(holiday?.date, index) === year &&
-                                <HolidayListCard
-                                    title={holiday?.name}
-                                    date={holiday?.date}
-                                />
-                            }
-                        </View>
-                    ))}
-            </ScrollView>
+            <FlatList
+                data={holidayData.filter(filterByYear).filter(filterByTitle)}
+                renderItem={renderHolidayItem}
+                keyExtractor={(item) => item.id.toString()}
+            />
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );
