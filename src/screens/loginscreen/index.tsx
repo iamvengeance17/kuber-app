@@ -1,47 +1,37 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useState } from 'react';
 import { StackActions } from '@react-navigation/native';
-import { httpPost, testToken } from '../../utils/http';
+import { httpPost } from '../../utils/http';
 import validate from '../../utils/validation';
 import LoginView from './view';
 import { stringText } from '../../utils/constants/stringsText';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
-
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchData, selectUser } from '../../services/slice/loginSlice';
-import { Platform, ToastAndroid } from 'react-native';
+import { Platform } from 'react-native';
 import Toast from 'react-native-root-toast';
 import { successToast } from '../../component/SuccessToast';
 
 const Login = (props: any) => {
-    const dispatch = useDispatch();
-    const { isLoading, error, userData } = useSelector(selectUser);
-
     const { navigation } = props;
 
     const [userName, setUserName] = useState<string>('');
     const [password, setPassword] = useState<string>('');
     const [passwordErrorMessage, setPasswordErrorMessage] =
-        useState<String>('');
-    const [loader, setLoader] = useState(false);
+        useState<string>('');
+    const [loader, setLoader] = useState<boolean>(false);
     const [emailError, setEmailError] = useState<string>('');
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] =
         useState<boolean>(false);
-    const [showPassword, setShowPassword] = useState(false);
+    const [showPassword, setShowPassword] = useState<boolean>(false);
 
     const stayLogin = async () => {
-        // setLoader(true);
         const usertoken = await AsyncStorage.getItem('AuthToken');
-        // const usertoken = testToken;
         if (usertoken !== null) {
             setLoader(false);
             navigation.dispatch(
                 StackActions.replace(navigationStringText.NavigationDrawer)
             );
-        } else {
-            // setLoader(false);
         }
     };
 
@@ -51,7 +41,6 @@ const Login = (props: any) => {
             const googleCredential = await GoogleSignin.getTokens();
             if (userInfo && googleCredential) {
                 const tudipEmailRegex = /@tudip\.com$/;
-
                 const email = userInfo.user.email;
 
                 if (tudipEmailRegex.test(email)) {
@@ -63,16 +52,15 @@ const Login = (props: any) => {
                 }
             }
         } catch (error: any) {
-            // setErrorMsg(JSON.stringify(error));
             console.error('Google Sign-In Error:', error);
             successToast(error.toString());
         }
     };
 
-    const UserTokenAPI = (token) => {
+    const UserTokenAPI = (token:any) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
-                const responseData = JSON.parse(response).data;  
+                const responseData = JSON.parse(response).data;
                 successToast('User Successfully Authenticated');
                 AsyncStorage.setItem(
                     'AuthToken',
@@ -90,7 +78,6 @@ const Login = (props: any) => {
                 GoogleSignin.signOut();
                 successToast(err.toString());
                 errorHandlerClicked(true, `${err}`);
-                //   AsyncStorage.clear();
             });
     };
 
@@ -107,25 +94,6 @@ const Login = (props: any) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    useEffect(() => {
-        const AuthToken = userData?.token;
-        if (error) {
-            return errorHandlerClicked(true, error);
-        }
-        if (AuthToken) {
-            AsyncStorage.setItem('AuthToken', AuthToken)
-                .then(() => {
-                    setLoader(isLoading);
-                    navigation.dispatch(
-                        StackActions.replace('NavigationDrawer')
-                    );
-                })
-                .catch((err) => {
-                    setLoader(isLoading);
-                });
-        }
-    }, [userData?.token, isLoading, error]);
-
     const loggedIn = () => {
         const userNameErrorMessage = validate('Email', userName);
         if (userNameErrorMessage) {
@@ -135,12 +103,44 @@ const Login = (props: any) => {
         } else if (password.length < 1) {
             setPasswordErrorMessage(`${stringText.PasswordErrorMessage}`);
         } else {
-            // setLoader(true);
+            setLoader(true);
             const payload = {
                 username: userName,
                 password: password
             };
-            dispatch(fetchData(payload) as any);
+            httpPost('/api/login', payload)
+                .then(async (response: any) => {
+                    const AuthToken = await JSON.parse(response).data.token;
+
+                    if (AuthToken) {
+                        AsyncStorage.setItem('AuthToken', AuthToken)
+                            .then(() => {
+                                setLoader(false);
+                                navigation.dispatch(
+                                    StackActions.replace('NavigationDrawer')
+                                );
+                            })
+                            .catch((err) => {
+                                setLoader(false);
+                            });
+                    }
+                })
+                .catch((err: any) => {
+                    setLoader(false);
+                    if (
+                        err?.response?.data?.message !== undefined &&
+                        err?.response?.data?.message !== null &&
+                        err?.response?.data?.message !== ''
+                    ) {
+                        errorHandlerClicked(true, err?.response?.data?.message);
+                    } else {
+                        errorHandlerClicked(
+                            true,
+                            `${stringText.SomethingWentwrong}`
+                        );
+                    }
+                });
+
         }
     };
 
@@ -163,7 +163,7 @@ const Login = (props: any) => {
     return (
         <LoginView
             passwordErrorMessage={passwordErrorMessage}
-            loader={isLoading ? isLoading : loader}
+            loader={loader}
             emailError={emailError}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
