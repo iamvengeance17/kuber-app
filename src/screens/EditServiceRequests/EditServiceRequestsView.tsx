@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import RNFS from 'react-native-fs';
 import {
     View,
-    Text,
     TextInput,
     TouchableOpacity,
     ScrollView,
@@ -27,25 +25,18 @@ import {
 import RNButton from '../../component/RNButton';
 import ServiceRequetsCommentsCard from './ServiceRequetsCommentsCard';
 import { color } from '../../utils/constants/color';
-import { ButtonGroup } from '@rneui/themed';
 import DatePicker from 'react-native-date-picker';
 import AddCommentModel from './AddCommentModel';
 import RNImage from '../../component/RNImage';
 import moment from 'moment';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
-import { useDispatch, useSelector } from 'react-redux';
-import getDRsList, {
-    dRSEmployeeData,
-    fetchDRSEmployeeData
-} from '../../services/slice/getDRsList';
 import RNActivityIndicator from '../../component/Loader';
 import DocumentPicker from 'react-native-document-picker';
 import RNTextInput from '../../component/RNTextInput';
 import { successToast } from '../../component/SuccessToast';
 import { SRFieldName } from './FieldNames';
 import { PERMISSIONS, request, check, RESULTS } from 'react-native-permissions';
-import { result } from 'validate.js';
-
+import { httpGet } from '../../utils/http';
 
 export type Props = {
     isFormValid: () => void;
@@ -271,8 +262,7 @@ const EditServiceRequestsView = (props: Props) => {
             else console.log(err);
         }
     };
-
-    const dispatch = useDispatch();
+    const [Fetching, setFetching] = useState(fetching);
 
     const [checked, setChecked] = React.useState('self');
     useEffect(() => {
@@ -303,15 +293,34 @@ const EditServiceRequestsView = (props: Props) => {
         setServiceDataInput({ ...serviceDataInput, leaveFor: 1 });
         setChecked('self');
     };
-    const removingError = () => {
-        // setError([]);
-    };
+    
+    const [test, setTest ] = useState<boolean>(false);
+    useEffect(()=>{
+        httpGet(`users/drs-list`)
+            .then((response: any) => {
+                const drData = JSON.parse(response)?.data;
+                console.log(drData);
+                
+                if (serviceData.id !== null) {
+        setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
+        setChecked('drs');
+    }
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked();
+                } else {
+                    errorHandlerClicked();
+                }
+            });
+    },[test])
     const handelChangeStatusToDRs = () => {
-        dispatch(fetchDRSEmployeeData(`users/drs-list`) as any);
-        if (serviceData.id !== null) {
-            setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
-            setChecked('drs');
-        }
+        setTest(!test);
     };
     const formatDate = (inputDate: string) => {
         const date = new Date(inputDate);
@@ -323,7 +332,7 @@ const EditServiceRequestsView = (props: Props) => {
         const formattedDate = `${formattedDay}/${formattedMonth}/${year}`;
         return formattedDate;
     }
-    const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
+    // const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
     const [drsList, setDrsList] = useState<any>([]);
 
     const [drsEmpSelected, setEmpdrsSelected] = useState({
@@ -334,25 +343,45 @@ const EditServiceRequestsView = (props: Props) => {
     const [employeeError, SetEmployeeError] = useState<boolean>(false);
     const [projecGroupError, setProjectGroupError] = useState<boolean>(false);
     useEffect(() => {
+        httpGet(`users/drs-list`)
+            .then((response: any) => {
+                const drsEmployeeData = JSON.parse(response)?.data;
+                console.log(drsEmployeeData);
+
         if (drsEmployeeData) {
+            console.log(drsEmployeeData);
+            
             setDrsList(
                 drsEmployeeData?.DRs?.map((item: any) => ({
                     label: item.employeeName,
                     value: item.userId
                 }))
             );
-        }
-        if (serviceData.leaveDates) {
-            drsEmployeeData?.DRs?.map((item: any) => {
-                if (item.userId === serviceData.leaveDates.id_employee) {
-                    setEmpdrsSelected({
-                        label: item.employeeName,
-                        value: item.userId
-                    });
+            }
+            if (serviceData.leaveDates) {
+                drsEmployeeData?.DRs?.map((item: any) => {
+                    if (item.userId === serviceData.leaveDates.id_employee) {
+                        setEmpdrsSelected({
+                            label: item.employeeName,
+                            value: item.userId
+                        });
+                    }
+                });
+            }
+        })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked();
+                } else {
+                    errorHandlerClicked();
                 }
             });
-        }
-    }, [drsEmployeeData]);
+    }, [checked]);
 
     const handelChangeDREmployee = (item: any) => {
         if (checked == 'drs') {
@@ -438,7 +467,6 @@ const EditServiceRequestsView = (props: Props) => {
                                         department: item.value,
                                         issues: ''
                                     });
-                                removingError();
                             }}
                         />
                         {errors.department && (
@@ -487,11 +515,12 @@ const EditServiceRequestsView = (props: Props) => {
                                     item?.value?.id == '80' &&
                                     department?.value?.id == '3'
                                 ) {
-                                    dispatch(
-                                        fetchDRSEmployeeData(
-                                            `users/drs-list`
-                                        ) as any
-                                    );
+                                    // dispatch(
+                                    //     fetchDRSEmployeeData(
+                                    //         `users/drs-list`
+                                    //     ) as any
+                                    // );
+                                    handelChangeStatusToDRs()
                                 }
                             }}
                         />
@@ -502,7 +531,8 @@ const EditServiceRequestsView = (props: Props) => {
                         )}
                     </View>
 
-                    {requestType?.value?.id == '80' &&
+                    {
+                    requestType?.value?.id == '80' &&
                         department?.value?.id == '3' &&
                         drsList.length > 0 ? (
                         <>
@@ -589,9 +619,9 @@ const EditServiceRequestsView = (props: Props) => {
                                     </TouchableOpacity>
                                 </View>
 
-                                {isLoading ? (
+                                {fetching ? (
                                     <RNActivityIndicator
-                                        animating={isLoading}
+                                        animating={fetching}
                                     />
                                 ) : (
                                     checked === 'drs' &&
@@ -656,7 +686,8 @@ const EditServiceRequestsView = (props: Props) => {
                                 )}
                             </View>
                         </>
-                    ) : null}
+                    ) : null
+                    }
 
                     {requestType?.value?.id == '80' &&
                         department?.value?.id == '3' ? (
@@ -853,7 +884,6 @@ const EditServiceRequestsView = (props: Props) => {
                                         title: e
                                     });
                                 props.formValidation(SRFieldName.Title, e)
-                                removingError();
                             }}
                         />
                         {errors.title && (
@@ -889,7 +919,6 @@ const EditServiceRequestsView = (props: Props) => {
                                         description: e
                                     });
                                 props.formValidation(SRFieldName.Description, e)
-                                removingError();
                             }}
                             editable={serviceData.description ? false : true}
                             inputValue={
@@ -960,7 +989,6 @@ const EditServiceRequestsView = (props: Props) => {
                                                 project_group: e
                                             });
                                         props.formValidation(SRFieldName.Project_group, e)
-                                        removingError();
                                     }}
                                     editable={serviceData.id ? false : true}
                                     value={
@@ -1010,7 +1038,6 @@ const EditServiceRequestsView = (props: Props) => {
                                                 amount: e
                                             });
                                         props.formValidation(SRFieldName.Amount, e)
-                                        removingError();
                                     }}
                                     editable={serviceData.id ? false : true}
                                     value={

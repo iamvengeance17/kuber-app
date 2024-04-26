@@ -4,8 +4,6 @@ import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import PlaceOrderView from './PlaceOrderView';
 import { stringText } from '../../utils/constants/stringsText';
-// import { useDispatch, useSelector } from "react-redux";
-// import { postFoodOrderData, userFoodOrderData } from '../../services/slice/foodOrderSlice';
 
 type Props = {
     navigation: any;
@@ -13,10 +11,6 @@ type Props = {
 };
 
 const PlaceOrder = (props: Props) => {
-
-    // const dispatch = useDispatch()
-    // const { isLoading, error, foodOrderData } = useSelector(userFoodOrderData)
-
     const { navigation } = props;
     const [food, setFood] = useState<string>('');
     const [loader, setLoader] = useState<boolean>(false);

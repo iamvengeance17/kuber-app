@@ -41,8 +41,6 @@ import LeavesDetailsScreen from '../screens/LeavesDetails';
 import EmplyeeTreeScreen from '../screens/EmplyeeTreeScreen';
 import { navigationStringText } from '../utils/constants/navigationStringText';
 import DRsOnLeaveScreenCards from '../screens/DRsOnLeaveScreenCards';
-import { removeUser } from '../services/slice/loginSlice';
-import { useDispatch } from 'react-redux';
 import EmployeeInfoScreen from '../screens/EmployeeInfoScreen';
 import EmployeeListScreen from '../screens/EmployeeListScreen';
 import AssetDetailsScreen from '../screens/AssetDetailsScreen/index';
@@ -59,7 +57,6 @@ export const navigationRef = createNavigationContainerRef();
 
 const NavigationDrawer = (props: any) => {
     const { navigation } = props;
-    const dispatch = useDispatch();
     const [namedisplay, setNamedisplay] = useState<string | null>('');
     const [surnamedisplay, setSurnamedisplay] = useState<string | null>();
     const [empdisplay, setEmpisplay] = useState<string | null>();
@@ -119,7 +116,6 @@ const NavigationDrawer = (props: any) => {
 
         const removeData = async () => {
             try {
-                await dispatch(removeUser());
                 await AsyncStorage.removeItem('AuthToken');
                 navigation.reset({
                     index: 0,

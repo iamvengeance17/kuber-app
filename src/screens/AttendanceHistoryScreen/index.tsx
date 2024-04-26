@@ -88,21 +88,10 @@ const AttendanceHistoryScreen = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    const renderItem = ({ item }: { item: any }) => (
-        <AttendanceHistoryView
-            date={item[0]}
-            inTime={item[1]}
-            outTime={item[2]}
-            totalHrs={item[3]}
-            logs={item[4]}
-        />
-    );
+
 
     return (
-        <FlatList
-            data={tableData?.tableData || []}
-            renderItem={renderItem}
-            ListHeaderComponent={() => (
+
                 <AttendanceHistoryView
                     navigation={navigation}
                     datesearch={datesearch}
@@ -119,9 +108,6 @@ const AttendanceHistoryScreen = (props: Props) => {
                     errorHandlerMessage={errorHandlerMessage}
                     errorHandlerClicked={errorHandlerClicked}
                 />
-            )}
-            keyExtractor={(item, index) => index.toString()}
-        />
     );
 };
 
