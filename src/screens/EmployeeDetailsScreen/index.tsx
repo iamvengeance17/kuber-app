@@ -12,6 +12,8 @@ import RNActivityIndicator from '../../component/Loader';
 import { useFocusEffect } from '@react-navigation/native';
 import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
+import { log } from 'react-native-reanimated';
+import { successToast } from '../../component/SuccessToast';
 
 type EmployeeDetailsScreenProps = {
     navigation: any;
@@ -28,7 +30,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
-
+    
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -50,6 +52,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
             .catch((err) => {
                 setFetching(false);
                 errorHandlerClicked(true, err?.response?.data?.message || stringText.SomethingWentwrong);
+                successToast(err?.response?.data?.message);
             });
     }, [empId]);
 

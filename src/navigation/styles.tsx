@@ -32,7 +32,8 @@ const styles = StyleSheet.create({
     logOut: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center'
+        justifyContent: 'center',
+        marginBottom: 20
     },
     logOutText: {
         color: color.DARK_RED,

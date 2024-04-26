@@ -147,14 +147,14 @@ const NavigationDrawer = (props: any) => {
                 title: navigationStringText.AssetDetails,
                 icon: require('../assets/Images/AssetDetails.png'),
             },
-            {
-                title: navigationStringText.EmployeeList,
-                icon: require('../assets/Images/EmployeeList.png'),
-            },
-            {
-                title: navigationStringText.HolidayList,
-                icon: require('../assets/Images/holidayList.png'),
-            }
+            // {
+            //     title: navigationStringText.EmployeeList,
+            //     icon: require('../assets/Images/EmployeeList.png'),
+            // },
+            // {
+            //     title: navigationStringText.HolidayList,
+            //     icon: require('../assets/Images/holidayList.png'),
+            // }
         ]
         return (
             <View style={styles.mainView}>
@@ -287,12 +287,10 @@ const NavigationDrawer = (props: any) => {
     useEffect(() => {
         if (
             !(activeRouteName === navigationStringText.EmployeeInfo ||
-                activeRouteName === navigationStringText.EmployeeList ||
                 activeRouteName === navigationStringText.BackgroundInfo ||
                 activeRouteName === navigationStringText.BankInfo ||
                 activeRouteName === navigationStringText.LeavesDetails ||
-                activeRouteName === navigationStringText.AssetDetails ||
-                activeRouteName === navigationStringText.HolidayList
+                activeRouteName === navigationStringText.AssetDetails
                 )
         ) {
             setMenuOption(false)
@@ -649,7 +647,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: { display: 'none' },
+                    // drawerItemStyle: { display: 'none' },
                     unmountOnBlur: true,
                     headerShown: false,
                     drawerStyle: {
@@ -750,7 +748,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: { display: 'none' },
+                    // drawerItemStyle: { display: 'none' },
                     unmountOnBlur: true,
                     headerShown: false,
                     drawerStyle: {

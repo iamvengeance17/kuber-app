@@ -3,16 +3,18 @@ import { Linking, ScrollView, View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './styles';
 import RNImage from '../../component/RNImage';
+import ImageViewer from '../../component/ImageViewer';
 
 const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
 
     return (
         <View style={styles.cardWrapper}>
             {empData?.image_path ? (
-                <RNImage
-                    source={{ uri: empData?.image_path }}
-                    style={styles.profileWrapper}
-                />
+                // <RNImage
+                //     source={{ uri: empData?.image_path }}
+                //     style={styles.profileWrapper}
+                // />
+                <ImageViewer imageLink={ empData?.image_path } style={styles.profileWrapper}/>
             ) : (
                 <View style={[styles.profileWrapper]}></View>
             )}
