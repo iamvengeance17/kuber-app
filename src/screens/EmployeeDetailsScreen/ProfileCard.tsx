@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { Linking, ScrollView, View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './styles';
 import RNImage from '../../component/RNImage';
@@ -52,7 +52,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
             >
                 <View style={styles.placeHolderValueWrapper}>
                     {empData?.id ? (
-                        <RNText style={styles.PlaceValue}>
+                        <RNText style={styles.PlaceValue} onPress={() => Linking.openURL(`mailto:${empData?.DRSEmployees?.userDetails?.email}`) }>
                             {empData?.DRSEmployees?.userDetails?.email}
                         </RNText>
                     ) : (
@@ -66,7 +66,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 </View>
                 <View style={styles.placeHolderValueWrapper}>
                     {empData?.id ? (
-                        <RNText style={styles.PlaceValue}>
+                        <RNText style={styles.PlaceValue} onPress={()=>{Linking.openURL(`tel:${empData?.mobile_no}`);}}>
                             {empData?.mobile_no}
                         </RNText>
                     ) : (

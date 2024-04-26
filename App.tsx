@@ -3,24 +3,16 @@ import React, { useEffect, useState } from 'react';
 import {
     SafeAreaView,
     StyleSheet,
-    YellowBox,
     LogBox,
     StatusBar,
     View,
     Text,
-    ToastAndroid
 } from 'react-native';
 import Navigation from './src/navigation/Navigation';
 import SplashScreen from 'react-native-splash-screen';
-import EditServiceRequests from './src/screens/EditServiceRequests';
-import EditServiceRequestsView from './src/screens/EditServiceRequests/EditServiceRequestsView';
-import DRsOnLeaveScreen from './src/screens/DRsOnLeaveScreen';
 import { color } from './src/utils/constants/color';
-import { Provider } from 'react-redux';
-import { store } from './src/services/createStore';
 import { addEventListener } from '@react-native-community/netinfo';
 import RNButton from './src/component/RNButton';
-import ToggleButton from 'react-native-paper/lib/typescript/src/components/ToggleButton/ToggleButton';
 import RNText from './src/component/RNText';
 import Spinner from './src/component/Loader';
 import RNImage from './src/component/RNImage';
@@ -60,7 +52,6 @@ const App = () => {
     return (
         <SafeAreaView style={styles.mainView}>
             <StatusBar backgroundColor={color.WHITE} barStyle="dark-content" />
-            <Provider store={store}>
                 {isConnectedState ? (
                     <Navigation />
                 ) : (
@@ -102,7 +93,6 @@ const App = () => {
                         </View>
                     </>
                 )}
-            </Provider>
         </SafeAreaView>
     );
 };
