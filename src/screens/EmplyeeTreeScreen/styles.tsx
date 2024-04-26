@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     },
     iconDetailsWrapper:{
         flexDirection:'row',
-        alignItems:'center',
+        // alignItems:'center',
         gap:6
     }
 });

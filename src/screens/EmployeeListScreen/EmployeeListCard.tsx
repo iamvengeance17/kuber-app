@@ -17,7 +17,7 @@ const EmpListCard: React.FC<{
     mobileNumber: string;
     manager: string;
     isActive: number | any;
-}> = ({ userId, employeeId, image, name, email, mobileNumber, isActive, manager, designation }) => {
+}> = ({ userId, employeeId, image, name, email, mobileNumber, isActive, designation }) => {
     
     return (
         <View style={styles.empListCardWrapper}>
@@ -37,9 +37,6 @@ const EmpListCard: React.FC<{
                 <RNText style={styles.designationText}>
                     {designation}
                 </RNText>
-                <RNText style={styles.designationText}>
-                    {manager}
-                </RNText>
                 <View style={styles.iconDetailsWrapper}>
                     <FontAwesome
                         name="phone"
@@ -57,7 +54,7 @@ const EmpListCard: React.FC<{
                         color={color.BLACK + 60}
                     />
                     <RNText style={styles.iconTextText}>
-                        {email}
+                        {email} 
                     </RNText>
                 </View>
             </View>

@@ -24,7 +24,7 @@ const DRListCard: React.FC<{ empData: any; handelSetId: any }> = ({
                 source={{ uri: item?.imagePath }}
                 style={styles.manegerProfileWrapper}
             />
-            <View style={{ gap: 4 }}>
+            <View style={{ gap: 4, width:'80%'}}>
                 <RNText style={styles.smallTitle}>{item?.employeeName}</RNText>
                 <RNText style={styles.smallSubTitle}>{item?.designation}</RNText>
             </View>

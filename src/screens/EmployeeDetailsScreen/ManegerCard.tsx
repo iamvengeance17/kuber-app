@@ -40,7 +40,7 @@ const ManegerCard: React.FC<{
                         source={{ uri: manegerData?.imagePath }}
                         style={styles.manegerProfileWrapper}
                     />
-                    <View style={{ gap: 4 }}>
+                    <View style={{ gap: 4, width:'85%' }}>
                         <RNText style={styles.smallTitle}>
                             {manegerData?.employeeName}
                         </RNText>

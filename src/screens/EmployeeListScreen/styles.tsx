@@ -60,17 +60,19 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: color.BLACK,
         fontStyle: 'italic',
-        margin:2
+        margin:2,
+        width:'90%'
     },
     iconDetailsWrapper: {
         flexDirection: 'row',
-        alignItems:'center',
+        // alignItems:'center',
     },
     iconTextText:{
         fontSize: 14,
         color: color.BLACK,
         fontStyle: 'italic',
-        marginLeft:5
+        marginLeft:5,
+        width:'85%'
     },
     titleText: {
         fontSize: 16,

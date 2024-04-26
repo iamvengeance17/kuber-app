@@ -32,7 +32,7 @@ const ImageViewer: React.FC<Props> = (props) => {
       >
         <TouchableWithoutFeedback onPress={toggleModal}>
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor:'rgba(0,0,0,0.9)' }}>
-            <RNImage source={{ uri: imageLink }} resizeMode='contain' style={{ width: '100%', height:'100%' }} />
+            <RNImage source={{ uri: imageLink }} resizeMode='contain' style={{ width: '90%', height:'90%' }} />
           </View>
         </TouchableWithoutFeedback>
       </Modal>

@@ -13,7 +13,8 @@ const AttendanceScreen = () => {
     const [loader, setLoader] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
-
+    const [qrStatus, setQRStatus] = useState<string>('IN');
+   
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -23,8 +24,20 @@ const AttendanceScreen = () => {
     };
 
     useEffect(() =>{
+        setQRStatus('IN');
         InAttedanceGenerate();
     }, []);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+          if(qrStatus=='IN'){
+            InAttedanceGenerate()
+          }else{
+            OutAttedanceGenerate()
+          }
+        }, 15000); 
+        return () => clearInterval(interval);
+      }, []);
 
     const InAttedanceGenerate = () => {
         setLoader(true);
@@ -126,6 +139,7 @@ const AttendanceScreen = () => {
 
     return (
         <AttendanceView
+            setQRStatus={setQRStatus}
             setSelectedButton={setSelectedButton}
             selectedButton={selectedButton}
             InAttedanceGenerate={InAttedanceGenerate}

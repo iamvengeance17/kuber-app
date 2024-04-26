@@ -29,7 +29,6 @@ const styles = StyleSheet.create({
     },
     dateBlock: {
         width: '20%',
-        aspectRatio: 1 / 1,
         backgroundColor: color.ACCENT_BLUE,
         alignItems: 'center',
         justifyContent: 'center',
@@ -38,8 +37,8 @@ const styles = StyleSheet.create({
         borderBottomLeftRadius: 10,
     },
     titleBlock: {
-        width: '80%',
-        aspectRatio: 4 / 1,
+        width: '75%',
+        padding:10,
         backgroundColor: color.WHITE,
         justifyContent: 'center',
         paddingLeft: 10,
