@@ -15,32 +15,33 @@ type AssetDetailsScreen = {
 
 const AssetDetailsCard: React.FC<{
     laptopName: string;
-    laptop_no:string;
+    laptop_no: string;
     ram_size: string;
     hard_disk_size: string;
-    assigned_on:string;
-}> = ({laptopName,laptop_no,ram_size,hard_disk_size,assigned_on}) => {
-        return (
-            <SafeAreaView>
-                <ScrollView>
-                    <View style={styles.container}>
-                            <View  style={styles.laptopContainer}>
-                                    <RNImage 
-                                        source={require('../../assets/Images/AssetIcon.jpg')}
-                                        style={styles.laptopIcon}
-                                    />
-                                <View style={{marginTop:6,rowGap:3}}>
-                                    <RNText>{stringText.LaptopId} : {laptop_no}</RNText>
-                                    <RNText>{stringText.Ram} : {ram_size}</RNText>
-                                    <RNText>{stringText.HardDisk} : {hard_disk_size}</RNText>
-                                    <RNText>{stringText.Make} : {laptopName}</RNText>
-                                    <RNText>{stringText.AssignedOn} : {assigned_on}</RNText>
-                                </View>
-                            </View>
+    assigned_on: string;
+}> = ({ laptopName, laptop_no, ram_size, hard_disk_size, assigned_on }) => {
+    return (
+        <SafeAreaView>
+            <ScrollView>
+                <View style={styles.container}>
+                    <View style={styles.laptopContainer}>
+                        <RNImage
+                            source={require('../../assets/Images/AssetIcon.jpg')}
+                            style={styles.laptopIcon}
+                            resizeMode={'contain'}
+                        />
                     </View>
-                </ScrollView>
-            </SafeAreaView>
-        )
-    }
+                    <View style={styles.textContainer}>
+                        <RNText>{stringText.LaptopId} : {laptop_no}</RNText>
+                        <RNText>{stringText.Ram} : {ram_size}</RNText>
+                        <RNText>{stringText.HardDisk} : {hard_disk_size}</RNText>
+                        <RNText>{stringText.Make} : {laptopName}</RNText>
+                        <RNText>{stringText.AssignedOn} : {assigned_on}</RNText>
+                    </View>
+                </View>
+            </ScrollView>
+        </SafeAreaView>
+    )
+}
 
 export default AssetDetailsCard;
