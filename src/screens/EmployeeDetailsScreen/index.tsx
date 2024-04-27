@@ -30,7 +30,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
-    
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -43,7 +43,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
         setFetching(true);
         httpGet(`users/basic-info?userId=${empId}&isGlobal=true`)
             .then((response: any) => {
-                const data = JSON.parse(response)?.data;                
+                const data = JSON.parse(response)?.data;
                 if (data) {
                     setEmpData(data)
                 }
@@ -66,35 +66,35 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
+
+            <View
+                style={{
+                    backgroundColor: color.WHITE,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    paddingHorizontal: 16
+                }}
+            >
+                <TouchableOpacity
+                    onPress={() => navigation.goBack()}
+                    style={{ marginVertical: 10, marginRight: 20 }}
+                >
+                    <Entypo
+                        name="chevron-left"
+                        color={color.DARK_BLUE}
+                        size={24}
+                    />
+                </TouchableOpacity>
+                <View style={{ flexDirection: 'row' }}>
+                    <RNText style={styles.headerText}>
+                        {navigationStringText.EmployeeDetails}
+                    </RNText>
+                </View>
+            </View>
             <ScrollView
                 ref={scrollViewRef}
                 contentContainerStyle={{ flexGrow: 1 }}
             >
-                <View
-                    style={{
-                        backgroundColor: color.WHITE,
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        paddingHorizontal: 16
-                    }}
-                >
-                    <TouchableOpacity
-                        onPress={() => navigation.goBack()}
-                        style={{ marginVertical: 10, marginRight: 20 }}
-                    >
-                        <Entypo
-                            name="chevron-left"
-                            color={color.DARK_BLUE}
-                            size={24}
-                        />
-                    </TouchableOpacity>
-                    <View style={{ flexDirection: 'row' }}>
-                        <RNText style={styles.headerText}>
-                            {navigationStringText.EmployeeDetails}
-                        </RNText>
-                    </View>
-                </View>
-
                 <View style={styles.container}>
                     <ProfileCard empData={empData} />
                     <ManegerCard

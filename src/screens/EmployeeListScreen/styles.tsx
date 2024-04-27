@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     },
     iconDetailsWrapper: {
         flexDirection: 'row',
-        // alignItems:'center',
+        alignItems:'center',
     },
     iconTextText:{
         fontSize: 14,
