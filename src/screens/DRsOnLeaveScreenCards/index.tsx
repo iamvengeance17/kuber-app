@@ -3,7 +3,6 @@ import DrsOnLeaveView from "./DRsOnLeaveView";
 import { httpGet } from "../../utils/http";
 import { httpPost } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
-import { log } from "react-native-reanimated";
 import { successToast } from "../../component/SuccessToast";
 import config from "../../utils/config";
 
@@ -52,7 +51,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
 
     useEffect(() => {
         fetchMonth();
-        handelChangeStatus('Accepted', '1')
+        handelChangeStatus('Pending', '0')
     }, []);
 
     useEffect(() => {

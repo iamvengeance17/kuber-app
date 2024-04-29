@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         backgroundColor: color.WHITE,
         left: 10,
-        top: -10,
+        top: -15,
         zIndex: 999,
         paddingHorizontal: 4,
         fontSize: 14,
