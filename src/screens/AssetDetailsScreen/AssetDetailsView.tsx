@@ -26,7 +26,7 @@ const AssetDetailsCard: React.FC<{
                 <View style={styles.container}>
                     <View style={styles.laptopContainer}>
                         <RNImage
-                            source={require('../../assets/Images/AssetIcon.jpg')}
+                            source={require('../../assets/Images/AssetIcon.png')}
                             style={styles.laptopIcon}
                             resizeMode={'contain'}
                         />

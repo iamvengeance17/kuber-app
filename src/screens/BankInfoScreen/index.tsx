@@ -143,21 +143,37 @@ const BankInfoScreen = (props: Props) => {
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <ScrollView>
-                <BankInfoView
-                    bank_name={bankInfo?.bank_name}
-                    id_bank={bankInfo?.id_bank}
-                    branch_name={bankInfo?.branch_name}
-                    accountNumber={bankInfo?.account_no}
-                    bank_branch_address_no1={bankInfo?.bank_branch_address_no1}
-                    bank_branch_address_no2={bankInfo?.bank_branch_address_no2}
-                    city={bankInfo?.city}
-                    state={bankInfo?.id_state}
-                    country={bankInfo?.id_country}
-                    accountType={bankInfo?.account_type}
-                    stateDropdown={stateDropDown}
-                    countryDropdown={countryDropDown}
-                    accountTypeDropdown={accountTypeDropDown}
-                />
+                {bankInfo ? ( 
+                    <BankInfoView
+                        bank_name={bankInfo.bank_name}
+                        id_bank={bankInfo.id_bank}
+                        branch_name={bankInfo.branch_name}
+                        accountNumber={bankInfo.accountNumber}
+                        bank_branch_address_no1={bankInfo.bank_branch_address_no1}
+                        bank_branch_address_no2={bankInfo.bank_branch_address_no2}
+                        city={bankInfo.city}
+                        state={bankInfo.state}
+                        country={bankInfo.country}
+                        accountType={bankInfo.accountType}
+                        stateDropdown={stateDropDown}
+                        countryDropdown={countryDropDown}
+                        accountTypeDropdown={accountTypeDropDown}
+                    />
+                ) : (
+                    !fetching  &&
+                    <View
+                        style={{
+                            flex: 1,
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            alignContent:'center',
+                            alignSelf:'center',
+                            
+                        }}
+                    >
+                        <Text>No Data Found</Text>
+                    </View>
+                )}
             </ScrollView>
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>

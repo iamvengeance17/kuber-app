@@ -14,6 +14,13 @@ type EmployeeInfoScreen = {
     navigation: any
 }
 
+const serviceAgreementData = [
+    {label: "24 Month", value: 1},
+    {label: "18 Month", value: 2},
+    {label: "12 Month", value: 3},
+
+]
+
 const typeOfRelievingDropDown = [
     { label: "Select", value: 0 },
     { label: "Terminated", value: 1 },
@@ -126,7 +133,8 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
         const formattedDay = day < 10 ? `0${day}` : day;
         const formattedMonth = month < 10 ? `0${month}` : month;
       
-        const formattedDate = `${formattedDay}/${formattedMonth}/${year}`;
+        const formattedDate = `${formattedMonth}/${formattedDay}/${year}`;
+
       
         return formattedDate;
       }
@@ -413,6 +421,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
+                                selectedTextProps={{numberOfLines:1}}
                                 data={designationDropDown.map((item: any) => ({ label: item.grade_name + " - " + item.desc, value: item.id }))}
                                 maxHeight={300}
                                 labelField="label"
@@ -562,7 +571,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={agreementDropDown.map((item: any) => ({ label: item.month, value: item.id }))}
+                                data={serviceAgreementData.map((item: any) => ({ label: item.label, value: item.value }))}
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"

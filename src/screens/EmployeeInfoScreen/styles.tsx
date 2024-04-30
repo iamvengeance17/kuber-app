@@ -30,7 +30,8 @@ const styles = StyleSheet.create({
     verticalAlign:'middle'
   },
   dropdown: {
-    height:50,
+    // height:50,
+    maxHeight:900,
     borderColor: color.GREAYSCALE,
     borderWidth: 0.5,
     borderRadius: 8,
@@ -59,8 +60,8 @@ const styles = StyleSheet.create({
     color:color.BLACK
   },
   iconStyle: {
-    width: 20,
-    height: 20,
+    width: 0,
+    height: 0,
   },
   inputSearchStyle: {
     height: 40,
