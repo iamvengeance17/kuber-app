@@ -39,6 +39,7 @@ const Login = (props: any) => {
         try {
             const userInfo = await GoogleSignin.signIn();
             const googleCredential = await GoogleSignin.getTokens();
+            setLoader(true);
             if (userInfo && googleCredential) {
                 const tudipEmailRegex = /@tudip\.com$/;
                 const email = userInfo.user.email;
@@ -52,6 +53,7 @@ const Login = (props: any) => {
                 }
             }
         } catch (error: any) {
+            setLoader(false);
             console.error('Google Sign-In Error:', error);
             successToast(error.toString());
         }
@@ -61,6 +63,7 @@ const Login = (props: any) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
                 const responseData = JSON.parse(response).data;
+                setLoader(false);
                 successToast('User Successfully Authenticated');
                 AsyncStorage.setItem(
                     'AuthToken',
@@ -74,6 +77,7 @@ const Login = (props: any) => {
                 );
             })
             .catch((err: any) => {
+                setLoader(false);
                 GoogleSignin.revokeAccess();
                 GoogleSignin.signOut();
                 successToast(err.toString());

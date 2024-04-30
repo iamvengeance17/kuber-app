@@ -87,7 +87,15 @@ const DRsOnLeaveScreenCards = (props: Props) => {
                 });
                 if (monthYear) {
                     setMonthDropDownData(monthYear)
-                    handelChangeMonth(monthYear[0], monthYear[0].value)
+                    const currentDate = new Date();
+                    const currentMonth = currentDate.toLocaleString('default', { month: 'long' });
+                    const currentYear = currentDate.getFullYear();
+                    const currentMonthYearItem = monthYear.find((item : any) => item.month === currentMonth && item.year === currentYear);
+                    if (currentMonthYearItem) {
+                        handelChangeMonth(currentMonthYearItem, currentMonthYearItem.value);
+                    } else {
+                        handelChangeMonth(monthYear[0], monthYear[0].value);
+                    }
                     setFetching(false);
                 }
             })
