@@ -35,7 +35,7 @@ const BackgroundInfoView: React.FC<Props> = ({
     qualificationSet,
     qualificationSkill
 }) => {
-    const [selectedFieldIndex, setSelectedFieldIndex] = useState<number | null>(null);
+    const [selectedFieldIndex, setSelectedFieldIndex] = useState<number | null>(0);
 
     const handleFieldClick = (index: number) => {
         if (selectedFieldIndex === index) {

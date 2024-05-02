@@ -50,8 +50,7 @@ const HolidayListScreen = (props: Props) => {
         setFetching(true);
         httpGet(`/holidays`)
             .then((response: any) => {
-                const holidayList = JSON.parse(response)?.data;
-
+                const holidayList = JSON.parse(response)?.data;                
                 if (holidayList) {
                     holidayList.sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
                     setHolidayData(holidayList);

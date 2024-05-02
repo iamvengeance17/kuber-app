@@ -26,12 +26,11 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 8,
     color:color.BLACK,
-    height:50,
+    height:55,
     verticalAlign:'middle'
   },
   dropdown: {
-    // height:50,
-    maxHeight:900,
+    height:50,
     borderColor: color.GREAYSCALE,
     borderWidth: 0.5,
     borderRadius: 8,
@@ -44,7 +43,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: color.WHITE,
     left: 10,
-    top: -15,
+    top: -10,
     zIndex: 999,
     paddingHorizontal: 4,
     fontSize: 14,
@@ -56,7 +55,7 @@ const styles = StyleSheet.create({
     color:color.BLACK
   },
   selectedTextStyle: {
-    fontSize: 16,
+    fontSize: 14,
     color:color.BLACK
   },
   iconStyle: {
