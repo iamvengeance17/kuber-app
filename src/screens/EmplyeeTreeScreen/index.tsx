@@ -46,7 +46,7 @@ const EmplyeeTreeScreen = (props: Props) => {
 
 
     const GoToLeavesScreen = (userId:string,name:string) => {
-        navigation.navigate(navigationStringText.LeavesDetails,{userId:userId,name:name});
+        navigation.navigate(navigationStringText.DRsDeatils,{userId:userId,name:name});
     };
 
 

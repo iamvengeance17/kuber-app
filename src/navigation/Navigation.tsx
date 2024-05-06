@@ -50,6 +50,7 @@ import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 import BankInfoScreen from '../screens/BankInfoScreen';
 import SplashScreenView from '../screens/SplashScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
+import DRsDetailsScreen from '../screens/DRsDetailsScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -937,11 +938,11 @@ const Navigation = (navigation: any) => {
                     component={EmployeeDetailsScreen}
                     options={{ headerShown: false }}
                 />
-                {/* <Stack.Screen
-                    name={navigationStringText.EmployeeDetails}
-                    component={EmployeeDetailsScreen}
+                <Stack.Screen
+                    name={navigationStringText.DRsDeatils}
+                    component={DRsDetailsScreen}
                     options={{ headerShown: false }}
-                /> */}
+                />
             </Stack.Navigator>
         </NavigationContainer>
     );

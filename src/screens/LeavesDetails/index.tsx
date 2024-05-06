@@ -46,12 +46,14 @@ export type userLeavesDetailsType = {
         allocatedLeaves: any[]; 
         totalDeductibleLeaves: number;
         totalNonDeductibleLeavesAvailed: number;
-    }[];
+    }[]; 
 };
 
 const LeavesDetailsScreen = (props: Props) => {
-    const { navigation } = props;
-
+    const { route, navigation } = props;
+    console.log(props); 
+    
+    
     const GoToEditServiceRequests = () => {
         navigation.navigate(navigationStringText.EditServiceRequests);
     };
@@ -119,9 +121,10 @@ const LeavesDetailsScreen = (props: Props) => {
     }, []);
 
     useEffect(() => {
+        console.log("ksjdfnkjd");
         setFetching(true);
             if(drsData) {
-                httpGet(`/leaves?userId=${props?.route?.params?.userId ? props?.route?.params ?.userId : drsData?.userDetails.userId}`
+                httpGet(`/leaves?userId=${props?.route?.params?.userId ? props?.route?.params?.userId : drsData?.userDetails.userId}`
             )
                 .then((response: any) => {
                     const data =
