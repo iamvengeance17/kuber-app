@@ -51,6 +51,7 @@ import BankInfoScreen from '../screens/BankInfoScreen';
 import SplashScreenView from '../screens/SplashScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
 import AttendanceDetailsScreen from '../screens/AttendanceDetails';
+import DRsDetailsScreen from '../screens/DRsDetailsScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -977,11 +978,6 @@ const Navigation = (navigation: any) => {
                     component={EmployeeDetailsScreen}
                     options={{ headerShown: false }}
                 />
-                {/* <Stack.Screen
-                    name={navigationStringText.EmployeeDetails}
-                    component={EmployeeDetailsScreen}
-                    options={{ headerShown: false }}
-                /> */}
             </Stack.Navigator>
         </NavigationContainer>
     );
@@ -1344,8 +1340,8 @@ const EmployeeTreeDetails = (props: any) => {
                 }}
             />
             <Stack.Screen
-                name={navigationStringText.LeavesDetails}
-                component={LeavesDetailsScreen}
+                name={navigationStringText.DRsDeatils}
+                component={DRsDetailsScreen}
                 initialParams={{ userId: '', name: '' }}
                 options={({ route }) => ({
                     headerShown: true,
@@ -1372,10 +1368,45 @@ const EmployeeTreeDetails = (props: any) => {
                     headerTitle: () => (
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
-                                {stringText.LeaveAccrualReport}
+                                {navigationStringText.DRsDeatils}
                             </RNText>
                         </View>
                     )
+                })}
+            />
+            <Stack.Screen
+                name={navigationStringText.DRsLeaveDeatils}
+                component={LeavesDetailsScreen}
+                initialParams={{ userId: '', name: '' }}
+                options={({ route }) => ({
+                    headerShown: false,
+                    // headerLeft: () => (
+                    //     <TouchableOpacity
+                    //         onPress={() =>
+                    //             navigation.navigate(
+                    //                 navigationStringText.DRsDeatils,
+                    //             )
+                    //         }
+                    //         style={{ marginVertical: 10, marginRight: 20 }}
+                    //     >
+                    //         <Entypo
+                    //             name="chevron-left"
+                    //             color={color.DARK_BLUE}
+                    //             size={24}
+                    //         />
+                    //     </TouchableOpacity>
+                    // ),
+                    // headerTitleStyle: styles.headerStyles,
+                    // headerTitleAlign: 'left',
+                    // headerStyle: { backgroundColor: color.WHITE },
+                    // headerBackVisible: false,
+                    // headerTitle: () => (
+                    //     <View style={{ flex: 1, flexDirection: 'row' }}>
+                    //         <RNText style={styles.headerStyles}>
+                    //             {stringText.LeaveAccrualReport}
+                    //         </RNText>
+                    //     </View>
+                    // )
                 })}
             />
         </Stack.Navigator>

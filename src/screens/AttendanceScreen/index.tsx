@@ -15,7 +15,7 @@ const AttendanceScreen = () => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [qrStatus, setQRStatus] = useState<string>('IN');
-   
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -24,7 +24,7 @@ const AttendanceScreen = () => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    useEffect(() =>{
+    useEffect(() => {
         setQRStatus('IN');
         InAttedanceGenerate();
     }, []);
@@ -54,6 +54,8 @@ const AttendanceScreen = () => {
     );
 
     const InAttedanceGenerate = () => {
+        console.log("InAttedanceGenerate");
+
         setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
@@ -104,6 +106,8 @@ const AttendanceScreen = () => {
     };
 
     const OutAttedanceGenerate = () => {
+        console.log("OutAttedanceGenwerate");
+
         setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
@@ -118,6 +122,8 @@ const AttendanceScreen = () => {
                 };
                 httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {
+                        console.log("out button clicked");
+
                         setAttendanceOutButtonClicked(
                             JSON.parse(response)?.data?.file_name
                         );
@@ -159,11 +165,11 @@ const AttendanceScreen = () => {
             selectedButton={selectedButton}
             InAttedanceGenerate={InAttedanceGenerate}
             attendanceInButtonClicked={attendanceInButtonClicked}
-            OutAttedanceGenerate ={OutAttedanceGenerate}
+            OutAttedanceGenerate={OutAttedanceGenerate}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
             errorHandlerClicked={errorHandlerClicked}
-            attendanceOutButtonClicked = {attendanceOutButtonClicked}
+            attendanceOutButtonClicked={attendanceOutButtonClicked}
             loader={loader}
         />
     );
