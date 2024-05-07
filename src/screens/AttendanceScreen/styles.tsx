@@ -41,6 +41,13 @@ const styles = StyleSheet.create({
         margin: 16,
         fontFamily:'Poppins-Regular',
     },
+    timerText: {
+        color: color.GREY_COLOR,
+        fontSize: 15,
+        margin: 16,
+        fontFamily:'Poppins-Regular',
+        alignSelf: 'center',
+    },
     qrImg: {
         alignSelf: 'center',
         height: 255,

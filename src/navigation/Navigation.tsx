@@ -687,7 +687,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    // drawerItemStyle: { display: 'none' },
+                    drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -753,7 +753,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    // drawerItemStyle: { display: 'none' },
+                    drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE

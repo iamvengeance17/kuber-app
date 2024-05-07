@@ -17,6 +17,8 @@ export type Props = {
     attendanceOutButtonClicked: string;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
+    qrCodeTimer: number;
+    QRCodeError: boolean;
     errorHandlerClicked: (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -35,6 +37,8 @@ const AttendanceView = (props: Props) => {
         errorHandlerVisibility,
         errorHandlerMessage,
         errorHandlerClicked,
+        qrCodeTimer,
+        QRCodeError,
         loader
     } = props;
 
@@ -117,6 +121,9 @@ const AttendanceView = (props: Props) => {
                     )}
                 <Spinner animating={loader} />
             </View>
+            <RNText style={styles.timerText}>
+                QR code will expire in<RNText style={{color:color.DARK_RED, fontSize:18, fontWeight:'bold'}}> {!loader && props.qrCodeTimer>=0 && !props.QRCodeError ? props.qrCodeTimer : "--"} </RNText>seconds
+            </RNText>
             <ErrorHandlerPopup
                 visible={errorHandlerVisibility}
                 errorHandlerMessage={errorHandlerMessage}
