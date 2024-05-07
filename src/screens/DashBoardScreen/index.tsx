@@ -16,7 +16,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [refreshing, setRefreshing] = useState<boolean>(false);
-    const [updated, setUpdated] = useState<boolean>(false);
+    const [updated, setUpdated] = useState<boolean>(true);
     const [expandedCards, setExpandedCards] = useState(Array(datamonthbirth.length).fill(false));
 
     useEffect(() => {

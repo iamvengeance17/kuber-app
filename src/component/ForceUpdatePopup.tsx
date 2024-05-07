@@ -16,7 +16,7 @@ const ForceUpdatePopup= () => {
                         >
                             Update available!
                         </RNText>
-                    <RNImage source={require('./../assets/Images/KuberFinalLogo.png')} style={{width:'75%'}} resizeMode='contain'/>
+                    <RNImage source={require('./../assets/Images/KuberFinalLogo.png')} style={{width:'75%', aspectRatio:1/1}} resizeMode='contain'/>
                     <RNText style={styles.updateMessageText}>
                         To use this app, download the latest version.
                     </RNText>
@@ -30,7 +30,6 @@ const ForceUpdatePopup= () => {
                         </RNText>
                     </TouchableOpacity>
                 </View>
-
             </SafeAreaView>
         </>
     )

@@ -57,6 +57,11 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             name: name
         });
     };
+    const GoToAttendanceDetails = (userId:string)=>{
+        navigation.navigate(navigationStringText.AttendanceDetails,{
+            userId:userId
+        })
+    }
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -86,6 +91,9 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
+                        onPress={() => {
+                            GoToAttendanceDetails(route.params.userId.toString(), route.params.name);
+                        }}
                     >
                         <RNText style={styles.buttonText}>
                             Attendance

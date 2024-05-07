@@ -9,7 +9,7 @@ export type Props = {
 
 const RNImage: React.FC<Props> = (props) => {
 
-    const { source, style } = props;
+    const { source, style, resizeMode } = props;
 
     return (
         <FastImage {...props} />
