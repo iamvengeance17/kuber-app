@@ -39,4 +39,5 @@ export const navigationStringText = {
     BankInfo:"Bank Information",
     HolidayList: "Holiday List",
     DRs: "DR's Portal",
+    AttendanceDetails:"Attendance Detail's"
 }

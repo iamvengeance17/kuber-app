@@ -50,6 +50,7 @@ import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 import BankInfoScreen from '../screens/BankInfoScreen';
 import SplashScreenView from '../screens/SplashScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
+import AttendanceDetailsScreen from '../screens/AttendanceDetails';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -148,6 +149,10 @@ const NavigationDrawer = (props: any) => {
                 title: navigationStringText.AssetDetails,
                 icon: require('../assets/Images/AssetDetails.png'),
             },
+            {
+                tittle:navigationStringText.AttendanceDetails,
+                icon:require('../assets/Images/AssetDetails.png')
+            }
         ]
 
         const DrsList = [
@@ -184,7 +189,7 @@ const NavigationDrawer = (props: any) => {
                     <DrawerItemList {...props} />
 
 
-                    <TouchableOpacity
+                    {/* <TouchableOpacity
                         onPress={() => {
                             setEmployeePortalOption(!employeePortalOption);
                             setDRsOption(false);
@@ -246,9 +251,9 @@ const NavigationDrawer = (props: any) => {
                             ))
                             )
                         }
-                    </TouchableOpacity>
+                    </TouchableOpacity> */}
 
-                    {DRSCount > 0 && (
+                    {/* {DRSCount > 0 && (
                         <>
                             <TouchableOpacity
                                 onPress={() => {
@@ -314,9 +319,9 @@ const NavigationDrawer = (props: any) => {
                                 }
                             </TouchableOpacity>
                         </>
-                    )}
+                    )} */}
 
-                    <View style={styles.viewLogOut}>
+                    {/* <View style={styles.viewLogOut}>
                         <TouchableOpacity
                             style={styles.logOut}
                             onPress={() => {
@@ -338,9 +343,9 @@ const NavigationDrawer = (props: any) => {
                                 {navigationStringText.EmployeeList}
                             </RNText>
                         </TouchableOpacity>
-                    </View>
+                    </View> */}
 
-                    <View style={styles.viewLogOut}>
+                    {/* <View style={styles.viewLogOut}>
                         <TouchableOpacity
                             style={styles.logOut}
                             onPress={() => {
@@ -362,7 +367,7 @@ const NavigationDrawer = (props: any) => {
                                 {navigationStringText.HolidayList}
                             </RNText>
                         </TouchableOpacity>
-                    </View>
+                    </View> */}
 
                     <View style={styles.viewLogOut}>
                         <TouchableOpacity
@@ -412,7 +417,8 @@ const NavigationDrawer = (props: any) => {
                 activeRouteName === navigationStringText.BackgroundInfo ||
                 activeRouteName === navigationStringText.BankInfo ||
                 activeRouteName === navigationStringText.LeavesDetails ||
-                activeRouteName === navigationStringText.AssetDetails
+                activeRouteName === navigationStringText.AssetDetails ||
+                activeRouteName === navigationStringText.AttendanceDetails
             )
         ) {
             setEmployeePortalOption(false)
@@ -590,8 +596,8 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-            {/* {DRSCount > 0 && (
-                <> */}
+            {DRSCount > 0 && (
+                <>
             <Drawer.Screen
                 name={navigationStringText.EmployeeTreeDetails}
                 component={EmployeeTreeDetails}
@@ -606,7 +612,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: { display: 'none' },
+                    // drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -625,10 +631,10 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-            {/* </>
-            )} */}
-            {/* {DRSCount > 0 && (
-                <> */}
+            </>
+            )}
+            {DRSCount > 0 && (
+                <>
             <Drawer.Screen
                 name={navigationStringText.DRsOnLeaveCards}
                 component={DRsOnLeaveCards}
@@ -644,7 +650,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: { display: 'none' },
+                    // drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -663,8 +669,42 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
-            {/* </>
-            )} */}
+            </>
+            )}
+             <Drawer.Screen
+                name={navigationStringText.AttendanceDetails}
+                component={AttendanceDetailsScreen}
+                options={{
+                    unmountOnBlur: true,
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={require('../assets/Images/DRsLeave.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.AttendanceDetails
+                                )
+                            }}
+                        />
+                    ),
+                    // drawerItemStyle: { display: 'none' },
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.AttendanceDetails
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
             <Drawer.Screen
                 name={navigationStringText.AssetDetails}
                 component={AssetDetails}
@@ -712,7 +752,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: { display: 'none' },
+                    // drawerItemStyle: { display: 'none' },
                     headerShown: false,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
@@ -778,7 +818,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: { display: 'none' },
+                    // drawerItemStyle: { display: 'none' },
                     unmountOnBlur: true,
                     headerShown: false,
                     drawerStyle: {
@@ -1341,8 +1381,6 @@ const EmployeeTreeDetails = (props: any) => {
         </Stack.Navigator>
     );
 };
-
-
 const DRsOnLeaveCards = (props: any) => {
     const { navigation } = props;
 
@@ -1647,6 +1685,45 @@ const HolidayList = (props: any) => {
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.HolidayList}
+                            </RNText>
+                        </View>
+                    )
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
+const AttendanceDetails = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name={navigationStringText.AttendanceDetails}
+                component={AttendanceDetailsScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => {
+                                navigation.openDrawer(), Keyboard.dismiss();
+                            }}
+                            style={{ marginRight: 24 }}
+                        >
+                            <Entypo
+                                name="menu"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: (props) => (
+                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.AttendanceDetails}
                             </RNText>
                         </View>
                     )

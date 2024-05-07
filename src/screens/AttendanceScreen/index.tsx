@@ -4,6 +4,7 @@ import { httpPost } from '../../utils/http';
 import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
+import { useFocusEffect } from '@react-navigation/native';
 
 const AttendanceScreen = () => {
     const [selectedButton, setSelectedButton] = useState<number>(0);
@@ -28,16 +29,29 @@ const AttendanceScreen = () => {
         InAttedanceGenerate();
     }, []);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-          if(qrStatus=='IN'){
-            InAttedanceGenerate()
-          }else{
-            OutAttedanceGenerate()
-          }
-        }, 15000); 
-        return () => clearInterval(interval);
-      }, []);
+    // useEffect(() => {
+    //     const interval = setInterval(() => {
+    //       if(qrStatus=='IN'){
+    //         InAttedanceGenerate()
+    //       }else{
+    //         OutAttedanceGenerate()
+    //       }
+    //     }, 20000); 
+    //     return () => clearInterval(interval);
+    //   }, []);
+
+      useFocusEffect(
+        React.useCallback(() => {
+            const interval = setInterval(() => {
+                if (qrStatus == 'IN') {
+                    InAttedanceGenerate()
+                } else {
+                    OutAttedanceGenerate()
+                }
+            }, 15000);
+            return () => clearInterval(interval);
+        }, [])
+    );
 
     const InAttedanceGenerate = () => {
         setLoader(true);
@@ -45,7 +59,7 @@ const AttendanceScreen = () => {
             enableHighAccuracy: true,
             timeout: 60000
         })
-            .then((location) => {
+            .then((location) => {                
                 const payload = {
                     order_type: '1',
                     order_date: `${moment(datetoday).format('YYYY-MM-DD')}`,
@@ -53,10 +67,11 @@ const AttendanceScreen = () => {
                     longitude: `${location?.longitude}`
                 };
                 httpPost('/generate_attendance_qr', payload)
-                    .then(async (response: any) => {
+                    .then(async (response: any) => {    
+
                         setAttendanceInButtonClicked(
                             JSON.parse(response)?.data?.file_name
-                        );
+                        );                        
                         setLoader(false);
                     })
                     .catch((err) => {
