@@ -50,9 +50,7 @@ export type userLeavesDetailsType = {
 };
 
 const LeavesDetailsScreen = (props: Props) => {
-    const { route, navigation } = props;
-    console.log(props); 
-    
+    const { route, navigation } = props;    
     
     const GoToEditServiceRequests = () => {
         navigation.navigate(navigationStringText.EditServiceRequests);
@@ -121,7 +119,6 @@ const LeavesDetailsScreen = (props: Props) => {
     }, []);
 
     useEffect(() => {
-        console.log("ksjdfnkjd");
         setFetching(true);
             if(drsData) {
                 httpGet(`/leaves?userId=${props?.route?.params?.userId ? props?.route?.params?.userId : drsData?.userDetails.userId}`

@@ -19,8 +19,6 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
     navigation,
     route
 }) => {
-    console.log("+++++++++++++++++++", route.params.userId, route.params.name);
-
     const [DRsData, setDRsData] = useState<any>();
     const [empId, setEmpId] = useState(route.params.userId);
     const [fetching, setFetching] = useState<boolean>(false);
@@ -42,6 +40,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                 const data = JSON.parse(response)?.data;
                 if (data) {
                     setDRsData(data)
+                    // console.log(data);
                 }
                 setFetching(false);
             })
@@ -53,8 +52,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
     }, [empId]);
 
     const GoToLeavesScreen = (userId: string, name: string) => {
-        // console.log(userId,name,"----")
-        navigation.navigate(navigationStringText.LeavesDetails, {
+        navigation.navigate(navigationStringText.DRsLeaveDeatils, {
             userId: userId,
             name: name
         });
@@ -62,7 +60,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            <View
+            {/* <View
                 style={styles.headerContainer}
             >
                 <TouchableOpacity
@@ -77,10 +75,11 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                 </TouchableOpacity>
                 <View style={{ flexDirection: 'row' }}>
                     <RNText style={styles.headerText}>
-                        {navigationStringText.DRsDeatils}
+                        {navigationStringText.DRsLeaveDeatils}
                     </RNText>
+
                 </View>
-            </View>
+            </View> */}
             <ScrollView>
                 <View style={styles.container}>
                     <DRsDetailsCard DRsData={DRsData} />
@@ -93,11 +92,10 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         </RNText>
                         <Entypo
                             name="chevron-right"
-                            color={color.WHITE}
+                            color={color.DARK_BLUE}
                             size={24}
                         />
                     </TouchableOpacity>
-
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
@@ -107,11 +105,10 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         </RNText>
                         <Entypo
                             name="chevron-right"
-                            color={color.WHITE}
+                            color={color.DARK_BLUE}
                             size={24}
                         />
                     </TouchableOpacity>
-
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
@@ -121,16 +118,14 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         </RNText>
                         <Entypo
                             name="chevron-right"
-                            color={color.WHITE}
+                            color={color.DARK_BLUE}
                             size={24}
                         />
                     </TouchableOpacity>
-
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
                         onPress={() => {
-                            // console.log(route.params);
                             GoToLeavesScreen(route.params.userId.toString(), route.params.name);
                         }}
                     >
@@ -139,7 +134,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         </RNText>
                         <Entypo
                             name="chevron-right"
-                            color={color.WHITE}
+                            color={color.DARK_BLUE}
                             size={24}
                         />
                     </TouchableOpacity>

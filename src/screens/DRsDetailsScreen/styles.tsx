@@ -31,7 +31,13 @@ export default StyleSheet.create({
         borderRadius: 200,
         elevation: 4,
         backgroundColor: color.BLACK + 10
-
+    },
+    DRsProfile: {
+        width: 70,
+        aspectRatio: 1 / 1,
+        borderRadius: 200,
+        elevation: 4,
+        backgroundColor: color.BLACK + 10
     },
     placeHolderValueWrapper: {
         alignItems: 'center',
@@ -76,8 +82,10 @@ export default StyleSheet.create({
     },
     Button: {
         width: '100%',
-        backgroundColor: color.DARK_BLUE,
-        borderRadius: 10,
+        backgroundColor: color.WHITE,
+        borderRadius: 8,
+        borderWidth:2,
+        borderColor:color.DARK_BLUE,
         alignSelf: 'center',
         alignItems: 'center',
         justifyContent: 'center',
@@ -86,7 +94,8 @@ export default StyleSheet.create({
     buttonText: {
         fontSize: 20,
         marginVertical: 10,
-        color: color.WHITE,
+        color: color.DARK_BLUE,
+        fontWeight:'bold',
         textAlign: 'center',
         width: '80%'
     }
