@@ -57,7 +57,7 @@ const Login = (props: any) => {
         }
     };
 
-    const UserTokenAPI = (token:any) => {
+    const UserTokenAPI = (token: any) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
                 const responseData = JSON.parse(response).data;
@@ -140,7 +140,6 @@ const Login = (props: any) => {
                         );
                     }
                 });
-
         }
     };
 

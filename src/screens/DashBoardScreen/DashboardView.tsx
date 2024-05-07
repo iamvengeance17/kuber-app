@@ -1,5 +1,13 @@
 import React from 'react';
-import { FlatList, ImageBackground, Platform, RefreshControl, SafeAreaView, ScrollView, View } from 'react-native';
+import {
+    FlatList,
+    ImageBackground,
+    Platform,
+    RefreshControl,
+    SafeAreaView,
+    ScrollView,
+    View
+} from 'react-native';
 import Spinner from '../../component/Loader';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import styles from './styles';
@@ -8,7 +16,7 @@ import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 
 export type Props = {
-    navigation:any;
+    navigation: any;
     refreshing: boolean;
     datamonth: Array<any>;
     datamonthbirth: Array<any>;
@@ -19,18 +27,27 @@ export type Props = {
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
     ) => void;
-    onRefresh: () => void,
-    anniversaryColorFinder: Function,
-    birthdayColorFinder: (index: number) => void
-
+    onRefresh: () => void;
+    anniversaryColorFinder: Function;
+    birthdayColorFinder: (index: number) => void;
 };
 
 const DashBoardView = (props: Props) => {
     let ListviewRef;
 
-    const { navigation,refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
-        errorHandlerMessage, errorHandlerClicked, onRefresh, anniversaryColorFinder,
-        birthdayColorFinder } = props;
+    const {
+        navigation,
+        refreshing,
+        datamonth,
+        datamonthbirth,
+        fetching,
+        errorHandlerVisibility,
+        errorHandlerMessage,
+        errorHandlerClicked,
+        onRefresh,
+        anniversaryColorFinder,
+        birthdayColorFinder
+    } = props;
 
     return (
         <>
@@ -67,21 +84,30 @@ const DashBoardView = (props: Props) => {
                     </View>
                     {datamonth?.length > 0 && (
                         <>
-                            <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
+                            <RNText
+                                style={[
+                                    styles.styleText,
+                                    Platform.OS === 'ios' && {
+                                        fontWeight: '500'
+                                    }
+                                ]}
+                            >
                                 {stringText.AnniversaryGreeting}
                             </RNText>
                             <FlatList
                                 horizontal
                                 showsHorizontalScrollIndicator={false}
-                                renderItem={({ item, index }) =>
+                                renderItem={({ item, index }) => (
                                     <GreetingCard
                                         item={item}
                                         index={index}
                                         isBirthdayCard={false}
-                                        anniversaryColorFinder={anniversaryColorFinder}
+                                        anniversaryColorFinder={
+                                            anniversaryColorFinder
+                                        }
                                         navigation={navigation}
                                     />
-                                }
+                                )}
                                 data={datamonth}
                                 ref={(ref) => {
                                     ListviewRef = ref;
@@ -92,22 +118,30 @@ const DashBoardView = (props: Props) => {
                     )}
                     {datamonthbirth?.length > 0 && (
                         <>
-                            <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
+                            <RNText
+                                style={[
+                                    styles.styleText,
+                                    Platform.OS === 'ios' && {
+                                        fontWeight: '500'
+                                    }
+                                ]}
+                            >
                                 {stringText.BirthdayGreeting}
                             </RNText>
                             <FlatList
                                 horizontal
                                 showsHorizontalScrollIndicator={false}
-                                renderItem={({ item, index }) =>
+                                renderItem={({ item, index }) => (
                                     <GreetingCard
                                         item={item}
                                         index={index}
-                                        birthdayColorFinder={birthdayColorFinder}
+                                        birthdayColorFinder={
+                                            birthdayColorFinder
+                                        }
                                         isBirthdayCard={true}
                                         navigation={navigation}
-
                                     />
-                                }
+                                )}
                                 data={datamonthbirth}
                                 ref={(ref) => {
                                     ListviewRef = ref;
