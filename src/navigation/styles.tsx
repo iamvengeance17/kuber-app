@@ -35,6 +35,11 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         marginBottom: 20
     },
+    drawerText: {
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        paddingLeft:16
+    },
     logOutText: {
         color: color.DARK_RED,
         fontSize: 14,

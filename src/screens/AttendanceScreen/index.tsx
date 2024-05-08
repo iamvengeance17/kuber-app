@@ -4,6 +4,7 @@ import { httpPost } from '../../utils/http';
 import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
+import { useFocusEffect } from '@react-navigation/native';
 
 const AttendanceScreen = () => {
     const [selectedButton, setSelectedButton] = useState<number>(0);
@@ -14,7 +15,10 @@ const AttendanceScreen = () => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [qrStatus, setQRStatus] = useState<string>('IN');
-   
+    const [qrCodeTimer, setQrCodeTimer] = useState<number>(30);
+    const [qrCodeAPITimer, setQrCodeAPITimer] = useState<number>(30);
+    const [QRCodeError, setQRCodeError] = useState<boolean>(false);
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -23,23 +27,52 @@ const AttendanceScreen = () => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    useEffect(() =>{
+    useEffect(() => {
         setQRStatus('IN');
         InAttedanceGenerate();
     }, []);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-          if(qrStatus=='IN'){
-            InAttedanceGenerate()
-          }else{
-            OutAttedanceGenerate()
-          }
-        }, 15000); 
-        return () => clearInterval(interval);
-      }, []);
+    // useEffect(() => {
+    //     const interval = setInterval(() => {
+    //       if(qrStatus=='IN'){
+    //         InAttedanceGenerate()
+    //       }else{
+    //         OutAttedanceGenerate()
+    //       }
+    //     }, 20000); 
+    //     return () => clearInterval(interval);
+    //   }, []);
+
+    useFocusEffect(
+        React.useCallback(() => {
+            const interval = setInterval(() => {
+                if (qrCodeTimer > 0) {
+                    setQrCodeTimer(qrCodeTimer => qrCodeTimer - 1);
+                }
+                else {
+                    clearInterval(interval);
+                    return 0;
+                }
+            }, 1000);
+            return () => clearInterval(interval);
+        }, [])
+    );
+    useFocusEffect(
+        React.useCallback(() => {
+            const interval = setInterval(() => {
+                if (qrStatus == 'IN') {
+                    InAttedanceGenerate()
+                } else {
+                    OutAttedanceGenerate()
+                }
+            }, qrCodeAPITimer * 1000);
+            return () => clearInterval(interval);
+        }, [qrCodeAPITimer])
+    );
 
     const InAttedanceGenerate = () => {
+        // console.log("InAttedanceGenerate");
+
         setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
@@ -54,9 +87,14 @@ const AttendanceScreen = () => {
                 };
                 httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {
+                        // console.log("in button clicked ");
+                        // console.log(response);
+                        setQRCodeError(false);
                         setAttendanceInButtonClicked(
                             JSON.parse(response)?.data?.file_name
                         );
+                        setQrCodeAPITimer(JSON.parse(response)?.data.expired_in)
+                        setQrCodeTimer(JSON.parse(response)?.data.expired_in)
                         setLoader(false);
                     })
                     .catch((err) => {
@@ -66,6 +104,7 @@ const AttendanceScreen = () => {
                             err?.response?.data?.message !== null &&
                             err?.response?.data?.message !== ''
                         ) {
+                            setQRCodeError(true);
                             errorHandlerClicked(
                                 true,
                                 err?.response?.data?.message
@@ -81,6 +120,7 @@ const AttendanceScreen = () => {
             })
             .catch((error) => {
                 setLoader(false);
+                setQRCodeError(true);
                 errorHandlerClicked(
                     true,
                     `${stringText.ConfirmLocation}`
@@ -89,6 +129,8 @@ const AttendanceScreen = () => {
     };
 
     const OutAttedanceGenerate = () => {
+        // console.log("OutAttedanceGenwerate");
+
         setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
@@ -103,9 +145,13 @@ const AttendanceScreen = () => {
                 };
                 httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {
+                        // console.log("out button clicked");
+                        setQRCodeError(false);
                         setAttendanceOutButtonClicked(
                             JSON.parse(response)?.data?.file_name
                         );
+                        setQrCodeAPITimer(JSON.parse(response)?.data.expired_in)
+                        setQrCodeTimer(JSON.parse(response)?.data.expired_in)
                         setLoader(false);
                     })
                     .catch((err) => {
@@ -115,6 +161,7 @@ const AttendanceScreen = () => {
                             err?.response?.data?.message !== null &&
                             err?.response?.data?.message !== ''
                         ) {
+                            setQRCodeError(true);
                             errorHandlerClicked(
                                 true,
                                 err?.response?.data?.message
@@ -130,6 +177,7 @@ const AttendanceScreen = () => {
             })
             .catch(() => {
                 setLoader(false);
+                setQRCodeError(true);
                 errorHandlerClicked(
                     true,
                     `${stringText.ConfirmLocation}`
@@ -139,16 +187,18 @@ const AttendanceScreen = () => {
 
     return (
         <AttendanceView
+            QRCodeError={QRCodeError}
+            qrCodeTimer={qrCodeTimer}
             setQRStatus={setQRStatus}
             setSelectedButton={setSelectedButton}
             selectedButton={selectedButton}
             InAttedanceGenerate={InAttedanceGenerate}
             attendanceInButtonClicked={attendanceInButtonClicked}
-            OutAttedanceGenerate ={OutAttedanceGenerate}
+            OutAttedanceGenerate={OutAttedanceGenerate}
             errorHandlerVisibility={errorHandlerVisibility}
             errorHandlerMessage={errorHandlerMessage}
             errorHandlerClicked={errorHandlerClicked}
-            attendanceOutButtonClicked = {attendanceOutButtonClicked}
+            attendanceOutButtonClicked={attendanceOutButtonClicked}
             loader={loader}
         />
     );

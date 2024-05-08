@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React from 'react';
 import styles from './Styles';
 import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import RNText from './RNText';
@@ -7,17 +7,6 @@ import VersionCheck from 'react-native-version-check';
 
 const ForceUpdatePopup = () => {
     const handleUpdateClick = async () => {
-        // Linking.openURL(
-        //     // Platform.OS === 'ios'
-        //     //     ? VersionCheck.getAppStoreUrl({
-        //     //           appID: 'com.tudip.kuberproject'
-        //     //       })
-        //     //     : VersionCheck.getPlayStoreUrl({
-        //     //           packageName:
-        //     //               'com.kuberproject'
-        //     //       })
-        //     VersionCheck.getStoreUrl({ packageName: 'com.kuberproject' })
-        // );
         try {
             const storeUrl = await VersionCheck.getStoreUrl({
                 packageName: 'com.kuberproject'

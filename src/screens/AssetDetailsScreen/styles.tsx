@@ -32,6 +32,7 @@ const styles = StyleSheet.create({
     textContainer:{
         width: '65%', 
         backgroundColor:color.WHITE,
+        paddingVertical:10,
         paddingLeft:10,
         paddingRight:5,
         borderTopRightRadius:6,

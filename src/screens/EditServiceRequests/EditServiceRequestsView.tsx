@@ -146,7 +146,6 @@ const EditServiceRequestsView = (props: Props) => {
 
     const askForPermission = (permission: any) => {
         request(permission).then(result => {
-            console.log(result);
             if (result === 'granted') {
                 selectDoc();
             } else if (result === 'blocked'){
@@ -233,6 +232,7 @@ const EditServiceRequestsView = (props: Props) => {
                 ]
             });
             if (doc) {
+                props.formValidation(SRFieldName.File, doc);
                 if (doc[0] && doc[0].size && doc[0].size > 1024 * 1024) {
                     successToast("File size should be less than 1 MB.")
                 }
@@ -298,9 +298,7 @@ const EditServiceRequestsView = (props: Props) => {
     useEffect(()=>{
         httpGet(`users/drs-list`)
             .then((response: any) => {
-                const drData = JSON.parse(response)?.data;
-                console.log(drData);
-                
+                const drData = JSON.parse(response)?.data;                
                 if (serviceData.id !== null) {
         setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
         setChecked('drs');
@@ -346,11 +344,8 @@ const EditServiceRequestsView = (props: Props) => {
         httpGet(`users/drs-list`)
             .then((response: any) => {
                 const drsEmployeeData = JSON.parse(response)?.data;
-                console.log(drsEmployeeData);
 
-        if (drsEmployeeData) {
-            console.log(drsEmployeeData);
-            
+        if (drsEmployeeData) {            
             setDrsList(
                 drsEmployeeData?.DRs?.map((item: any) => ({
                     label: item.employeeName,

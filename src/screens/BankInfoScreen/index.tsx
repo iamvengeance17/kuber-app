@@ -4,6 +4,7 @@ import { SafeAreaView, ScrollView, Text, View } from 'react-native';
 import RNActivityIndicator from '../../component/Loader';
 import { stringText } from '../../utils/constants/stringsText';
 import BankInfoView from './BankInfoView';
+import RNText from '../../component/RNText';
 
 export type Props = {
     navigation: any;
@@ -47,7 +48,7 @@ const BankInfoScreen = (props: Props) => {
         setFetching(true);
         httpGet(`/bank-info`)
             .then((response: any) => {
-                const employeeBankInfoData = JSON.parse(response)?.data;
+                const employeeBankInfoData = JSON.parse(response)?.data;                
                 if (employeeBankInfoData) {
                     setBankInfo(employeeBankInfoData);
                 }
@@ -143,6 +144,7 @@ const BankInfoScreen = (props: Props) => {
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <ScrollView>
+                {!fetching && 
                 <BankInfoView
                     bank_name={bankInfo?.bank_name}
                     id_bank={bankInfo?.id_bank}
@@ -158,6 +160,7 @@ const BankInfoScreen = (props: Props) => {
                     countryDropdown={countryDropDown}
                     accountTypeDropdown={accountTypeDropDown}
                 />
+                }
             </ScrollView>
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>

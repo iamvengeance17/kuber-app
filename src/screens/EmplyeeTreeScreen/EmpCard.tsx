@@ -20,6 +20,7 @@ const EmployeeCard: React.FC<{
     return (
         <TouchableOpacity
             activeOpacity={isAdmin ? 1 : 0.8}
+            // activeOpacity={1}
             onPress={() => !isAdmin ? GoToLeavesScreen(userId.toString(), name)
                 : ''}
             style={{ position: 'relative', zIndex: 1 }}

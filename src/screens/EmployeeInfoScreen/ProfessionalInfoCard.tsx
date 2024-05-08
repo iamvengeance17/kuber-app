@@ -14,6 +14,13 @@ type EmployeeInfoScreen = {
     navigation: any
 }
 
+const serviceAgreementData = [
+    {label: "24 Month", value: 1},
+    {label: "18 Month", value: 2},
+    {label: "12 Month", value: 3},
+
+]
+
 const typeOfRelievingDropDown = [
     { label: "Select", value: 0 },
     { label: "Terminated", value: 1 },
@@ -126,7 +133,8 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
         const formattedDay = day < 10 ? `0${day}` : day;
         const formattedMonth = month < 10 ? `0${month}` : month;
       
-        const formattedDate = `${formattedDay}/${formattedMonth}/${year}`;
+        const formattedDate = `${formattedMonth}/${formattedDay}/${year}`;
+
       
         return formattedDate;
       }
@@ -286,33 +294,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
 
     useEffect(() => {
         setFetching(true)
-        httpGet(`/users/getAllEmployees`)
-            .then((response: any) => {
-                const managerData = JSON.parse(response)?.data;
-                if (managerData) {
-                    setManagerDropDown(managerData)
-                }
-                setFetching(false)
-            }
-            ).catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
-                } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            })
-    }, []);
-
-    useEffect(() => {
-        setFetching(true)
         httpGet(`users/service-agreement`)
             .then((response: any) => {
                 const agreementData = JSON.parse(response)?.data;
@@ -413,6 +394,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
+                                selectedTextProps={{numberOfLines:1}}
                                 data={designationDropDown.map((item: any) => ({ label: item.grade_name + " - " + item.desc, value: item.id }))}
                                 maxHeight={300}
                                 labelField="label"
@@ -451,28 +433,6 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 }}
                             />
                         </View>
-                        {/* <View style={{ position: 'relative' }}>
-                            <RenderManger />
-                            <Dropdown
-                                style={[styles.dropdown, isFocusManager && { borderColor: color.DARK_BLUE }]}
-                                placeholderStyle={styles.placeholderStyle}
-                                selectedTextStyle={[styles.selectedTextStyle,{height:60, paddingVertical:10, textAlignVertical:'center'}]}
-                                iconStyle={styles.iconStyle}
-                                data={managerDropDown.map((item: any) => ({ label: item.info, value: item.userId }))}
-                                maxHeight={300}
-                                labelField="label"
-                                valueField="value"
-                                placeholder={!isFocusManager ? 'Manager' : '...'}
-                                value={manager}
-                                disable={true}
-                                onFocus={() => setIsFocusManager(true)}
-                                onBlur={() => setIsFocusManager(false)}
-                                onChange={item => {
-                                    setManager(item.value)
-                                    setIsFocusManager(false);
-                                }}
-                            />
-                        </View> */}
                         <View style={{ gap: 5 }}>
                             <RNText style={styles.label}>
                                 {stringText.Manager}
@@ -562,7 +522,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
-                                data={agreementDropDown.map((item: any) => ({ label: item.month, value: item.id }))}
+                                data={serviceAgreementData}
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
