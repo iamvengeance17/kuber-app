@@ -14,10 +14,12 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const [startmonthdata, setStartonthdata] = useState(new Date());
     const [lastmonthdata, setLastmonthdata] = useState(new Date());
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
     const [refreshing, setRefreshing] = useState<boolean>(false);
-    const [updated, setUpdated] = useState<boolean>(false);
-    const [expandedCards, setExpandedCards] = useState(Array(datamonthbirth.length).fill(false));
+    const [expandedCards, setExpandedCards] = useState(
+        Array(datamonthbirth.length).fill(false)
+    );
 
     useEffect(() => {
         getAnniversary();
@@ -26,27 +28,47 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
     const getBirthDate = () => {
         setFetching(true);
-        httpGet(`/users/birthday_anniversary?fetch_type=birthday&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`)
+        httpGet(
+            `/users/birthday_anniversary?fetch_type=birthday&from_date=${moment(
+                startmonthdata
+            ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
+                'YYYY-MM-' + moment().daysInMonth()
+            )}&orderby=name&is_active=1&happy=0`
+        )
             .then((response: any) => {
                 setDatamonthbirth(JSON.parse(response)?.data);
                 setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
-                errorHandlerClicked(true, err?.response?.data?.message || stringText.SomethingWentwrong);
+                errorHandlerClicked(
+                    true,
+                    err?.response?.data?.message ||
+                        stringText.SomethingWentwrong
+                );
             });
     };
 
     const getAnniversary = () => {
         setFetching(true);
-        httpGet(`/users/birthday_anniversary?fetch_type=anniversary&from_date=${moment(startmonthdata).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format('YYYY-MM-' + moment().daysInMonth())}&orderby=name&is_active=1&happy=0`)
+        httpGet(
+            `/users/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
+                startmonthdata
+            ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
+                'YYYY-MM-' + moment().daysInMonth()
+            )}&orderby=name&is_active=1&happy=0`
+        )
             .then((response: any) => {
                 setDatamonth(JSON.parse(response)?.data);
                 setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
-                errorHandlerClicked(true, err?.response?.data?.message || stringText.SomethingWentwrong);
+                errorHandlerClicked(
+                    true,
+                    err?.response?.data?.message ||
+                        stringText.SomethingWentwrong
+                );
             });
     };
 
@@ -87,30 +109,29 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
         return returnType;
     };
 
-    const errorHandlerClicked = (errorHandlerVisibility: boolean, errorHandlerMessage: string) => {
+    const errorHandlerClicked = (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            {!updated ? (
-                <DashBoardView
-                    refreshing={refreshing}
-                    datamonth={datamonth}
-                    datamonthbirth={datamonthbirth}
-                    fetching={fetching}
-                    errorHandlerVisibility={errorHandlerVisibility}
-                    errorHandlerMessage={errorHandlerMessage}
-                    errorHandlerClicked={errorHandlerClicked}
-                    onRefresh={onRefresh}
-                    anniversaryColorFinder={anniversaryColorFinder}
-                    birthdayColorFinder={birthdayColorFinder}
-                    navigation={navigation}
-                />
-            ) : (
-                <ForceUpdatePopup />
-            )}
+            <DashBoardView
+                refreshing={refreshing}
+                datamonth={datamonth}
+                datamonthbirth={datamonthbirth}
+                fetching={fetching}
+                errorHandlerVisibility={errorHandlerVisibility}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerClicked={errorHandlerClicked}
+                onRefresh={onRefresh}
+                anniversaryColorFinder={anniversaryColorFinder}
+                birthdayColorFinder={birthdayColorFinder}
+                navigation={navigation}
+            />
         </SafeAreaView>
     );
 };
