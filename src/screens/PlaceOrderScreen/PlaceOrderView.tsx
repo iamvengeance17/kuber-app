@@ -41,14 +41,16 @@ const PlaceOrderView = (props: Props) => {
                         </RNText>
                         <View style={styles.Img}>
                             {!isblurQRcode && <Spinner animating={loader} />}
-                            <RNImage
-                                source={
-                                    isblurQRcode
-                                        ? require('../../assets/Images/blurQRcode.png')
-                                        : { uri: food }
-                                }
-                                style={styles.ImgView}
-                            />
+                            {isblurQRcode ? <View /> :
+                                <RNImage
+                                    source={
+                                        isblurQRcode
+                                            ? require('../../assets/Images/blurQRcode.png')
+                                            : { uri: food }
+                                    }
+                                    style={styles.ImgView}
+                                />
+                            }
                         </View>
                     </>
                 )}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
 import { httpGet } from '../../utils/http';
 import { successToast } from '../../component/SuccessToast';
 import { stringText } from '../../utils/constants/stringsText';
@@ -52,39 +52,20 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
     }, [empId]);
 
     const GoToLeavesScreen = (userId: string, name: string) => {
-        navigation.navigate(navigationStringText.DRsLeaveDeatils, {
+        navigation.navigate(navigationStringText.LeavesDetails, {
             userId: userId,
             name: name
         });
     };
-    const GoToAttendanceDetails = (userId:string)=>{
+    const GoToAttendanceDetails = (userId: string, name: string) =>{
         navigation.navigate(navigationStringText.AttendanceDetails,{
-            userId:userId
+            userId: userId,
+            name: name
         })
     }
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            {/* <View
-                style={styles.headerContainer}
-            >
-                <TouchableOpacity
-                    onPress={() => navigation.goBack()}
-                    style={{ marginVertical: 10, marginRight: 20 }}
-                >
-                    <Entypo
-                        name="chevron-left"
-                        color={color.DARK_BLUE}
-                        size={24}
-                    />
-                </TouchableOpacity>
-                <View style={{ flexDirection: 'row' }}>
-                    <RNText style={styles.headerText}>
-                        {navigationStringText.DRsLeaveDeatils}
-                    </RNText>
-
-                </View>
-            </View> */}
             <ScrollView>
                 <View style={styles.container}>
                     <DRsDetailsCard DRsData={DRsData} />
