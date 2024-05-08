@@ -14,21 +14,57 @@ import RNActivityIndicator from "../../component/Loader";
 
 export type Props = {
     navigation: any;
+    route: any;
 }
 
 
-const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
-    const [userId, setUserId] = useState<any>();
-    const [selectedMonth, setSelectedMonth] = useState<string>();
+const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
+    const [userId, setUserId] = useState<any>(route.params.userId);
+    const [selectedMonth, setSelectedMonth] = useState<string>();
     const [monthTimesheet, setMonthTimesheet] = useState<any[]>([]);
     const [monthID, setMonthId] = useState<any>();
     const [lateAttendance, setLateAttendance] = useState<any>();
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [reportTiming, setReportTiming] = useState<any>();
 
     const formattedTime = moment(lateAttendance?.officeTiming, 'HH:mm:ss').format('h:mm A');
+
+    function convertTime(timeString: string) {
+        if (!timeString) {
+            return 'Invalid time';
+        }
+        else if (timeString.includes(':')) {
+            const [hours, minutes] = timeString.split(':');
+            let formattedHours = parseInt(hours);
+            const period = formattedHours >= 12 ? 'PM' : 'AM';
+
+            formattedHours = formattedHours % 12 || 12;
+
+            const formattedMinutes = parseInt(minutes) < 10 ? '0' + parseInt(minutes) : minutes;
+
+            return `${formattedHours}:${formattedMinutes} ${period}`;
+        }
+        else if (timeString.includes('T')) {
+            const date = new Date(timeString);
+            date.setHours(date.getHours() - 5);
+            date.setMinutes(date.getMinutes() - 30);
+            let hours = date.getHours();
+            const minutes = date.getMinutes();
+            const period = hours >= 12 ? 'PM' : 'AM';
+
+            hours = hours % 12 || 12;
+
+            const formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
+
+            return `${hours}:${formattedMinutes} ${period}`;
+        }
+        else {
+            return timeString;
+        }
+    }
 
 
     const errorHandlerClicked = (
@@ -49,10 +85,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
         return date.toLocaleString('default', { month: 'long', year: 'numeric' });
     };
 
-    
-    
     useEffect(() => {
-        fetchUserId();
+        fetchMonth();
     }, []);
 
     useEffect(() => {
@@ -65,8 +99,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
             .then((response: any) => {
                 const UserId = JSON.parse(response)?.data;
                 if (UserId) {
-                    setUserId(UserId?.id);
-                    fetchMonth(UserId?.id);
+                    // setUserId(UserId?.id);
+                    // fetchMonth(UserId?.id);
                 }
                 setFetching(false);
             })
@@ -76,7 +110,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
             });
     };
 
-    const fetchMonth = (userId: any) => {
+    const fetchMonth = () => {
         setFetching(true);
         httpGet(`/attendance-timesheets?userId=${userId}`)
             .then((response: any) => {
@@ -101,6 +135,9 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
                 const attendance = JSON.parse(response)?.data;
                 if (attendance) {
                     setLateAttendance(attendance);
+                    setReportTiming(convertTime(lateAttendance.officeTime));
+                    console.log(reportTiming);
+
                 }
                 setFetching(false);
             })
@@ -132,9 +169,9 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
                     }}
                 />
                 <RNText style={{ textAlign: "center", margin: 10, fontWeight: "bold" }}>
-                    Reporting time: {formattedTime}
+                    {/* Reporting time: {formattedTime} */}
+                    Reporting time: {formattedTime ? formattedTime : reportTiming}
                 </RNText>
-
             </View>
 
             <LateAttendanceTable
@@ -143,7 +180,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
             <NoAttendanceDetailsView
                 lateAttendance={lateAttendance}
             />
-            <RNActivityIndicator animating={fetching}/>
+            <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );
 };

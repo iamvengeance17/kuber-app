@@ -1381,8 +1381,6 @@ const EmployeeTreeDetails = (props: any) => {
                     headerLeft: () => (
                         <TouchableOpacity
                             onPress={() => {{
-                                console.log("From navigation ", route);
-                                
                                 navigation.navigate(
                                     navigationStringText.DRsDeatils, {
                                     userId: route?.params?.userId,
@@ -1412,40 +1410,6 @@ const EmployeeTreeDetails = (props: any) => {
                     )
                 })}
             />
-           {/* <Drawer.Screen
-                name={navigationStringText.AttendanceDetails}
-                component={AttendanceDetailsScreen}
-                options={{
-                    unmountOnBlur: true,
-                    drawerIcon: ({ }) => (
-                        <RNDrawer
-                            source={require('../assets/Images/DRsLeave.png')}
-                            style={{
-                                opacity: calculateOpacity(
-                                    navigationStringText.AttendanceDetails
-                                )
-                            }}
-                        />
-                    ),
-                    drawerItemStyle: { display: 'none' },
-                    headerShown: false,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [
-                        {
-                            fontSize: 14,
-                            fontFamily: 'Poppins-Regular',
-                            opacity: calculateOpacity(
-                                navigationStringText.AttendanceDetails
-                            )
-                        },
-                        Platform.OS === 'ios' && { fontWeight: '400' }
-                    ]
-                }}
-            />*/}
         </Stack.Navigator>
     );
 };
