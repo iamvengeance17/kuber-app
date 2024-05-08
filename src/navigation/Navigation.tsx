@@ -1375,6 +1375,41 @@ const EmployeeTreeDetails = (props: any) => {
                 })}
             />
             <Stack.Screen
+                name={navigationStringText.LeavesDetails}
+                component={LeavesDetailsScreen}
+                initialParams={{ userId: '', name: '' }}
+                options={({ route }) => ({
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() =>
+                                navigation.navigate(
+                                    navigationStringText.EmployeeTreeDetailsScreen
+                                )
+                            }
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: () => (
+                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                            <RNText style={styles.headerStyles}>
+                                {stringText.LeaveAccrualReport}
+                            </RNText>
+                        </View>
+                    )
+                })}
+            />
+            {/* <Stack.Screen
                 name={navigationStringText.DRsLeaveDeatils}
                 component={LeavesDetailsScreen}
                 initialParams={{ userId: '', name: '' }}
@@ -1408,7 +1443,7 @@ const EmployeeTreeDetails = (props: any) => {
                     //     </View>
                     // )
                 })}
-            />
+            /> */}
         </Stack.Navigator>
     );
 };
