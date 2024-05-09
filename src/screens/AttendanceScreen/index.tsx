@@ -5,10 +5,9 @@ import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { AppState, BackHandler, Platform } from 'react-native';
+import { AppState, BackHandler } from 'react-native';
 import { successToast } from '../../component/SuccessToast';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
-import { enableSecureView, forbidAndroidShare } from 'react-native-prevent-screenshot-ios-android';
 
 const AttendanceScreen = () => {
     const [selectedButton, setSelectedButton] = useState<number>(0);
@@ -34,14 +33,7 @@ const AttendanceScreen = () => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
-    useEffect(()=>{
-        if (Platform.OS === 'android') {
-            forbidAndroidShare();
-          }
-          if (Platform.OS == 'ios') {
-            enableSecureView();
-          }
-    },[])
+
     useEffect(() => {
         const subscription = AppState.addEventListener(
             'change',

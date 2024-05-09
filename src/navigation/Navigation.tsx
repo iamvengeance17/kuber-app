@@ -58,6 +58,8 @@ import SplashScreenView from '../screens/SplashScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
 import AttendanceDetailsScreen from '../screens/AttendanceDetails';
 import DRsDetailsScreen from '../screens/DRsDetailsScreen';
+import { enableSecureView, disableSecureView, forbidAndroidShare, allowAndroidShare } from 'react-native-prevent-screenshot-ios-android';
+
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -414,6 +416,24 @@ const NavigationDrawer = (props: any) => {
         );
     }
 
+    const blockScreenShot = () => {
+        if (Platform.OS === 'android') {
+            forbidAndroidShare();
+        }
+        if (Platform.OS == 'ios') {
+            enableSecureView();
+        }
+    };
+
+    const allowScreenShot = () => {
+        if (Platform.OS === 'android') {
+            allowAndroidShare();
+        }
+        if (Platform.OS == 'ios') {
+            disableSecureView();
+        }
+    };
+
     const route = useRoute();
     const activeRouteName = getFocusedRouteNameFromRoute(route);
 
@@ -427,6 +447,7 @@ const NavigationDrawer = (props: any) => {
     };
 
     useEffect(() => {
+        console.log(activeRouteName);
         if (
             !(
                 activeRouteName === navigationStringText.EmployeeInfo ||
@@ -446,6 +467,20 @@ const NavigationDrawer = (props: any) => {
             )
         ) {
             setDRsOption(false);
+        }
+        if (
+            activeRouteName === navigationStringText.Attendance ||
+            activeRouteName === navigationStringText.DinnerOrder
+        ) {
+            blockScreenShot();
+        }
+        if (
+            !(
+                activeRouteName === navigationStringText.Attendance ||
+                activeRouteName === navigationStringText.Food
+            )
+        ) {
+            allowScreenShot()
         }
     }, [route]);
 
@@ -527,7 +562,7 @@ const NavigationDrawer = (props: any) => {
                 component={AttendanceNavigation}
                 options={{
                     unmountOnBlur: true,
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AttendanceIcon.png')}
                             style={{
@@ -559,7 +594,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.Food}
                 component={FoodNavigation}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}
                             style={{
@@ -590,7 +625,7 @@ const NavigationDrawer = (props: any) => {
                 component={ServiceRequestsNavigationCardsScreen}
                 options={{
                     unmountOnBlur: true,
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/SRIcon.png')}
                             style={{
@@ -624,7 +659,7 @@ const NavigationDrawer = (props: any) => {
                         name={navigationStringText.EmployeeTreeDetails}
                         component={EmployeeTreeDetails}
                         options={{
-                            drawerIcon: ({}) => (
+                            drawerIcon: ({ }) => (
                                 <RNDrawer
                                     source={require('../assets/Images/DRsIcon.png')}
                                     style={{
@@ -662,7 +697,7 @@ const NavigationDrawer = (props: any) => {
                         component={DRsOnLeaveCards}
                         options={{
                             unmountOnBlur: true,
-                            drawerIcon: ({}) => (
+                            drawerIcon: ({ }) => (
                                 <RNDrawer
                                     source={require('../assets/Images/DRsLeave.png')}
                                     style={{
@@ -698,7 +733,7 @@ const NavigationDrawer = (props: any) => {
                 component={AttendanceDetailsScreen}
                 options={{
                     unmountOnBlur: true,
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/DRsLeave.png')}
                             style={{
@@ -731,7 +766,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.AssetDetails}
                 component={AssetDetails}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AssetDetails.png')}
                             style={{
@@ -764,7 +799,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.LeavesDetails}
                 component={LeaveAccrualReport}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/LeavesIcon.png')}
                             style={{
@@ -797,7 +832,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.EmployeeInfo}
                 component={EmployeeInfo}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/EmployeeInfo.png')}
                             style={{
@@ -830,7 +865,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.EmployeeList}
                 component={EmployeeList}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/EmployeeList.png')}
                             style={{
@@ -864,7 +899,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.BackgroundInfo}
                 component={BackgroundInfo}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/BackgrundInfo.png')}
                             style={{
@@ -897,7 +932,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.BankInfo}
                 component={BankInfo}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/bankInfo.png')}
                             style={{
@@ -931,7 +966,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.HolidayList}
                 component={HolidayList}
                 options={{
-                    drawerIcon: ({}) => (
+                    drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/holidayList.png')}
                             style={{

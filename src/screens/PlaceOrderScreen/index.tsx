@@ -4,8 +4,6 @@ import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import PlaceOrderView from './PlaceOrderView';
 import { stringText } from '../../utils/constants/stringsText';
-import { enableSecureView, forbidAndroidShare } from 'react-native-prevent-screenshot-ios-android';
-import { Platform } from 'react-native';
 
 type Props = {
     navigation: any;
@@ -32,17 +30,6 @@ const PlaceOrder = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    useEffect(()=>{
-        if (Platform.OS === 'android') {
-            forbidAndroidShare();
-            console.log("ssssssss");
-            
-          }
-          if (Platform.OS == 'ios') {
-            enableSecureView();
-          }
-    },[])
-    
     useEffect(() => {
         GoToOrder();
     }, []);
