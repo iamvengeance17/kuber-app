@@ -57,8 +57,11 @@ const AttendanceView = (props: Props) => {
                         }
                     ]}
                     onPress={() => {
-                        setSelectedButton(0);
-                        InAttedanceGenerate();
+                        if (loader) {
+                        } else {
+                            setSelectedButton(0);
+                            InAttedanceGenerate();
+                        }
                     }}
                 >
                     <RNText

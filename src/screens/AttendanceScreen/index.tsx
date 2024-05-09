@@ -4,9 +4,10 @@ import { httpPost } from '../../utils/http';
 import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
-import { useFocusEffect } from '@react-navigation/native';
-import { AppState } from 'react-native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { AppState, BackHandler } from 'react-native';
 import { successToast } from '../../component/SuccessToast';
+import { navigationStringText } from '../../utils/constants/navigationStringText';
 
 const AttendanceScreen = () => {
     const [selectedButton, setSelectedButton] = useState<number>(0);
@@ -105,6 +106,8 @@ const AttendanceScreen = () => {
     );
 
     const InAttedanceGenerate = () => {
+        console.log('in Called');
+
         setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
@@ -158,6 +161,7 @@ const AttendanceScreen = () => {
     };
 
     const OutAttedanceGenerate = () => {
+        console.log('out Called');
         setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
@@ -172,6 +176,7 @@ const AttendanceScreen = () => {
                 };
                 httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {
+                        setQRStatus('OUT');
                         setQRCodeError(false);
                         setAttendanceOutButtonClicked(
                             JSON.parse(response)?.data?.file_name
@@ -210,6 +215,20 @@ const AttendanceScreen = () => {
                 errorHandlerClicked(true, `${stringText.ConfirmLocation}`);
             });
     };
+    const navigation = useNavigation();
+    useEffect(() => {
+        const backAction = () => {
+            navigation.navigate(navigationStringText.Dashboard);
+            return true; // Prevent default behavior (exit the app)
+        };
+
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction
+        );
+
+        return () => backHandler.remove();
+    }, [navigation]);
 
     return (
         <AttendanceView

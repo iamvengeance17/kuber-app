@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import moment from 'moment';
 import { httpGet } from '../../utils/http';
 import AttendanceHistoryView from './AttendanceHistoryView';
-import { TouchableOpacity, View, FlatList } from 'react-native'; 
+import { TouchableOpacity, View, BackHandler, FlatList } from 'react-native';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import { color } from '../../utils/constants/color';
 import styles from './styles';
@@ -11,8 +11,8 @@ import { AttendanceHistoryResponse } from '../../interfaces';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 
 export type Props = {
-    navigation: any
-}
+    navigation: any;
+};
 
 const AttendanceHistoryScreen = (props: Props) => {
     const { navigation } = props;
@@ -21,38 +21,67 @@ const AttendanceHistoryScreen = (props: Props) => {
     const [opensearch, setOpenSearch] = useState<boolean>(false);
     const [openlast, setOpenlast] = useState<boolean>(false);
     const [fetching, setFetching] = useState<boolean>(false);
-    const [tableData, setTableData] = useState<Array<AttendanceHistoryResponse> | any>();
+    const [tableData, setTableData] = useState<
+        Array<AttendanceHistoryResponse> | any
+    >();
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
 
     useEffect(() => {
         LoadHistory();
     }, [datesearch, datelast]);
+    useEffect(() => {
+        const backAction = () => {
+            navigation.navigate(navigationStringText.DailyAttendance);
+            return true; // Prevent default behavior (exit the app)
+        };
 
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction
+        );
+
+        return () => backHandler.remove();
+    }, [navigation]);
     const LoadHistory = () => {
         if (datesearch?.valueOf() > datelast?.valueOf()) {
-            errorHandlerClicked(
-                true,
-                `${stringText.SelectCorrectDate}`
-            );
+            errorHandlerClicked(true, `${stringText.SelectCorrectDate}`);
         } else {
             setFetching(true);
-            const url = `/attendance_history?order_type=2&from_date=${moment(datesearch).format('YYYY-MM-DD')}&to_date=${moment(datelast).format('YYYY-MM-DD')}`;
+            const url = `/attendance_history?order_type=2&from_date=${moment(
+                datesearch
+            ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
+                'YYYY-MM-DD'
+            )}`;
             httpGet(url)
                 .then((response: any) => {
                     const data = JSON.parse(response)?.data;
                     if (data) {
-                        const tableColumn: Array<any> = data.map((item: any) => {
-                            const date = item?.date
-                            const inTime = item?.in_time
-                            const outTime = item?.out_time
-                            const totalHrs = item?.total_hours
-                            const innerItem = [date, inTime, outTime, totalHrs, getLogs(item?.id)];
-                            return innerItem;
-                        });
+                        const tableColumn: Array<any> = data.map(
+                            (item: any) => {
+                                const date = item?.date;
+                                const inTime = item?.in_time;
+                                const outTime = item?.out_time;
+                                const totalHrs = item?.total_hours;
+                                const innerItem = [
+                                    date,
+                                    inTime,
+                                    outTime,
+                                    totalHrs,
+                                    getLogs(item?.id)
+                                ];
+                                return innerItem;
+                            }
+                        );
                         const tableData: any = {
-                            tableHead: [`${stringText.DateText}`, `${stringText.InTime}`, `${stringText.OutTime}`,
-                            `${stringText.TotalHrs}`, `${stringText.ViewLogs}`],
+                            tableHead: [
+                                `${stringText.DateText}`,
+                                `${stringText.InTime}`,
+                                `${stringText.OutTime}`,
+                                `${stringText.TotalHrs}`,
+                                `${stringText.ViewLogs}`
+                            ],
                             tableData: tableColumn
                         };
                         setTableData(tableData);
@@ -61,7 +90,11 @@ const AttendanceHistoryScreen = (props: Props) => {
                 })
                 .catch((err) => {
                     setFetching(false);
-                    errorHandlerClicked(true, err?.response?.data?.message || stringText.SomethingWentwrong);
+                    errorHandlerClicked(
+                        true,
+                        err?.response?.data?.message ||
+                            stringText.SomethingWentwrong
+                    );
                 });
         }
     };
@@ -69,7 +102,14 @@ const AttendanceHistoryScreen = (props: Props) => {
     const getLogs = (userId: any) => {
         return (
             <View style={styles.viewLogsView}>
-                <TouchableOpacity onPress={() => navigation.navigate(navigationStringText.AttendanceLogs, { "userId": userId })}>
+                <TouchableOpacity
+                    onPress={() =>
+                        navigation.navigate(
+                            navigationStringText.AttendanceLogs,
+                            { userId: userId }
+                        )
+                    }
+                >
                     <EvilIcons
                         name="exclamation"
                         color={color.DARK_BLUE}
@@ -77,7 +117,7 @@ const AttendanceHistoryScreen = (props: Props) => {
                     />
                 </TouchableOpacity>
             </View>
-        )
+        );
     };
 
     const errorHandlerClicked = (
@@ -88,26 +128,23 @@ const AttendanceHistoryScreen = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-
-
     return (
-
-                <AttendanceHistoryView
-                    navigation={navigation}
-                    datesearch={datesearch}
-                    setOpenSearch={setOpenSearch}
-                    datelast={datelast}
-                    setOpenlast={setOpenlast}
-                    opensearch={opensearch}
-                    setDateSearch={setDateSearch}
-                    openlast={openlast}
-                    setDateLast={setDateLast}
-                    tableData={tableData}
-                    fetching={fetching}
-                    errorHandlerVisibility={errorHandlerVisibility}
-                    errorHandlerMessage={errorHandlerMessage}
-                    errorHandlerClicked={errorHandlerClicked}
-                />
+        <AttendanceHistoryView
+            navigation={navigation}
+            datesearch={datesearch}
+            setOpenSearch={setOpenSearch}
+            datelast={datelast}
+            setOpenlast={setOpenlast}
+            opensearch={opensearch}
+            setDateSearch={setDateSearch}
+            openlast={openlast}
+            setDateLast={setDateLast}
+            tableData={tableData}
+            fetching={fetching}
+            errorHandlerVisibility={errorHandlerVisibility}
+            errorHandlerMessage={errorHandlerMessage}
+            errorHandlerClicked={errorHandlerClicked}
+        />
     );
 };
 
