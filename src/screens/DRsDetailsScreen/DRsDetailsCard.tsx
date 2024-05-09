@@ -39,7 +39,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                 )}
                 {DRsData?.id ? (
                     <RNText style={styles.subTitle}>
-                        {DRsData?.DRSEmployees?.userDetails?.designation}
+                        {DRsData?.designation}
                     </RNText>
                 ) : (
                     <View
@@ -70,7 +70,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                                 color={color.BLACK}
                             />
                             <RNText style={styles.PlaceValueContact} onPress={() => Linking.openURL(`mailto:${DRsData?.DRSEmployees?.userDetails?.email}`)}>
-                                {DRsData?.DRSEmployees?.userDetails?.email}
+                                {DRsData?.username}
                             </RNText>
                         </View>
                     ) : (

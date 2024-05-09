@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, View, FlatList } from 'react-native';
+import { SafeAreaView, View, FlatList, Platform } from 'react-native';
 import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
 import RNActivityIndicator from '../../component/Loader';
@@ -9,6 +9,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import styles from './styles';
 import RNText from '../../component/RNText';
 import { color } from '../../utils/constants/color';
+import { enableSecureView, disableSecureView, forbidAndroidShare, allowAndroidShare } from 'react-native-prevent-screenshot-ios-android';
 
 export type Props = {
     navigation: any;
@@ -45,6 +46,17 @@ const HolidayListScreen = (props: Props) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+
+    useEffect(()=>{
+        if (Platform.OS === 'android') {
+            forbidAndroidShare(); //This function blocks the Screen share/Recording and taking screenshot for android devices.
+            // allowAndroidShare(); //This function allows to provide back the Screen share/Recording and screenshot functionality for android devices
+          }
+          if (Platform.OS == 'ios') {
+            enableSecureView(); //This function blocks the Screen share/Recording and taking screenshot for iOS devices.
+            // disableSecureView(); //This function allows to provide back the Screen share/Recording and screenshot functionality for iOS devices
+          }
+    },[])
 
     useEffect(() => {
         setFetching(true);

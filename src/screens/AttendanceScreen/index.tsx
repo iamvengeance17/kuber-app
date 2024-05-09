@@ -5,6 +5,8 @@ import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
 import { useFocusEffect } from '@react-navigation/native';
+import { enableSecureView, forbidAndroidShare } from 'react-native-prevent-screenshot-ios-android';
+import { Platform } from 'react-native';
 
 const AttendanceScreen = () => {
     const [selectedButton, setSelectedButton] = useState<number>(0);
@@ -26,6 +28,17 @@ const AttendanceScreen = () => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+
+    useEffect(()=>{
+        if (Platform.OS === 'android') {
+            forbidAndroidShare(); //This function blocks the Screen share/Recording and taking screenshot for android devices.
+            // allowAndroidShare(); //This function allows to provide back the Screen share/Recording and screenshot functionality for android devices
+          }
+          if (Platform.OS == 'ios') {
+            enableSecureView(); //This function blocks the Screen share/Recording and taking screenshot for iOS devices.
+            // disableSecureView(); //This function allows to provide back the Screen share/Recording and screenshot functionality for iOS devices
+          }
+    },[])
 
     useEffect(() => {
         setQRStatus('IN');
