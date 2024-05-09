@@ -107,7 +107,9 @@ const AttendanceScreen = () => {
 
     const InAttedanceGenerate = () => {
         console.log('in Called');
-
+        setAttendanceInButtonClicked(
+            ""
+        );
         setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
@@ -162,6 +164,8 @@ const AttendanceScreen = () => {
 
     const OutAttedanceGenerate = () => {
         console.log('out Called');
+        setAttendanceOutButtonClicked(
+            "");
         setLoader(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
