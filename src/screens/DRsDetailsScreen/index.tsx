@@ -57,9 +57,10 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             name: name
         });
     };
-    const GoToAttendanceDetails = (userId:string)=>{
+    const GoToAttendanceDetails = (userId:string, name: string)=>{
         navigation.navigate(navigationStringText.AttendanceDetails,{
-            userId:userId
+            userId:userId,
+            name:name
         })
     }
 

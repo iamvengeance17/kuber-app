@@ -27,10 +27,10 @@ const AttendanceScreen = () => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    useEffect(() => {
+    useFocusEffect(() => {
         setQRStatus('IN');
         InAttedanceGenerate();
-    }, []);
+    });
 
     // useEffect(() => {
     //     const interval = setInterval(() => {

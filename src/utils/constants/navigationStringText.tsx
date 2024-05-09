@@ -42,4 +42,5 @@ export const navigationStringText = {
     AttendanceDetails:"Attendance Detail's",
     DRsDeatils: "DRs Deatils",
     DRsLeaveDeatils: "DRs Leave Deatils",
+    RCA:"RCA",
 }

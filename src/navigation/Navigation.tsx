@@ -52,6 +52,7 @@ import SplashScreenView from '../screens/SplashScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
 import AttendanceDetailsScreen from '../screens/AttendanceDetails';
 import DRsDetailsScreen from '../screens/DRsDetailsScreen';
+import RCAScreen from '../screens/RCAScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -456,6 +457,40 @@ const NavigationDrawer = (props: any) => {
             drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
             <Drawer.Screen
+                name={navigationStringText.RCA}
+                component={RCAScreen}
+                options={{
+                    drawerIcon: ({}) => (
+                        <RNDrawer
+                            source={require('../assets/Images/holidayList.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.HolidayList
+                                )
+                            }}
+                        />
+                    ),
+                    // drawerItemStyle: { display: 'none' },
+                    unmountOnBlur: true,
+                    headerShown: true,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.HolidayList
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
+            <Drawer.Screen
                 name={navigationStringText.Dashboard}
                 component={DashBoard}
                 options={({ navigation }) => ({
@@ -506,6 +541,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.Attendance}
                 component={AttendanceNavigation}
                 options={{
+                    unmountOnBlur: true,
                     drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AttendanceIcon.png')}
@@ -687,8 +723,8 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    drawerItemStyle: { display: 'none' },
-                    headerShown: false,
+                    // drawerItemStyle: { display: 'none' },
+                    headerShown: true,
                     drawerStyle: {
                         backgroundColor: color.OFF_WHITE
                     },
@@ -1117,7 +1153,7 @@ const AttendanceNavigation = (props: any) => {
                     headerRight: () => (
                         <TouchableOpacity
                             onPress={() =>
-                                navigation.navigate(
+                                navigation.replace(
                                     navigationStringText.AttendanceHistory
                                 )
                             }

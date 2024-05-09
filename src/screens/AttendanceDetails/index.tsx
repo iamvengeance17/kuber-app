@@ -14,10 +14,12 @@ import RNActivityIndicator from "../../component/Loader";
 
 export type Props = {
     navigation: any;
+    route: any;
 }
 
 
-const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
+const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
+
     const [userId, setUserId] = useState<any>();
     const [selectedMonth, setSelectedMonth] = useState<string>();
 
@@ -29,8 +31,6 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
 
     const formattedTime = moment(lateAttendance?.officeTiming, 'HH:mm:ss').format('h:mm A');
-
-
     const errorHandlerClicked = (
         visibility: boolean,
         message: string
@@ -53,7 +53,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
     
     useEffect(() => {
         fetchUserId();
-    }, []);
+        fetchMonth()
+    }, [userId]);
 
     useEffect(() => {
         fetchLateAttendance();
@@ -64,9 +65,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
         httpGet(`/users/user-info`)
             .then((response: any) => {
                 const UserId = JSON.parse(response)?.data;
-                if (UserId) {
+                if (UserId) {                  
                     setUserId(UserId?.id);
-                    fetchMonth(UserId?.id);
                 }
                 setFetching(false);
             })
@@ -76,7 +76,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
             });
     };
 
-    const fetchMonth = (userId: any) => {
+    const fetchMonth = () => {
         setFetching(true);
         httpGet(`/attendance-timesheets?userId=${userId}`)
             .then((response: any) => {
@@ -134,15 +134,9 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation }) => {
                 <RNText style={{ textAlign: "center", margin: 10, fontWeight: "bold" }}>
                     Reporting time: {formattedTime}
                 </RNText>
-
             </View>
-
-            <LateAttendanceTable
-                lateAttendance={lateAttendance}
-            />
-            <NoAttendanceDetailsView
-                lateAttendance={lateAttendance}
-            />
+            <LateAttendanceTable lateAttendance={lateAttendance}/>
+            <NoAttendanceDetailsView lateAttendance={lateAttendance}/>
             <RNActivityIndicator animating={fetching}/>
         </SafeAreaView>
     );
