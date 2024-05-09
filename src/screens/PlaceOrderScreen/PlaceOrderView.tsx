@@ -15,18 +15,28 @@ export type Props = {
     food: string;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
-    errorHandlerClicked: (errorHandlerVisibility: boolean, errorHandlerMessage: string) => void;
+    errorHandlerClicked: (
+        errorHandlerVisibility: boolean,
+        errorHandlerMessage: string
+    ) => void;
 };
 
 const PlaceOrderView = (props: Props) => {
-
-    const { orderstatusCompleted, isblurQRcode, loader, food, errorHandlerVisibility,
-        errorHandlerMessage, errorHandlerClicked } = props;
+    const {
+        orderstatusCompleted,
+        isblurQRcode,
+        loader,
+        food,
+        errorHandlerVisibility,
+        errorHandlerMessage,
+        errorHandlerClicked
+    } = props;
 
     return (
         <>
             <SafeAreaView style={styles.mainView}>
-                {(orderstatusCompleted === OrderStatus.COMPLETED || orderstatusCompleted === OrderStatus.CANCELLED) ? (
+                {orderstatusCompleted === OrderStatus.COMPLETED ||
+                orderstatusCompleted === OrderStatus.CANCELLED ? (
                     <>
                         <View style={styles.HederView}>
                             <RNText style={styles.HederTittle}>
@@ -41,14 +51,18 @@ const PlaceOrderView = (props: Props) => {
                         </RNText>
                         <View style={styles.Img}>
                             {!isblurQRcode && <Spinner animating={loader} />}
-                            <RNImage
-                                source={
-                                    isblurQRcode
-                                        ? require('../../assets/Images/blurQRcode.png')
-                                        : { uri: food }
-                                }
-                                style={styles.ImgView}
-                            />
+                            {isblurQRcode ? (
+                                <View />
+                            ) : (
+                                <RNImage
+                                    source={
+                                        isblurQRcode
+                                            ? require('../../assets/Images/blurQRcode.png')
+                                            : { uri: food }
+                                    }
+                                    style={styles.ImgView}
+                                />
+                            )}
                         </View>
                     </>
                 )}
