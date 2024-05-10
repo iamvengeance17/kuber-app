@@ -34,6 +34,7 @@ const App = () => {
     useEffect(() => {
         const unsubscribe = addEventListener((state) => {
             setIsConnectedState(state.isConnected && state.isInternetReachable);
+            checkAppVersion();
         });
         return () => {
             unsubscribe();
@@ -51,47 +52,47 @@ const App = () => {
         });
     };
     const [updated, setUpdated] = useState<boolean>(false);
+    const checkAppVersion = async () => {
+        try {
+            const latestVersion =
+                Platform.OS === 'ios'
+                    ? await fetch(
+                          `https://itunes.apple.com/in/lookup?bundleId=com.tudip.kuberproject`
+                      )
+                          .then((r) => r.json())
+                          .then((res) => {
+                              return res?.results[0]?.version;
+                          })
+                    : await VersionCheck.getLatestVersion({
+                          provider: 'playStore',
+                          packageName: 'com.kuberproject',
+                          ignoreErrors: true
+                      });
 
-    useEffect(() => {
-        const checkAppVersion = async () => {
-            try {
-                const latestVersion =
-                    Platform.OS === 'ios'
-                        ? await fetch(
-                              `https://itunes.apple.com/in/lookup?bundleId=com.tudip.kuberproject`
-                          )
-                              .then((r) => r.json())
-                              .then((res) => {
-                                  return res?.results[0]?.version;
-                              })
-                        : await VersionCheck.getLatestVersion({
-                              provider: 'playStore',
-                              packageName: 'com.kuberproject',
-                              ignoreErrors: true
-                          });
+            const currentVersion = VersionCheck.getCurrentVersion();
 
-                const currentVersion = VersionCheck.getCurrentVersion();
-
-                if (latestVersion > currentVersion) {
-                    setUpdated(true);
-                } else {
-                    setUpdated(false);
-                    // App is up-to-date; proceed with thsee app
-                }
-            } catch (error) {
-                // Handle error while checking app version
-                console.error('Error checking app version:', error);
+            if (latestVersion > currentVersion) {
+                setUpdated(true);
+            } else {
+                setUpdated(false);
+                // App is up-to-date; proceed with thsee app
             }
-        };
-
+        } catch (error) {
+            // Handle error while checking app version
+            console.error('Error checking app version:', error);
+        }
+    };
+    useEffect(() => {
         checkAppVersion();
     }, []);
 
     return (
         <SafeAreaView style={styles.mainView}>
-            {updated && <ForceUpdatePopup />}
             <StatusBar backgroundColor={color.WHITE} barStyle="dark-content" />
-            {isConnectedState ? (
+
+            {updated ? (
+                <ForceUpdatePopup />
+            ) : isConnectedState ? (
                 <Navigation />
             ) : (
                 <>
