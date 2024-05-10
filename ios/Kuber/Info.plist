@@ -37,6 +37,10 @@
 				</dict>
 			</dict>
 		</dict>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>The app requires photo library access to upload the image, document and pdf.</string>
+		<key>NSAppleMusicUsageDescription</key>
+		<string>This app does not require access to the music.</string>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>The app requires location access to validate the office location.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
