@@ -593,6 +593,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.Food}
                 component={FoodNavigation}
                 options={{
+                    unmountOnBlur:true,
                     drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}

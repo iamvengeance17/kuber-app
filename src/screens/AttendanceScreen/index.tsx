@@ -26,6 +26,9 @@ const AttendanceScreen = () => {
     const [QRCodeError, setQRCodeError] = useState<boolean>(false);
     const appState = useRef(AppState.currentState);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
+
+    const [changeLocation, setChangeLocation] = useState<boolean>(false);
+
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
         errorHandlerMessage: string
@@ -40,7 +43,7 @@ const AttendanceScreen = () => {
             (nextAppState) => {
                 if (
                     appState.current.match(/inactive|background/) &&
-                    nextAppState === 'active'
+                    nextAppState === 'active' && !changeLocation
                 ) {
                     setLoader(false);
                     setSelectedButton(0);
@@ -62,7 +65,8 @@ const AttendanceScreen = () => {
         return () => {
             subscription.remove();
         };
-    }, []);
+    }, [changeLocation]);
+
     useEffect(() => {
         setQRStatus('IN');
         InAttedanceGenerate();
@@ -80,7 +84,6 @@ const AttendanceScreen = () => {
     //   }, []);
 
     useEffect(() => {
-        console.log('welcome');
         const interval = setInterval(() => {
             setQrCodeTimer((prevTimer) => {
                 if (prevTimer > 0) {
@@ -106,11 +109,11 @@ const AttendanceScreen = () => {
     );
 
     const InAttedanceGenerate = () => {
-        console.log('in Called');
         setAttendanceInButtonClicked(
             ""
         );
         setLoader(true);
+        setChangeLocation(true);
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
             timeout: 60000
@@ -125,6 +128,7 @@ const AttendanceScreen = () => {
                 httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {
                         setQRCodeError(false);
+                        setChangeLocation(false);
                         setAttendanceInButtonClicked(
                             JSON.parse(response)?.data?.file_name
                         );
@@ -163,7 +167,6 @@ const AttendanceScreen = () => {
     };
 
     const OutAttedanceGenerate = () => {
-        console.log('out Called');
         setAttendanceOutButtonClicked(
             "");
         setLoader(true);
