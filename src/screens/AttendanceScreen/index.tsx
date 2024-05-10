@@ -133,9 +133,9 @@ const AttendanceScreen = () => {
                             JSON.parse(response)?.data?.file_name
                         );
                         setQrCodeAPITimer(
-                            JSON.parse(response)?.data.expired_in
+                            JSON.parse(response)?.data.expired_in ?? 30
                         );
-                        setQrCodeTimer(JSON.parse(response)?.data.expired_in);
+                        setQrCodeTimer(JSON.parse(response)?.data.expired_in ?? 30);
                         setLoader(false);
                     })
                     .catch((err) => {
@@ -190,9 +190,9 @@ const AttendanceScreen = () => {
                         );
 
                         setQrCodeAPITimer(
-                            JSON.parse(response)?.data.expired_in
+                            JSON.parse(response)?.data.expired_in ?? 30
                         );
-                        setQrCodeTimer(JSON.parse(response)?.data.expired_in);
+                        setQrCodeTimer(JSON.parse(response)?.data.expired_in ?? 30);
                         setLoader(false);
                     })
                     .catch((err) => {
