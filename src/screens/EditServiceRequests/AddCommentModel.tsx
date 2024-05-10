@@ -61,12 +61,12 @@ const AddCommentModel: FC<Props> = (props) => {
                         </TouchableOpacity>
                         <TouchableOpacity
                             onPress={() => {
-                                comment.length &&
+                                comment.trim().length &&
                                     handelPostComment()
                             }}
                             style={[
                                 styles.createButton,
-                                { opacity: comment.length > 0 ? 1 : 0.4 }
+                                { opacity: comment.trim().length > 0 ? 1 : 0.4 }
                             ]}
                         >
                             <RNText style={styles.createText}>
