@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
         marginTop: 20
     },
     DataAvaibleText: {
-        color: color.WHITE,
+        color: color.BLACK,
         fontSize: 14,
         fontFamily: 'Poppins-Regular'
     },
