@@ -24,6 +24,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         backgroundColor: color.WHITE,
         margin:5,
+        paddingVertical:10,
         marginHorizontal:15,
         borderRadius:10
     },
