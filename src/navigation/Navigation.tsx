@@ -447,7 +447,6 @@ const NavigationDrawer = (props: any) => {
     };
 
     useEffect(() => {
-        console.log(activeRouteName);
         if (
             !(
                 activeRouteName === navigationStringText.EmployeeInfo ||

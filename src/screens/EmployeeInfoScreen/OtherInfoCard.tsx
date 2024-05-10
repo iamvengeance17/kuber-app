@@ -147,12 +147,9 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
         httpGet(`/users/user-by-id/${referredBy}`)
             .then((response: any) => {
                 const referredByName = JSON.parse(response)?.data;
-                console.log(referredByName);
                 
                 if (referredByName) {
-                    setReferredByName(referredByName.name)
-                    console.log(referredByName.name);
-                    
+                    setReferredByName(referredByName.name)                    
                 }
                 setFetching(false);
             }

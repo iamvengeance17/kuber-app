@@ -150,10 +150,8 @@ const EditServiceRequestsView = (props: Props) => {
                 selectDoc();
             } else if (result === 'blocked'){
                 successToast("Access blocked")
-                // console.log("Access blocked");
             } else if (result === 'denied'){
                 successToast("Permission denied")
-                // console.log("Permission denied"); 
             }
         }).catch(error => {
             console.log("Error requesting permission:", error);

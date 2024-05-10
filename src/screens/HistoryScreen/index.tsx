@@ -49,9 +49,7 @@ const History = () => {
                 if (JSON.parse(response)?.data?.length > 0) {
                     JSON.parse(response)?.data?.map(
                         (item: any, index: number) => {
-                            const date = item.date
-                            console.log(date);
-                            
+                            const date = item.date                            
                             const innerItem = [
                                 date,
                                 getOrderIdViewCell(

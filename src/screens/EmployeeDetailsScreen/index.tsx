@@ -62,7 +62,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
 
     useFocusEffect(() => {
         scrollViewRef.current?.scrollTo({ x: 0, y: 0, animated: true });
-    });
+    });    
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -100,9 +100,9 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
                     <ManegerCard
                         handelSetId={handelSetId}
                         navigation={navigation}
-                        manegerData={empData?.DRSEmployees?.managerDetails}
+                        empData={empData}
                     />
-                    {empData?.DRSEmployees?.DRs?.length > 0 &&
+                    {empData?.DRS?.length > 0 &&
                         <DRListCard handelSetId={handelSetId} empData={empData} />
                     }
                 </View>
