@@ -56,6 +56,7 @@ const AttendanceView = (props: Props) => {
                                     : color.WHITE
                         }
                     ]}
+                    // activeOpacity={loader ? 1 : 0.6}
                     onPress={() => {
                         if (loader) {
                         } else {
@@ -88,6 +89,7 @@ const AttendanceView = (props: Props) => {
                                     : color.WHITE
                         }
                     ]}
+                    // activeOpacity={loader ? 1 : 0.6}
                     onPress={() => {
                         if (loader) {
                             // Alert.alert('api call not completed');

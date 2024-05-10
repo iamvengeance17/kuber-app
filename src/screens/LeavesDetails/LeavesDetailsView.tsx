@@ -70,288 +70,198 @@ const LeavesDetailsView = (props: Props) => {
                             ]}
                         >
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Employee Id:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.employeeId}
                                     </RNText>
                                 </View>
                             </View>
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                   style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Employee Name:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.employeeName}
                                     </RNText>
                                 </View>
                             </View>
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Designation:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.designation}
                                     </RNText>
                                 </View>
                             </View>
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Accrual Type:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.accrualType}
                                     </RNText>
                                 </View>
                             </View>
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Total Leaves Allocated:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                   style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.totalLeaves}
                                     </RNText>
                                 </View>
                             </View>
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Leaves Availed:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.availedLeaves}
                                     </RNText>
                                 </View>
                             </View>
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Leave Balance:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.balanceLeaves}
                                     </RNText>
                                 </View>
                             </View>
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Leaves Allocated in previous FY:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.prevYearTotalLeaves}
                                     </RNText>
                                 </View>
                             </View>
                             <View
-                                style={styles.tableValuesWrapper}
+                                style={styles.empDetailsTableValuesWrapper}
                             >
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            width: '50%'
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         Previous FY Leave encashment:
                                     </RNText>
                                 </View>
                                 <View
-                                    style={[
-                                        styles.tableValueTextWrapper,
-                                        {
-                                            paddingRight: 5
-                                        }
-                                    ]}
+                                    style={styles.empDetailsTableValueTextWrapper}
                                 >
                                     <RNText
-                                        style={[styles.tableValueText]}
+                                        style={[styles.empDetailsTableValueText]}
                                     >
                                         {userLeavesDetails?.encashedLeaves}
                                     </RNText>
