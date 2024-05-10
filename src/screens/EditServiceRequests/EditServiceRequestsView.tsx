@@ -152,6 +152,8 @@ const EditServiceRequestsView = (props: Props) => {
                 successToast("Access blocked")
             } else if (result === 'denied'){
                 successToast("Permission denied")
+            } else if (result === 'unavailable'){
+                selectDoc();
             }
         }).catch(error => {
             console.log("Error requesting permission:", error);
@@ -1127,6 +1129,8 @@ const EditServiceRequestsView = (props: Props) => {
                                         if (Platform.OS == 'ios') {
                                             askForPermission(PERMISSIONS.IOS.MEDIA_LIBRARY)
                                         } else {
+                                            console.log("skjbcjkdnckjnkjd");
+                                            
                                             askForPermission(PERMISSIONS.ANDROID.READ_MEDIA_IMAGES)
                                         }
                                     }}
