@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { BackHandler, SafeAreaView, View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './style';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -25,8 +25,9 @@ const IDSRListCard: React.FC<{
     projectName: string;
     subject: string;
     date: string;
+    otherProjectName: string;
     body: string;
-}> = ({ timeSpent, projectName, subject, date, body }) => {
+}> = ({ timeSpent, projectName, subject, date, body, otherProjectName }) => {
     const dateObj = new Date(date);
     const DateDay = `${dateObj.getDate()}`;
     const DateMonth = `${dateObj.getMonth() + 1}`;
@@ -61,13 +62,21 @@ const IDSRListCard: React.FC<{
     const handleIDSRPopup = () => {
         setIdsrPopup(!idsrPopup);
     };
+    const [projectNameIfOther, setProjectName] = useState<string | null>(
+        projectName
+    );
+    useEffect(() => {
+        if (otherProjectName !== null) {
+            setProjectName(otherProjectName);
+        }
+    }, [projectName]);
     return (
         <SafeAreaView style={styles.container}>
             <TouchableOpacity activeOpacity={0.6} onPress={handleIDSRPopup}>
                 <View style={styles.cardView}>
                     <View style={styles.cardUpperView}>
                         <RNText style={styles.projectName}>
-                            {projectName}
+                            {projectNameIfOther}
                         </RNText>
                         <RNText style={styles.dateField}>
                             {formatDate(date)}

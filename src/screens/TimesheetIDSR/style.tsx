@@ -58,6 +58,12 @@ const styles = StyleSheet.create({
         color: color.ACCENT_BLUE,
         fontWeight: '800'
     },
+    noDataText: {
+        fontSize: 15,
+        fontWeight: '400',
+        color: color.BLACK,
+        flexWrap: 'wrap'
+    },
     weekDayText: {
         fontSize: 16,
         color: color.ACCENT_BLUE,
@@ -81,6 +87,7 @@ const styles = StyleSheet.create({
         backgroundColor: color.ACCENT_BLUE,
         width: '100%',
         justifyContent: 'space-between',
+        alignItems: 'center',
         paddingHorizontal: 15,
         paddingVertical: 6
     },

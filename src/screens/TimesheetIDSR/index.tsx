@@ -7,6 +7,7 @@ import IDSRListCard from './IDSRCard';
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
 import { color } from '../../utils/constants/color';
+import RNText from '../../component/RNText';
 
 export type Props = {
     navigation: any;
@@ -20,6 +21,7 @@ export type IDSRType = {
     project_name: string;
     body: string;
     time_spent: string;
+    other_project_name: string;
 };
 export interface MonthData {
     id: number;
@@ -175,6 +177,7 @@ const TimeSheetScreen = (props: Props) => {
                 subject={item.subject}
                 date={item.IDSR_date}
                 body={item.body}
+                otherProjectName={item.other_project_name}
             />
         );
     };
@@ -223,11 +226,25 @@ const TimeSheetScreen = (props: Props) => {
                     onChange={(value: any) => handleMonthChange(value.value)}
                 />
             </View>
-            <FlatList
-                data={timesheetData}
-                renderItem={renderIDSRItem}
-                keyExtractor={(item) => item.IDSR_date.toString()}
-            />
+            {timesheetData.length > 0 && !fetching ? (
+                <FlatList
+                    data={timesheetData}
+                    renderItem={renderIDSRItem}
+                    keyExtractor={(item) => item.IDSR_date.toString()}
+                />
+            ) : (
+                !fetching && (
+                    <View
+                        style={{
+                            flex: 1,
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                        }}
+                    >
+                        <RNText style={styles.noDataText}>No Data Found</RNText>
+                    </View>
+                )
+            )}
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );

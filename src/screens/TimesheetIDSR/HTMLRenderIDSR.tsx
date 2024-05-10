@@ -26,10 +26,17 @@ const HTMLViewIDSR: React.FC<Props> = ({
         onConfirm();
     };
     const { width } = useWindowDimensions();
-    const htmlHeading = `<div><h3>${subject}</h3>${body}</div>`;
+    const htmlHeading = `<div><h3>${subject}</h3></div>`;
     const modifiedHTML = htmlHeading + body;
+
     return (
-        <Modal transparent={true} visible={isVisible}>
+        <Modal
+            onRequestClose={() => {
+                toggleModal();
+            }}
+            transparent={true}
+            visible={isVisible}
+        >
             <TouchableWithoutFeedback onPress={toggleModal}>
                 <View
                     style={{
@@ -67,7 +74,11 @@ const HTMLViewIDSR: React.FC<Props> = ({
                                             textAlign: 'center'
                                         },
                                         p: { color: color.BLACK },
-                                        ul: { color: color.BLACK }
+                                        ul: { color: color.BLACK },
+                                        body: { padding: 10, width: '96%' },
+                                        td: { color: color.BLACK },
+                                        strong: { color: color.BLACK },
+                                        li: { color: color.BLACK }
                                     }}
                                 />
                             </ScrollView>
