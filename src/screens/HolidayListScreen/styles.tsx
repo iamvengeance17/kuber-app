@@ -1,5 +1,5 @@
-import { StyleSheet } from "react-native";
-import { color } from "../../utils/constants/color";
+import { StyleSheet } from 'react-native';
+import { color } from '../../utils/constants/color';
 
 const styles = StyleSheet.create({
     searchView: {
@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     },
     parentCard: {
         margin: 10,
-        backgroundColor: 'red',
+        // backgroundColor: 'red',
         alignSelf: 'center',
         flexDirection: 'row',
         borderRadius: 10,
@@ -34,38 +34,38 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         rowGap: -5,
         borderTopLeftRadius: 10,
-        borderBottomLeftRadius: 10,
+        borderBottomLeftRadius: 10
     },
     titleBlock: {
         width: '75%',
-        padding:10,
+        padding: 10,
         backgroundColor: color.WHITE,
         justifyContent: 'center',
         paddingLeft: 10,
         borderTopRightRadius: 10,
-        borderBottomRightRadius: 10,
+        borderBottomRightRadius: 10
         // borderWidth:2,
         // borderColor:color.ACCENT_BLUE
     },
     dayText: {
         fontSize: 22,
         color: color.WHITE,
-        fontWeight: '500',
+        fontWeight: '500'
     },
     monthText: {
         fontSize: 18,
         color: color.WHITE,
-        fontWeight: '500',
+        fontWeight: '500'
     },
     titleText: {
         fontSize: 20,
         color: color.ACCENT_BLUE,
-        fontWeight: '800',
+        fontWeight: '800'
     },
     weekDayText: {
         fontSize: 16,
         color: color.ACCENT_BLUE,
-        fontWeight: '400',
+        fontWeight: '400'
     }
-})
+});
 export default styles;
