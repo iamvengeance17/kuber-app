@@ -88,7 +88,7 @@ export const stringText = {
     AssignedOn:"ASSIGNED ON",
     AaadharNumber:"Aaadhar Number",
     PanNumber:"PAN Number",
-    PassportNumber :" Passport Number",
+    PassportNumber :"Passport Number",
     PfApplicable:"PF Applicable",
     PfNumber:"PF Number",
     UanNumber :"UAN Number",
@@ -125,6 +125,18 @@ export const stringText = {
     PassingYear:"Passing Year",
     CollegeUniversity:"College/University",
     BranchSubject:"Branch/Subject",
-    PercentageCgpa:"Percentage/CGPA"
+    PercentageCgpa:"Percentage/CGPA",
+    EmployeeBankInformation:"Employee Bank Information",
+    EmployeeBankName:"Employee Bank Name",
+    IFSCCode:"IFSC Code",
+    BankBranchAddressNo:"Bank Branch Address No",
+    BankBranchAddressNo2:"Bank Branch Address No2",
+    BranchName:"Branch Name",
+    EmployeeAccountNumber:"Employee Account Number",
+    City:"City",
+    State:"State",
+    Country:"Country",
+    AccountType:"Account Type"
+
 
 }

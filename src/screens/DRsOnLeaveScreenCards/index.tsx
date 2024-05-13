@@ -3,8 +3,8 @@ import DrsOnLeaveView from "./DRsOnLeaveView";
 import { httpGet } from "../../utils/http";
 import { httpPost } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
-import { log } from "react-native-reanimated";
 import { successToast } from "../../component/SuccessToast";
+import config from "../../utils/config";
 
 export type Props = {
     navigation: any;
@@ -51,7 +51,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
 
     useEffect(() => {
         fetchMonth();
-        handelChangeStatus('Accepted', '1')
+        handelChangeStatus('Pending', '0')
     }, []);
 
     useEffect(() => {
@@ -87,7 +87,15 @@ const DRsOnLeaveScreenCards = (props: Props) => {
                 });
                 if (monthYear) {
                     setMonthDropDownData(monthYear)
-                    handelChangeMonth(monthYear[0], monthYear[0].value)
+                    const currentDate = new Date();
+                    const currentMonth = currentDate.toLocaleString('default', { month: 'long' });
+                    const currentYear = currentDate.getFullYear();
+                    const currentMonthYearItem = monthYear.find((item : any) => item.month === currentMonth && item.year === currentYear);
+                    if (currentMonthYearItem) {
+                        handelChangeMonth(currentMonthYearItem, currentMonthYearItem.value);
+                    } else {
+                        handelChangeMonth(monthYear[0], monthYear[0].value);
+                    }
                     setFetching(false);
                 }
             })
@@ -113,8 +121,11 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         httpGet(`/leaves/underlings?status=${status.value}&tID=${month.value}`)
             .then((response: any) => {
                 const data = JSON.parse(response);
-                setLeaveData(data.data.leaveData);
+                config.BASE_URL == 'https://dev-kuber-v2-api.tudip.uk' ?
+                    setLeaveData(data.data) :
+                    setLeaveData(data.data.leaveData);
                 // setLeaveData(data.data);
+                setFetching(false);
             })
             .catch((err: any) => {
                 setFetching(false);
@@ -171,27 +182,31 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
-    const filteredListData = leaveData.filter((item) =>
+    const filteredListData = leaveData && leaveData.length > 0 && leaveData.filter((item) =>
         item.name.toLowerCase().includes(searchText.toLowerCase())
     );
 
     return (
-        <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
-            monthDropDownData={monthDropDownData}
-            handelChangeMonth={handelChangeMonth}
-            handelChangeStatus={handelChangeStatus}
-            postLeaveStatus={postLeaveStatus}
-            status={status}
-            month={month}
-            errorHandlerClicked={errorHandlerClicked}
-            errorHandlerMessage={errorHandlerMessage}
-            errorHandlerVisibility={errorHandlerVisibility}
-            isVisible={actionPopupVisibility}
-            actionButtonClicked={actionButtonClicked}
-            navigation={navigation}
-            setActionPopupVisibility={setActionPopupVisibility}
-            leavdata={filteredListData}
-        />
+        <>
+            <DrsOnLeaveView searchText={searchText} setSearchText={setSearchText}
+                monthDropDownData={monthDropDownData}
+                handelChangeMonth={handelChangeMonth}
+                handelChangeStatus={handelChangeStatus}
+                postLeaveStatus={postLeaveStatus}
+                status={status}
+                month={month}
+                fetching={fetching}
+                setFetching={setFetching}
+                errorHandlerClicked={errorHandlerClicked}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerVisibility={errorHandlerVisibility}
+                isVisible={actionPopupVisibility}
+                actionButtonClicked={actionButtonClicked}
+                navigation={navigation}
+                setActionPopupVisibility={setActionPopupVisibility}
+                leavdata={filteredListData}
+            />
+        </>
     );
 };
 

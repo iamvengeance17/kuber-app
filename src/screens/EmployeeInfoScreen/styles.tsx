@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 8,
     color:color.BLACK,
-    height:50,
+    height:55,
     verticalAlign:'middle'
   },
   dropdown: {
@@ -55,19 +55,20 @@ const styles = StyleSheet.create({
     color:color.BLACK
   },
   selectedTextStyle: {
-    fontSize: 16,
+    fontSize: 14,
     color:color.BLACK
   },
   iconStyle: {
-    width: 20,
-    height: 20,
+    width: 0,
+    height: 0,
   },
   inputSearchStyle: {
     height: 40,
     fontSize: 16,
   },
   titleText:{
-    color:color.GREAYSCALE
+    color:color.GREAYSCALE,
+    paddingLeft:5
   },
   radioButton:{
     color:color.GREAYSCALE,

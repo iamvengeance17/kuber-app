@@ -52,21 +52,21 @@ const ServiceRequestCard: React.FC<{
                 <View style={styles.horizantolLowerLineBreak} />
 
                 <View style={styles.srDetails}>
-                    <View style={{ width: '30%', alignItems: 'center' }}>
+                    <View style={{ width: '33%', alignItems: 'center' }}>
                         <RNText style={styles.srDetailsLabel}>Department</RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.department?.dept_name}
                         </RNText>
                     </View>
                     <View style={styles.lineBreak} />
-                    <View style={{ width: '30%', alignItems: 'center' }}>
+                    <View style={{ width: '33%', alignItems: 'center' }}>
                         <RNText style={styles.srDetailsLabel}>Type</RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.issues?.title}
                         </RNText>
                     </View>
                     <View style={styles.lineBreak} />
-                    <View style={{ width: '30%', alignItems: 'center' }}>
+                    <View style={{ width: '33%', alignItems: 'center' }}>
                         <RNText style={styles.srDetailsLabel}>Priority</RNText>
                         <RNText style={styles.priorityText}>
                             {serviceRequestData?.priority == 0
@@ -88,7 +88,7 @@ const ServiceRequestCard: React.FC<{
                     <TouchableOpacity
                         activeOpacity={0.8}
                         onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
-                        style={[styles.flexRow, { opacity: 1, marginTop: 18 }]}
+                        style={[styles.flexRow, { opacity: 1, paddingTop: 18 }]}
                     >
                         <RNText style={styles.createdAtText}>View More</RNText>
                     </TouchableOpacity>

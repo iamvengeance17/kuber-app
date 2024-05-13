@@ -1,41 +1,40 @@
-import React, { useState, useEffect } from "react";
-import { httpGet } from "../../utils/http";
-import { SafeAreaView, ScrollView, Text, View } from "react-native";
-import RNActivityIndicator from "../../component/Loader";
-import { stringText } from "../../utils/constants/stringsText";
-import BankInfoView from "./BankInfoView";
-
+import React, { useState, useEffect } from 'react';
+import { httpGet } from '../../utils/http';
+import { SafeAreaView, ScrollView, Text, View } from 'react-native';
+import RNActivityIndicator from '../../component/Loader';
+import { stringText } from '../../utils/constants/stringsText';
+import BankInfoView from './BankInfoView';
+import RNText from '../../component/RNText';
 
 export type Props = {
-    navigation: any
-}
+    navigation: any;
+};
 
 export type BankInfoType = {
-    bank_name: string,
-    id_bank: String,
-    branch_name: String,
-    account_type: Number,
-    bank_branch_address_no1: String,
-    bank_branch_address_no2: String,
-    city: String,
-    id_state: String,
-    id_country: Number,
-    account_no: String
-}
+    bank_name: string | any;
+    id_bank: string;
+    branch_name: string;
+    bank_branch_address_no1: string;
+    bank_branch_address_no2: string;
+    accountNumber: string;
+    city: string;
+    state: string;
+    country: number;
+    accountType: number;
+    stateDropdown: any;
+    countryDropdown: any;
+    accountTypeDropdown: any;
+};
 
-const BankInfoScreen = (props:Props) => {
+const BankInfoScreen = (props: Props) => {
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
     const [bankInfo, setBankInfo] = useState<String>('');
-    const [countries, setCountries] = useState<String>('');
-    const [states, setStates] = useState<String>('');
-    const [accountType, setAccountType] = useState<String>('');
-
-useEffect(()=>{
-    console.log(bankInfo.bank_name);
-    
-},[bankInfo]);
+    const [stateDropDown, setStateDropDown] = useState<[]>([]);
+    const [countryDropDown, setCountryDropDown] = useState<[]>([]);
+    const [accountTypeDropDown, setAccountTypeDropDown] = useState<[]>([]);
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -45,18 +44,15 @@ useEffect(()=>{
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-
-
     useEffect(() => {
-        setFetching(true)
+        setFetching(true);
         httpGet(`/bank-info`)
             .then((response: any) => {
-                const employeeBankInfoData = JSON.parse(response)?.data;
-                console.log(employeeBankInfoData);
+                const employeeBankInfoData = JSON.parse(response)?.data;                
                 if (employeeBankInfoData) {
-                    setBankInfo(employeeBankInfoData)
+                    setBankInfo(employeeBankInfoData);
                 }
-                setFetching(false)
+                setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
@@ -72,14 +68,14 @@ useEffect(()=>{
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-            })
+            });
         httpGet(`/users/countries`)
             .then((response: any) => {
                 const countries = JSON.parse(response)?.data;
                 if (countries) {
-                    setCountries(countries)
+                    setCountryDropDown(countries);
                 }
-                setFetching(false)
+                setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
@@ -95,15 +91,15 @@ useEffect(()=>{
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-            })
+            });
 
         httpGet(`/users/states`)
             .then((response: any) => {
                 const states = JSON.parse(response)?.data;
                 if (states) {
-                    setStates(states)
+                    setStateDropDown(states);
                 }
-                setFetching(false)
+                setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
@@ -119,15 +115,15 @@ useEffect(()=>{
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-            })
+            });
 
         httpGet(`/bank-info/account-type`)
             .then((response: any) => {
                 const accountType = JSON.parse(response)?.data;
                 if (accountType) {
-                    setAccountType(accountType)
+                    setAccountTypeDropDown(accountType);
                 }
-                setFetching(false)
+                setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
@@ -143,24 +139,30 @@ useEffect(()=>{
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-            })
-
-    }, [])
+            });
+    }, []);
     return (
-        <SafeAreaView>
+        <SafeAreaView style={{ flex: 1 }}>
             <ScrollView>
+                {!fetching && 
                 <BankInfoView
                     bank_name={bankInfo?.bank_name}
                     id_bank={bankInfo?.id_bank}
                     branch_name={bankInfo?.branch_name}
-                    account_type={0}
+                    accountNumber={bankInfo?.account_no}
                     bank_branch_address_no1={bankInfo?.bank_branch_address_no1}
                     bank_branch_address_no2={bankInfo?.bank_branch_address_no2}
                     city={bankInfo?.city}
-                    id_state={""}
-                    id_country={0}
-                    account_no={bankInfo?.account_no} />
+                    state={bankInfo?.id_state}
+                    country={bankInfo?.id_country}
+                    accountType={bankInfo?.account_type}
+                    stateDropdown={stateDropDown}
+                    countryDropdown={countryDropDown}
+                    accountTypeDropdown={accountTypeDropDown}
+                />
+                }
             </ScrollView>
+            <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );
 };

@@ -66,71 +66,68 @@ const EmployeeInfoView: React.FC = () => {
     return (
         <SafeAreaView>
             <ScrollView>
-                <View style={styles.container}>
-                    <View style={styles.Info}>
-                        {/* <RNText style={styles.employeeTxt}>
-                            Employee Information
-                        </RNText> */}
-                        <View style={{ gap: 5 }}>
-                            <RNText style={styles.label}>
-                                {stringText.AaadharNumber}
-                            </RNText>
-                            <RNText style={styles.infoField}>
-                                {employeeInfo.aadhaar_card_no ? employeeInfo.aadhaar_card_no : "NA"}
-                            </RNText>
-                        </View>
-                        <View style={{ gap: 5 }}>
-                            <RNText style={styles.label}>
-                                {stringText.PanNumber}
-                            </RNText>
-                            <RNText style={styles.infoField}>
-                                {employeeInfo.pan_card_no ? employeeInfo.pan_card_no : "NA"}
-                            </RNText>
-                        </View>
-                        <View style={{ gap: 5 }}>
-                            <RNText style={styles.label}>
-                                {stringText.PassportNumber}
-                            </RNText>
-                            <RNText style={styles.infoField}>
-                                {employeeInfo.passport_no ? employeeInfo.passport_no : "NA"}
-                            </RNText>
-                        </View>
-                        <View style={{ gap: 5 }}>
-                            <RNText style={styles.titleText}>
-                                {stringText.PfApplicable}
-                            </RNText>
-                            <RadioButton.Group
-                                onValueChange={newValue => setPfChecked(newValue)}
-                                value={pfChecked}
-                            >
-                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                    <RadioButton value="1" disabled={true} />
-                                    <RNText style={styles.radioButton}>Yes</RNText>
-                                    <RadioButton value="0" disabled={true} />
-                                    <RNText style={styles.radioButton}>No</RNText>
-                                </View>
-                            </RadioButton.Group>
-                        </View>
-                        <View style={{ gap: 5 }}>
-                            <RNText style={styles.label}>
-                                {stringText.PfNumber}
-                            </RNText>
-                            <RNText style={styles.infoField}>
-                                {employeeInfo.pf_no ? employeeInfo.pf_no : "NA"}
-                            </RNText>
-                        </View>
-                        <View style={{ gap: 5 }}>
-                            <RNText style={styles.label}>
-                                {stringText.UanNumber}
-                            </RNText>
-                            <RNText style={styles.infoField}>
-                                {employeeInfo.uan_no ? employeeInfo.uan_no : "NA"}
-                            </RNText>
+                    <View style={styles.container}>
+                        <View style={styles.Info}>
+                            <View style={{ gap: 5 }}>
+                                <RNText style={styles.label}>
+                                    {stringText.AaadharNumber}
+                                </RNText>
+                                <RNText style={styles.infoField}>
+                                    {employeeInfo.aadhaar_card_no ? employeeInfo.aadhaar_card_no : "NA"}
+                                </RNText>
+                            </View>
+                            <View style={{ gap: 5 }}>
+                                <RNText style={styles.label}>
+                                    {stringText.PanNumber}
+                                </RNText>
+                                <RNText style={styles.infoField}>
+                                    {employeeInfo.pan_card_no ? employeeInfo.pan_card_no : "NA"}
+                                </RNText>
+                            </View>
+                            <View style={{ gap: 5 }}>
+                                <RNText style={styles.label}>
+                                    {stringText.PassportNumber}
+                                </RNText>
+                                <RNText style={styles.infoField}>
+                                    {employeeInfo.passport_no ? employeeInfo.passport_no : "NA"}
+                                </RNText>
+                            </View>
+                            <View style={{ gap: 5 }}>
+                                <RNText style={styles.titleText}>
+                                    {stringText.PfApplicable}
+                                </RNText>
+                                <RadioButton.Group
+                                    onValueChange={newValue => setPfChecked(newValue)}
+                                    value={pfChecked}
+                                >
+                                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                        <RadioButton value="1" disabled={true} />
+                                        <RNText style={styles.radioButton}>Yes</RNText>
+                                        <RadioButton value="0" disabled={true} />
+                                        <RNText style={styles.radioButton}>No</RNText>
+                                    </View>
+                                </RadioButton.Group>
+                            </View>
+                            <View style={{ gap: 5 }}>
+                                <RNText style={styles.label}>
+                                    {stringText.PfNumber}
+                                </RNText>
+                                <RNText style={styles.infoField}>
+                                    {employeeInfo.pf_no ? employeeInfo.pf_no : "NA"}
+                                </RNText>
+                            </View>
+                            <View style={{ gap: 5 }}>
+                                <RNText style={styles.label}>
+                                    {stringText.UanNumber}
+                                </RNText>
+                                <RNText style={styles.infoField}>
+                                    {employeeInfo.uan_no ? employeeInfo.uan_no : "NA"}
+                                </RNText>
+                            </View>
                         </View>
                     </View>
-                </View>
-        </ScrollView >
-        <RNActivityIndicator animating={fetching}/>
+            </ScrollView >
+            <RNActivityIndicator animating={fetching} />
         </SafeAreaView >
     )
 }

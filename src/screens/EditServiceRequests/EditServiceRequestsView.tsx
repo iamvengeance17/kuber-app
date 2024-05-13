@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import RNFS from 'react-native-fs';
 import {
     View,
-    Text,
     TextInput,
     TouchableOpacity,
     ScrollView,
@@ -27,24 +25,22 @@ import {
 import RNButton from '../../component/RNButton';
 import ServiceRequetsCommentsCard from './ServiceRequetsCommentsCard';
 import { color } from '../../utils/constants/color';
-import { ButtonGroup } from '@rneui/themed';
 import DatePicker from 'react-native-date-picker';
 import AddCommentModel from './AddCommentModel';
 import RNImage from '../../component/RNImage';
 import moment from 'moment';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
-import { useDispatch, useSelector } from 'react-redux';
-import getDRsList, {
-    dRSEmployeeData,
-    fetchDRSEmployeeData
-} from '../../services/slice/getDRsList';
 import RNActivityIndicator from '../../component/Loader';
 import DocumentPicker from 'react-native-document-picker';
 import RNTextInput from '../../component/RNTextInput';
 import { successToast } from '../../component/SuccessToast';
+import { SRFieldName } from './FieldNames';
+import { PERMISSIONS, request, check, RESULTS } from 'react-native-permissions';
+import { httpGet } from '../../utils/http';
 
 export type Props = {
     isFormValid: () => void;
+    formValidation: () => void | boolean;
     navigation: any;
     serviceData: ServiceDataTypes;
     departmentData: departmentType[];
@@ -148,6 +144,83 @@ const EditServiceRequestsView = (props: Props) => {
         setSelectedFile
     } = props;
 
+    const askForPermission = (permission: any) => {
+        request(permission).then(result => {
+            if (result === 'granted') {
+                selectDoc();
+            } else if (result === 'blocked'){
+                successToast("Access blocked")
+            } else if (result === 'denied'){
+                successToast("Permission denied")
+            } else if (result === 'unavailable'){
+                selectDoc();
+            }
+        }).catch(error => {
+            console.log("Error requesting permission:", error);
+        });
+    };
+ 
+
+
+    // const showActionSheet = () => {
+    //     if (Platform.OS === 'ios') {
+    //       Permissions.request(PERMISSIONS.IOS.PHOTO_LIBRARY).then(responsePhoto => {
+    //         if (responsePhoto === 'blocked') {
+    //           setPermissionMessage(
+    //             strings.ALLOW_PHOTO_PERMISSION_POP_UP_MESSAGE,
+    //           );
+    //           setIsCameraPermissionAlertVisible(true);
+    //         }else {
+    //           selectDoc();
+    //         }
+    //       });
+    //     } else {
+    //       if (Platform.Version >= 33) {
+    //         requestMultiple([
+    //           Platform.Version >= 33
+    //             ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES
+    //             : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
+    //         ]).then((statuses) => {
+    //           const mediaStatus =
+    //             statuses[
+    //               Platform.Version >= 33
+    //                 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES
+    //                 : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE
+    //             ];
+    //           if (
+    //             mediaStatus === RESULTS.BLOCKED
+    //           ) {
+    //            setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
+    //            setIsCameraPermissionAlertVisible(true);
+    //           } else if (mediaStatus === RESULTS.DENIED) {
+    //              setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
+    //              setIsCameraPermissionAlertVisible(true);
+    //           }else if (mediaStatus === RESULTS.UNAVAILABLE) {
+    //              setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
+    //              setIsCameraPermissionAlertVisible(true);
+    //          }else {
+    //             selectDoc();
+    //           }
+    //         });
+    //       }else{
+    //       PermissionsAndroid.requestMultiple([
+    //         PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
+    //       ]).then(result => {
+    //         if (
+    //           result['android.permission.READ_EXTERNAL_STORAGE'] ===
+    //           'never_ask_again' ||
+    //           result['android.permission.READ_EXTERNAL_STORAGE'] === 'denied'
+    //         ) {
+    //           setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE);
+    //           setIsCameraPermissionAlertVisible(true);
+    //         } else {
+    //           selectDoc();
+    //         }
+    //       });
+    //     }
+    //   }
+    // };
+
     const selectDoc = async () => {
         try {
             const doc = await DocumentPicker.pick({
@@ -159,6 +232,7 @@ const EditServiceRequestsView = (props: Props) => {
                 ]
             });
             if (doc) {
+                props.formValidation(SRFieldName.File, doc);
                 if (doc[0] && doc[0].size && doc[0].size > 1024 * 1024) {
                     successToast("File size should be less than 1 MB.")
                 }
@@ -188,8 +262,7 @@ const EditServiceRequestsView = (props: Props) => {
             else console.log(err);
         }
     };
-
-    const dispatch = useDispatch();
+    const [Fetching, setFetching] = useState(fetching);
 
     const [checked, setChecked] = React.useState('self');
     useEffect(() => {
@@ -220,31 +293,44 @@ const EditServiceRequestsView = (props: Props) => {
         setServiceDataInput({ ...serviceDataInput, leaveFor: 1 });
         setChecked('self');
     };
-    const removingError = () => {
-        // setError([]);
-    };
+    
+    const [test, setTest ] = useState<boolean>(false);
+    useEffect(()=>{
+        httpGet(`users/drs-list`)
+            .then((response: any) => {
+                const drData = JSON.parse(response)?.data;                
+                if (serviceData.id !== null) {
+        setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
+        setChecked('drs');
+    }
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked();
+                } else {
+                    errorHandlerClicked();
+                }
+            });
+    },[test])
     const handelChangeStatusToDRs = () => {
-        dispatch(fetchDRSEmployeeData(`users/drs-list`) as any);
-        if (serviceData.id !== null) {
-            setServiceDataInput({ ...serviceDataInput, leaveFor: 0 });
-            setChecked('drs');
-        }
+        setTest(!test);
     };
     const formatDate = (inputDate: string) => {
         const date = new Date(inputDate);
-      
         const day = date.getUTCDate();
         const month = date.getUTCMonth() + 1;
         const year = date.getUTCFullYear();
-      
         const formattedDay = day < 10 ? `0${day}` : day;
         const formattedMonth = month < 10 ? `0${month}` : month;
-      
         const formattedDate = `${formattedDay}/${formattedMonth}/${year}`;
-      
         return formattedDate;
-      }
-    const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
+    }
+    // const { isLoading, error, drsEmployeeData } = useSelector(dRSEmployeeData);
     const [drsList, setDrsList] = useState<any>([]);
 
     const [drsEmpSelected, setEmpdrsSelected] = useState({
@@ -255,25 +341,42 @@ const EditServiceRequestsView = (props: Props) => {
     const [employeeError, SetEmployeeError] = useState<boolean>(false);
     const [projecGroupError, setProjectGroupError] = useState<boolean>(false);
     useEffect(() => {
-        if (drsEmployeeData) {
+        httpGet(`users/drs-list`)
+            .then((response: any) => {
+                const drsEmployeeData = JSON.parse(response)?.data;
+
+        if (drsEmployeeData) {            
             setDrsList(
                 drsEmployeeData?.DRs?.map((item: any) => ({
                     label: item.employeeName,
                     value: item.userId
                 }))
             );
-        }
-        if (serviceData.leaveDates) {
-            drsEmployeeData?.DRs?.map((item: any) => {
-                if (item.userId === serviceData.leaveDates.id_employee) {
-                    setEmpdrsSelected({
-                        label: item.employeeName,
-                        value: item.userId
-                    });
+            }
+            if (serviceData.leaveDates) {
+                drsEmployeeData?.DRs?.map((item: any) => {
+                    if (item.userId === serviceData.leaveDates.id_employee) {
+                        setEmpdrsSelected({
+                            label: item.employeeName,
+                            value: item.userId
+                        });
+                    }
+                });
+            }
+        })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked();
+                } else {
+                    errorHandlerClicked();
                 }
             });
-        }
-    }, [drsEmployeeData]);
+    }, [checked]);
 
     const handelChangeDREmployee = (item: any) => {
         if (checked == 'drs') {
@@ -359,7 +462,6 @@ const EditServiceRequestsView = (props: Props) => {
                                         department: item.value,
                                         issues: ''
                                     });
-                                removingError();
                             }}
                         />
                         {errors.department && (
@@ -380,9 +482,9 @@ const EditServiceRequestsView = (props: Props) => {
                             ]}
                             data={requestTypeDataFromDB}
                             placeholderStyle={{ color: color.BLACK }}
-                            itemTextStyle={{ color: color.BLACK,}}
+                            itemTextStyle={{ color: color.BLACK, }}
                             selectedTextStyle={{ color: color.BLACK }}
-                            selectedTextProps={{numberOfLines:1}}
+                            selectedTextProps={{ numberOfLines: 1 }}
                             maxHeight={600}
                             labelField="label"
                             valueField="value"
@@ -403,16 +505,17 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         issues: item.value
                                     });
-                                removingError();
+                                props.formValidation(SRFieldName.Issue, item);
                                 if (
                                     item?.value?.id == '80' &&
                                     department?.value?.id == '3'
                                 ) {
-                                    dispatch(
-                                        fetchDRSEmployeeData(
-                                            `users/drs-list`
-                                        ) as any
-                                    );
+                                    // dispatch(
+                                    //     fetchDRSEmployeeData(
+                                    //         `users/drs-list`
+                                    //     ) as any
+                                    // );
+                                    handelChangeStatusToDRs()
                                 }
                             }}
                         />
@@ -423,7 +526,8 @@ const EditServiceRequestsView = (props: Props) => {
                         )}
                     </View>
 
-                    {requestType?.value?.id == '80' &&
+                    {
+                    requestType?.value?.id == '80' &&
                         department?.value?.id == '3' &&
                         drsList.length > 0 ? (
                         <>
@@ -510,9 +614,9 @@ const EditServiceRequestsView = (props: Props) => {
                                     </TouchableOpacity>
                                 </View>
 
-                                {isLoading ? (
+                                {fetching ? (
                                     <RNActivityIndicator
-                                        animating={isLoading}
+                                        animating={fetching}
                                     />
                                 ) : (
                                     checked === 'drs' &&
@@ -520,8 +624,8 @@ const EditServiceRequestsView = (props: Props) => {
                                         <>
 
                                             <RNText style={styles.titleText}>
-                                                DR's List<RNText style={styles.importantSign}>*
-                                                </RNText>
+                                                DR's List
+                                                <RNText style={styles.importantSign}>*</RNText>
                                             </RNText>
 
 
@@ -568,6 +672,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 <RNText
                                                     style={styles.errorText}
                                                 >
+                                                    {errors.DRName}
                                                     Please Select Employee
                                                 </RNText>
                                             )}
@@ -576,7 +681,8 @@ const EditServiceRequestsView = (props: Props) => {
                                 )}
                             </View>
                         </>
-                    ) : null}
+                    ) : null
+                    }
 
                     {requestType?.value?.id == '80' &&
                         department?.value?.id == '3' ? (
@@ -593,11 +699,11 @@ const EditServiceRequestsView = (props: Props) => {
                                             </RNText>
                                         </RNText>
                                         <TouchableOpacity
-                                            onPress={() =>
+                                            onPress={() => {
                                                 serviceData.id
                                                     ? ''
-                                                    : setStartDateOpen(true)
-                                            }
+                                                    : setStartDateOpen(true);
+                                            }}
                                             style={[
                                                 styles.datePickerWrapper,
                                                 {
@@ -619,10 +725,10 @@ const EditServiceRequestsView = (props: Props) => {
                                                     styles.inputText,
                                                     {
                                                         borderColor:
-                                                            errors.leaveDates
+                                                            errors.startLeaveDates
                                                                 ? color.DARK_RED
                                                                 : color.GREY_COLOR,
-                                                        color: errors.leaveDates
+                                                        color: errors.startLeaveDates
                                                             ? color.DARK_RED
                                                             : color.GREY_COLOR
                                                     }
@@ -644,11 +750,11 @@ const EditServiceRequestsView = (props: Props) => {
                                             </RNText>
                                         </RNText>
                                         <TouchableOpacity
-                                            onPress={() =>
+                                            onPress={() => {
                                                 serviceData.id
                                                     ? ''
                                                     : setEndDateOpen(true)
-                                            }
+                                            }}
                                             style={[
                                                 styles.datePickerWrapper,
                                                 {
@@ -670,10 +776,10 @@ const EditServiceRequestsView = (props: Props) => {
                                                     styles.inputText,
                                                     {
                                                         borderColor:
-                                                            errors.leaveDates
+                                                            errors.startLeaveDates
                                                                 ? color.DARK_RED
                                                                 : color.GREY_COLOR,
-                                                        color: errors.leaveDates
+                                                        color: errors.startLeaveDates
                                                             ? color.DARK_RED
                                                             : color.GREY_COLOR
                                                     }
@@ -687,9 +793,9 @@ const EditServiceRequestsView = (props: Props) => {
                                     </View>
                                 </View>
 
-                                {errors.leaveDates && (
+                                {errors.startLeaveDates && (
                                     <RNText style={styles.errorText}>
-                                        {errors.leaveDates}
+                                        {errors.startLeaveDates}
                                     </RNText>
                                 )}
 
@@ -700,6 +806,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     onConfirm={(date) => {
                                         setStartDateOpen(false);
                                         setStartDate(date);
+                                         props.formValidation(SRFieldName.StartLeaveDates, date)
                                         // setServiceDataInput({
                                         //     ...serviceDataInput,
                                         //     leaveDates: {
@@ -720,7 +827,8 @@ const EditServiceRequestsView = (props: Props) => {
                                     onConfirm={(date) => {
                                         setEndDateOpen(false);
                                         setEndDate(date);
-                                        // setServiceDataInput({
+                                         props.formValidation(SRFieldName.EndLeaveDates, date)
+                                         // setServiceDataInput({
                                         //     ...serviceDataInput,
                                         //     leaveDates: {
                                         //         ...serviceDataInput.leaveDates,
@@ -745,9 +853,11 @@ const EditServiceRequestsView = (props: Props) => {
                         <TextInput
                             style={[
                                 styles.titleTextInput,
-                                {  opacity: serviceData.title ? 0.5 : 1,
+                                {
+                                    opacity: serviceData.title ? 0.5 : 1,
                                     minHeight: 40,
-                                    paddingTop: 10 }
+                                    paddingTop: 10
+                                }
                             ]}
                             placeholder={stringText.EnterTitle}
                             multiline={true}
@@ -758,6 +868,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     : serviceDataInput.title
                             }
                             onChangeText={(e) => {
+
                                 serviceData.id
                                     ? setServiceData({
                                         ...serviceData,
@@ -767,8 +878,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         title: e
                                     });
-
-                                removingError();
+                                props.formValidation(SRFieldName.Title, e)
                             }}
                         />
                         {errors.title && (
@@ -803,7 +913,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         ...serviceDataInput,
                                         description: e
                                     });
-                                removingError();
+                                props.formValidation(SRFieldName.Description, e)
                             }}
                             editable={serviceData.description ? false : true}
                             inputValue={
@@ -857,8 +967,8 @@ const EditServiceRequestsView = (props: Props) => {
                                             opacity: serviceData.project_group
                                                 ? 0.5
                                                 : 1,
-                                                minHeight: 40,
-                                                paddingTop: 10
+                                            minHeight: 40,
+                                            paddingTop: 10
                                         }
                                     ]}
                                     placeholder={stringText.ProjectGroupEmail}
@@ -873,7 +983,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 ...serviceDataInput,
                                                 project_group: e
                                             });
-                                        removingError();
+                                        props.formValidation(SRFieldName.Project_group, e)
                                     }}
                                     editable={serviceData.id ? false : true}
                                     value={
@@ -922,7 +1032,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                 ...serviceDataInput,
                                                 amount: e
                                             });
-                                        removingError();
+                                        props.formValidation(SRFieldName.Amount, e)
                                     }}
                                     editable={serviceData.id ? false : true}
                                     value={
@@ -959,7 +1069,15 @@ const EditServiceRequestsView = (props: Props) => {
                             disable={serviceData.id ? true : false}
                             placeholder={stringText.Priority}
                             value={priority}
-                            onChange={handleChange}
+                            onChange={(e) => {
+
+                                setPriority(e);
+                                setServiceDataInput({
+                                    ...serviceDataInput,
+                                    priority: e.value
+                                });
+                                props.formValidation(SRFieldName.Priority, e);
+                            }}
                         />
                         {errors.priority && (
                             <RNText style={styles.errorText}>
@@ -1000,13 +1118,23 @@ const EditServiceRequestsView = (props: Props) => {
                             </RNText>
                             <View
                                 style={{
-                                    flexDirection: 'column',
+                                    flexDirection: serviceData.id ? 'row' : 'column',
                                     columnGap: 20,
-                                    gap: 10
+                                    gap: 10,
+
                                 }}
                             >
                                 <TouchableOpacity
-                                    onPress={selectDoc}
+                                    onPress={() => {
+                                        if (Platform.OS == 'ios') {
+                                            askForPermission(PERMISSIONS.IOS.MEDIA_LIBRARY)
+                                        } else {
+                                            console.log("skjbcjkdnckjnkjd");
+                                            
+                                            askForPermission(PERMISSIONS.ANDROID.READ_MEDIA_IMAGES)
+                                        }
+                                    }}
+
                                     style={{
                                         borderWidth: 1,
                                         borderRadius: 20,
@@ -1024,10 +1152,11 @@ const EditServiceRequestsView = (props: Props) => {
                                     </RNText>
                                 </TouchableOpacity>
                                 {serviceData.id ? (
-                                    <RNText>
-                                        {serviceData.file_paths
-                                            ? serviceData.file_paths
-                                            : '---'}
+                                    <RNText style={{ paddingTop: serviceData.id ? 20 : 0 }}>
+                                        {
+                                            serviceData.id ? '---' :
+                                                serviceData.file_paths
+                                        }
                                     </RNText>
                                 ) : (
                                     <RNText style={{ paddingLeft: 10 }}>
@@ -1061,7 +1190,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         handelSave(serviceDataInput);
                                         successToast(
                                             'Successfully created the Service Request.');
-                                            
+
                                     } else {
                                         SetEmployeeError(true);
                                     }
@@ -1069,7 +1198,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     handelSave(serviceDataInput);
                                     successToast(
                                         'Successfully created the Service Request.');
-                                  
+
                                 }
                             }}
                             style={styles.createButton}
@@ -1116,7 +1245,7 @@ const EditServiceRequestsView = (props: Props) => {
                     </View>
                 )}
                 {
-                    serviceData.srId ? <View/>:<View style={{height:100}}/>
+                    serviceData.srId ? <View /> : <View style={{ height: 100 }} />
                 }
             </ScrollView>
             <AddCommentModel
@@ -1133,7 +1262,7 @@ const EditServiceRequestsView = (props: Props) => {
                 visible={errorHandlerVisibility}
             />
             <Spinner animating={fetching} />
-        </SafeAreaView>
+        </SafeAreaView >
     );
 };
 

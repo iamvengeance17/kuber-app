@@ -105,7 +105,8 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         backgroundColor: color.DARK_BLUE,
         width: "45%",
-        height: 40,
+        // height: 40,
+        paddingVertical:2,
         borderRadius: 10,
         borderColor: color.DARK_BLUE
     },
@@ -119,8 +120,19 @@ const styles = StyleSheet.create({
         marginTop: 10,
         borderWidth: 2,
         backgroundColor: color.WHITE,
-        width: "35%",
-        height: 40,
+        paddingHorizontal:20,
+        paddingVertical:2,
+        // height: 40,
+        borderRadius: 10,
+        borderColor: color.DARK_BLUE
+    },
+    cancelBtn:{
+        marginTop: 10,
+        borderWidth: 2,
+        backgroundColor: color.WHITE,
+        width: "45%",
+        paddingVertical:2,
+        // height: 40,
         borderRadius: 10,
         borderColor: color.DARK_BLUE
     },

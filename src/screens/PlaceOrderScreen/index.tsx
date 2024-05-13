@@ -4,8 +4,6 @@ import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import PlaceOrderView from './PlaceOrderView';
 import { stringText } from '../../utils/constants/stringsText';
-import { useDispatch, useSelector } from "react-redux";
-import { postFoodOrderData, userFoodOrderData } from '../../services/slice/foodOrderSlice';
 
 type Props = {
     navigation: any;
@@ -13,10 +11,6 @@ type Props = {
 };
 
 const PlaceOrder = (props: Props) => {
-
-    const dispatch = useDispatch()
-    const { isLoading, error, foodOrderData } = useSelector(userFoodOrderData)
-
     const { navigation } = props;
     const [food, setFood] = useState<string>('');
     const [loader, setLoader] = useState<boolean>(false);
@@ -40,22 +34,23 @@ const PlaceOrder = (props: Props) => {
         GoToOrder();
     }, []);
 
-    useEffect(() => {
-        setFood(foodOrderData?.file_name);
-        setOrderstatusCompleted(
-            foodOrderData?.status
-        );
-        setLoader(isLoading);
-    }, [foodOrderData,isLoading])
+    // useEffect(() => {
+    //     setFood(foodOrderData?.file_name);
+    //     setOrderstatusCompleted(
+    //         foodOrderData?.status
+    //     );
+    //     setLoader(isLoading);
+    // }, [foodOrderData,isLoading])
 
-    useEffect(()=>{
-        if (error){
-            errorHandlerClicked(true,error?.message)
-        }
-    },[error])
+    // useEffect(()=>{
+    //     if (error){
+    //         errorHandlerClicked(true,error?.message)
+    //     }
+    // },[error])
 
     const GoToOrder = () => {
         setLoader(true);
+        setFood("");
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
             timeout: 60000
@@ -67,35 +62,35 @@ const PlaceOrder = (props: Props) => {
                     latitude: `${location?.latitude}`,
                     longitude: `${location?.longitude}`
                 };
-                dispatch(postFoodOrderData({ url: '/generate_food_qr', data: payload }) as any)
-            //     httpPost('/generate_food_qr', payload)
-            //         .then(async (response: any) => {
-            //             setFood(JSON.parse(response)?.data?.file_name);
-            //             setOrderstatusCompleted(
-            //                 JSON.parse(response)?.data?.status
-            //             );
-            //             setLoader(false);
-            //         })
-            //         .catch((err) => {
-            //             setLoader(false);
-            //             if (
-            //                 err?.response?.data?.message !== undefined &&
-            //                 err?.response?.data?.message !== null &&
-            //                 err?.response?.data?.message !== ''
-            //             ) {
-            //                 errorHandlerClicked(
-            //                     true,
-            //                     err?.response?.data?.message
-            //                 );
-            //             } else {
-            //                 errorHandlerClicked(
-            //                     true,
-            //                     `${stringText.SomethingWentwrong}`
-            //                 );
-            //             }
-            //             setIsblurQRcode(true);
-            //         });
-            //     return location;
+                // dispatch(postFoodOrderData({ url: '/generate_food_qr', data: payload }) as any)
+                httpPost('/generate_food_qr', payload)
+                    .then(async (response: any) => {
+                        setFood(JSON.parse(response)?.data?.file_name);
+                        setOrderstatusCompleted(
+                            JSON.parse(response)?.data?.status
+                        );
+                        setLoader(false);
+                    })
+                    .catch((err) => {
+                        setLoader(false);
+                        if (
+                            err?.response?.data?.message !== undefined &&
+                            err?.response?.data?.message !== null &&
+                            err?.response?.data?.message !== ''
+                        ) {
+                            errorHandlerClicked(
+                                true,
+                                err?.response?.data?.message
+                            );
+                        } else {
+                            errorHandlerClicked(
+                                true,
+                                `${stringText.SomethingWentwrong}`
+                            );
+                        }
+                        setIsblurQRcode(true);
+                    });
+                return location;
             })
             .catch(() => {
                 setLoader(false);

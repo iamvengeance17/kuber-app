@@ -4,21 +4,14 @@ import moment from 'moment';
 import FoodView from './FoodView';
 import { stringText } from '../../utils/constants/stringsText';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
-import { useDispatch, useSelector } from "react-redux";
-import { fetchFoodMenuData, foodMenuData } from '../../services/slice/foodslice';
 import RNActivityIndicator from '../../component/Loader';
 import { SafeAreaView } from 'react-native';
-
 
 export type Props = {
     navigation: any
 }
 
 const FoodScreen = (props: Props) => {
-
-    const dispatch = useDispatch();
-    const { isLoading, error, foodMenu } = useSelector(foodMenuData)
-
     const { navigation } = props;
     const [fetching, setFetching] = useState<boolean>(false);
     const [datalunch, setDataLunch] = useState<Array<any>>([]);
@@ -26,8 +19,6 @@ const FoodScreen = (props: Props) => {
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [dateArray, setDateArray] = useState<Date>(new Date());
-
-    let ListviewRef;
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -38,83 +29,45 @@ const FoodScreen = (props: Props) => {
     };
 
     useEffect(() => {
-        if (foodMenu) {
-            const LunchData =foodMenu[0]?.menu_launch.split(',');
-            const trimedLunchData = LunchData?.map((strLunch: string) => strLunch.trim() );
-            const DinnerData = foodMenu[0]?.menu_dinner?.split(',');
-            const trimedDinnerData = DinnerData?.map((strDinner: string) => strDinner.trim());
-            setDataLunch(trimedLunchData);
-            setDataDinner(trimedDinnerData);        
-            setFetching(isLoading);
-        }
-    }, [foodMenu,isLoading]);
-    useEffect(()=>{
-        if (error){
-            errorHandlerClicked(true,error?.message)
-        }
-    },[error])
-    
-    useEffect(() => {
-        // setFetching(true);
-        if (dateArray !== undefined) {
-            dispatch(fetchFoodMenuData(`/food_menu?from_date=${moment(dateArray).format('YYYY-MM-DD')}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`) as any)
-            // httpGet(
-            //     `/food_menu?from_date=${moment(dateArray).format(
-            //         'YYYY-MM-DD'
-            //     )}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`
-            // )
-            //     .then((response: any) => {
-            //         const LunchData =
-            //             JSON.parse(response)?.data?.[0]?.menu_launch.split(',');
-
-            //         const trimedLunchData = LunchData?.map((strLunch: string) =>
-            //             strLunch.trim()
-            //         );
-
-            //      const DinnerData = JSON.parse(response)?.data?.[0]?.menu_dinner?.split(',');
-
-            //      const trimedDinnerData = DinnerData?.map(
-            //          (strDinner: string) => strDinner.trim()
-            //                      );
-
-            //         setDataLunch(trimedLunchData);
-            //         setDataDinner(trimedDinnerData);
-            //         setFetching(false);
-            //     })
-            //     .catch((err) => {
-            //         setFetching(false);
-            //         if (
-            //             err?.response?.data?.message !== undefined &&
-            //             err?.response?.data?.message !== null &&
-            //             err?.response?.data?.message !== ''
-            //         ) {
-            //             errorHandlerClicked(true, err?.response?.data?.message);
-            //         } else {
-            //             errorHandlerClicked(
-            //                 true,
-            //                 `${stringText.SomethingWentwrong}`
-            //             );
-            //             }
-            //         });
-        }
+        loadData();
     }, [dateArray]);
+
+    const loadData = () => {
+        setFetching(true);
+        const url = `/food_menu?from_date=${moment(dateArray).format('YYYY-MM-DD')}&to_date=${moment(dateArray).format('YYYY-MM-DD')}`;
+        httpGet(url)
+            .then((response: any) => {
+                const data = JSON.parse(response)?.data;
+                if (data) {
+                    const LunchData = data[0]?.menu_launch.split(',');
+                    const trimedLunchData = LunchData?.map((strLunch: string) => strLunch.trim());
+                    const DinnerData = data[0]?.menu_dinner?.split(',');
+                    const trimedDinnerData = DinnerData?.map((strDinner: string) => strDinner.trim());
+                    setDataLunch(trimedLunchData);
+                    setDataDinner(trimedDinnerData);
+                }
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                errorHandlerClicked(true, err?.response?.data?.message || stringText.SomethingWentwrong);
+            });
+    };
 
     const GoToOrder = () => {
         navigation.navigate(navigationStringText.DinnerOrder);
     };
 
     const dayIncreament = () => {
-        var dataI = dateArray;
-        var i = dataI.valueOf() + 86400000;
-        dataI = new Date(i);
-        setDateArray(dataI);
+        const nextDay = new Date(dateArray);
+        nextDay.setDate(nextDay.getDate() + 1);
+        setDateArray(nextDay);
     };
 
     const dayDecreament = () => {
-        var dataI = dateArray;
-        var i = dataI.valueOf() - 86400000;
-        dataI = new Date(i);
-        setDateArray(dataI);
+        const prevDay = new Date(dateArray);
+        prevDay.setDate(prevDay.getDate() - 1);
+        setDateArray(prevDay);
     };
 
     const dateArraySplit = dateArray?.toDateString()?.split(' ');
@@ -170,22 +123,22 @@ const FoodScreen = (props: Props) => {
     };
 
     return (
-        <SafeAreaView style={{flex:1}}>
-                <FoodView
-                    dateArray={dateArray}
-                    dayDecreament={dayDecreament}
-                    getFullDayName={getFullDayName}
-                    dateArraySplit={dateArraySplit}
-                    getFullMonthName={getFullMonthName}
-                    dayIncreament={dayIncreament}
-                    datalunch={datalunch}
-                    dataDinner={dataDinner}
-                    fetching={fetching}
-                    GoToOrder={GoToOrder}
-                    errorHandlerVisibility={errorHandlerVisibility}
-                    errorHandlerMessage={errorHandlerMessage}
-                    errorHandlerClicked={errorHandlerClicked}
-                />
+        <SafeAreaView style={{ flex: 1 }}>
+            <FoodView
+                dateArray={dateArray}
+                dayDecreament={dayDecreament}
+                getFullDayName={getFullDayName}
+                dateArraySplit={dateArraySplit}
+                getFullMonthName={getFullMonthName}
+                dayIncreament={dayIncreament}
+                datalunch={datalunch}
+                dataDinner={dataDinner}
+                fetching={fetching}
+                GoToOrder={GoToOrder}
+                errorHandlerVisibility={errorHandlerVisibility}
+                errorHandlerMessage={errorHandlerMessage}
+                errorHandlerClicked={errorHandlerClicked}
+            />
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );

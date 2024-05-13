@@ -9,6 +9,7 @@ import moment from 'moment';
 import config from '../../utils/config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { successToast } from '../../component/SuccessToast';
+import { SRFieldName } from './FieldNames';
 
 export type Props = {
     navigation: any;
@@ -84,11 +85,11 @@ const priorityData = [
 ];
 
 const statusData = [
-    { label: "Open", value: 1 },
-    { label: "In progress", value: 2 },
+    { label: 'Open', value: 1 },
+    { label: 'In progress', value: 2 },
     { label: "Won't fix", value: 4 },
-    { label: "Closed", value: 5 },
-    { label: "Re-open", value: 6 }
+    { label: 'Closed', value: 5 },
+    { label: 'Re-open', value: 6 }
 ];
 
 const EditServiceRequests = (props: Props) => {
@@ -106,7 +107,7 @@ const EditServiceRequests = (props: Props) => {
         title: '',
         description: '',
         priority: 0,
-        status: 0,
+        status: 1,
         project_group: '',
         id_issue_type: 0,
         amount: null,
@@ -145,7 +146,7 @@ const EditServiceRequests = (props: Props) => {
         title: '',
         description: '',
         priority: 0,
-        status: 0,
+        status: 1,
         project_group: '',
         id_issue_type: 0,
         amount: null,
@@ -216,7 +217,7 @@ const EditServiceRequests = (props: Props) => {
     );
 
     const requestTypeDataFromDB = requestTypeData.map((item: requestType) => ({
-        label: item.title?.replace(/\n/g,''),
+        label: item.title?.replace(/\n/g, ''),
         value: item
     }));
 
@@ -335,8 +336,6 @@ const EditServiceRequests = (props: Props) => {
         });
     }, [startDate, endDate]);
 
-
-
     const handelUpdateServiceData = (
         name: string,
         value: string | number | object
@@ -380,7 +379,164 @@ const EditServiceRequests = (props: Props) => {
             return 'Just now';
         }
     }
+    const formValidation = (type: any, data?: any) => {   
+        let isValid = true;
+        const newErrors: any = errors;
+        switch (type) {
+            case SRFieldName.Department:
+                if (!data) {
+                    newErrors[SRFieldName.Department] = `Please select Department`;
+                    isValid = false;
+                } else {
+                    newErrors[SRFieldName.Department] = '';
+                }
+                setErrors(newErrors);
+                break;
+            case SRFieldName.Issue:
+                if (!data) {
+                    newErrors[SRFieldName.Issue] = `Please select Request Type`;
+                    isValid = false;
+                } else {
+                    newErrors[SRFieldName.Issue] = '';
+                }
+                setErrors(newErrors);
+                break;
 
+            case SRFieldName.Priority:
+                if (!data) {
+                    newErrors[SRFieldName.Priority] = `Please select Priority`;
+                    isValid = false;
+                }
+                else {
+                    newErrors[SRFieldName.Priority] = '';
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.Title:
+
+                if (!data) {
+                    newErrors[SRFieldName.Title] = `Please enter the title`;
+                    isValid = false;
+
+                } else {
+                    const regex = /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
+                    const isValidFormat = regex.test(data);
+                    const startsWithSpace = /^\s/.test(data);
+                    if (!isValidFormat) {
+                        newErrors[SRFieldName.Title] = 'Title must contain only strings and numbers.';
+                        isValid = false;
+                    } else if (startsWithSpace) {
+                        newErrors[SRFieldName.Title] = 'Title should not start with empty spaces.';
+                        isValid = false;
+
+                    } else {
+                        newErrors[SRFieldName.Title] = '';
+                    }
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.Description:
+                if (!data) {
+                    newErrors[SRFieldName.Description] = `Please enter the description`;
+                    isValid = false;
+                } else {
+                    const regex = /^[a-zA-Z0-9\s@.]+$/;
+                    const isValidFormat = regex.test(data);
+                    const startsWithSpace = /^\s/.test(data);
+
+                    if (startsWithSpace) {
+                        newErrors[SRFieldName.Description] =
+                            'Description should not start with empty spaces.';
+                        isValid = false;
+                    } else {
+                        newErrors[SRFieldName.Description] = '';
+                    }
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.StartLeaveDates:
+            case SRFieldName.EndLeaveDates:
+                const startDateCase = new Date(type==SRFieldName.StartLeaveDates ? data : startDate);
+                const endDateCase = new Date(type==SRFieldName.EndLeaveDates ? data : endDate);
+                const today = new Date();
+                if (
+                    startDateCase.toISOString() < today.toISOString() &&
+                    startDateCase.toDateString() !== today.toDateString()
+                ) {
+                    newErrors[SRFieldName.StartLeaveDates] = 'Start date must be a future date';
+                    isValid = false;
+                }else if (endDateCase < startDateCase) {
+                    newErrors[SRFieldName.StartLeaveDates] = 'End date cannot be smaller than the start date';
+                    isValid = false;
+                }else{
+                    newErrors[SRFieldName.StartLeaveDates] = '';
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.Project_group:
+                if (
+                    requestType?.value?.id == '80' &&
+                    department?.value?.id == '3'
+                ) {
+                    if (!data) {
+                        newErrors[SRFieldName.Project_group] = `Please enter the Project Group`;
+                        isValid = false;
+                    } else {
+                        const regex = /^\s*[^,\s@]+@[^\s@]+\.[^\s@]+(?:\s*,\s*[^,\s@]+@[^\s@]+\.[^\s@]+)*\s*$/;
+                        const isValidFormat = regex.test(data);
+                        const startsWithSpace = /^\s/.test(data);
+                        if (!isValidFormat) {
+                            newErrors[SRFieldName.Project_group] = 'Please enter valid email address.';
+                            isValid = false;
+                        } else if (startsWithSpace) {
+                            newErrors[SRFieldName.Project_group] = 'Project group should not start with empty spaces.';
+                            isValid = false;
+                        } else {
+                            newErrors[SRFieldName.Project_group] = '';
+                        }
+                    }
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.File:
+                if (
+                    (requestType?.value?.id == '34' && department?.value.id == '4') ||
+                    (requestType?.value?.id == '89' && department?.value.id == '11')
+                ) {
+                    if (!data) {
+                        newErrors[SRFieldName.File] = `Please select the File`;
+                        isValid = false;
+                    } else {
+                        newErrors[SRFieldName.File] = '';
+                    }
+                }
+                setErrors(newErrors);
+                break;
+
+            case SRFieldName.Amount:
+                if (requestType?.value?.id == 34 && department?.value.id == 4) {
+                    const startsWithSpace = /^\s/.test(data);
+                    if (startsWithSpace) {
+                        newErrors[SRFieldName.Amount] = 'Amount should not start with empty spaces.';
+                        isValid = false;
+                    } else {
+                        newErrors[SRFieldName.Amount] = '';
+                    }
+                } else {
+                    newErrors[SRFieldName.Amount] = '';
+                }
+                setErrors(newErrors);
+                break;
+            default:
+                break;
+        }
+        return isValid;
+    }
     const isFormValid = (data: any) => {
         const requiredFields = [
             { field: 'department', label: 'Department' },
@@ -425,19 +581,23 @@ const EditServiceRequests = (props: Props) => {
                     (requestType?.value?.id == '89' &&
                         department?.value.id == '11')
                 ) {
-                    newErrors[field] = `Please select the ${label}`;
+                    newErrors[field] = `Please ${field === 'title' || field === 'description' || field === 'amount' ? 'enter' : 'select'} the ${label}`;
                     isValid = false;
-                } else if(field==='title' || field === 'description'){
-                    newErrors[field]= `Please enter the ${label}`;
-
-                }else {
+                } else if (field === 'title' || field === 'description' || field === 'project_group') {
+                    newErrors[field] = `Please enter the ${label}`;
+                    isValid = false;
+                } else {
                     newErrors[field] = `Please select the ${label}`;
                     isValid = false;
                 }
             }
-
+            if (field === 'issues' && !data[field].id) {
+                newErrors[field] = `Please select Request Type`;
+                isValid = false;
+            }
             if (field === 'title' && data[field]) {
-                const regex = /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
+                const regex =
+                    /^[a-zA-Z0-9\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]+$/;
                 const isValidFormat = regex.test(data[field]);
                 const startsWithSpace = /^\s/.test(data[field]);
 
@@ -464,10 +624,7 @@ const EditServiceRequests = (props: Props) => {
                 }
             }
 
-            if (field === 'issues' && !data[field].id) {
-                newErrors[field] = `Please select Request Type`;
-                isValid = false;
-            }
+
             if (field === 'leaveDates') {
                 const { leave_start_date, leave_end_date } = data[field];
                 const startDate = new Date(leave_start_date);
@@ -497,8 +654,7 @@ const EditServiceRequests = (props: Props) => {
                     const isValidFormat = regex.test(data[field]);
                     const startsWithSpace = /^\s/.test(data[field]);
                     if (!isValidFormat) {
-                        newErrors[field] =
-                            'Please enter valid email address.';
+                        newErrors[field] = 'Please enter valid email address.';
                         isValid = false;
                     } else if (startsWithSpace) {
                         newErrors[field] =
@@ -550,7 +706,6 @@ const EditServiceRequests = (props: Props) => {
             amount: serviceDataInput.amount,
             file: serviceDataInput.file
         });
-
         setFetching(true);
         if (requestType?.value?.id == '34' && department?.value.id == '4') {
             const formData = new FormData();
@@ -610,6 +765,7 @@ const EditServiceRequests = (props: Props) => {
             );
         } else {
             try {
+
                 await httpPost(`/service-requests`, {
                     id_department: serviceDataInput.department.id,
                     priority: serviceDataInput.priority,
@@ -693,8 +849,7 @@ const EditServiceRequests = (props: Props) => {
             request_status: serviceData.status
         })
             .then((res) => {
-                successToast(
-                     'Comment Added Successfully');
+                successToast('Comment Added Successfully');
                 setComment('');
                 getSrDataById(srId);
             })
@@ -716,6 +871,7 @@ const EditServiceRequests = (props: Props) => {
         <EditServiceRequestsView
             setError={setErrors}
             isFormValid={isFormValid}
+            formValidation={formValidation}
             navigation={navigation}
             errorHandlerClicked={errorHandlerClicked}
             setServiceData={setServiceData}
@@ -774,4 +930,3 @@ function dispatch(arg0: any) {
 function fetchDRSEmployeeData(arg0: string): any {
     throw new Error('Function not implemented.');
 }
-

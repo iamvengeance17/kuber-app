@@ -32,7 +32,13 @@ const styles = StyleSheet.create({
     logOut: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center'
+        justifyContent: 'center',
+        marginBottom: 20
+    },
+    drawerText: {
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        paddingLeft:16
     },
     logOutText: {
         color: color.DARK_RED,

@@ -24,6 +24,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         backgroundColor: color.WHITE,
         margin:5,
+        paddingVertical:10,
         marginHorizontal:15,
         borderRadius:10
     },
@@ -60,7 +61,8 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: color.BLACK,
         fontStyle: 'italic',
-        margin:2
+        margin:2,
+        width:'90%'
     },
     iconDetailsWrapper: {
         flexDirection: 'row',
@@ -70,7 +72,8 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: color.BLACK,
         fontStyle: 'italic',
-        marginLeft:5
+        marginLeft:5,
+        width:'85%'
     },
     titleText: {
         fontSize: 16,

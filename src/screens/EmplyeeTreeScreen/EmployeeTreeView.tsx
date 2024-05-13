@@ -3,8 +3,6 @@ import {
     SafeAreaView,
     ScrollView,
     View,
-    Image,
-    TouchableOpacity
 } from 'react-native';
 import styles from './styles';
 import EmployeeCard from './EmpCard';

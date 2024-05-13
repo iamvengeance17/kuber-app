@@ -14,7 +14,7 @@ export type Props = {
     setActionPopupVisibility: (visible: boolean) => void;
     comment: string;
     setComment: (value: string) => void;
-    handelPostComment:()=>void;
+    handelPostComment: () => void;
 };
 
 const AddCommentModel: FC<Props> = (props) => {
@@ -23,7 +23,8 @@ const AddCommentModel: FC<Props> = (props) => {
         navigation,
         setActionPopupVisibility,
         comment,
-        setComment,handelPostComment
+        setComment,
+        handelPostComment
     } = props;
 
     return (
@@ -40,10 +41,18 @@ const AddCommentModel: FC<Props> = (props) => {
                         }
                     ]}
                 >
-                    <RNText style={styles.commentTitle}>{stringText.AddComment}</RNText>
+                    <RNText style={styles.commentTitle}>
+                        {stringText.AddComment}
+                    </RNText>
                     <RNTextInput
                         isMultiline={true}
-                        style={{ width: '100%' ,borderRadius:10, minHeight:40, maxHeight:200, paddingTop: 10}}
+                        style={{
+                            width: '100%',
+                            borderRadius: 10,
+                            minHeight: 40,
+                            maxHeight: 200,
+                            paddingTop: 10
+                        }}
                         handelOnChange={setComment}
                         inputValue={comment}
                         placeHolder="Enter comment"
@@ -52,8 +61,9 @@ const AddCommentModel: FC<Props> = (props) => {
                         <TouchableOpacity
                             onPress={() => {
                                 setComment('');
-                                setActionPopupVisibility(!visible)}}
-                            style={styles.addCommentButton}
+                                setActionPopupVisibility(!visible);
+                            }}
+                            style={styles.cancelBtn}
                         >
                             <RNText style={styles.addCommentText}>
                                 {stringText.Cancel}
@@ -61,12 +71,20 @@ const AddCommentModel: FC<Props> = (props) => {
                         </TouchableOpacity>
                         <TouchableOpacity
                             onPress={() => {
-                                comment.length &&
-                                    handelPostComment()
+                                if (!comment.startsWith(' ')) {
+                                    comment.trim().length &&
+                                        handelPostComment();
+                                }
                             }}
                             style={[
                                 styles.createButton,
-                                { opacity: comment.length > 0 ? 1 : 0.4 }
+                                {
+                                    opacity: comment.startsWith(' ')
+                                        ? 0.4
+                                        : comment.trim().length > 0
+                                        ? 1
+                                        : 0.4
+                                }
                             ]}
                         >
                             <RNText style={styles.createText}>

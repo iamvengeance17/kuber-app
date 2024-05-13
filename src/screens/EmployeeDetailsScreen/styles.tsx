@@ -44,7 +44,8 @@ export default StyleSheet.create({
         gap: 12
     },
     placeHolderValueWrapper: {
-        alignItems: 'center'
+        alignItems: 'center',
+        width:'50%'
     },
     titleSkeleton:{
         padding:20,
@@ -72,6 +73,17 @@ export default StyleSheet.create({
         fontWeight: '500',
         color: color.BLACK
     },
+    contactContainer:{
+        flexDirection:'row',
+         gap:10,
+         alignItems:"center" 
+    },
+    PlaceValueContact: {
+        fontSize: 16,
+        fontWeight: '500',
+        color: color.DARK_BLUE,
+        width:'90%',
+    },
     cardTitle: {
         fontSize: 20,
         fontWeight: '500',
@@ -92,10 +104,12 @@ export default StyleSheet.create({
     },
     smallTitle:{
         fontSize:16,
-        fontWeight:'500'
+        fontWeight:'500',
+        width:'95%',
     },
     smallSubTitle:{
         fontSize:12,
-        fontWeight:'400'
+        fontWeight:'400',
+        width:'95%'
     }
 });

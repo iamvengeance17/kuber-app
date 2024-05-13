@@ -5,13 +5,16 @@ import {
     ScrollView,
     SafeAreaView,
     TextInput,
-    TouchableOpacity
+    TouchableOpacity,
+    FlatList
 } from 'react-native';
 import RNText from '../../component/RNText';
 import { Dropdown } from 'react-native-element-dropdown';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import styles from './style';
 import { color } from '../../utils/constants/color';
+import RNActivityIndicator from "../../component/Loader";
+
 import { DataTable } from 'react-native-paper';
 import Entypo from 'react-native-vector-icons/Entypo';
 import { stringText } from '../../utils/constants/stringsText';
@@ -33,11 +36,14 @@ export type Props = {
     status: { label: string; value: string };
     setMonth: (label: string, value: any) => void;
     setActionPopupVisibility: Dispatch<SetStateAction<boolean>>;
+    fetching: Boolean;
     monthDropDownData: [];
     actionButtonClicked: (isVisible: boolean) => void;
     isVisible: boolean;
     month: { label: ''; value: number };
     searchText: string;
+    setFetching: (isVisible: boolean) => void;
+
     setSearchText: (searchText: string) => void;
     leavdata: any;
     handelChangeStatus: (label: string, value: string) => void;
@@ -56,6 +62,8 @@ const DrsOnLeaveView = (props: Props) => {
         errorHandlerVisibility,
         status,
         leavdata,
+        fetching,
+        setFetching,
         monthDropDownData,
         month,
         actionButtonClicked,
@@ -66,9 +74,8 @@ const DrsOnLeaveView = (props: Props) => {
         handelChangeMonth,
         postLeaveStatus
     } = props;
-
     return (
-        <SafeAreaView>
+        <SafeAreaView style={{ flex: 1 }}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <View style={styles.parentContainer}>
                     <View style={{ gap: 16, paddingHorizontal: 16 }}>
@@ -85,7 +92,7 @@ const DrsOnLeaveView = (props: Props) => {
                             style={styles.dropdown}
                             data={statusDropDownData}
                             maxHeight={600}
-                            
+
                             placeholderStyle={{ color: color.BLACK }}
                             itemTextStyle={{ color: color.BLACK }}
                             selectedTextStyle={{ color: color.BLACK }}
@@ -115,19 +122,36 @@ const DrsOnLeaveView = (props: Props) => {
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
                         {leavdata?.length > 0 ? (
-                            leavdata?.map((item: any) => (
-                                <DRsOnLeavesCard
-                                    navigation={navigation}
-                                    actionButtonClicked={actionButtonClicked}
-                                    isVisible={isVisible}
-                                    postLeaveStatus={postLeaveStatus}
-                                    setActionPopupVisibility={
-                                        setActionPopupVisibility
-                                    }
-                                    data={item}
-                                />
-                            ))
+                            // leavdata?.map((item: any) => (
+                            //     <DRsOnLeavesCard
+                            //         navigation={navigation}
+                            //         actionButtonClicked={actionButtonClicked}
+                            //         isVisible={isVisible}
+                            //         postLeaveStatus={postLeaveStatus}
+                            //         setActionPopupVisibility={
+                            //             setActionPopupVisibility
+                            //         }
+                            //         data={item}
+                            //     />
+                            // ))
+                            <FlatList
+                                data={leavdata}
+                                renderItem={({ item }) => (
+                                    <DRsOnLeavesCard
+                                        navigation={navigation}
+                                        actionButtonClicked={actionButtonClicked}
+                                        isVisible={isVisible}
+                                        postLeaveStatus={postLeaveStatus}
+                                        setActionPopupVisibility={setActionPopupVisibility}
+                                        data={item}
+                                    />
+                                )}
+                                keyExtractor={(item, index) => index.toString()}
+                            />
+
                         ) : (
+                            !fetching &&
+
                             <View
                                 style={{
                                     flex: 1,
@@ -144,6 +168,7 @@ const DrsOnLeaveView = (props: Props) => {
                     </ScrollView>
                 </View>
             </ScrollView>
+            <RNActivityIndicator animating={fetching} />
             <ErrorHandlerPopup
                 errorHandlerClicked={errorHandlerClicked}
                 errorHandlerMessage={errorHandlerMessage}

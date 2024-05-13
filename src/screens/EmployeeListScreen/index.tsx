@@ -109,6 +109,8 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
             {listData.filter((item) =>
                 item.name.toLowerCase().includes(searchQuery.toLowerCase())
             ).length === 0 ? (
+
+                !fetching &&
                 <View
                     style={{
                         flex: 1,

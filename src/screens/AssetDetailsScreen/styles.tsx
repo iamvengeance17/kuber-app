@@ -5,15 +5,17 @@ import { color } from '../../utils/constants/color'
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding: 8
+        padding: 8,
+        flexDirection:'row'
     },
     laptopContainer: {
         flexDirection: 'row',
-        padding: 10,
         opacity: 1,
-        borderRadius: 6,
+        borderTopLeftRadius:6,
+        borderBottomLeftRadius:6,
         backgroundColor: color.WHITE,
         shadowColor: color.GREAYSCALE,
+        width:'35%',
         columnGap: 25,
         shadowOffset: {
             width: 1,
@@ -25,7 +27,16 @@ const styles = StyleSheet.create({
     },
     laptopIcon: {
         height: "100%",
-        width: "35%"
+        width: "100%"
+    },
+    textContainer:{
+        width: '65%', 
+        backgroundColor:color.WHITE,
+        paddingVertical:10,
+        paddingLeft:10,
+        paddingRight:5,
+        borderTopRightRadius:6,
+        borderBottomRightRadius:6
     }
 
 })
