@@ -49,7 +49,7 @@ const DRListCard: React.FC<{ empData: any; handelSetId: any }> = ({
             </View>
         </View>
     );
-
+    
     return (
         <View style={styles.cardWrapper}>
             {empData?.id ? (
@@ -68,8 +68,8 @@ const DRListCard: React.FC<{ empData: any; handelSetId: any }> = ({
             )}
             <View style={styles.drsListWrapper}>
                 <FlatList
-                    data={empData?.DRSEmployees?.DRs || Array.from({ length: 3 })}
-                    renderItem={empData?.DRSEmployees?.DRs ? renderItem : renderSkeleton}
+                    data={empData?.DRS || Array.from({ length: 3 })}
+                    renderItem={empData?.DRS ? renderItem : renderSkeleton}
                     keyExtractor={(item, index) => index.toString()}
                 />
             </View>

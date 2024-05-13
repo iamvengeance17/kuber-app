@@ -17,7 +17,13 @@ import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
-import { TouchableOpacity, View, Platform, Keyboard, LayoutAnimation } from 'react-native';
+import {
+    TouchableOpacity,
+    View,
+    Platform,
+    Keyboard,
+    LayoutAnimation
+} from 'react-native';
 import RNDrawer from '../component/RNDrawer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -52,6 +58,8 @@ import SplashScreenView from '../screens/SplashScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
 import AttendanceDetailsScreen from '../screens/AttendanceDetails';
 import DRsDetailsScreen from '../screens/DRsDetailsScreen';
+import { enableSecureView, disableSecureView, forbidAndroidShare, allowAndroidShare } from 'react-native-prevent-screenshot-ios-android';
+
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -64,10 +72,13 @@ const NavigationDrawer = (props: any) => {
     const [empdisplay, setEmpisplay] = useState<string | null>();
     const [empImg, setEmpImg] = useState<string>();
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
-    const [logoutPopupVisibility, setLogoutPopupVisibility] = useState<boolean>(false);
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
+    const [logoutPopupVisibility, setLogoutPopupVisibility] =
+        useState<boolean>(false);
     const [DRSCount, setDRSCount] = useState<number>(0);
-    const [employeePortalOption, setEmployeePortalOption] = useState<boolean>(false);
+    const [employeePortalOption, setEmployeePortalOption] =
+        useState<boolean>(false);
     const [DRsOption, setDRsOption] = useState<boolean>(false);
 
     const logoutButtonClicked = (isVisible: boolean) => {
@@ -132,25 +143,25 @@ const NavigationDrawer = (props: any) => {
         const EmployeePortalList = [
             {
                 title: navigationStringText.EmployeeInfo,
-                icon: require('../assets/Images/EmployeeInfo.png'),
+                icon: require('../assets/Images/EmployeeInfo.png')
             },
             {
                 title: navigationStringText.BackgroundInfo,
-                icon: require('../assets/Images/BackgrundInfo.png'),
+                icon: require('../assets/Images/BackgrundInfo.png')
             },
             {
                 title: navigationStringText.BankInfo,
-                icon: require('../assets/Images/bankInfo.png'),
+                icon: require('../assets/Images/bankInfo.png')
             },
             {
                 title: navigationStringText.LeavesDetails,
-                icon: require('../assets/Images/LeavesIcon.png'),
+                icon: require('../assets/Images/LeavesIcon.png')
             },
             {
                 title: navigationStringText.AssetDetails,
                 icon: require('../assets/Images/AssetDetails.png'),
             }
-        ]
+        ];
 
         const DrsList = [
             {
@@ -161,7 +172,7 @@ const NavigationDrawer = (props: any) => {
                 title: navigationStringText.DRsOnLeaveCards,
                 icon: require('../assets/Images/DRsLeave.png')
             }
-        ]
+        ];
         return (
             <View style={styles.mainView}>
                 <View style={styles.viewImg}>
@@ -375,7 +386,11 @@ const NavigationDrawer = (props: any) => {
                         >
                             <RNImage
                                 source={require('../assets/Images/LogOutIcon.png')}
-                                style={{ height: 24, width: 24, marginRight: 16 }}
+                                style={{
+                                    height: 24,
+                                    width: 24,
+                                    marginRight: 16
+                                }}
                             />
                             <RNText style={styles.logOutText}>
                                 {stringText.LogoutText}
@@ -394,9 +409,27 @@ const NavigationDrawer = (props: any) => {
                     navigation={navigation}
                     setLogoutPopupVisibility={setLogoutPopupVisibility}
                 />
-            </View >
+            </View>
         );
     }
+
+    const blockScreenShot = () => {
+        if (Platform.OS === 'android') {
+            forbidAndroidShare();
+        }
+        if (Platform.OS == 'ios') {
+            enableSecureView();
+        }
+    };
+
+    const allowScreenShot = () => {
+        if (Platform.OS === 'android') {
+            allowAndroidShare();
+        }
+        if (Platform.OS == 'ios') {
+            disableSecureView();
+        }
+    };
 
     const route = useRoute();
     const activeRouteName = getFocusedRouteNameFromRoute(route);
@@ -405,28 +438,46 @@ const NavigationDrawer = (props: any) => {
         return activeRouteName === routeName ? 1 : 0.5;
     };
     const calculateColor = (routeName: string) => {
-        return activeRouteName === routeName ? color.DARK_BLUE : color.GREY_COLOR;
+        return activeRouteName === routeName
+            ? color.DARK_BLUE
+            : color.GREY_COLOR;
     };
 
     useEffect(() => {
         if (
-            !(activeRouteName === navigationStringText.EmployeeInfo ||
+            !(
+                activeRouteName === navigationStringText.EmployeeInfo ||
                 activeRouteName === navigationStringText.BackgroundInfo ||
                 activeRouteName === navigationStringText.BankInfo ||
                 activeRouteName === navigationStringText.LeavesDetails ||
                 activeRouteName === navigationStringText.AssetDetails
             )
         ) {
-            setEmployeePortalOption(false)
+            setEmployeePortalOption(false);
         }
         if (
-            !(activeRouteName === navigationStringText.EmployeeTreeDetails ||
+            !(
+                activeRouteName === navigationStringText.EmployeeTreeDetails ||
                 activeRouteName === navigationStringText.DRsOnLeaveCards
             )
         ) {
-            setDRsOption(false)
+            setDRsOption(false);
         }
-    }, [route])
+        if (
+            activeRouteName === navigationStringText.Attendance ||
+            activeRouteName === navigationStringText.DinnerOrder
+        ) {
+            blockScreenShot();
+        }
+        if (
+            !(
+                activeRouteName === navigationStringText.Attendance ||
+                activeRouteName === navigationStringText.Food
+            )
+        ) {
+            allowScreenShot()
+        }
+    }, [route]);
 
     return (
         <Drawer.Navigator
@@ -473,7 +524,11 @@ const NavigationDrawer = (props: any) => {
                             onPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginVertical: 10, marginLeft: 10, marginRight: 20 }}
+                            style={{
+                                marginVertical: 10,
+                                marginLeft: 10,
+                                marginRight: 20
+                            }}
                         >
                             <Entypo
                                 name="menu"
@@ -501,6 +556,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.Attendance}
                 component={AttendanceNavigation}
                 options={{
+                    unmountOnBlur: true,
                     drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/AttendanceIcon.png')}
@@ -533,6 +589,7 @@ const NavigationDrawer = (props: any) => {
                 name={navigationStringText.Food}
                 component={FoodNavigation}
                 options={{
+                    unmountOnBlur:true,
                     drawerIcon: ({ }) => (
                         <RNDrawer
                             source={require('../assets/Images/fork.png')}
@@ -1077,7 +1134,7 @@ const AttendanceNavigation = (props: any) => {
                     headerRight: () => (
                         <TouchableOpacity
                             onPress={() =>
-                                navigation.navigate(
+                                navigation.replace(
                                     navigationStringText.AttendanceHistory
                                 )
                             }

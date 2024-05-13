@@ -1,5 +1,5 @@
 import React, { SetStateAction } from 'react';
-import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { Alert, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import RNImage from '../../component/RNImage';
 import RNText from '../../component/RNText';
@@ -56,9 +56,13 @@ const AttendanceView = (props: Props) => {
                                     : color.WHITE
                         }
                     ]}
+                    activeOpacity={loader ? 1 : 0.6}
                     onPress={() => {
-                        setSelectedButton(0);
-                        InAttedanceGenerate();
+                        if (loader) {
+                        } else {
+                            setSelectedButton(0);
+                            InAttedanceGenerate();
+                        }
                     }}
                 >
                     <RNText
@@ -85,9 +89,14 @@ const AttendanceView = (props: Props) => {
                                     : color.WHITE
                         }
                     ]}
+                    activeOpacity={loader ? 1 : 0.6}
                     onPress={() => {
-                        setSelectedButton(1);
-                        OutAttedanceGenerate();
+                        if (loader) {
+                            // Alert.alert('api call not completed');
+                        } else {
+                            setSelectedButton(1);
+                            OutAttedanceGenerate();
+                        }
                     }}
                 >
                     <RNText
@@ -122,7 +131,20 @@ const AttendanceView = (props: Props) => {
                 <Spinner animating={loader} />
             </View>
             <RNText style={styles.timerText}>
-                QR code will expire in<RNText style={{color:color.DARK_RED, fontSize:18, fontWeight:'bold'}}> {!loader && props.qrCodeTimer>=0 && !props.QRCodeError ? props.qrCodeTimer : "--"} </RNText>seconds
+                QR code will expire in
+                <RNText
+                    style={{
+                        color: color.DARK_RED,
+                        fontSize: 18,
+                        fontWeight: 'bold'
+                    }}
+                >
+                    {' '}
+                    {!loader && props.qrCodeTimer >= 0 && !props.QRCodeError
+                        ? props.qrCodeTimer
+                        : '--'}{' '}
+                </RNText>
+                seconds
             </RNText>
             <ErrorHandlerPopup
                 visible={errorHandlerVisibility}

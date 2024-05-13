@@ -40,7 +40,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 )}
                 {empData?.id ? (
                     <RNText style={styles.subTitle}>
-                        {empData?.DRSEmployees?.userDetails?.designation}
+                        {empData?.designation} 
                     </RNText>
                 ) : (
                     <View
@@ -70,8 +70,8 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                                 size={16}
                                 color={color.BLACK}
                             />
-                            <RNText style={styles.PlaceValueContact} onPress={() => Linking.openURL(`mailto:${empData?.DRSEmployees?.userDetails?.email}`)}>
-                                {empData?.DRSEmployees?.userDetails?.email}
+                            <RNText style={styles.PlaceValueContact} onPress={() => Linking.openURL(`mailto:${empData?.username}`)}>
+                                {empData?.username}
                             </RNText>
                         </View>
                     ) : (

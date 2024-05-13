@@ -40,7 +40,6 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                 const data = JSON.parse(response)?.data;
                 if (data) {
                     setDRsData(data)
-                    // console.log(data);
                 }
                 setFetching(false);
             })
@@ -57,9 +56,9 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             name: name
         });
     };
-    const GoToAttendanceDetails = (userId: string, name: string) =>{
+    const GoToAttendanceDetails = (userId:string, name: string)=>{
         navigation.navigate(navigationStringText.AttendanceDetails,{
-            userId: userId,
+            userId:userId,
             name: name
         })
     }

@@ -150,10 +150,10 @@ const EditServiceRequestsView = (props: Props) => {
                 selectDoc();
             } else if (result === 'blocked'){
                 successToast("Access blocked")
-                // console.log("Access blocked");
             } else if (result === 'denied'){
                 successToast("Permission denied")
-                // console.log("Permission denied"); 
+            } else if (result === 'unavailable'){
+                selectDoc();
             }
         }).catch(error => {
             console.log("Error requesting permission:", error);
@@ -232,6 +232,7 @@ const EditServiceRequestsView = (props: Props) => {
                 ]
             });
             if (doc) {
+                props.formValidation(SRFieldName.File, doc);
                 if (doc[0] && doc[0].size && doc[0].size > 1024 * 1024) {
                     successToast("File size should be less than 1 MB.")
                 }
@@ -1128,6 +1129,8 @@ const EditServiceRequestsView = (props: Props) => {
                                         if (Platform.OS == 'ios') {
                                             askForPermission(PERMISSIONS.IOS.MEDIA_LIBRARY)
                                         } else {
+                                            console.log("skjbcjkdnckjnkjd");
+                                            
                                             askForPermission(PERMISSIONS.ANDROID.READ_MEDIA_IMAGES)
                                         }
                                     }}

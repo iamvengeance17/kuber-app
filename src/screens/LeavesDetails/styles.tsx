@@ -47,6 +47,13 @@ const styles = StyleSheet.create({
         borderColor: color.BACKGROUND_COLOR,
         paddingHorizontal: 10
     },
+    empDetailsTableValuesWrapper: {
+        flexDirection: 'row',
+        gap: 10,
+        borderBottomWidth: 2,
+        borderColor: color.BACKGROUND_COLOR,
+        paddingHorizontal: 10
+    },
     tableTitleWrapper: {
         backgroundColor: color.ACCENT_BLUE,
         flexDirection: 'row',
@@ -62,7 +69,12 @@ const styles = StyleSheet.create({
         width: 140
     },
     tableValueTextWrapper: {
-        paddingVertical: 8
+        paddingVertical: 8,
+    },
+    empDetailsTableValueTextWrapper: {
+        paddingVertical: 8,
+        width:'50%',
+        paddingRight:5,
     },
     tableValueText: {
         color: color.GREY_COLOR,
@@ -70,6 +82,13 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Regular',
         flexWrap: 'wrap',
         width: 140
+    },
+    empDetailsTableValueText: {
+        color: color.GREY_COLOR,
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        flexWrap: 'wrap',
+        width: "100%",
     },
     tableTotalTitleText: {
         fontSize: 14,

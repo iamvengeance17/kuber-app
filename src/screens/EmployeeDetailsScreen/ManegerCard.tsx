@@ -6,13 +6,13 @@ import styles from './styles';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 
 const ManegerCard: React.FC<{
-    manegerData: any;
+    empData: any;
     navigation: any;
     handelSetId: any;
-}> = ({ manegerData, navigation, handelSetId }) => {
+}> = ({ empData, navigation, handelSetId }) => {
     return (
         <View style={styles.cardWrapper}>
-            {manegerData?.userId ? (
+            {empData?.managerId ? (
                 <RNText style={styles.cardTitle}>Manager</RNText>
             ) : (
                 <View style={{ width: '100%' }}>
@@ -24,10 +24,10 @@ const ManegerCard: React.FC<{
                     />
                 </View>
             )}
-            {manegerData?.userId ? (
+            {empData?.managerId ? (
                 <TouchableOpacity
                     activeOpacity={0.6}
-                    onPress={() => handelSetId(manegerData.userId)}
+                    onPress={() => handelSetId(empData.managerId)}
                     style={{
                         flexDirection: 'row',
                         width: '100%',
@@ -37,16 +37,16 @@ const ManegerCard: React.FC<{
                     }}
                 >
                     <RNImage
-                        source={{ uri: manegerData?.imagePath }}
+                        source={{ uri: empData?.managerImageURL }}
                         style={styles.manegerProfileWrapper}
                     />
                     <View style={{ gap: 4, width:'85%' }}>
                         <RNText style={styles.smallTitle}>
-                            {manegerData?.employeeName}
+                            {empData?.managerName}
                         </RNText>
-                        <RNText style={styles.smallSubTitle}>
-                            {manegerData?.designation}
-                        </RNText>
+                        {/* <RNText style={styles.smallSubTitle}>
+                            {empData?.designation}
+                        </RNText> */}
                     </View>
                 </TouchableOpacity>
             ) : (

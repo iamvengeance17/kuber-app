@@ -88,7 +88,7 @@ const ServiceRequestCard: React.FC<{
                     <TouchableOpacity
                         activeOpacity={0.8}
                         onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
-                        style={[styles.flexRow, { opacity: 1, marginTop: 18 }]}
+                        style={[styles.flexRow, { opacity: 1, paddingTop: 18 }]}
                     >
                         <RNText style={styles.createdAtText}>View More</RNText>
                     </TouchableOpacity>

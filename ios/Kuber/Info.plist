@@ -37,6 +37,29 @@
 				</dict>
 			</dict>
 		</dict>
+		<key>NSPrivacyAccessedAPITypes</key>
+		<array>
+			<dict>
+				<key>NSPrivacyAccessedAPIType</key>
+				<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+				<key>NSPrivacyAccessedAPITypeReasons</key>
+				<array>
+					<string>DDA9.1</string>
+				</array>
+			</dict>
+			<dict>
+				<key>NSPrivacyAccessedAPIType</key>
+				<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+				<key>NSPrivacyAccessedAPITypeReasons</key>
+				<array>
+					<string>CA92.1</string>
+				</array>
+			</dict>
+		</array>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>The app requires photo library access to upload the image, document and pdf.</string>
+		<key>NSAppleMusicUsageDescription</key>
+		<string>This app does not require access to the music.</string>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>The app requires location access to validate the office location.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

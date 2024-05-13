@@ -50,6 +50,7 @@ const PlaceOrder = (props: Props) => {
 
     const GoToOrder = () => {
         setLoader(true);
+        setFood("");
         GetLocation.getCurrentPosition({
             enableHighAccuracy: true,
             timeout: 60000

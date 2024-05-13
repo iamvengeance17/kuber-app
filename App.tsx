@@ -7,6 +7,7 @@ import {
     StatusBar,
     View,
     Text,
+    Platform
 } from 'react-native';
 import Navigation from './src/navigation/Navigation';
 import SplashScreen from 'react-native-splash-screen';
@@ -16,9 +17,10 @@ import RNButton from './src/component/RNButton';
 import RNText from './src/component/RNText';
 import Spinner from './src/component/Loader';
 import RNImage from './src/component/RNImage';
+import VersionCheck from 'react-native-version-check';
+import ForceUpdatePopup from './src/component/ForceUpdatePopup';
 
 const App = () => {
-
     LogBox.ignoreAllLogs();
     useEffect(() => {
         SplashScreen.hide();
@@ -31,7 +33,8 @@ const App = () => {
 
     useEffect(() => {
         const unsubscribe = addEventListener((state) => {
-            setIsConnectedState(state.isConnected && state.isInternetReachable );
+            setIsConnectedState(state.isConnected && state.isInternetReachable);
+            checkAppVersion();
         });
         return () => {
             unsubscribe();
@@ -41,58 +44,113 @@ const App = () => {
     const handelRefrech = () => {
         setIsLoading(true);
         setTimeout(() => {
-          unsubscribe();
-          setIsLoading(false);
+            unsubscribe();
+            setIsLoading(false);
         }, 1000);
         const unsubscribe = addEventListener((state) => {
             setIsConnectedState(state.isConnected);
-          });
+        });
     };
+    const [updated, setUpdated] = useState<boolean>(false);
+    const checkAppVersion = async () => {
+        try {
+            const latestVersion =
+                Platform.OS === 'ios'
+                    ? await fetch(
+                          `https://itunes.apple.com/in/lookup?bundleId=com.tudip.kuberproject`
+                      )
+                          .then((r) => r.json())
+                          .then((res) => {
+                              return res?.results[0]?.version;
+                          })
+                    : await VersionCheck.getLatestVersion({
+                          provider: 'playStore',
+                          packageName: 'com.kuberproject',
+                          ignoreErrors: true
+                      });
+
+            const currentVersion = VersionCheck.getCurrentVersion();
+
+            if (latestVersion > currentVersion) {
+                setUpdated(true);
+            } else {
+                setUpdated(false);
+                // App is up-to-date; proceed with thsee app
+            }
+        } catch (error) {
+            // Handle error while checking app version
+            console.error('Error checking app version:', error);
+        }
+    };
+    useEffect(() => {
+        checkAppVersion();
+    }, []);
 
     return (
         <SafeAreaView style={styles.mainView}>
             <StatusBar backgroundColor={color.WHITE} barStyle="dark-content" />
-                {isConnectedState ? (
-                    <Navigation />
-                ) : (
-                    <>
-                        <View
+
+            {updated ? (
+                <ForceUpdatePopup />
+            ) : isConnectedState ? (
+                <Navigation />
+            ) : (
+                <>
+                    <View
+                        style={{
+                            flex: 1,
+                            backgroundColor: color.BACKGROUND_COLOR,
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                        }}
+                    >
+                        <RNImage
+                            source={require('./src/assets/Images/NoInternet.png')}
                             style={{
-                                flex: 1,
                                 backgroundColor: color.BACKGROUND_COLOR,
                                 alignItems: 'center',
                                 justifyContent: 'center',
+                                width: 110,
+                                height: 110
                             }}
-                        >
-                            <RNImage source={require("./src/assets/Images/NoInternet.png")}
-                            style={{
-                                backgroundColor: color.BACKGROUND_COLOR,
-                                alignItems: 'center',
-                                justifyContent: 'center',width: 110, height: 110 ,}}
                             resizeMode="cover"
-                            />
-                            {isLoading ? (
-                                <Spinner animating={isLoading} />
-                            ) : (
-                                <>
-                                    <Text
+                        />
+                        {isLoading ? (
+                            <Spinner animating={isLoading} />
+                        ) : (
+                            <>
+                                <Text
+                                    style={{
+                                        fontSize: 20,
+                                        color: color.BLACK
+                                    }}
+                                >
+                                    No internet
+                                </Text>
+                                <RNButton
+                                    style={{
+                                        backgroundColor: color.DARK_BLUE,
+                                        paddingVertical: 10,
+                                        paddingHorizontal: 40,
+                                        borderRadius: 10,
+                                        marginTop: 10
+                                    }}
+                                    handelOnPress={() => handelRefrech()}
+                                >
+                                    <RNText
                                         style={{
-                                            fontSize: 20,
-                                            color: color.BLACK
+                                            color: color.WHITE,
+                                            fontSize: 18
                                         }}
                                     >
-                                        No internet
-                                    </Text>
-                                    <RNButton style={{backgroundColor:color.DARK_BLUE,paddingVertical:10,paddingHorizontal:40,borderRadius:10,marginTop:10}}
-                                        handelOnPress={() => handelRefrech()}
-                                    >
-                                        <RNText style={{color:color.WHITE,fontSize:18}}>Refresh</RNText>
-                                    </RNButton>
-                                </>
-                            )}
-                        </View>
-                    </>
-                )}
+                                        Refresh
+                                    </RNText>
+                                </RNButton>
+                            </>
+                        )}
+                    </View>
+                </>
+            )}
         </SafeAreaView>
     );
 };
