@@ -70,7 +70,7 @@ const AttendanceScreen = () => {
     useEffect(() => {
         setQRStatus('IN');
         InAttedanceGenerate();
-    }, []);
+    });
 
     // useEffect(() => {
     //     const interval = setInterval(() => {

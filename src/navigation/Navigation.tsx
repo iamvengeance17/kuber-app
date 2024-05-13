@@ -501,6 +501,40 @@ const NavigationDrawer = (props: any) => {
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
+            {/* <Drawer.Screen
+                name={navigationStringText.RCA}
+                component={RCAScreen}
+                options={{
+                    drawerIcon: ({}) => (
+                        <RNDrawer
+                            source={require('../assets/Images/holidayList.png')}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.HolidayList
+                                )
+                            }}
+                        />
+                    ),
+                    // drawerItemStyle: { display: 'none' },
+                    unmountOnBlur: true,
+                    headerShown: true,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.HolidayList
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            /> */}
             <Drawer.Screen
                 name={navigationStringText.Dashboard}
                 component={DashBoard}
