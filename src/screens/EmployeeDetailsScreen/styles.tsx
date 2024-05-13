@@ -111,5 +111,29 @@ export default StyleSheet.create({
         fontSize:12,
         fontWeight:'400',
         width:'95%'
-    }
+    },
+    mainInfoView: {
+        flexWrap: 'wrap',
+        gap: 5,
+        width: '100%',
+        alignContent:'center',
+        alignItems:'center'
+    },
+    contactInfoView: {
+        flexWrap: 'wrap',
+        gap: 5,
+        width: '100%',
+        borderTopWidth: 1,
+        borderColor: color.GREAYSCALE,
+        paddingTop: 10,
+        paddingLeft:22
+    },
+    basicInfoView: {
+        gap: 20,
+        width: '100%',
+        justifyContent: 'center',
+        borderTopWidth: 1,
+        borderTopColor: color.GREAYSCALE,
+        paddingVertical: 10
+    } 
 });

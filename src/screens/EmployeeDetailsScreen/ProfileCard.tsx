@@ -18,13 +18,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 <View style={[styles.profileWrapper]}></View>
             )}
             <View
-                style={{
-                    flexWrap: 'wrap',
-                    gap: 5,
-                    width: '100%',
-                    alignContent:'center',
-                    alignItems:'center'
-                }}
+                style={styles.mainInfoView}
             >
                 {empData?.id ? (
                     <RNText style={styles.title}>
@@ -52,15 +46,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 )}
             </View>
             <View
-                style={{
-                    flexWrap: 'wrap',
-                    gap: 5,
-                    width: '100%',
-                    borderTopWidth: 1,
-                    borderColor: '#00000040',
-                    paddingTop: 10,
-                    paddingLeft:22
-                }}
+                style={styles.contactInfoView}
             >
                 <View >
                     {empData?.id ? (
@@ -106,14 +92,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                 </View>
             </View>
             <View
-                style={{
-                    gap: 20,
-                    width: '100%',
-                    justifyContent: 'center',
-                    borderTopWidth: 1,
-                    borderTopColor: '#00000040',
-                    paddingVertical: 10
-                }}
+                style={styles.basicInfoView}
             >
                 <View style={{ flexDirection: 'row' }}>
                     <View style={styles.placeHolderValueWrapper}>

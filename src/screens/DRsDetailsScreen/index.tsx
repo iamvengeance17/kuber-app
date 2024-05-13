@@ -67,7 +67,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
         <SafeAreaView style={{ flex: 1 }}>
             <ScrollView>
                 <View style={styles.container}>
-                    <DRsDetailsCard DRsData={DRsData} />
+                    <DRsDetailsCard DRsData={DRsData} navigation={navigation} />
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}

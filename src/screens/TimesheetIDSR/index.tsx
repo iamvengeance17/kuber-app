@@ -131,7 +131,7 @@ const TimeSheetScreen = (props: Props) => {
             })
             .catch((err) => {
                 setFetching(false);
-                console.log(err, 'errrrrrrrrrr');
+                console.log(err, 'error');
                 if (
                     err?.response?.data?.message !== undefined &&
                     err?.response?.data?.message !== null &&
@@ -155,7 +155,6 @@ const TimeSheetScreen = (props: Props) => {
     // };
 
     const handleMonthChange = (month: any) => {
-        console.log(month, 'monthid');
         setMonthId(month);
     };
 

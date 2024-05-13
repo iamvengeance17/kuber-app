@@ -90,7 +90,8 @@ const DRsOnLeaveScreenCards = (props: Props) => {
                     const currentDate = new Date();
                     const currentMonth = currentDate.toLocaleString('default', { month: 'long' });
                     const currentYear = currentDate.getFullYear();
-                    const currentMonthYearItem = monthYear.find((item : any) => item.month === currentMonth && item.year === currentYear);
+                    const monthYearString = currentMonth + " " + currentYear;
+                    const currentMonthYearItem = monthYear.find((item: any) => item.label === monthYearString);
                     if (currentMonthYearItem) {
                         handelChangeMonth(currentMonthYearItem, currentMonthYearItem.value);
                     } else {

@@ -125,6 +125,11 @@ const HolidayListScreen = (props: Props) => {
                     onChange={(value: any) => handleYearChange(value)}
                 />
             </View>
+            <FlatList
+                data={holidayData.filter(filterByYear).filter(filterByTitle)}
+                renderItem={renderHolidayItem}
+                keyExtractor={(item) => item.id.toString()}
+            />
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );

@@ -992,7 +992,7 @@ const NavigationDrawer = (props: any) => {
                             }}
                         />
                     ),
-                    // drawerItemStyle: { display: 'none' },
+                    drawerItemStyle: { display: 'none' },
                     unmountOnBlur: true,
                     headerShown: false,
                     drawerStyle: {

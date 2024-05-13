@@ -136,8 +136,6 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 if (attendance) {
                     setLateAttendance(attendance);
                     setReportTiming(convertTime(lateAttendance.officeTime));
-                    console.log(reportTiming);
-
                 }
                 setFetching(false);
             })

@@ -84,8 +84,8 @@ export default StyleSheet.create({
         width: '100%',
         backgroundColor: color.WHITE,
         borderRadius: 8,
-        borderWidth:2,
-        borderColor:color.DARK_BLUE,
+        borderWidth: 1,
+        borderColor: color.DARK_BLUE,
         alignSelf: 'center',
         alignItems: 'center',
         justifyContent: 'center',
@@ -95,8 +95,61 @@ export default StyleSheet.create({
         fontSize: 20,
         marginVertical: 10,
         color: color.DARK_BLUE,
-        fontWeight:'bold',
+        fontWeight: '400',
         textAlign: 'center',
         width: '80%'
+    },
+    mainInfoView: {
+        flexWrap: 'wrap',
+        gap: 5,
+        width: '100%',
+        alignContent: 'center',
+        alignItems: 'center'
+    },
+    contactInfoView: {
+        flexWrap: 'wrap',
+        gap: 5,
+        width: '100%',
+        borderTopWidth: 1,
+        borderColor: color.GREAYSCALE,
+        paddingTop: 10,
+        paddingLeft: 22
+    },
+    basicInfoView : {
+        gap: 20,
+        width: '100%',
+        justifyContent: 'center',
+        borderTopWidth: 1,
+        borderTopColor: color.GREAYSCALE,
+        paddingVertical: 10
+    },
+    drsProfileWrapper: {
+        width: 40,
+        aspectRatio: 1 / 1,
+        borderRadius: 200,
+        elevation: 4,
+        backgroundColor: color.BLACK + 10
+    },
+    drsCardView: {
+        width: '100%',
+        justifyContent: 'center',
+        borderTopWidth: 1,
+        borderTopColor: color.GREAYSCALE,
+        paddingVertical: 10,
+        // flexDirection: 'row',
+        paddingTop:20,
+        gap:10
+    },
+    drsCard: {
+        flexDirection: 'row',
+        borderWidth: 1,
+        borderColor: color.GREY_COLOR,
+        borderRadius: 6,
+        padding: 5,
+        alignItems: 'center',
+        gap: 10,
+    },
+    drsText: {
+        fontSize:16
     }
 });
