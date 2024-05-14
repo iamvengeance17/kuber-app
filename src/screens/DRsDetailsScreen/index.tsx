@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
 import { httpGet } from '../../utils/http';
 import { successToast } from '../../component/SuccessToast';
 import { stringText } from '../../utils/constants/stringsText';
@@ -51,7 +51,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
     }, [empId]);
 
     const GoToLeavesScreen = (userId: string, name: string) => {
-        navigation.navigate(navigationStringText.DRsLeaveDeatils, {
+        navigation.navigate(navigationStringText.LeavesDetails, {
             userId: userId,
             name: name
         });
@@ -62,37 +62,29 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             name: name
         })
     }
+    const GoToTimesheetDetails = (userId:string, name: string)=>{
+        navigation.navigate(navigationStringText.IDSR,{
+            userId:userId,
+            name: name
+        })
+    }
+    const GoToRCADetails = (userId:string, name: string)=>{
+        navigation.navigate(navigationStringText.RCA,{
+            userId:userId,
+            name: name
+        })
+    }
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            {/* <View
-                style={styles.headerContainer}
-            >
-                <TouchableOpacity
-                    onPress={() => navigation.goBack()}
-                    style={{ marginVertical: 10, marginRight: 20 }}
-                >
-                    <Entypo
-                        name="chevron-left"
-                        color={color.DARK_BLUE}
-                        size={24}
-                    />
-                </TouchableOpacity>
-                <View style={{ flexDirection: 'row' }}>
-                    <RNText style={styles.headerText}>
-                        {navigationStringText.DRsLeaveDeatils}
-                    </RNText>
-
-                </View>
-            </View> */}
             <ScrollView>
                 <View style={styles.container}>
-                    <DRsDetailsCard DRsData={DRsData} />
+                    <DRsDetailsCard DRsData={DRsData} navigation={navigation} />
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
                         onPress={() => {
-                            GoToAttendanceDetails(route.params.userId.toString(), route.params.name);
+                            // GoToAttendanceDetails(route.params.userId.toString(), route.params.name);
                         }}
                     >
                         <RNText style={styles.buttonText}>
@@ -107,6 +99,9 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
+                        onPress={() => {
+                            GoToTimesheetDetails(route.params.userId.toString(), route.params.name);
+                        }}
                     >
                         <RNText style={styles.buttonText}>
                             Timesheet
@@ -120,6 +115,9 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
+                        onPress={() => {
+                            GoToRCADetails(route.params.userId.toString(), route.params.name);
+                        }}
                     >
                         <RNText style={styles.buttonText}>
                             RCA

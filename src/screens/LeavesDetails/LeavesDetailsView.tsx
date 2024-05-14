@@ -62,11 +62,7 @@ const LeavesDetailsView = (props: Props) => {
                         <DataTable
                             style={[
                                 styles.tableWrapper,
-                                {
-                                    width: '100%',
-                                    borderRadius: 6,
-                                    marginVertical: 10
-                                }
+                                styles.tableWrapperDesign
                             ]}
                         >
                             <View

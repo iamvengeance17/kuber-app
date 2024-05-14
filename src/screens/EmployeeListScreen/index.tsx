@@ -95,11 +95,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <View
-                style={{
-                    paddingTop: 16,
-                    paddingHorizontal: 16,
-                    paddingBottom: 16
-                }}
+                style={styles.mainContainer}
             >
                 <SearchBar
                     handelOnChange={(text) => setSearchQuery(text)}
@@ -112,13 +108,9 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
 
                 !fetching &&
                 <View
-                    style={{
-                        flex: 1,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                    }}
+                    style={styles.noDataView}
                 >
-                    <RNText style={styles.titleText}>No Data Found</RNText>
+                    <RNText style={styles.titleText}>{stringText.DataNotAvailable}</RNText>
                 </View>
             ) : (
                 <FlatList

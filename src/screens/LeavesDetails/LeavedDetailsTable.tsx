@@ -74,11 +74,7 @@ const LeavedDetailsTable: React.FC<{
             <RNText
                 style={[
                     styles.tableTopTitleText,
-                    {
-                        fontWeight: '700',
-                        marginBottom: 10,
-                        textAlign: 'center'
-                    }
+                    styles.tableTopTitleHeadingText
                 ]}
             >
                 {title + ' (' + total + ')'}
@@ -93,13 +89,13 @@ const LeavedDetailsTable: React.FC<{
                         <RNText style={[styles.tableTitleText]}>
                             Leave Type
                         </RNText>
-                        <RNText style={[styles.tableTitleText, { textAlign: 'center' }]}>
+                        <RNText style={[styles.tableTitleText, styles.tableTitleTextAlignment]}>
                             Leave Start Date
                         </RNText>
-                        <RNText style={[styles.tableTitleText, { textAlign: 'center' }]}>
+                        <RNText style={[styles.tableTitleText, styles.tableTitleTextAlignment]}>
                             Leave End Date
                         </RNText>
-                        <RNText style={[styles.tableTitleText, { textAlign: 'center' }]}>
+                        <RNText style={[styles.tableTitleText, styles.tableTitleTextAlignment]}>
                             Count
                         </RNText>
                         <RNText style={[styles.tableTitleText]}>

@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
         width: 56,
         borderRadius: 100,
         margin: 10,
-        backgroundColor:color.BLACK+10
+        backgroundColor: color.BLACK + 10
     },
     viewImg: {
         flexDirection: 'row',
@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         marginTop: 20,
         marginLeft: 6,
-        width:'70%',
+        width: '70%',
     },
     drawerImg: {
         marginHorizontal: -15
@@ -38,20 +38,20 @@ const styles = StyleSheet.create({
     drawerText: {
         fontSize: 14,
         fontFamily: 'Poppins-Regular',
-        paddingLeft:16
+        paddingLeft: 16
     },
     logOutText: {
         color: color.DARK_RED,
         fontSize: 14,
         fontFamily: 'Poppins-Regular',
-        paddingLeft:16
+        paddingLeft: 16
     },
     viewLogOut: {
         justifyContent: 'flex-start',
         flexDirection: 'row',
         // marginBottom: 68,
         marginLeft: 16,
-        marginTop:13
+        marginTop: 13
     },
     ImglogOut: {
         right: 0,
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
         color: color.GREY_COLOR,
         fontSize: 14,
         fontFamily: 'Poppins-Regular',
-        width:'100%',
+        width: '100%',
     },
     textname1: {
         color: color.GREAYSCALE,
@@ -84,7 +84,47 @@ const styles = StyleSheet.create({
     }, Platform.OS === 'ios' && {
         fontFamily: 'Poppins-SemiBold',
         fontWeight: '500'
-    }]
+    }],
+    employeePortalMainView: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+    },
+    employeePortalInnerView: {
+        flexDirection: 'row',
+        alignItems: 'center'
+    },
+    employeePortalTitleText: {
+        fontSize: 14,
+        fontFamily: 'Poppins-Regular',
+        paddingHorizontal: 15,
+    },
+    employeePortalDropdownView: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginLeft: 30,
+        gap: 15
+    },
+    drsPortalMainView: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+    },
+    drsPortalInnerView: {
+        flexDirection: 'row',
+        alignItems: 'center'
+    },
+    drsPortalDropdownView: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginLeft: 30,
+        gap: 15
+    },
+    logoutImage: {
+        height: 24,
+        width: 24,
+        marginRight: 16
+    }
 });
 
 export default styles;

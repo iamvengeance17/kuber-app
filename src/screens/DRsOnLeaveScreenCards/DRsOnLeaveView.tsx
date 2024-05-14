@@ -153,15 +153,10 @@ const DrsOnLeaveView = (props: Props) => {
                             !fetching &&
 
                             <View
-                                style={{
-                                    flex: 1,
-                                    marginTop: 100,
-                                    alignItems: 'center',
-                                    justifyContent: 'center'
-                                }}
+                                style={styles.noDataView}
                             >
                                 <RNText style={styles.titleText}>
-                                    No Data Found
+                                    {stringText.DataNotAvailable}
                                 </RNText>
                             </View>
                         )}

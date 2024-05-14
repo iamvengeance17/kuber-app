@@ -1,14 +1,14 @@
 import React from 'react';
-import { Linking, ScrollView, View } from 'react-native';
+import { FlatList, Linking, ScrollView, TouchableOpacity, View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './styles';
 import ImageViewer from '../../component/ImageViewer';
 import FontAwesome from "react-native-vector-icons/FontAwesome"
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"
 import { color } from '../../utils/constants/color';
+import { navigationStringText } from '../../utils/constants/navigationStringText';
 
-const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
-
+const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, navigation }) => {
     return (
         <View style={styles.cardWrapper}>
             {DRsData?.image_path ? (
@@ -17,13 +17,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                 <View style={[styles.profileWrapper]}></View>
             )}
             <View
-                style={{
-                    flexWrap: 'wrap',
-                    gap: 5,
-                    width: '100%',
-                    alignContent: 'center',
-                    alignItems: 'center'
-                }}
+                style={styles.mainInfoView}
             >
                 {DRsData?.id ? (
                     <RNText style={styles.title}>
@@ -39,7 +33,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                 )}
                 {DRsData?.id ? (
                     <RNText style={styles.subTitle}>
-                        {DRsData?.DRSEmployees?.userDetails?.designation}
+                        {DRsData?.designation}
                     </RNText>
                 ) : (
                     <View
@@ -51,15 +45,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                 )}
             </View>
             <View
-                style={{
-                    flexWrap: 'wrap',
-                    gap: 5,
-                    width: '100%',
-                    borderTopWidth: 1,
-                    borderColor: '#00000040',
-                    paddingTop: 10,
-                    paddingLeft: 22
-                }}
+                style={styles.contactInfoView}
             >
                 <View >
                     {DRsData?.id ? (
@@ -70,14 +56,14 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                                 color={color.BLACK}
                             />
                             <RNText style={styles.PlaceValueContact} onPress={() => Linking.openURL(`mailto:${DRsData?.DRSEmployees?.userDetails?.email}`)}>
-                                {DRsData?.DRSEmployees?.userDetails?.email}
+                                {DRsData?.username}
                             </RNText>
                         </View>
                     ) : (
                         <View
                             style={[
                                 styles.titleSkeleton,
-                                { padding: 8, width: 120, marginTop: 8 }
+                                styles.titleSkeletonView,
                             ]}
                         ></View>
                     )}
@@ -98,23 +84,16 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                         <View
                             style={[
                                 styles.titleSkeleton,
-                                { padding: 8, width: 120, marginTop: 8 }
+                                styles.titleSkeletonView,
                             ]}
                         ></View>
                     )}
                 </View>
             </View>
             <View
-                style={{
-                    gap: 20,
-                    width: '100%',
-                    justifyContent: 'center',
-                    borderTopWidth: 1,
-                    borderTopColor: '#00000040',
-                    paddingVertical: 10
-                }}
+                style={styles.basicInfoView}
             >
-                <View style={{ flexDirection: 'row' }}>
+                <View style={styles.rowDirection}>
                     <View style={styles.placeHolderValueWrapper}>
                         {DRsData?.id ? (
                             <>
@@ -126,12 +105,20 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                                 </RNText>
                             </>
                         ) : (
-                            <View
-                                style={[
-                                    styles.titleSkeleton,
-                                    { padding: 12, width: '40%' }
-                                ]}
-                            ></View>
+                            <>
+                                <View
+                                    style={[
+                                        styles.titleSkeleton,
+                                        styles.titleSkeletonBasicInfoView1
+                                    ]}
+                                ></View>
+                                <View
+                                    style={[
+                                        styles.titleSkeleton,
+                                        styles.titleSkeletonBasicInfoView2
+                                    ]}
+                                ></View>
+                            </>
                         )}
                     </View>
                     <View style={styles.placeHolderValueWrapper}>
@@ -150,20 +137,20 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 6, width: 100, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView1
                                     ]}
                                 ></View>
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 8, width: 80, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView2
                                     ]}
                                 ></View>
                             </>
                         )}
                     </View>
                 </View>
-                <View style={{ flexDirection: 'row' }}>
+                <View style={styles.rowDirection}>
                     <View style={styles.placeHolderValueWrapper}>
                         {DRsData?.id ? (
                             <>
@@ -179,13 +166,13 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 6, width: 100, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView1
                                     ]}
                                 ></View>
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 8, width: 80, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView2
                                     ]}
                                 ></View>
                             </>
@@ -206,13 +193,13 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 6, width: 100, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView1
                                     ]}
                                 ></View>
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 8, width: 80, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView2
                                     ]}
                                 ></View>
                             </>
@@ -220,6 +207,36 @@ const DRsDetailsCard: React.FC<{ DRsData: any }> = ({ DRsData }) => {
                     </View>
                 </View>
             </View>
+            {DRsData?.DRS && DRsData.DRS.length > 0 &&
+                <View
+                    style={styles.drsCardView}
+                >
+                    <RNText style={styles.placeHolder}>
+                        {`${DRsData?.first_name}'s DR's`}
+                    </RNText>
+                    <FlatList
+                        data={DRsData?.DRS}
+                        keyExtractor={(item, index) => index.toString()}
+                        renderItem={({ item }) => (
+                            <View style={{ marginHorizontal: 10 }}>
+                                <TouchableOpacity
+                                    activeOpacity={0.6}
+                                    onPress={() =>
+                                        navigation.push(navigationStringText.EmployeeDetails, { empId: item.userId })
+                                    }
+                                >
+                                    <View style={styles.drsCard}>
+                                        <ImageViewer imageLink={item?.imagePath} style={styles.drsProfileWrapper} />
+                                        <RNText style={styles.drsText}>{item?.employeeName}</RNText>
+                                    </View>
+                                </TouchableOpacity>
+                            </View>
+                        )}
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                    />
+                </View>
+            }
         </View>
     );
 };

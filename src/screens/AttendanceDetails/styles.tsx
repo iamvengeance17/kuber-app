@@ -2,10 +2,10 @@ import { StyleSheet } from "react-native";
 import { color } from "../../utils/constants/color";
 
 const styles = StyleSheet.create({
-    mainContainer:{
-        flex:1,
-        backgroundColor:color.WHITE,
-        marginVertical:20
+    mainContainer: {
+        flex: 1,
+        backgroundColor: color.WHITE,
+        marginVertical: 20
     },
     dropDown: {
         marginTop: 5,
@@ -43,16 +43,16 @@ const styles = StyleSheet.create({
         fontWeight: '900',
         fontFamily: 'Poppins-Regular',
         width: 180,
-        paddingHorizontal:20,
-        alignSelf:'center',
-        alignContent:'center',
-        alignItems:'center',
-        justifyContent:'center'
-        
+        paddingHorizontal: 20,
+        alignSelf: 'center',
+        alignContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'center'
+
     },
     tableValueTextWrapper: {
         paddingVertical: 8,
-        backgroundColor:color.WHITE
+        backgroundColor: color.WHITE
     },
     tableValueText: {
         color: color.GREY_COLOR,
@@ -60,9 +60,19 @@ const styles = StyleSheet.create({
         fontWeight: '900',
         fontFamily: 'Poppins-Regular',
         width: 180,
-        paddingHorizontal:20,
-        alignSelf:'center',
-        alignContent:'center',
+        paddingHorizontal: 20,
+        alignSelf: 'center',
+        alignContent: 'center',
     },
+    reportTimeTitle: {
+        textAlign: "center",
+        margin: 10,
+        fontWeight: "bold"
+    },
+    noDataText: {
+        paddingLeft: 30,
+        paddingTop: 10,
+        fontWeight: 'bold'
+    }
 })
 export default styles;

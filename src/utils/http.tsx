@@ -1,27 +1,27 @@
 import axios from 'axios';
-import config from './config'
+import config from './config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const instance = axios.create({
     baseURL: config.BASE_URL,
     timeout: 30000,
-    headers: {
-    }
+    headers: {}
 });
 
 instance.interceptors.request.use(
     async (config: any) => {
-        config.headers.authorization = `Bearer ${await AsyncStorage.getItem('AuthToken')}`;
+        config.headers.authorization = `Bearer ${await AsyncStorage.getItem(
+            'AuthToken'
+        )}`;
         return config;
-    }
-    , (error) =>
-        errorHandler(error)
+    },
+    (error) => errorHandler(error)
 );
 
 instance.interceptors.response.use(
     (response) => {
         const responseData = JSON.stringify(responseHandler(response.data));
-        Promise.resolve(responseData)
+        Promise.resolve(responseData);
         return responseData;
     },
     async (error) => {
@@ -35,7 +35,7 @@ const errorHandler = (error: string) => {
 
 const responseHandler = (response: any) => {
     return response;
-}
+};
 
 export function httpGet(url: string) {
     return instance.get(url);
@@ -51,4 +51,4 @@ export function httpPut(url: string, payload: any) {
 
 export function httpDelete(url: string) {
     return instance.delete(url);
-} 
+}
