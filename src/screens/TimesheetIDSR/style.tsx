@@ -2,6 +2,10 @@ import { StyleSheet } from 'react-native';
 import { color } from '../../utils/constants/color';
 
 const styles = StyleSheet.create({
+    mainContainer: {
+        flex: 1,
+        paddingHorizontal: 14
+    },
     searchView: {
         paddingTop: 16,
         paddingBottom: 16,
@@ -57,6 +61,11 @@ const styles = StyleSheet.create({
         fontSize: 20,
         color: color.ACCENT_BLUE,
         fontWeight: '800'
+    },
+    noDataView: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center'
     },
     noDataText: {
         fontSize: 15,
@@ -123,6 +132,34 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         fontSize: 15,
         fontWeight: '500'
-    }
+    },
+
+    timesheetParentView: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0, 0, 0, 0.6)'
+    },
+    timesheetInnerView : {
+        height: '90%',
+        width: '85%',
+        alignSelf: 'center',
+        marginVertical: '5%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: color.WHITE,
+        borderWidth: 2,
+        borderColor: color.ACCENT_BLUE,
+        borderRadius: 10,
+        paddingTop: 4,
+        paddingHorizontal: 6,
+        paddingBottom: 8
+    },
+    crossBtn: {
+        margin: 10,
+        position: 'absolute',
+        top: 10,
+        right: 0
+    },
 });
 export default styles;

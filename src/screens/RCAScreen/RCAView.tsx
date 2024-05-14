@@ -4,10 +4,13 @@ import {
     View,
     Modal,
     TouchableWithoutFeedback,
-    useWindowDimensions
+    useWindowDimensions,
+    TouchableOpacity
 } from 'react-native';
 import { color } from '../../utils/constants/color';
 import { ScrollView } from 'react-native-gesture-handler';
+import styles from './styles';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 
 interface Props {
     isVisible: boolean;
@@ -27,37 +30,42 @@ const HTMLViewRCA: React.FC<Props> = ({
     };
     const { width } = useWindowDimensions();
     const htmlHeading = `<div><h3>${subject}</h3></div>`;
-    const modifiedHTML = htmlHeading + body;
+    const modifiedHTML = body;
     return (
         <Modal transparent={true} visible={isVisible}>
             <TouchableWithoutFeedback onPress={toggleModal}>
                 <View
-                    style={{
-                        flex: 1,
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        backgroundColor: 'rgba(255, 255, 255, 0.4)'
-                    }}
+                    style={styles.rcaViewMainContainer}
                 >
-                    <TouchableWithoutFeedback onPress={() => {}}>
+                    <TouchableWithoutFeedback onPress={() => { }}>
                         <View
-                            style={{
-                                height: '90%',
-                                width: '85%',
-                                alignSelf: 'center',
-                                marginVertical: '5%',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                backgroundColor: color.WHITE,
-                                borderWidth: 2,
-                                borderColor: color.ACCENT_BLUE,
-                                borderRadius: 10,
-                                paddingTop: 4,
-                                // paddingHorizontal: 6,
-                                paddingBottom: 8
-                            }}
+                            style={styles.rcaViewInnerContainer}
                         >
                             <ScrollView>
+                                <View>
+                                    <RenderHTML
+                                        contentWidth={width}
+                                        source={{ html: htmlHeading }}
+                                        tagsStyles={{
+                                            h3: {
+                                                color: color.BLACK,
+                                                textAlign: 'center'
+                                            },
+                                            p: { color: color.BLACK },
+                                            ul: { color: color.BLACK },
+                                            body: { padding: 10, width: '96%' },
+                                            td: { color: color.BLACK },
+                                            strong: { color: color.BLACK },
+                                            li: { color: color.BLACK },
+                                        }}
+                                    />
+                                    <TouchableOpacity
+                                        onPress={toggleModal}
+                                        style={styles.crossBtn}
+                                    >
+                                        <Ionicons name="close-outline" size={28} color="black" />
+                                    </TouchableOpacity>
+                                </View>
                                 <RenderHTML
                                     contentWidth={width}
                                     source={{ html: modifiedHTML }}
@@ -68,10 +76,10 @@ const HTMLViewRCA: React.FC<Props> = ({
                                         },
                                         p: { color: color.BLACK },
                                         ul: { color: color.BLACK },
-                                        body: {padding: 10,width: '96%'},
-                                        td:{color:color.BLACK},
-                                        strong:{color: color.BLACK},
-                                        li:{color:color.BLACK}, 
+                                        body: { padding: 10, width: '96%' },
+                                        td: { color: color.BLACK },
+                                        strong: { color: color.BLACK },
+                                        li: { color: color.BLACK },
                                     }}
                                 />
                             </ScrollView>

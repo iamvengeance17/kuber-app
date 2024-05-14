@@ -4,9 +4,12 @@ import RNText from "../../component/RNText";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
 import RCAListCard from "./RcaCard";
+import styles from "./styles";
+import RNActivityIndicator from "../../component/Loader";
 
 export type Props = {
     navigation: any;
+    route: any;
 };
 
 export type rcaType = {
@@ -15,10 +18,14 @@ export type rcaType = {
     manager_name: string;
     project_name: string;
     body: string;
+    other_project_name: string;
 };
 
-const RCAScreen = () => {
-    const [userId, setUserId] = useState<any>();
+const RCAScreen: React.FC<Props> = ({
+    navigation,
+    route
+}) => {
+    const [userId, setUserId] = useState<any>(route?.params?.userId);
     const [rca, setRca] = useState<rcaType[]>([]);
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
@@ -33,14 +40,10 @@ const RCAScreen = () => {
     };
 
     useEffect(() => {
-        fetchUserId();
-    }, []);
-
-    useEffect(() => {
         if (userId) {
             fetchRca();
         }
-    }, [userId]);
+    }, []);
 
     const fetchUserId = () => {
         setFetching(true);
@@ -81,18 +84,30 @@ const RCAScreen = () => {
             manager_name={item.manager_name}
             project_name={item.project_name}
             body={item.body}
+            other_project_name={item.other_project_name}
         />
     );
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            <FlatList
-                data={rca}
-                renderItem={renderRCAItem}
-                keyExtractor={(item, index) => index.toString()}
-                refreshing={fetching}
-                onRefresh={fetchRca}
-            />
+            {
+                rca.length > 0 && !fetching ?
+                    <FlatList
+                        data={rca}
+                        renderItem={renderRCAItem}
+                        keyExtractor={(item, index) => index.toString()}
+                        refreshing={fetching}
+                        onRefresh={fetchRca}
+                    /> :
+                    (!fetching &&
+                        <View
+                            style={styles.noDataView}
+                        >
+                            <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
+                        </View>
+                    )
+            }
+            <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
 
     );

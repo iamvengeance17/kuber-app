@@ -117,7 +117,45 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         fontSize: 15,
         fontWeight: '500',
-        width:"94%",
+        width:"100%",
+    },
+    noDataView : {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    noDataText: {
+        fontSize: 15,
+        fontWeight: '400',
+        color: color.BLACK,
+        flexWrap: 'wrap'
+    },
+    rcaViewMainContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0, 0, 0, 0.6)'
+    },
+    rcaViewInnerContainer: {
+        height: '90%',
+        width: '85%',
+        alignSelf: 'center',
+        marginVertical: '5%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: color.WHITE,
+        borderWidth: 2,
+        borderColor: color.ACCENT_BLUE,
+        borderRadius: 10,
+        paddingTop: 4,
+        // paddingHorizontal: 6,
+        paddingBottom: 8
+    },
+    crossBtn:{
+        margin: 10,
+        position: 'absolute',
+        top: 12,
+        right: 15
     }
 });
 export default styles;

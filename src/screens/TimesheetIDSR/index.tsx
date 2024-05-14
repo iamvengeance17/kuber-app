@@ -11,6 +11,7 @@ import RNText from '../../component/RNText';
 
 export type Props = {
     navigation: any;
+    route: any;
 };
 
 export type IDSRType = {
@@ -30,7 +31,7 @@ export interface MonthData {
 
 const TimeSheetScreen = (props: Props) => {
     const [fetching, setFetching] = useState<boolean>(false);
-    const [userId, setUserId] = useState<number | null>(null);
+    const [userId, setUserId] = useState<number | null>(props?.route?.params?.userId);
     const [monthTimesheet, setMonthTimesheet] = useState<MonthData[]>([]);
     const [monthID, setMonthId] = useState();
     const [timesheetData, setTimesheetData] = useState<IDSRType[]>([]);
@@ -47,15 +48,15 @@ const TimeSheetScreen = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    useEffect(() => {
-        fetchUserId();
-    }, []);
+    // useEffect(() => {
+    //     fetchUserId();
+    // }, []);
 
     useEffect(() => {
         if (userId) {
             fetchMonth();
         }
-    }, [userId]);
+    }, []);
 
     useEffect(() => {
         if (monthID) {
@@ -96,7 +97,6 @@ const TimeSheetScreen = (props: Props) => {
             .then((response: any) => {
                 const timeSheet = JSON.parse(response)?.data;
                 if (timeSheet) {
-                    console.log(timeSheet[0].id, ' timsheet month set 0');
                     setMonthTimesheet(timeSheet);
                     setMonthId(timeSheet[0].id);
                 }
@@ -147,20 +147,10 @@ const TimeSheetScreen = (props: Props) => {
             });
     };
 
-    // console.log(timesheetData, 'Timesheet Data');
-    // const yearCheck = (inputString: string, index: number) => {
-    //     const dateObj = new Date(inputString);
-    //     const dateYear = `${dateObj.getFullYear()}`;
-    //     return dateYear;
-    // };
-
     const handleMonthChange = (month: any) => {
         setMonthId(month);
     };
 
-    // const filterByMonth = (idsr: IDSRType) => {
-    //     return year ? yearCheck(holiday.date, 0) === year : true;
-    // };
     const filterByMonth = (idsr: IDSRType) => {
         if (!monthID) return true;
         const idsrMonth = new Date(idsr.IDSR_date).getMonth() + 1;
@@ -203,10 +193,7 @@ const TimeSheetScreen = (props: Props) => {
     };
     return (
         <SafeAreaView
-            style={{
-                flex: 1,
-                paddingHorizontal: 14
-            }}
+            style={styles.mainContainer}
         >
             <View style={styles.searchView}>
                 <Dropdown
@@ -234,13 +221,9 @@ const TimeSheetScreen = (props: Props) => {
             ) : (
                 !fetching && (
                     <View
-                        style={{
-                            flex: 1,
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                        }}
+                        style={styles.noDataView}
                     >
-                        <RNText style={styles.noDataText}>No Data Found</RNText>
+                        <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
                     </View>
                 )
             )}

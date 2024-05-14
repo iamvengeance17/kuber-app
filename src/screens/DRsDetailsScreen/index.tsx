@@ -62,6 +62,18 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             name: name
         })
     }
+    const GoToTimesheetDetails = (userId:string, name: string)=>{
+        navigation.navigate(navigationStringText.IDSR,{
+            userId:userId,
+            name: name
+        })
+    }
+    const GoToRCADetails = (userId:string, name: string)=>{
+        navigation.navigate(navigationStringText.RCA,{
+            userId:userId,
+            name: name
+        })
+    }
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -72,7 +84,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         style={styles.Button}
                         activeOpacity={0.8}
                         onPress={() => {
-                            GoToAttendanceDetails(route.params.userId.toString(), route.params.name);
+                            // GoToAttendanceDetails(route.params.userId.toString(), route.params.name);
                         }}
                     >
                         <RNText style={styles.buttonText}>
@@ -87,6 +99,9 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
+                        onPress={() => {
+                            GoToTimesheetDetails(route.params.userId.toString(), route.params.name);
+                        }}
                     >
                         <RNText style={styles.buttonText}>
                             Timesheet
@@ -100,6 +115,9 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                     <TouchableOpacity
                         style={styles.Button}
                         activeOpacity={0.8}
+                        onPress={() => {
+                            GoToRCADetails(route.params.userId.toString(), route.params.name);
+                        }}
                     >
                         <RNText style={styles.buttonText}>
                             RCA

@@ -2,7 +2,11 @@ import { StyleSheet } from "react-native";
 import { color } from "../../utils/constants/color";
 
 const styles = StyleSheet.create({
-
+    mainContainer: {
+        paddingTop: 16,
+        paddingHorizontal: 16,
+        paddingBottom: 16
+    },
     searchEmployeeButtonText: {
         borderWidth: 1,
         paddingHorizontal: 10,
@@ -74,6 +78,11 @@ const styles = StyleSheet.create({
         fontStyle: 'italic',
         marginLeft:5,
         width:'85%'
+    },
+    noDataView: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     titleText: {
         fontSize: 16,

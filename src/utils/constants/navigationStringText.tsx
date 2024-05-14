@@ -43,5 +43,5 @@ export const navigationStringText = {
     DRsDeatils: "DRs Deatils",
     DRsLeaveDeatils: "DRs Leave Deatils",
     RCA:"RCA",
-    IDSR: 'IDSR'
+    IDSR: "Timesheet"
 };

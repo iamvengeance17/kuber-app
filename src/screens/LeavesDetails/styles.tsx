@@ -9,36 +9,38 @@ const styles = StyleSheet.create({
     textHead: {
         color: color.GREY_COLOR,
         fontSize: 22,
-        fontWeight:"700",
+        fontWeight: "700",
         fontFamily: 'Poppins-Regular',
-        textAlign:"center",
-        marginVertical:10,
+        textAlign: "center",
+        marginVertical: 10,
     },
     tableTopTitleTextWrapper: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         padding: 6,
-        alignItems:'center',
+        alignItems: 'center',
         flexWrap: 'wrap',
         columnGap: 10,
-        paddingHorizontal:16
+        paddingHorizontal: 16
     },
     tableTopTitleText: {
         color: color.GREY_COLOR,
         fontSize: 16,
         fontFamily: 'Poppins-Regular',
         width: '90%',
-     
+
     },
     tableWrapper: {
         width: '100%',
-        // marginVertical: 10,
         paddingBottom: 20,
         backgroundColor: color.WHITE,
         padding: 10,
-        // borderBottomLeftRadius: 8,
-        // borderBottomRightRadius: 8,
         elevation: 4
+    },
+    tableWrapperDesign: {
+        width: '100%',
+        borderRadius: 6,
+        marginVertical: 10
     },
     tableValuesWrapper: {
         flexDirection: 'row',
@@ -73,8 +75,8 @@ const styles = StyleSheet.create({
     },
     empDetailsTableValueTextWrapper: {
         paddingVertical: 8,
-        width:'50%',
-        paddingRight:5,
+        width: '50%',
+        paddingRight: 5,
     },
     tableValueText: {
         color: color.GREY_COLOR,
@@ -114,8 +116,15 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: color.ACCENT_BLUE,
         borderRadius: 100,
-    }
-
+    },
+    tableTitleTextAlignment: {
+        textAlign: 'center'
+    },
+    tableTopTitleHeadingText: {
+        fontWeight: '700',
+        marginBottom: 10,
+        textAlign: 'center'
+    },
 });
 
 export default styles;

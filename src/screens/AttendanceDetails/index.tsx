@@ -166,7 +166,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                         setMonthId(item.value)
                     }}
                 />
-                <RNText style={{ textAlign: "center", margin: 10, fontWeight: "bold" }}>
+                <RNText style={styles.reportTimeTitle}>
                     {/* Reporting time: {formattedTime} */}
                     Reporting time: {formattedTime ? formattedTime : reportTiming}
                 </RNText>

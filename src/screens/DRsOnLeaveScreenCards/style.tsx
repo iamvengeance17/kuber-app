@@ -97,6 +97,12 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         flexWrap: 'wrap'
     },
+    noDataView: {
+        flex: 1,
+        marginTop: 100,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
     titleText: {
         fontSize: 15,
         fontWeight: '400',

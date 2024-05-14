@@ -63,7 +63,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                         <View
                             style={[
                                 styles.titleSkeleton,
-                                { padding: 8, width: 120, marginTop: 8 }
+                                styles.titleSkeletonView,
                             ]}
                         ></View>
                     )}
@@ -84,7 +84,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                         <View
                             style={[
                                 styles.titleSkeleton,
-                                { padding: 8, width: 120, marginTop: 8 }
+                                styles.titleSkeletonView,
                             ]}
                         ></View>
                     )}
@@ -93,7 +93,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
             <View
                 style={styles.basicInfoView}
             >
-                <View style={{ flexDirection: 'row' }}>
+                <View style={styles.rowDirection}>
                     <View style={styles.placeHolderValueWrapper}>
                         {DRsData?.id ? (
                             <>
@@ -105,12 +105,20 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                                 </RNText>
                             </>
                         ) : (
-                            <View
-                                style={[
-                                    styles.titleSkeleton,
-                                    { padding: 12, width: '40%' }
-                                ]}
-                            ></View>
+                            <>
+                                <View
+                                    style={[
+                                        styles.titleSkeleton,
+                                        styles.titleSkeletonBasicInfoView1
+                                    ]}
+                                ></View>
+                                <View
+                                    style={[
+                                        styles.titleSkeleton,
+                                        styles.titleSkeletonBasicInfoView2
+                                    ]}
+                                ></View>
+                            </>
                         )}
                     </View>
                     <View style={styles.placeHolderValueWrapper}>
@@ -129,20 +137,20 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 6, width: 100, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView1
                                     ]}
                                 ></View>
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 8, width: 80, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView2
                                     ]}
                                 ></View>
                             </>
                         )}
                     </View>
                 </View>
-                <View style={{ flexDirection: 'row' }}>
+                <View style={styles.rowDirection}>
                     <View style={styles.placeHolderValueWrapper}>
                         {DRsData?.id ? (
                             <>
@@ -158,13 +166,13 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 6, width: 100, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView1
                                     ]}
                                 ></View>
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 8, width: 80, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView2
                                     ]}
                                 ></View>
                             </>
@@ -185,13 +193,13 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 6, width: 100, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView1
                                     ]}
                                 ></View>
                                 <View
                                     style={[
                                         styles.titleSkeleton,
-                                        { padding: 8, width: 80, marginTop: 4 }
+                                        styles.titleSkeletonBasicInfoView2
                                     ]}
                                 ></View>
                             </>

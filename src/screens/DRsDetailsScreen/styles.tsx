@@ -115,7 +115,7 @@ export default StyleSheet.create({
         paddingTop: 10,
         paddingLeft: 22
     },
-    basicInfoView : {
+    basicInfoView: {
         gap: 20,
         width: '100%',
         justifyContent: 'center',
@@ -137,8 +137,8 @@ export default StyleSheet.create({
         borderTopColor: color.GREAYSCALE,
         paddingVertical: 10,
         // flexDirection: 'row',
-        paddingTop:20,
-        gap:10
+        paddingTop: 20,
+        gap: 10
     },
     drsCard: {
         flexDirection: 'row',
@@ -150,6 +150,24 @@ export default StyleSheet.create({
         gap: 10,
     },
     drsText: {
-        fontSize:16
+        fontSize: 16
+    },
+    titleSkeletonView: {
+        padding: 8,
+        width: 120,
+        marginTop: 8
+    },
+    titleSkeletonBasicInfoView1: {
+        padding: 6,
+        width: 100,
+        marginTop: 4
+    },
+    titleSkeletonBasicInfoView2: {
+        padding: 8,
+        width: 80,
+        marginTop: 4
+    },
+    rowDirection: {
+        flexDirection: 'row'
     }
 });

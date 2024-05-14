@@ -60,6 +60,7 @@ import AttendanceDetailsScreen from '../screens/AttendanceDetails';
 import DRsDetailsScreen from '../screens/DRsDetailsScreen';
 import { enableSecureView, disableSecureView, forbidAndroidShare, allowAndroidShare } from 'react-native-prevent-screenshot-ios-android';
 import TimeSheetScreen from '../screens/TimesheetIDSR';
+import RCAScreen from '../screens/RCAScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -202,8 +203,8 @@ const NavigationDrawer = (props: any) => {
                             setEmployeePortalOption(!employeePortalOption);
                             setDRsOption(false);
                         }}>
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        <View style={styles.employeePortalMainView}>
+                            <View style={styles.employeePortalInnerView}>
                                 <RNDrawer
                                     source={require('../assets/Images/employeePortal.png')}
                                     style={{
@@ -212,13 +213,10 @@ const NavigationDrawer = (props: any) => {
                                         padding: 18
                                     }}
                                 />
-                                <RNText style={{
-                                    fontSize: 14,
-                                    fontFamily: 'Poppins-Regular',
-                                    paddingHorizontal: 15,
+                                <RNText style={[styles.employeePortalTitleText, {
                                     color: employeePortalOption ? color.DARK_BLUE : color.GREY_COLOR,
                                     opacity: employeePortalOption ? 1 : 0.5
-                                }}>
+                                }]}>
                                     {navigationStringText.EmployeePortal}
                                 </RNText>
                             </View>
@@ -241,12 +239,7 @@ const NavigationDrawer = (props: any) => {
                                     }}
                                 >
                                     <View
-                                        style={{
-                                            flexDirection: 'row',
-                                            alignItems: 'center',
-                                            marginLeft: 30,
-                                            gap: 15
-                                        }}
+                                        style={styles.employeePortalDropdownView}
                                     >
                                         <RNDrawer
                                             source={subMenu.icon}
@@ -288,8 +281,8 @@ const NavigationDrawer = (props: any) => {
                                     setDRsOption(!DRsOption);
                                     setEmployeePortalOption(false)
                                 }}>
-                                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                <View style={styles.drsPortalMainView}>
+                                    <View style={styles.drsPortalInnerView}>
                                         <RNDrawer
                                             source={require('../assets/Images/DRsPortal.png')}
                                             style={{
@@ -325,7 +318,7 @@ const NavigationDrawer = (props: any) => {
                                             onPress={() => {
                                                 navigation.navigate(subMenu.title);
                                             }}>
-                                            <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 30, gap: 15 }}>
+                                            <View style={styles.drsPortalDropdownView}>
                                                 <RNDrawer
                                                     source={subMenu.icon}
                                                     style={{
@@ -406,11 +399,7 @@ const NavigationDrawer = (props: any) => {
                         >
                             <RNImage
                                 source={require('../assets/Images/LogOutIcon.png')}
-                                style={{
-                                    height: 24,
-                                    width: 24,
-                                    marginRight: 16
-                                }}
+                                style={styles.logoutImage}
                             />
                             <RNText style={styles.logOutText}>
                                 {stringText.LogoutText}
@@ -521,40 +510,6 @@ const NavigationDrawer = (props: any) => {
             }}
             drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
-            {/* <Drawer.Screen
-                name={navigationStringText.RCA}
-                component={RCAScreen}
-                options={{
-                    drawerIcon: ({}) => (
-                        <RNDrawer
-                            source={require('../assets/Images/holidayList.png')}
-                            style={{
-                                opacity: calculateOpacity(
-                                    navigationStringText.HolidayList
-                                )
-                            }}
-                        />
-                    ),
-                    // drawerItemStyle: { display: 'none' },
-                    unmountOnBlur: true,
-                    headerShown: true,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [
-                        {
-                            fontSize: 14,
-                            fontFamily: 'Poppins-Regular',
-                            opacity: calculateOpacity(
-                                navigationStringText.HolidayList
-                            )
-                        },
-                        Platform.OS === 'ios' && { fontWeight: '400' }
-                    ]
-                }}
-            /> */}
             <Drawer.Screen
                 name={navigationStringText.Dashboard}
                 component={DashBoard}
@@ -1541,7 +1496,7 @@ const EmployeeTreeDetails = (props: any) => {
                                 size={24}
                             />
                         </TouchableOpacity>
-                    ),
+                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
@@ -1550,6 +1505,82 @@ const EmployeeTreeDetails = (props: any) => {
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.AttendanceDetails}
+                            </RNText>
+                        </View>
+                    )
+                })}
+            />
+            <Stack.Screen
+                name={navigationStringText.IDSR}
+                component={TimeSheetScreen}
+                initialParams={{ userId: '', name: '' }}
+                options={({ route }) => ({
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => {{
+                                navigation.navigate(
+                                    navigationStringText.DRsDeatils, {
+                                    userId: route?.params?.userId,
+                                    name: route?.params?.name
+                                }
+                                )
+                            }}}
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: () => (
+                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.IDSR}
+                            </RNText>
+                        </View>
+                    )
+                })}
+            />
+            <Stack.Screen
+                name={navigationStringText.RCA}
+                component={RCAScreen}
+                initialParams={{ userId: '', name: '' }}
+                options={({ route }) => ({
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => {{
+                                navigation.navigate(
+                                    navigationStringText.DRsDeatils, {
+                                    userId: route?.params?.userId,
+                                    name: route?.params?.name
+                                }
+                                )
+                            }}}
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: () => (
+                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.RCA}
                             </RNText>
                         </View>
                     )
@@ -1862,45 +1893,6 @@ const HolidayList = (props: any) => {
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.HolidayList}
-                            </RNText>
-                        </View>
-                    )
-                }}
-            />
-        </Stack.Navigator>
-    );
-};
-const AttendanceDetails = (props: any) => {
-    const { navigation } = props;
-
-    return (
-        <Stack.Navigator>
-            <Stack.Screen
-                name={navigationStringText.AttendanceDetails}
-                component={AttendanceDetailsScreen}
-                options={{
-                    headerTitleAlign: 'left',
-                    headerShadowVisible: true,
-                    headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
-                                navigation.openDrawer(), Keyboard.dismiss();
-                            }}
-                            style={{ marginRight: 24 }}
-                        >
-                            <Entypo
-                                name="menu"
-                                color={color.DARK_BLUE}
-                                size={24}
-                            />
-                        </TouchableOpacity>
-                    ),
-                    headerTitleStyle: styles.headerStyles,
-                    headerBackVisible: false,
-                    headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
-                            <RNText style={styles.headerStyles}>
-                                {navigationStringText.AttendanceDetails}
                             </RNText>
                         </View>
                     )

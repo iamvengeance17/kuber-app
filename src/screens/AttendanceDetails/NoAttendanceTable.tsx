@@ -3,6 +3,7 @@ import { FlatList, ScrollView, View } from "react-native";
 import { DataTable } from "react-native-paper";
 import RNText from "../../component/RNText";
 import styles from "./styles";
+import { stringText } from "../../utils/constants/stringsText";
 
 interface Props {
   lateAttendance: {
@@ -73,7 +74,7 @@ const NoAttendanceDetailsView: React.FC<Props> = ({ lateAttendance }) => {
                   renderItem={renderNoAttendance}
                   keyExtractor={(item, index) => index.toString()}
                 />
-                : <RNText style={{ paddingLeft: 30, paddingTop: 10, fontWeight: 'bold' }}>No Data Found</RNText>
+                : <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
             }
           </View>
         </ScrollView>
