@@ -4,6 +4,7 @@ import RNText from '../../component/RNText';
 import styles from './styles';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import HTMLViewRCA from './RCAView';
+import { stringText } from '../../utils/constants/stringsText';
 
 const RCAListCard: React.FC<{
     created_at: string,
@@ -42,27 +43,27 @@ const RCAListCard: React.FC<{
                 <View style={styles.cardView}>
                     <View style={styles.cardUpperView}>
                         <RNText style={[styles.projectName]}>
-                            {projectName}
+                            {projectName ? projectName : "---"}
                         </RNText>
                         <RNText style={styles.dateField}>
-                            {formatDate(created_at)}
+                            {formatDate(created_at) ? formatDate(created_at) : "---"}
                         </RNText>
                     </View>
                     <View style={styles.cardLowerView}>
                         <View style={{ width:'60%'}}>
                             <RNText style={styles.textLabel}>
-                                Subject
+                                {stringText.Subject}
                             </RNText>
                             <RNText style={styles.textLabel}>
-                                {subject}
+                                {subject ? subject : "---"}
                             </RNText>
                         </View>
                         <View style={{ width:'38%'}}>
                             <RNText style={styles.textLabel}>
-                                Manager
+                                {stringText.Manager}
                             </RNText>
                             <RNText style={styles.textLabel}>
-                                {manager_name}
+                                {manager_name ? manager_name : "---"}
                             </RNText>
                         </View>
                     </View>

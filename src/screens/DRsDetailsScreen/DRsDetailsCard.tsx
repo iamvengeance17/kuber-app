@@ -7,6 +7,7 @@ import FontAwesome from "react-native-vector-icons/FontAwesome"
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"
 import { color } from '../../utils/constants/color';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
+import { stringText } from '../../utils/constants/stringsText';
 
 const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, navigation }) => {
     return (
@@ -98,7 +99,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                         {DRsData?.id ? (
                             <>
                                 <RNText style={styles.placeHolder}>
-                                    {' '} Employee ID {' '}
+                                    {' '} {stringText.EmployeeID} {' '}
                                 </RNText>
                                 <RNText style={styles.PlaceValue}>
                                     {DRsData?.employee_id}
@@ -125,8 +126,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                         {DRsData?.id ? (
                             <>
                                 <RNText style={styles.placeHolder}>
-                                    {' '}
-                                    Work Station{' '}
+                                    {' '} {stringText.WorkStation}{' '}
                                 </RNText>
                                 <RNText style={styles.PlaceValue}>
                                     {DRsData?.workStation === null || DRsData?.workStation == undefined ? '-' : DRsData.workStation}
@@ -155,7 +155,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                         {DRsData?.id ? (
                             <>
                                 <RNText style={styles.placeHolder}>
-                                    {' '} Upcoming Leave {' '}
+                                    {' '} {stringText.UpcomingLeave} {' '}
                                 </RNText>
                                 <RNText style={styles.PlaceValue}>
                                     {DRsData?.upcomingPlannedLeave === null ? 'NA' : DRsData?.upcomingPlannedLeave}
@@ -182,7 +182,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                         {DRsData?.id ? (
                             <>
                                 <RNText style={styles.placeHolder}>
-                                    {' '} Current Project {' '}
+                                    {' '} {stringText.CurrentProject} {' '}
                                 </RNText>
                                 <RNText style={styles.PlaceValue}>
                                     {DRsData?.projectName === null ? '-' : DRsData?.projectName}

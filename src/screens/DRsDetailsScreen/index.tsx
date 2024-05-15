@@ -50,7 +50,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             });
     }, [empId]);
 
-    const GoToLeavesScreen = (userId: string, name: string) => {
+    const GoToLeavesDetails = (userId: string, name: string) => {
         navigation.navigate(navigationStringText.LeavesDetails, {
             userId: userId,
             name: name
@@ -74,6 +74,12 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             name: name
         })
     }
+    const GoToDocumentDetails = (userId:string, name: string)=>{
+        navigation.navigate(navigationStringText.Document,{
+            userId:userId,
+            name: name
+        })
+    }
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
@@ -84,11 +90,11 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         style={styles.Button}
                         activeOpacity={0.8}
                         onPress={() => {
-                            // GoToAttendanceDetails(route.params.userId.toString(), route.params.name);
+                            GoToAttendanceDetails(route.params.userId.toString(), route.params.name);
                         }}
                     >
                         <RNText style={styles.buttonText}>
-                            Attendance
+                            {stringText.Attendance}
                         </RNText>
                         <Entypo
                             name="chevron-right"
@@ -104,7 +110,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         }}
                     >
                         <RNText style={styles.buttonText}>
-                            Timesheet
+                            {stringText.Timesheet}
                         </RNText>
                         <Entypo
                             name="chevron-right"
@@ -120,7 +126,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         }}
                     >
                         <RNText style={styles.buttonText}>
-                            RCA
+                            {stringText.RCA}
                         </RNText>
                         <Entypo
                             name="chevron-right"
@@ -132,11 +138,27 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         style={styles.Button}
                         activeOpacity={0.8}
                         onPress={() => {
-                            GoToLeavesScreen(route.params.userId.toString(), route.params.name);
+                            GoToLeavesDetails(route.params.userId.toString(), route.params.name);
                         }}
                     >
                         <RNText style={styles.buttonText}>
-                            Leaves
+                            {stringText.Leaves}
+                        </RNText>
+                        <Entypo
+                            name="chevron-right"
+                            color={color.DARK_BLUE}
+                            size={24}
+                        />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                        style={styles.Button}
+                        activeOpacity={0.8}
+                        onPress={() => {
+                            GoToDocumentDetails(route.params.userId.toString(), route.params.name);
+                        }}
+                    >
+                        <RNText style={styles.buttonText}>
+                            {stringText.Document}
                         </RNText>
                         <Entypo
                             name="chevron-right"

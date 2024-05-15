@@ -5,6 +5,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { View } from 'react-native';
 import { color } from '../../../utils/constants/color';
 import Ionic from 'react-native-vector-icons/FontAwesome5';
+import { stringText } from '../../../utils/constants/stringsText';
 
 const statusData = [
     { label: "Open", value: 1 },
@@ -53,21 +54,21 @@ const ServiceRequestCard: React.FC<{
 
                 <View style={styles.srDetails}>
                     <View style={{ width: '33%', alignItems: 'center' }}>
-                        <RNText style={styles.srDetailsLabel}>Department</RNText>
+                        <RNText style={styles.srDetailsLabel}>{stringText.Department}</RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.department?.dept_name}
                         </RNText>
                     </View>
                     <View style={styles.lineBreak} />
                     <View style={{ width: '33%', alignItems: 'center' }}>
-                        <RNText style={styles.srDetailsLabel}>Type</RNText>
+                        <RNText style={styles.srDetailsLabel}>{stringText.Type}</RNText>
                         <RNText style={styles.srTypeText}>
                             {serviceRequestData?.issues?.title}
                         </RNText>
                     </View>
                     <View style={styles.lineBreak} />
                     <View style={{ width: '33%', alignItems: 'center' }}>
-                        <RNText style={styles.srDetailsLabel}>Priority</RNText>
+                        <RNText style={styles.srDetailsLabel}>{stringText.Priority}</RNText>
                         <RNText style={styles.priorityText}>
                             {serviceRequestData?.priority == 0
                                 ? 'Low'
@@ -90,7 +91,7 @@ const ServiceRequestCard: React.FC<{
                         onPress={() => GoToEditServiceRequests(serviceRequestData.id)}
                         style={[styles.flexRow, { opacity: 1, paddingTop: 18 }]}
                     >
-                        <RNText style={styles.createdAtText}>View More</RNText>
+                        <RNText style={styles.createdAtText}>{stringText.ViewMore}</RNText>
                     </TouchableOpacity>
                 </View>
             </View>

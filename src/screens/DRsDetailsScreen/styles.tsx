@@ -30,7 +30,9 @@ export default StyleSheet.create({
         aspectRatio: 1 / 1,
         borderRadius: 200,
         elevation: 4,
-        backgroundColor: color.BLACK + 10
+        backgroundColor: color.BLACK + 10,
+        // borderWidth:1,
+        // borderColor: color.PRIMARY_ACTIVE
     },
     DRsProfile: {
         width: 70,

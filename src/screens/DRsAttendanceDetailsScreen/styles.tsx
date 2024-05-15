@@ -2,10 +2,15 @@ import { StyleSheet } from "react-native";
 import { color } from "../../utils/constants/color";
 
 const styles = StyleSheet.create({
-    mainContainer: {
+    parentContainer: {
         flex: 1,
+        padding: 10
+    },
+    mainContainer: {
+        maxHeight: 340,
         backgroundColor: color.WHITE,
-        marginVertical: 20
+        marginVertical: 10,
+        borderRadius: 6
     },
     dropDown: {
         marginTop: 5,
@@ -14,15 +19,14 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         paddingLeft: 10,
         paddingRight: 10,
-        borderRadius: 5,
+        borderRadius: 6,
         height: 40,
         backgroundColor: color.WHITE
     },
     container: {
-        flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        margin: 10,
+        borderRadius:6,
     },
     tableValuesWrapper: {
         flexDirection: 'row',
@@ -35,44 +39,51 @@ const styles = StyleSheet.create({
         backgroundColor: color.ACCENT_BLUE,
         flexDirection: 'row',
         width: '100%',
-        padding: 10
+        padding: 10,
+        borderTopRightRadius:6,
+        borderTopLeftRadius:6
     },
     tableTitleText: {
         color: color.WHITE,
         fontSize: 14,
         fontWeight: '900',
         fontFamily: 'Poppins-Regular',
-        width: 180,
-        paddingHorizontal: 20,
+        width: '25%',
+        // paddingHorizontal: 2,
         alignSelf: 'center',
         alignContent: 'center',
         alignItems: 'center',
-        justifyContent: 'center'
-
+        justifyContent: 'center',
+        textAlign:'center'
     },
     tableValueTextWrapper: {
         paddingVertical: 8,
-        backgroundColor: color.WHITE
+        backgroundColor: color.WHITE,
+        borderBottomLeftRadius:6,
+        borderBottomRightRadius:6
     },
     tableValueText: {
         color: color.GREY_COLOR,
         fontSize: 14,
         fontWeight: '900',
         fontFamily: 'Poppins-Regular',
-        width: 180,
-        paddingHorizontal: 20,
+        width: "25%",
         alignSelf: 'center',
         alignContent: 'center',
+        textAlign:'center'
     },
     reportTimeTitle: {
         textAlign: "center",
         margin: 10,
-        fontWeight: "bold"
+        fontWeight: "bold",
+        paddingVertical:0,
+        fontSize:16
     },
     noDataText: {
         paddingLeft: 30,
-        paddingTop: 10,
-        fontWeight: 'bold'
+        paddingVertical: 10,
+        fontWeight: 'bold',
+        alignSelf:'center'
     }
 })
 export default styles;

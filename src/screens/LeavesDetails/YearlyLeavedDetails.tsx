@@ -5,6 +5,7 @@ import { color } from "../../utils/constants/color";
 import RNText from "../../component/RNText";
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import LeavedDetailsTable from "./LeavedDetailsTable";
+import { stringText } from "../../utils/constants/stringsText";
 
 const YearlyLeavedDetails: React.FC<{
     leaveAccrualListData: {
@@ -38,7 +39,7 @@ const YearlyLeavedDetails: React.FC<{
                 ]}
             >
                 <RNText style={styles.tableTopTitleText}>
-                    Leaves Details for the Financial Year{' '}
+                    {stringText.LeavesDetailsfortheFinancialYear}{' '}
                     {leaveAccrualListData.financialYear}
                 </RNText>
                 <Ionicons

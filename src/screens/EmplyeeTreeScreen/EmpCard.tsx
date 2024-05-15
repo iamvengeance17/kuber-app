@@ -6,6 +6,7 @@ import FontAwesome from "react-native-vector-icons/FontAwesome"
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"
 import { color } from "../../utils/constants/color";
 import RNImage from "../../component/RNImage";
+import { stringText } from "../../utils/constants/stringsText";
 const EmployeeCard: React.FC<{
     userId: string;
     isAdmin?: boolean;
@@ -37,7 +38,7 @@ const EmployeeCard: React.FC<{
                 <View style={{ gap: 6,width:"75%" }}>
                     <RNText style={styles.nameText}>{name}</RNText>
                     <RNText style={styles.designationText}>
-                        Emp ID: {empId}
+                        {stringText.EmpId}: {empId}
                     </RNText>
                     <RNText style={styles.designationText}>
                         {designation}

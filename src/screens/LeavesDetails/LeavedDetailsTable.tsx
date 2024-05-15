@@ -3,6 +3,7 @@ import { ScrollView, TouchableOpacity, View, FlatList } from 'react-native';
 import styles from './styles';
 import RNText from '../../component/RNText';
 import { DataTable } from 'react-native-paper';
+import { stringText } from '../../utils/constants/stringsText';
 
 const LeavedDetailsTable: React.FC<{
     LeavedDetails: [];
@@ -87,19 +88,19 @@ const LeavedDetailsTable: React.FC<{
                 <View>
                     <View style={styles.tableTitleWrapper}>
                         <RNText style={[styles.tableTitleText]}>
-                            Leave Type
+                            {stringText.LeaveType}
                         </RNText>
                         <RNText style={[styles.tableTitleText, styles.tableTitleTextAlignment]}>
-                            Leave Start Date
+                            {stringText.LeaveStartDate}
                         </RNText>
                         <RNText style={[styles.tableTitleText, styles.tableTitleTextAlignment]}>
-                            Leave End Date
+                            {stringText.LeaveEndDate}
                         </RNText>
                         <RNText style={[styles.tableTitleText, styles.tableTitleTextAlignment]}>
-                            Count
+                            {stringText.Count}
                         </RNText>
                         <RNText style={[styles.tableTitleText]}>
-                            Description
+                            {stringText.Description}
                         </RNText>
                     </View>
                     <FlatList

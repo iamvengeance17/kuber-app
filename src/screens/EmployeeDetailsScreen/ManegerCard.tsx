@@ -4,6 +4,7 @@ import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
 import styles from './styles';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
+import { stringText } from '../../utils/constants/stringsText';
 
 const ManegerCard: React.FC<{
     empData: any;
@@ -13,7 +14,7 @@ const ManegerCard: React.FC<{
     return (
         <View style={styles.cardWrapper}>
             {empData?.managerId ? (
-                <RNText style={styles.cardTitle}>Manager</RNText>
+                <RNText style={styles.cardTitle}>{stringText.Manager}</RNText>
             ) : (
                 <View style={{ width: '100%' }}>
                     <View

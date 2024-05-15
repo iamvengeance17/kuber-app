@@ -56,11 +56,12 @@ import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 import BankInfoScreen from '../screens/BankInfoScreen';
 import SplashScreenView from '../screens/SplashScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
-import AttendanceDetailsScreen from '../screens/AttendanceDetails';
+import AttendanceDetailsScreen from '../screens/DRsAttendanceDetailsScreen';
 import DRsDetailsScreen from '../screens/DRsDetailsScreen';
 import { enableSecureView, disableSecureView, forbidAndroidShare, allowAndroidShare } from 'react-native-prevent-screenshot-ios-android';
 import TimeSheetScreen from '../screens/TimesheetIDSR';
 import RCAScreen from '../screens/RCAScreen';
+import DocumentScreen from '../screens/DRsDocumentScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -1581,6 +1582,44 @@ const EmployeeTreeDetails = (props: any) => {
                         <View style={{ flex: 1, flexDirection: 'row' }}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.RCA}
+                            </RNText>
+                        </View>
+                    )
+                })}
+            />
+            <Stack.Screen
+                name={navigationStringText.Document}
+                component={DocumentScreen}
+                initialParams={{ userId: '', name: '' }}
+                options={({ route }) => ({
+                    headerShown: true,
+                    headerLeft: () => (
+                        <TouchableOpacity
+                            onPress={() => {{
+                                navigation.navigate(
+                                    navigationStringText.DRsDeatils, {
+                                    userId: route?.params?.userId,
+                                    name: route?.params?.name
+                                }
+                                )
+                            }}}
+                            style={{ marginVertical: 10, marginRight: 20 }}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </TouchableOpacity>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: () => (
+                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.Document}
                             </RNText>
                         </View>
                     )

@@ -4,6 +4,7 @@ import { DataTable } from "react-native-paper";
 import RNText from "../../component/RNText";
 import styles from "./styles";
 import { stringText } from "../../utils/constants/stringsText";
+import { color } from "../../utils/constants/color";
 
 interface Props {
   lateAttendance: {
@@ -50,9 +51,9 @@ const NoAttendanceDetailsView: React.FC<Props> = ({ lateAttendance }) => {
 
     return (
       <DataTable.Row style={[styles.tableValueTextWrapper]}>
-        <RNText style={styles.tableValueText}>{extractDateTime(item.expected_scan_time)} </RNText>
-        <RNText style={styles.tableValueText}>{getDayOfWeek(item.date)}</RNText>
-        <RNText style={styles.tableValueText}>{item.date}</RNText>
+        <RNText style={[styles.tableValueText,{width:'50%'}]}>{extractDateTime(item.expected_scan_time)} </RNText>
+        {/* <RNText style={styles.tableValueText}>{getDayOfWeek(item.date)}</RNText> */}
+        <RNText style={[styles.tableValueText,{width:'50%'}]}>{item.date}</RNText>
       </DataTable.Row>
     );
   };
@@ -63,9 +64,9 @@ const NoAttendanceDetailsView: React.FC<Props> = ({ lateAttendance }) => {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <View>
             <View style={styles.tableTitleWrapper}>
-              <RNText style={[styles.tableTitleText,]}>REPORTING TIME</RNText>
-              <RNText style={[styles.tableTitleText,]}>DAY</RNText>
-              <RNText style={[styles.tableTitleText,]}>DATE</RNText>
+              <RNText style={[styles.tableTitleText,{width:'50%'}]}>REPORTING TIME</RNText>
+              {/* <RNText style={[styles.tableTitleText,]}>DAY</RNText> */}
+              <RNText style={[styles.tableTitleText,{width:'50%'}]}>DATE</RNText>
             </View>
             {
               lateAttendance?.noAttendanceDetails.length != 0 ?
@@ -73,6 +74,9 @@ const NoAttendanceDetailsView: React.FC<Props> = ({ lateAttendance }) => {
                   data={lateAttendance?.noAttendanceDetails}
                   renderItem={renderNoAttendance}
                   keyExtractor={(item, index) => index.toString()}
+                  showsVerticalScrollIndicator={true}
+                  persistentScrollbar={true}
+                  indicatorStyle='black'
                 />
                 : <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
             }
