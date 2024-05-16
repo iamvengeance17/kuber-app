@@ -29,7 +29,7 @@ const HTMLViewRCA: React.FC<Props> = ({
         onConfirm();
     };
     const { width } = useWindowDimensions();
-    const htmlHeading = `<div><h3>${subject}</h3></div>`;
+    const htmlHeading = `<div><h3>skjbxwjkbxnjkxnkjsjcbdxdfsdwedef</h3></div>`;
     const modifiedHTML = body;
     return (
         <Modal transparent={true} visible={isVisible}>
@@ -41,24 +41,26 @@ const HTMLViewRCA: React.FC<Props> = ({
                         <View
                             style={styles.rcaViewInnerContainer}
                         >
-                            <ScrollView>
+                            <ScrollView style={styles.scrollContainer}>
                                 <View>
-                                    <RenderHTML
-                                        contentWidth={width}
-                                        source={{ html: htmlHeading }}
-                                        tagsStyles={{
-                                            h3: {
-                                                color: color.BLACK,
-                                                textAlign: 'center'
-                                            },
-                                            p: { color: color.BLACK },
-                                            ul: { color: color.BLACK },
-                                            body: { padding: 10, width: '96%' },
-                                            td: { color: color.BLACK },
-                                            strong: { color: color.BLACK },
-                                            li: { color: color.BLACK },
-                                        }}
-                                    />
+                                    <View style={styles.subjectConatiner}>
+                                        <RenderHTML
+                                            contentWidth={width}
+                                            source={{ html: htmlHeading }}
+                                            tagsStyles={{
+                                                h3: {
+                                                    color: color.BLACK,
+                                                    textAlign: 'center'
+                                                },
+                                                p: { color: color.BLACK },
+                                                ul: { color: color.BLACK },
+                                                body: { padding: 10, width: '96%' },
+                                                td: { color: color.BLACK },
+                                                strong: { color: color.BLACK },
+                                                li: { color: color.BLACK },
+                                            }}
+                                        />
+                                    </View>
                                     <TouchableOpacity
                                         onPress={toggleModal}
                                         style={styles.crossBtn}

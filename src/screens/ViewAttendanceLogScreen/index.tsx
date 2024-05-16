@@ -20,6 +20,7 @@ const ViewAttendanceLogsScreen = (props: any) => {
     }, []);
 
     const getLogs = () => {
+        setFetching(true);
         httpGet(`/attendance_history_logs?attendance_id=${id}`)
             .then((res: any) => {
                 const tableColumn: Array<any> = [];

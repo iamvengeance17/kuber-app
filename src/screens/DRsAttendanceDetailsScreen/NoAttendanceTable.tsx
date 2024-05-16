@@ -60,13 +60,14 @@ const NoAttendanceDetailsView: React.FC<Props> = ({ lateAttendance }) => {
 
   return (
     <View style={styles.mainContainer}>
+            <RNText style={styles.tableTitle}>{stringText.NoAttendance}</RNText>
       <View style={styles.container}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <View>
             <View style={styles.tableTitleWrapper}>
-              <RNText style={[styles.tableTitleText,{width:'50%'}]}>REPORTING TIME</RNText>
+              <RNText style={[styles.tableTitleText,{width:'50%'}]}>{stringText.REPORTINGTIME}</RNText>
               {/* <RNText style={[styles.tableTitleText,]}>DAY</RNText> */}
-              <RNText style={[styles.tableTitleText,{width:'50%'}]}>DATE</RNText>
+              <RNText style={[styles.tableTitleText,{width:'50%'}]}>{stringText.DATE}</RNText>
             </View>
             {
               lateAttendance?.noAttendanceDetails.length != 0 ?

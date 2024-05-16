@@ -49,24 +49,26 @@ const HTMLViewIDSR: React.FC<Props> = ({
                             style={styles.timesheetInnerView}
                         >
 
-                            <ScrollView>
+                            <ScrollView style={styles.scrollContainer}>
                                 <View >
-                                    <RenderHTML
-                                        contentWidth={width}
-                                        source={{ html: htmlHeading }}
-                                        tagsStyles={{
-                                            h3: {
-                                                color: color.BLACK,
-                                                textAlign: 'center'
-                                            },
-                                            p: { color: color.BLACK },
-                                            ul: { color: color.BLACK },
-                                            body: { padding: 10, width: '96%' },
-                                            td: { color: color.BLACK },
-                                            strong: { color: color.BLACK },
-                                            li: { color: color.BLACK }
-                                        }}
-                                    />
+                                    <View style={styles.subjectConatiner}>
+                                        <RenderHTML
+                                            contentWidth={width}
+                                            source={{ html: htmlHeading }}
+                                            tagsStyles={{
+                                                h3: {
+                                                    color: color.BLACK,
+                                                    textAlign: 'center'
+                                                },
+                                                p: { color: color.BLACK },
+                                                ul: { color: color.BLACK },
+                                                body: { padding: 10, width: '96%' },
+                                                td: { color: color.BLACK },
+                                                strong: { color: color.BLACK },
+                                                li: { color: color.BLACK }
+                                            }}
+                                        />
+                                    </View>
                                     <TouchableOpacity
                                         onPress={toggleModal}
                                         style={styles.crossBtn}

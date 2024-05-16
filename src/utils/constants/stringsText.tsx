@@ -161,5 +161,12 @@ export const stringText = {
     PreviousFYLeaveencashment: "Previous FY Leave encashment",
     LeavesDetailsfortheFinancialYear: "Leaves Details for the Financial Year",
     Reportingtime: "Reporting time",
-    Document:"1-1 Document"
+    Document:"1-1 Document",
+    OpenInNewTab:"Open In New Tab ",
+    LateAttendance:"Late Attendance",
+    DATE:"DATE",
+    LATEBY:"LATE BY",
+    ACTUALREPORTING:"ACTUAL REPORTING",
+    REPORTINGTIME:"REPORTING TIME",
+    NoAttendance:"No Attendance",
 }

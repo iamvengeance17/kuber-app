@@ -11,7 +11,8 @@ const styles = StyleSheet.create({
         backgroundColor:color.WHITE,
         alignSelf:'center',
         marginVertical:10,
-        gap:10
+        gap:10,
+        borderRadius:8,
     },
     title:{
         textAlign:'center',

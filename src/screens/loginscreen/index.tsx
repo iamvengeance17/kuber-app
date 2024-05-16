@@ -46,10 +46,12 @@ const Login = (props: any) => {
 
                 if (tudipEmailRegex.test(email)) {
                     UserTokenAPI(googleCredential.accessToken);
+                    setLoader(false);
                 } else {
                     GoogleSignin.revokeAccess();
                     GoogleSignin.signOut();
                     errorHandlerClicked(true, 'Please use Tudip email only');
+                    setLoader(false);
                 }
             }
         } catch (error: any) {
@@ -59,7 +61,7 @@ const Login = (props: any) => {
         }
     };
 
-    const UserTokenAPI = (token:any) => {
+    const UserTokenAPI = (token: any) => {
         httpPost(`/google-authentication`, { token })
             .then(async (response: any) => {
                 const responseData = JSON.parse(response).data;
@@ -136,6 +138,7 @@ const Login = (props: any) => {
                         err?.response?.data?.message !== null &&
                         err?.response?.data?.message !== ''
                     ) {
+                        console.log(err.response.data.message);
                         errorHandlerClicked(true, err?.response?.data?.message);
                     } else {
                         errorHandlerClicked(

@@ -62,14 +62,15 @@ const LateAttendanceTable: React.FC<Props> = ({ lateAttendance }) => {
     return (
 
         <View style={styles.mainContainer}>
+            <RNText style={styles.tableTitle}>{stringText.LateAttendance}</RNText>
             <View style={styles.container}>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-                    <View>
+                {/* <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}> */}
+                    <View style={styles.lateAttandanceMainContainer}>
                         <View style={styles.tableTitleWrapper}>
-                            <RNText style={[styles.tableTitleText,{width:'25%'}]}>DATE</RNText>
-                            <RNText style={[styles.tableTitleText,{width:'25%'}]}>LATE BY</RNText>
-                            <RNText style={[styles.tableTitleText,{width:'25%'}]}>ACTUAL REPORTING</RNText>
-                            <RNText style={[styles.tableTitleText,{width:'25%'}]}>REPORTING TIME</RNText>
+                            <RNText style={styles.tableTitleText}>{stringText.DATE}</RNText>
+                            <RNText style={styles.tableTitleText}>{stringText.LATEBY}</RNText>
+                            <RNText style={styles.tableTitleText}>{stringText.ACTUALREPORTING}</RNText>
+                            <RNText style={styles.tableTitleText}>{stringText.REPORTINGTIME}</RNText>
                             {/* <RNText style={[styles.tableTitleText,]}>DAY</RNText> */}
                         </View>
                         {
@@ -83,7 +84,7 @@ const LateAttendanceTable: React.FC<Props> = ({ lateAttendance }) => {
                                 <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
                         }
                     </View>
-                </ScrollView>
+                {/* </ScrollView> */}
             </View>
         </View>
     );

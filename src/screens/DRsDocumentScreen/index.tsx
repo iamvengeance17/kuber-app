@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { SafeAreaView } from "react-native";
+import { Linking, SafeAreaView, TouchableOpacity, View } from "react-native";
 import RNText from "../../component/RNText";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
 import styles from "./styles";
 import RNActivityIndicator from "../../component/Loader";
 import WebView from 'react-native-webview';
+import { color } from "../../utils/constants/color";
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export type Props = {
     navigation: any;
@@ -33,9 +35,7 @@ const DocumentScreen: React.FC<Props> = ({
 }) => {
     const [userId, setUserId] = useState<any>(route?.params?.userId);
     const [document, setDocument] = useState<string | null>(null);
-    const [monthTimesheet, setMonthTimesheet] = useState<MonthData[]>([]);
     const [monthID, setMonthId] = useState();
-    const [documentContent, setDocumentContent] = useState('');
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
@@ -59,28 +59,12 @@ const DocumentScreen: React.FC<Props> = ({
         }
     }, [monthID]);
 
-    const fetchUserId = () => {
-        setFetching(true);
-        httpGet(`/users/user-info`)
-            .then((response: any) => {
-                const user = JSON.parse(response)?.data;
-                if (user) {
-                    setUserId(user?.id);
-                }
-                setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                errorHandlerClicked(true, err?.response?.data?.message || stringText.SomethingWentwrong);
-            });
-    };
     const fetchMonth = () => {
         setFetching(true);
         httpGet(`/attendance-timesheets?userId=${userId}`)
             .then((response: any) => {
                 const timeSheet = JSON.parse(response)?.data;
                 if (timeSheet) {
-                    setMonthTimesheet(timeSheet);
                     setMonthId(timeSheet[0].id);
                 }
                 setFetching(false);
@@ -116,72 +100,36 @@ const DocumentScreen: React.FC<Props> = ({
             });
     };
 
-    useEffect(() => {
-        const fetchGoogleDocContent = async () => {
-            try {
-                // Make a request to the Google Docs API to fetch the content of the document
-                const response = await fetch(`${document}`);
-                console.log();
-                
-                const data = await response.json();
-
-                // Extract the content from the response
-                const content = data.body.content.map((chunk: any) => chunk.paragraph.elements.map((element: any) => element.textRun.content)).join('\n');
-
-                // Set the document content state
-                setDocumentContent(content);
-            } catch (error) {
-                console.error('Error fetching Google Doc content:', error);
-            }
-        };
-
-        fetchGoogleDocContent();
-    }, []);
-
     return (
-        <SafeAreaView style={{ flex: 1 }}>
-            {
-                document &&
-                !fetching &&
-                <WebView
-                    source={{ uri: `${document}` }}
-                    style={{ flex: 1 }}
-                />
-                // <WebView
-                //         scalesPageToFit={true}
-                //         bounces={false}
-                //         javaScriptEnabled
-                //         style={{flex:1}}
-                //         source={{
-                //             html: `
-                //       <!DOCTYPE html>
-                //       <html>
-                //         <head></head>
-                //         <body>
-                //           <div id="baseDiv">${document}</div>
-                //         </body>
-                //       </html>
-                // `,
-                //         }}
-                //         automaticallyAdjustContentInsets={false}
-                //     />
-                // <WebView
-                //     source={{ html: `
-                //     <iframe 
-                //         width="100%" 
-                //         height="50%" 
-                //         src="${document}" 
-                //         frameborder="0" 
-                //         allowfullscreen>
-                //     </iframe>
-                //     ` }}
-                //     style={{ marginTop: 20, flex:1 }}
-                // />
-                // <WebView
-                //     source={{ html: documentContent }} // Render the fetched content in WebView
-                //     style={{ marginTop: 20, flex: 1 }}
-                // />
-            }
+        <SafeAreaView style={styles.parentContainer}>
+
+            <TouchableOpacity
+                style={[styles.newTabBtn, { opacity: document ? 1 : 0.5 }]}
+                onPress={() => {
+                    if (document) {
+                        console.log(document);
+                        Linking.openURL(`${document}`);
+                    }
+                }}
+                activeOpacity={0.8}
+            >
+                <RNText style={styles.newTabText}>{stringText.OpenInNewTab}</RNText>
+                <MaterialCommunityIcons
+                            name="file-export-outline"
+                            color={color.WHITE}
+                            size={24}
+                        />
+            </TouchableOpacity>
+            <View style={styles.webviewContainer}>
+                {
+                    document &&
+                    !fetching &&
+                    <WebView
+                        source={{ uri: `${document}` }}
+                        style={styles.webView}
+                    />
+                }
+            </View>
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
 

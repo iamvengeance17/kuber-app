@@ -23,10 +23,13 @@ const styles = StyleSheet.create({
         height: 40,
         backgroundColor: color.WHITE
     },
+    lateAttandanceMainContainer: {
+        width:'100%'
+    },
     container: {
         justifyContent: 'center',
         alignItems: 'center',
-        borderRadius:6,
+        // borderRadius:6,
     },
     tableValuesWrapper: {
         flexDirection: 'row',
@@ -40,8 +43,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         width: '100%',
         padding: 10,
-        borderTopRightRadius:6,
-        borderTopLeftRadius:6
+        // borderTopRightRadius:6,
+        // borderTopLeftRadius:6
     },
     tableTitleText: {
         color: color.WHITE,
@@ -49,7 +52,6 @@ const styles = StyleSheet.create({
         fontWeight: '900',
         fontFamily: 'Poppins-Regular',
         width: '25%',
-        // paddingHorizontal: 2,
         alignSelf: 'center',
         alignContent: 'center',
         alignItems: 'center',
@@ -78,6 +80,14 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         paddingVertical:0,
         fontSize:16
+    },
+    tableTitle: {
+        textAlign: "center",
+        margin: 10,
+        fontWeight: "bold",
+        paddingVertical:0,
+        fontSize:16,
+        color: color.DARK_BLUE
     },
     noDataText: {
         paddingLeft: 30,

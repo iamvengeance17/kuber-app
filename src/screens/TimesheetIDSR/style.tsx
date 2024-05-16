@@ -161,5 +161,11 @@ const styles = StyleSheet.create({
         top: 10,
         right: 0
     },
+    scrollContainer:{
+        width:'100%'
+    },
+    subjectConatiner:{
+        width:'88%'
+    }
 });
 export default styles;

@@ -82,9 +82,11 @@ const LeavedDetailsTable: React.FC<{
             </RNText>
             <ScrollView
                 horizontal
-                showsHorizontalScrollIndicator={false}
+                showsHorizontalScrollIndicator={true}
                 contentContainerStyle={{ flexGrow: 1 }}
-            >
+                persistentScrollbar={true}
+                indicatorStyle='default'
+>
                 <View>
                     <View style={styles.tableTitleWrapper}>
                         <RNText style={[styles.tableTitleText]}>

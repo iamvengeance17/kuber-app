@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
+import { Linking, SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
 import { httpGet } from '../../utils/http';
 import { successToast } from '../../component/SuccessToast';
 import { stringText } from '../../utils/constants/stringsText';
@@ -9,6 +9,7 @@ import RNText from '../../component/RNText';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import styles from './styles';
 import Entypo from 'react-native-vector-icons/Entypo';
+import Popup from './noDocumentPopup';
 
 type DRsDetailsScreenProps = {
     navigation: any;
@@ -21,7 +22,10 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
 }) => {
     const [DRsData, setDRsData] = useState<any>();
     const [empId, setEmpId] = useState(route.params.userId);
+    const [document, setDocument] = useState<string | null>(null);
+    const [monthID, setMonthId] = useState();
     const [fetching, setFetching] = useState<boolean>(false);
+    const [popupVisible, setPopupVisible] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
 
@@ -50,37 +54,88 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             });
     }, [empId]);
 
+    useEffect(() => {
+        if (empId) {
+            fetchMonth()
+        }
+    }, []);
+    useEffect(() => {
+        if (monthID) {
+            fetchDocument();
+        }
+    }, [monthID]);
+    const fetchMonth = () => {
+        setFetching(true);
+        httpGet(`/attendance-timesheets?userId=${empId}`)
+            .then((response: any) => {
+                const timeSheet = JSON.parse(response)?.data;
+                if (timeSheet) {
+                    setMonthId(timeSheet[0].id);
+                }
+                setFetching(false);
+            })
+            .catch((err) => {
+                setFetching(false);
+                if (
+                    err?.response?.data?.message !== undefined &&
+                    err?.response?.data?.message !== null &&
+                    err?.response?.data?.message !== ''
+                ) {
+                    errorHandlerClicked(true, err?.response?.data?.message);
+                } else {
+                    errorHandlerClicked(
+                        true,
+                        `${stringText.SomethingWentwrong}`
+                    );
+                }
+            });
+    };
+    const fetchDocument = () => {
+        setFetching(true);
+        httpGet(`/api1/Managerview?userId=${empId}&tID=${monthID}`)
+            .then((response: any) => {
+                const Document = JSON.parse(response)?.data;
+                setDocument(Document?.userDetails?.userGoalInfo);
+                setFetching(false);
+            })
+            .catch((err: any) => {
+                setFetching(false);
+                errorHandlerClicked(true, err?.response?.data?.message || stringText.SomethingWentwrong);
+            });
+    };
     const GoToLeavesDetails = (userId: string, name: string) => {
         navigation.navigate(navigationStringText.LeavesDetails, {
             userId: userId,
             name: name
         });
     };
-    const GoToAttendanceDetails = (userId:string, name: string)=>{
-        navigation.navigate(navigationStringText.AttendanceDetails,{
-            userId:userId,
+    const GoToAttendanceDetails = (userId: string, name: string) => {
+        navigation.navigate(navigationStringText.AttendanceDetails, {
+            userId: userId,
             name: name
         })
     }
-    const GoToTimesheetDetails = (userId:string, name: string)=>{
-        navigation.navigate(navigationStringText.IDSR,{
-            userId:userId,
+    const GoToTimesheetDetails = (userId: string, name: string) => {
+        navigation.navigate(navigationStringText.IDSR, {
+            userId: userId,
             name: name
         })
     }
-    const GoToRCADetails = (userId:string, name: string)=>{
-        navigation.navigate(navigationStringText.RCA,{
-            userId:userId,
+    const GoToRCADetails = (userId: string, name: string) => {
+        navigation.navigate(navigationStringText.RCA, {
+            userId: userId,
             name: name
         })
     }
-    const GoToDocumentDetails = (userId:string, name: string)=>{
-        navigation.navigate(navigationStringText.Document,{
-            userId:userId,
+    const GoToDocumentDetails = (userId: string, name: string) => {
+        navigation.navigate(navigationStringText.Document, {
+            userId: userId,
             name: name
         })
     }
-
+    const handleClosePopup = () => {
+        setPopupVisible(false);
+    };
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <ScrollView>
@@ -154,7 +209,12 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                         style={styles.Button}
                         activeOpacity={0.8}
                         onPress={() => {
-                            GoToDocumentDetails(route.params.userId.toString(), route.params.name);
+                            if (document) {
+                                Linking.openURL(`${document}`);
+                            }
+                            else {
+                                setPopupVisible(true);
+                            }
                         }}
                     >
                         <RNText style={styles.buttonText}>
@@ -166,6 +226,11 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                             size={24}
                         />
                     </TouchableOpacity>
+                    <Popup
+                        message={'No document available'}
+                        visible={popupVisible}
+                        onClose={handleClosePopup}
+                    />
                 </View>
             </ScrollView>
         </SafeAreaView>
