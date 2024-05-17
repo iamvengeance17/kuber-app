@@ -6,6 +6,7 @@ import styles from './styles';
 import GreetingCard from '../../component/GreetingCard';
 import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
+import imageConstant from '../../utils/constants/imageConstant';
 
 export type Props = {
     navigation:any;
@@ -46,12 +47,12 @@ const DashBoardView = (props: Props) => {
                     <View style={styles.mainViewStyles}>
                         <ImageBackground
                             resizeMode="stretch"
-                            source={require('../../assets/Images/topSecondBackground.png')}
+                            source={imageConstant.TopSecondBackground}
                             style={styles.ImageBackTop}
                         >
                             <ImageBackground
                                 resizeMode="stretch"
-                                source={require('../../assets/Images/topBackground.png')}
+                                source={imageConstant.TopBackground}
                                 style={styles.SecondImageBackTop}
                             >
                                 <View>
@@ -116,32 +117,7 @@ const DashBoardView = (props: Props) => {
                             />
                         </>
                     )}
-                    {/* <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
-                        {stringText.HolidaysText}
-                    </RNText>
-                    <View style={styles.mainViewHolidayStyles}>
-                        <ImageBackground
-                            resizeMode="stretch"
-                            source={require('../../assets/Images/diwali.jpeg')}
-                            imageStyle={{ opacity: 5, borderRadius: 8 }}
-                            style={styles.ImageBackDown}
-                        >
-                            <View style={styles.mainViewHolidaytextStyles}>
-                                <RNText style={styles.textStyleBottomTittle}>
-                                    Diwali
-                                </RNText>
-                                <RNText style={styles.holidaysBottomTittle}>
-                                    Monday, 13 Nov 2023
-                                </RNText>
-                                <RNText style={styles.holidaysBottomTittle}>
-                                    Tuesday, 14 Nov 2023
-                                </RNText>
-                                <RNText style={styles.holidaysBottomTittle}>
-                                    Wednesday, 15 Nov 2023
-                                </RNText>
-                            </View>
-                        </ImageBackground>
-                    </View> */}
+                    
                 </ScrollView>
             </SafeAreaView>
             <Spinner animating={fetching} />

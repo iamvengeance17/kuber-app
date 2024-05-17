@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, Linking, ScrollView, TouchableOpacity, View } from 'react-native';
+import { FlatList, Linking, ScrollView, View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './styles';
 import ImageViewer from '../../component/ImageViewer';
@@ -8,6 +8,7 @@ import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityI
 import { color } from '../../utils/constants/color';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import { stringText } from '../../utils/constants/stringsText';
+import RNButton from '../../component/RNButton';
 
 const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, navigation }) => {
     return (
@@ -219,9 +220,9 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                         keyExtractor={(item, index) => index.toString()}
                         renderItem={({ item }) => (
                             <View style={{ marginHorizontal: 10 }}>
-                                <TouchableOpacity
-                                    activeOpacity={0.6}
-                                    onPress={() =>
+                                <RNButton
+                                    ActiveOpacity={0.6}
+                                    handleOnPress={() =>
                                         navigation.push(navigationStringText.EmployeeDetails, { empId: item.userId })
                                     }
                                 >
@@ -229,7 +230,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                                         <ImageViewer imageLink={item?.imagePath} style={styles.drsProfileWrapper} />
                                         <RNText style={styles.drsText}>{item?.employeeName}</RNText>
                                     </View>
-                                </TouchableOpacity>
+                                </RNButton>
                             </View>
                         )}
                         horizontal

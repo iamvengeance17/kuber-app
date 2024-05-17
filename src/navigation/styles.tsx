@@ -124,6 +124,20 @@ const styles = StyleSheet.create({
         height: 24,
         width: 24,
         marginRight: 16
+    },
+    centerAlign: {
+        alignSelf: 'center'
+    },
+    directionRow: {
+        flex: 1,
+        flexDirection: 'row'
+    },
+    rightMargin: {
+        marginRight: 24
+    },
+    rightVerticalMargin: {
+        marginVertical: 10,
+        marginRight: 20
     }
 });
 

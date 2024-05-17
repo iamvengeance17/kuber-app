@@ -1,8 +1,9 @@
 import React, { FC } from 'react';
-import { View, Modal, TouchableOpacity } from 'react-native';
+import { View, Modal } from 'react-native';
 import styles from './styles';
 import RNText from '../../component/RNText';
 import { stringText } from '../../utils/constants/stringsText';
+import RNButton from '../../component/RNButton';
 type Props = {
     visible: boolean;
     message: string;
@@ -20,9 +21,12 @@ const Popup: FC<Props> = (props) => {
             <View style={styles.popupParentContainer}>
                 <View style={styles.popupConatiner}>
                     <RNText style={styles.popupmsgText}>{message}</RNText>
-                    <TouchableOpacity onPress={onClose} style={styles.popupBtn}>
+                    <RNButton
+                        handleOnPress={onClose}
+                        style={styles.popupBtn}
+                    >
                         <RNText style={styles.popupBtnText}>{stringText.Ok}</RNText>
-                    </TouchableOpacity>
+                    </RNButton>
                 </View>
             </View>
         </Modal>

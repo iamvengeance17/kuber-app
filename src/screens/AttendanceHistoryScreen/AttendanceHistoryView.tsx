@@ -2,8 +2,6 @@ import React, { SetStateAction } from 'react';
 import {
     SafeAreaView,
     ScrollView,
-    TextInput,
-    TouchableOpacity,
     View
 } from 'react-native';
 import DatePicker from 'react-native-date-picker';
@@ -16,6 +14,8 @@ import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
 import { AttendanceHistoryResponse } from '../../interfaces';
+import RNButton from '../../component/RNButton';
+import imageConstant from '../../utils/constants/imageConstant';
 
 export type Props = {
     navigation: any;
@@ -63,8 +63,8 @@ const AttendanceHistoryView = (props: Props) => {
                     </RNText>
                 </View>
                 <View style={styles.ButtonImg}>
-                    <TouchableOpacity
-                        onPress={() => setOpenSearch(true)}
+                    <RNButton
+                        handleOnPress={() => setOpenSearch(true)}
                         style={[styles.datePickerWrapper]}
                     >
                         <RNText
@@ -74,13 +74,13 @@ const AttendanceHistoryView = (props: Props) => {
                             style={styles.inputText}
                         />
                         <RNImage
-                            source={require('../../assets/Images/calender.png')}
+                            source={imageConstant.Calender}
                             style={styles.calenderView}
                         />
-                    </TouchableOpacity>
+                    </RNButton>
 
-                    <TouchableOpacity
-                        onPress={() => setOpenlast(true)}
+                    <RNButton
+                        handleOnPress={() => setOpenlast(true)}
                         style={[styles.datePickerWrapper]}
                     >
                         <RNText
@@ -90,10 +90,10 @@ const AttendanceHistoryView = (props: Props) => {
                             style={styles.inputText}
                         />
                         <RNImage
-                            source={require('../../assets/Images/calender.png')}
+                            source={imageConstant.Calender}
                             style={styles.calenderView}
                         />
-                    </TouchableOpacity>
+                    </RNButton>
                 </View>
                 <DatePicker
                     modal

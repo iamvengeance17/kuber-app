@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
         flexWrap: 'wrap',
         columnGap: 10,
         paddingHorizontal: 16,
-        marginTop:5,
+        marginTop: 5,
         backgroundColor: color.WHITE,
         borderRadius: 6,
         borderTopLeftRadius: 6,
@@ -32,21 +32,21 @@ export const styles = StyleSheet.create({
     seletedCard: {
         backgroundColor: color.WHITE,
         padding: 10,
-        borderTopRightRadius:0,
-        borderTopLeftRadius:0,
-        borderBottomRightRadius:5,
-        borderBottomLeftRadius:5,
+        borderTopRightRadius: 0,
+        borderTopLeftRadius: 0,
+        borderBottomRightRadius: 5,
+        borderBottomLeftRadius: 5,
         rowGap: 15,
         elevation: 5,
-        paddingVertical:20
+        paddingVertical: 20
     },
     cardTitle: {
         color: color.BLACK,
         fontSize: 16,
         fontWeight: '600',
-        paddingVertical:8,
-        width:"95%",
-        paddingLeft:0
+        paddingVertical: 8,
+        width: "95%",
+        paddingLeft: 0
     },
     lebelStyle: {
         marginLeft: 5,
@@ -59,4 +59,11 @@ export const styles = StyleSheet.create({
         padding: 10,
         borderRadius: 8
     },
+    viewContainer: {
+        flexDirection: 'row',
+        alignItems: 'center'
+    },
+    rowGap: {
+        rowGap: 5
+    }
 });

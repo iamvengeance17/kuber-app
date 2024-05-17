@@ -1,10 +1,11 @@
 import React, { FC } from 'react';
-import { Modal, View, Text, TouchableOpacity } from 'react-native';
+import { Modal, View, Text } from 'react-native';
 import { Card, Icon } from '@rneui/themed';
 import { stringText } from '../../utils/constants/stringsText';
 import styles from '../../component/Styles';
 import RNText from '../../component/RNText';
 import { color } from '../../utils/constants/color';
+import RNButton from '../../component/RNButton';
 
 export type Props = {
     visible?: boolean;
@@ -56,8 +57,8 @@ const ActionStatusPopUpView: FC<Props> = (props) => {
                             {employeeName} {stringText.Leave}
                         </RNText>
                         <View style={styles.LogOutPopUpButtonView}>
-                            <TouchableOpacity
-                                onPress={() =>
+                            <RNButton
+                                handleOnPress={() =>
                                     setActionPopupVisibility(!visible)
                                 }
                                 style={styles.NoTextView}
@@ -65,9 +66,9 @@ const ActionStatusPopUpView: FC<Props> = (props) => {
                                 <RNText style={styles.NoTextStyles}>
                                     {stringText.Cancel}
                                 </RNText>
-                            </TouchableOpacity>
-                            <TouchableOpacity
-                                onPress={() => {
+                            </RNButton>
+                            <RNButton
+                                handleOnPress={() => {
                                     setActionPopupVisibility(!visible);
                                     postLeaveStatus(userData.id,userData.status==1?2:1)
                                 }}
@@ -76,7 +77,7 @@ const ActionStatusPopUpView: FC<Props> = (props) => {
                                 <RNText style={styles.LogOutTextStyles}>
                                     {stringText.Ok}
                                 </RNText>
-                            </TouchableOpacity>
+                            </RNButton>
                         </View>
                     </Card>
                 </View>

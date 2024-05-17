@@ -1,5 +1,5 @@
 import React from 'react';
-import { SafeAreaView, ScrollView, View, TouchableOpacity, ImageBackground } from 'react-native';
+import { SafeAreaView, ScrollView, View, ImageBackground } from 'react-native';
 import { DataTable } from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Spinner from '../../component/Loader';
@@ -11,6 +11,8 @@ import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
 import LunchDinnerCard from './LunchDinnerCard';
+import RNButton from '../../component/RNButton';
+import imageConstant from '../../utils/constants/imageConstant';
 
 let ListviewRef;
 
@@ -40,12 +42,12 @@ const FoodView = (props: Props) => {
         <SafeAreaView style={styles.mainSafeAreaView}>
             <ScrollView contentContainerStyle={styles.mainScrollView}>
                 <View style={styles.mainViewstyles}>
-                    <TouchableOpacity
+                    <RNButton
                         disabled={
                             dateArray.toLocaleDateString() ===
                             new Date().toLocaleDateString()
                         }
-                        onPress={() => {
+                        handleOnPress={() => {
                             dayDecreament();
                         }}
                         style={styles.LeftIcon}
@@ -60,7 +62,7 @@ const FoodView = (props: Props) => {
                             }
                             size={30}
                         />
-                    </TouchableOpacity>
+                    </RNButton>
                     <View style={styles.FullDayTextView} >
                         <RNText
                             style={styles.FullDayText}
@@ -85,8 +87,8 @@ const FoodView = (props: Props) => {
                             </RNText>
                         </View>
                     </View>
-                    <TouchableOpacity
-                        onPress={() => {
+                    <RNButton
+                        handleOnPress={() => {
                             dayIncreament();
                         }}
                         style={styles.RightIcon}
@@ -96,7 +98,7 @@ const FoodView = (props: Props) => {
                             color={color.DARK_BLUE}
                             size={30}
                         />
-                    </TouchableOpacity>
+                    </RNButton>
                 </View>
 
                 {(datalunch?.length <= 0 || datalunch === undefined) &&
@@ -106,7 +108,7 @@ const FoodView = (props: Props) => {
                             style={styles.FoodNotAvailableText}
                         >
                             <RNImage
-                                source={require('../../assets/Images/FoodNotAvailable.png')}
+                                source={imageConstant.FoodNotAvailable}
                                 style={styles.FoodNotAvailable}
                             />
                         </View>
@@ -121,7 +123,7 @@ const FoodView = (props: Props) => {
                                 </DataTable.Title>
                             </DataTable.Header>
                             <ImageBackground
-                                source={require('../../assets/Images/Lunch.png')}
+                                source={imageConstant.Lunch}
                                 resizeMode="cover"
                             >
                                 <FlatList
@@ -152,7 +154,7 @@ const FoodView = (props: Props) => {
                                 </DataTable.Title>
                             </DataTable.Header>
                             <ImageBackground
-                                source={require('../../assets/Images/Dinner.jpg')}
+                                source={imageConstant.Dinner}
                                 resizeMode="cover"
                             >
                                 <FlatList
@@ -173,7 +175,7 @@ const FoodView = (props: Props) => {
                     </View>
                 )}
             </ScrollView>
-            <TouchableOpacity
+            <RNButton
                 disabled={
                     ((datalunch?.length <= 0 || datalunch === undefined) &&
                         (dataDinner?.length <= 0 ||
@@ -182,7 +184,7 @@ const FoodView = (props: Props) => {
                     new Date().toLocaleDateString()
                 }
                 style={styles.ButtonView}
-                onPress={() => GoToOrder()}
+                handleOnPress={() => GoToOrder()}
             >
                 <ImageBackground
                     source={
@@ -191,17 +193,17 @@ const FoodView = (props: Props) => {
                                 dataDinner === undefined)) ||
                             dateArray.toLocaleDateString() !==
                             new Date().toLocaleDateString()
-                            ? require('../../assets/Images/greyCircle.png')
-                            : require('../../assets/Images/Circle.png')
+                            ? imageConstant.GreyCircle
+                            : imageConstant.Circle
                     }
                     style={styles.ImgButton}
                 >
                     <RNImage
-                        source={require('../../assets/Images/OrderPlace.png')}
+                        source={imageConstant.OrderPlace}
                         style={styles.plusImage}
                     />
                 </ImageBackground>
-            </TouchableOpacity>
+            </RNButton>
             <Spinner animating={fetching} />
             <ErrorHandlerPopup
                 visible={errorHandlerVisibility}

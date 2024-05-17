@@ -82,8 +82,8 @@ const Login = (props: any) => {
                 setLoader(false);
                 GoogleSignin.revokeAccess();
                 GoogleSignin.signOut();
-                successToast(err.toString());
-                errorHandlerClicked(true, `${err}`);
+                // successToast(err.toString());
+                errorHandlerClicked(true, `${err?.response?.data?.message}`);
             });
     };
 

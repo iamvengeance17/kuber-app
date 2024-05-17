@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { ScrollView, TouchableOpacity, View, FlatList } from 'react-native';
+import { ScrollView, View, FlatList } from 'react-native';
 import styles from './styles';
 import RNText from '../../component/RNText';
 import { DataTable } from 'react-native-paper';
 import { stringText } from '../../utils/constants/stringsText';
+import RNButton from '../../component/RNButton';
 
 const LeavedDetailsTable: React.FC<{
     LeavedDetails: [];
@@ -27,9 +28,9 @@ const LeavedDetailsTable: React.FC<{
                 {Object.entries(item)
                     .slice(0, 5)
                     .map(([key, value]) => (
-                        <TouchableOpacity
-                            activeOpacity={key.includes('desc') ? 0.6 : 1}
-                            onPress={() =>
+                        <RNButton
+                            ActiveOpacity={key.includes('desc') ? 0.6 : 1}
+                            handleOnPress={() =>
                                 key.includes('desc')
                                     ? setIsFullDescriptionShown(
                                         isFullDescriptionShown ==
@@ -64,7 +65,7 @@ const LeavedDetailsTable: React.FC<{
                                         ? value.toString()
                                         : truncateText(value.toString())}
                             </RNText>
-                        </TouchableOpacity>
+                        </RNButton>
                     ))}
             </View>
         </DataTable>

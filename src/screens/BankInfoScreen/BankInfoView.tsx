@@ -84,41 +84,41 @@ const BankInfoView: React.FC<BankInfoProps> = ({
   return (
     <ScrollView>
       <View style={styles.container}>
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <RNText style={styles.textLabel}>{stringText.EmployeeBankName}</RNText>
           <RNText style={styles.infoField}>{bank_name ? bank_name : "NA"}</RNText>
         </View>
 
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <RNText style={styles.textLabel}>{stringText.IFSCCode}</RNText>
           <RNText style={styles.infoField}>{id_bank ? id_bank : "NA"}</RNText>
         </View>
 
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <RNText style={styles.textLabel}>{stringText.BankBranchAddressNo}</RNText>
           <RNText style={styles.infoField}>{bank_branch_address_no1 ? bank_branch_address_no1 : "NA"}</RNText>
         </View>
 
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <RNText style={styles.textLabel}>{stringText.BankBranchAddressNo2}</RNText>
           <RNText style={styles.infoField}>{bank_branch_address_no2 ? bank_branch_address_no2 : "NA"}</RNText>
         </View>
 
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <RNText style={styles.textLabel}>{stringText.BranchName}</RNText>
           <RNText style={styles.infoField}>{branch_name ? branch_name : "NA"}</RNText>
         </View>
 
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <RNText style={styles.textLabel}>{stringText.EmployeeAccountNumber}</RNText>
           <RNText style={styles.infoField}>{accountNumber ? accountNumber : "NA"}</RNText>
         </View>
 
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <RNText style={styles.textLabel}>{stringText.City}</RNText>
           <RNText style={styles.infoField}>{city ? city : "NA"}</RNText>
         </View>
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <View style={{ position: 'relative' }}>
             <RenderStateLabel />
             <Dropdown
@@ -142,7 +142,7 @@ const BankInfoView: React.FC<BankInfoProps> = ({
             />
           </View>
         </View>
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <View style={{ position: 'relative' }}>
             <RenderCountryLabel />
             <Dropdown
@@ -166,7 +166,7 @@ const BankInfoView: React.FC<BankInfoProps> = ({
             />
           </View>
         </View>
-        <View style={{ gap: 5, marginTop: 15 }}>
+        <View style={styles.unitView}>
           <View style={{ position: 'relative' }}>
             <RenderAccountTypeLabel />
             <Dropdown

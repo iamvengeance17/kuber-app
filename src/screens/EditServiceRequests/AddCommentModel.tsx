@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { Modal, View, TouchableOpacity, Platform } from 'react-native';
+import { Modal, View } from 'react-native';
 import { Card } from '@rneui/themed';
 import { stringText } from '../../utils/constants/stringsText';
 import styles from './style';
@@ -7,6 +7,7 @@ import RNText from '../../component/RNText';
 import { color } from '../../utils/constants/color';
 import RNTextInput from '../../component/RNTextInput';
 import { ServiceDataTypes } from '.';
+import RNButton from '../../component/RNButton';
 
 export type Props = {
     visible?: boolean;
@@ -51,15 +52,16 @@ const AddCommentModel: FC<Props> = (props) => {
                             borderRadius: 10,
                             minHeight: 40,
                             maxHeight: 200,
-                            paddingTop: 10
+                            paddingTop: 10,
+                            borderWidth:1
                         }}
                         handelOnChange={setComment}
                         inputValue={comment}
                         placeHolder="Enter comment"
                     />
                     <View style={styles.modelButtonView}>
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 setComment('');
                                 setActionPopupVisibility(!visible);
                             }}
@@ -68,9 +70,9 @@ const AddCommentModel: FC<Props> = (props) => {
                             <RNText style={styles.addCommentText}>
                                 {stringText.Cancel}
                             </RNText>
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                            onPress={() => {
+                        </RNButton>
+                        <RNButton
+                            handleOnPress={() => {
                                 if (!comment.startsWith(' ')) {
                                     comment.trim().length &&
                                         handelPostComment();
@@ -90,7 +92,7 @@ const AddCommentModel: FC<Props> = (props) => {
                             <RNText style={styles.createText}>
                                 {stringText.Post}
                             </RNText>
-                        </TouchableOpacity>
+                        </RNButton>
                     </View>
                 </Card>
             </View>

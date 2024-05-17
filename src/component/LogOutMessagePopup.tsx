@@ -1,11 +1,12 @@
 import React, { FC } from 'react';
-import { Modal, View, Text, TouchableOpacity } from 'react-native';
+import { Modal, View, Text } from 'react-native';
 // import CardView from "react-native-cardview";
 import { Card, Icon } from '@rneui/themed';
 import { stringText } from '../utils/constants/stringsText';
 import styles from './Styles';
 import { navigationStringText } from '../utils/constants/navigationStringText';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import RNButton from './RNButton';
 
 type Props = {
     visible?: boolean;
@@ -28,8 +29,8 @@ const LogoutPopup: FC<Props> = (props) => {
                         {stringText.LogoutTextPopUp}
                     </Text>
                     <View style={styles.LogOutPopUpButtonView}>
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 setLogoutPopupVisibility(!visible);
                                 navigation.goBack(navigationStringText.Dashboard);
                             }}
@@ -40,9 +41,9 @@ const LogoutPopup: FC<Props> = (props) => {
                             >
                                 {stringText.NoText}
                             </Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                            onPress={() => {
+                        </RNButton>
+                        <RNButton
+                            handleOnPress={() => {
                                 setLogoutPopupVisibility(!visible);
                                 GoogleSignin.revokeAccess();
                                 GoogleSignin.signOut();
@@ -55,7 +56,7 @@ const LogoutPopup: FC<Props> = (props) => {
                             >
                                 {stringText.YesText}
                             </Text>
-                        </TouchableOpacity>
+                        </RNButton>
                     </View>
                 </Card>
             </View>

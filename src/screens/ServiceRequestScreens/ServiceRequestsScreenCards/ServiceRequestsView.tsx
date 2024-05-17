@@ -4,7 +4,6 @@ import {
     FlatList,
     Keyboard,
     SafeAreaView,
-    TouchableOpacity,
     View
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/MaterialIcons';
@@ -18,6 +17,7 @@ import { stringText } from '../../../utils/constants/stringsText';
 import Spinner from '../../../component/Loader';
 import ErrorHandlerPopup from '../../../component/ErrorHandlerPopup';
 import RNText from '../../../component/RNText';
+import RNButton from '../../../component/RNButton';
 
 const statusTypeData = [
     { label: 'All', value: -1 },
@@ -180,12 +180,12 @@ const ServiceRequestsView: React.FC<Props> = ({
 
             )}
 
-            <TouchableOpacity
+            <RNButton
                 style={styles.ButtonView}
-                onPress={GoToAddServiceRequests}
+                handleOnPress={GoToAddServiceRequests}
             >
                 <Ionicons name="add" size={24} color={color.WHITE} />
-            </TouchableOpacity>
+            </RNButton>
 
             <Spinner animating={fetching} />
             <ErrorHandlerPopup

@@ -1,11 +1,12 @@
 import React from "react";
-import { TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 import styles from "./styles";
 import { color } from "../../utils/constants/color";
 import RNText from "../../component/RNText";
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import LeavedDetailsTable from "./LeavedDetailsTable";
 import { stringText } from "../../utils/constants/stringsText";
+import RNButton from "../../component/RNButton";
 
 const YearlyLeavedDetails: React.FC<{
     leaveAccrualListData: {
@@ -22,9 +23,9 @@ const YearlyLeavedDetails: React.FC<{
 }> = ({ leaveAccrualListData, handelToggal, isVisible }) => {
     return (
         <View style={{ marginVertical: 10,paddingHorizontal:10 }}>
-            <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={() => handelToggal(leaveAccrualListData.financialYear.toString())}
+            <RNButton
+                ActiveOpacity={0.8}
+                handleOnPress={() => handelToggal(leaveAccrualListData.financialYear.toString())}
                 style={[
                     styles.tableTopTitleTextWrapper,
                     {
@@ -47,7 +48,7 @@ const YearlyLeavedDetails: React.FC<{
                     size={20}
                     color={color.BLACK}
                 />
-            </TouchableOpacity>
+            </RNButton>
             {isVisible == leaveAccrualListData.financialYear && (
                 <LeavedDetailsTable
                     LeavedDetails={leaveAccrualListData.allocatedLeaves}

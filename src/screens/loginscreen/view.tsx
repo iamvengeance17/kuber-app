@@ -1,8 +1,6 @@
 import React from 'react';
 import {
     SafeAreaView,
-    TextInput,
-    TouchableOpacity,
     View,
     Linking
 } from 'react-native';
@@ -15,6 +13,8 @@ import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import RNButton from '../../component/RNButton';
+import imageConstant from '../../utils/constants/imageConstant';
 
 export type Props = {
     passwordErrorMessage: String;
@@ -59,20 +59,20 @@ const LoginView = (props: Props) => {
             <KeyboardAwareScrollView style={styles.mainView}>
                 <SafeAreaView>
                     <RNImage
-                        source={require('../../assets/Images/KuberFinalLogo.png')}
+                        source={imageConstant.KuberFinalLogo}
                         resizeMode="contain"
                         style={styles.imageView}
                     />
                     <View style={styles.otherLogo}>
                         <View style={styles.logInWithGoogleButton}>
-                            <TouchableOpacity
+                            <RNButton
                                 style={styles.Button}
-                                onPress={() => onGoogleButtonPress()}
+                                handleOnPress={() => onGoogleButtonPress()}
                             >
                                 <RNText style={styles.textButton}>
                                     {stringText.LoginInWithGoogleText}
                                 </RNText>
-                            </TouchableOpacity>
+                            </RNButton>
                         </View>
                         <RNText
                             style={[

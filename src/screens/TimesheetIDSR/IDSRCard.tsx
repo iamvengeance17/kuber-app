@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { BackHandler, SafeAreaView, View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './style';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import HTMLViewIDSR from './HTMLRenderIDSR';
 import { stringText } from '../../utils/constants/stringsText';
+import RNButton from '../../component/RNButton';
 
 const getAllMonth = [
     { label: 'Jan', value: 1 },
@@ -73,7 +73,10 @@ const IDSRListCard: React.FC<{
     }, [projectName]);
     return (
         <SafeAreaView style={styles.container}>
-            <TouchableOpacity activeOpacity={0.6} onPress={handleIDSRPopup}>
+            <RNButton 
+            ActiveOpacity={0.6} 
+            handleOnPress={handleIDSRPopup}
+            >
                 <View style={styles.cardView}>
                     <View style={styles.cardUpperView}>
                         <RNText style={styles.projectName}>
@@ -102,7 +105,7 @@ const IDSRListCard: React.FC<{
                         </View>
                     </View>
                 </View>
-            </TouchableOpacity>
+            </RNButton>
             <HTMLViewIDSR
                 isVisible={idsrPopup}
                 onConfirm={handleIDSRPopup}

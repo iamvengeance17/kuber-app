@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Linking, SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
+import { Linking, SafeAreaView, ScrollView, View } from 'react-native';
 import { httpGet } from '../../utils/http';
 import { successToast } from '../../component/SuccessToast';
 import { stringText } from '../../utils/constants/stringsText';
@@ -10,6 +10,7 @@ import { navigationStringText } from '../../utils/constants/navigationStringText
 import styles from './styles';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Popup from './noDocumentPopup';
+import RNButton from '../../component/RNButton';
 
 type DRsDetailsScreenProps = {
     navigation: any;
@@ -141,10 +142,10 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
             <ScrollView>
                 <View style={styles.container}>
                     <DRsDetailsCard DRsData={DRsData} navigation={navigation} />
-                    <TouchableOpacity
+                    <RNButton
                         style={styles.Button}
-                        activeOpacity={0.8}
-                        onPress={() => {
+                        ActiveOpacity={0.8}
+                        handleOnPress={() => {
                             GoToAttendanceDetails(route.params.userId.toString(), route.params.name);
                         }}
                     >
@@ -156,11 +157,11 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                             color={color.DARK_BLUE}
                             size={24}
                         />
-                    </TouchableOpacity>
-                    <TouchableOpacity
+                    </RNButton>
+                    <RNButton
                         style={styles.Button}
-                        activeOpacity={0.8}
-                        onPress={() => {
+                        ActiveOpacity={0.8}
+                        handleOnPress={() => {
                             GoToTimesheetDetails(route.params.userId.toString(), route.params.name);
                         }}
                     >
@@ -172,11 +173,11 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                             color={color.DARK_BLUE}
                             size={24}
                         />
-                    </TouchableOpacity>
-                    <TouchableOpacity
+                    </RNButton>
+                    <RNButton
                         style={styles.Button}
-                        activeOpacity={0.8}
-                        onPress={() => {
+                        ActiveOpacity={0.8}
+                        handleOnPress={() => {
                             GoToRCADetails(route.params.userId.toString(), route.params.name);
                         }}
                     >
@@ -188,11 +189,11 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                             color={color.DARK_BLUE}
                             size={24}
                         />
-                    </TouchableOpacity>
-                    <TouchableOpacity
+                    </RNButton>
+                    <RNButton
                         style={styles.Button}
-                        activeOpacity={0.8}
-                        onPress={() => {
+                        ActiveOpacity={0.8}
+                        handleOnPress={() => {
                             GoToLeavesDetails(route.params.userId.toString(), route.params.name);
                         }}
                     >
@@ -204,11 +205,11 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                             color={color.DARK_BLUE}
                             size={24}
                         />
-                    </TouchableOpacity>
-                    <TouchableOpacity
+                    </RNButton>
+                    <RNButton
                         style={styles.Button}
-                        activeOpacity={0.8}
-                        onPress={() => {
+                        ActiveOpacity={0.8}
+                        handleOnPress={() => {
                             if (document) {
                                 Linking.openURL(`${document}`);
                             }
@@ -225,7 +226,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
                             color={color.DARK_BLUE}
                             size={24}
                         />
-                    </TouchableOpacity>
+                    </RNButton>
                     <Popup
                         message={'No document available'}
                         visible={popupVisible}

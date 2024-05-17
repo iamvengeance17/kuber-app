@@ -5,9 +5,10 @@ import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import { stringText } from '../../utils/constants/stringsText';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { AppState, BackHandler } from 'react-native';
+import { AppState, BackHandler, Platform } from 'react-native';
 import { successToast } from '../../component/SuccessToast';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AttendanceScreen = () => {
     const [selectedButton, setSelectedButton] = useState<number>(0);
@@ -26,7 +27,6 @@ const AttendanceScreen = () => {
     const [QRCodeError, setQRCodeError] = useState<boolean>(false);
     const appState = useRef(AppState.currentState);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
-
     const [changeLocation, setChangeLocation] = useState<boolean>(false);
 
     const errorHandlerClicked = (
@@ -36,6 +36,12 @@ const AttendanceScreen = () => {
         setErrorHandlerVisibility(errorHandlerVisibility);
         setErrorHandlerMessage(errorHandlerMessage);
     };
+
+    useEffect(() => {
+        setQRStatus('IN');
+        InAttedanceGenerate();
+    }, [])
+
 
     useEffect(() => {
         const subscription = AppState.addEventListener(
@@ -52,13 +58,6 @@ const AttendanceScreen = () => {
 
                 appState.current = nextAppState;
                 setAppStateVisible(appState.current);
-                // if (appState.current == 'active') {
-                //     if (qrStatus == 'IN') {
-                //         InAttedanceGenerate();
-                //     } else {
-                //         OutAttedanceGenerate();
-                //     }
-                // }
             }
         );
 
@@ -66,22 +65,6 @@ const AttendanceScreen = () => {
             subscription.remove();
         };
     }, [changeLocation]);
-
-    useEffect(() => {
-        setQRStatus('IN');
-        InAttedanceGenerate();
-    },[]);
-
-    // useEffect(() => {
-    //     const interval = setInterval(() => {
-    //       if(qrStatus=='IN'){
-    //         InAttedanceGenerate()
-    //       }else{
-    //         OutAttedanceGenerate()
-    //       }
-    //     }, 20000);
-    //     return () => clearInterval(interval);
-    //   }, []);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -108,7 +91,9 @@ const AttendanceScreen = () => {
         }, [qrCodeTimer])
     );
 
-    const InAttedanceGenerate = () => {
+    const InAttedanceGenerate = async () => {
+        const userVersion = await AsyncStorage.getItem("user_version");
+        const playstoreVersion = await AsyncStorage.getItem("playstore_version");
         setAttendanceInButtonClicked(
             ""
         );
@@ -123,7 +108,9 @@ const AttendanceScreen = () => {
                     order_type: '1',
                     order_date: `${moment(datetoday).format('YYYY-MM-DD')}`,
                     latitude: `${location?.latitude}`,
-                    longitude: `${location?.longitude}`
+                    longitude: `${location?.longitude}`,
+                    user_version: userVersion?.toString(),
+                    playstore_version: playstoreVersion?.toString()
                 };
                 httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {
@@ -139,6 +126,7 @@ const AttendanceScreen = () => {
                         setLoader(false);
                     })
                     .catch((err) => {
+                        
                         setLoader(false);
                         if (
                             err?.response?.data?.message !== undefined &&
@@ -166,7 +154,9 @@ const AttendanceScreen = () => {
             });
     };
 
-    const OutAttedanceGenerate = () => {
+    const OutAttedanceGenerate = async () => {
+        const userVersion = await AsyncStorage.getItem("user_version");
+        const playstoreVersion = await AsyncStorage.getItem("playstore_version");
         setAttendanceOutButtonClicked(
             "");
         setLoader(true);
@@ -179,7 +169,9 @@ const AttendanceScreen = () => {
                     order_type: '2',
                     order_date: `${moment(datetoday).format('YYYY-MM-DD')}`,
                     latitude: `${location?.latitude}`,
-                    longitude: `${location?.longitude}`
+                    longitude: `${location?.longitude}`,
+                    user_version: userVersion?.toString(),
+                    playstore_version: playstoreVersion?.toString()
                 };
                 httpPost('/generate_attendance_qr', payload)
                     .then(async (response: any) => {

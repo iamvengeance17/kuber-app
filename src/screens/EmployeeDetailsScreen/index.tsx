@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView, ScrollView, View } from 'react-native';
 import RNText from '../../component/RNText';
 import { color } from '../../utils/constants/color';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
@@ -14,6 +14,7 @@ import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
 import { log } from 'react-native-reanimated';
 import { successToast } from '../../component/SuccessToast';
+import RNButton from '../../component/RNButton';
 
 type EmployeeDetailsScreenProps = {
     navigation: any;
@@ -75,8 +76,8 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
                     paddingHorizontal: 16
                 }}
             >
-                <TouchableOpacity
-                    onPress={() => navigation.goBack()}
+                <RNButton
+                    handleOnPress={() => navigation.goBack()}
                     style={{ marginVertical: 10, marginRight: 20 }}
                 >
                     <Entypo
@@ -84,7 +85,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
                         color={color.DARK_BLUE}
                         size={24}
                     />
-                </TouchableOpacity>
+                </RNButton>
                 <View style={{ flexDirection: 'row' }}>
                     <RNText style={styles.headerText}>
                         {navigationStringText.EmployeeDetails}

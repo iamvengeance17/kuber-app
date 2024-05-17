@@ -1,5 +1,5 @@
 import React, { SetStateAction } from 'react';
-import { Alert, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { Alert, SafeAreaView, View } from 'react-native';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
 import RNImage from '../../component/RNImage';
 import RNText from '../../component/RNText';
@@ -7,6 +7,7 @@ import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import styles from '../AttendanceScreen/styles';
 import Spinner from '../../component/Loader';
+import RNButton from '../../component/RNButton';
 
 export type Props = {
     setSelectedButton: React.Dispatch<SetStateAction<number>>;
@@ -46,7 +47,7 @@ const AttendanceView = (props: Props) => {
         <SafeAreaView style={styles.mainView}>
             <RNText style={styles.textHead}>{stringText.GenerateQRcode}</RNText>
             <View style={styles.buttonView}>
-                <TouchableOpacity
+                <RNButton
                     style={[
                         styles.InButton,
                         {
@@ -56,8 +57,8 @@ const AttendanceView = (props: Props) => {
                                     : color.WHITE
                         }
                     ]}
-                    activeOpacity={loader ? 1 : 0.6}
-                    onPress={() => {
+                    ActiveOpacity={loader ? 1 : 0.6}
+                    handleOnPress={() => {
                         if (loader) {
                         } else {
                             setSelectedButton(0);
@@ -78,8 +79,8 @@ const AttendanceView = (props: Props) => {
                     >
                         {stringText.InText}
                     </RNText>
-                </TouchableOpacity>
-                <TouchableOpacity
+                </RNButton>
+                <RNButton
                     style={[
                         styles.OutButton,
                         {
@@ -89,8 +90,8 @@ const AttendanceView = (props: Props) => {
                                     : color.WHITE
                         }
                     ]}
-                    activeOpacity={loader ? 1 : 0.6}
-                    onPress={() => {
+                    ActiveOpacity={loader ? 1 : 0.6}
+                    handleOnPress={() => {
                         if (loader) {
                             // Alert.alert('api call not completed');
                         } else {
@@ -112,7 +113,7 @@ const AttendanceView = (props: Props) => {
                     >
                         {stringText.OutText}
                     </RNText>
-                </TouchableOpacity>
+                </RNButton>
             </View>
             <RNText style={styles.textHead}>{stringText.QRcodeText}</RNText>
             <View style={styles.ImgView}>

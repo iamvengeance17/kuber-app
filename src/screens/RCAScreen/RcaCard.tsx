@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './styles';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import HTMLViewRCA from './RCAView';
 import { stringText } from '../../utils/constants/stringsText';
+import RNButton from '../../component/RNButton';
 
 const RCAListCard: React.FC<{
     created_at: string,
@@ -39,7 +39,10 @@ const RCAListCard: React.FC<{
     };
     return (
         <SafeAreaView style={[styles.container]}>
-            <TouchableOpacity activeOpacity={0.6} onPress={handleRCAPopup}>
+            <RNButton 
+            ActiveOpacity={0.6} 
+            handleOnPress={handleRCAPopup}
+            >
                 <View style={styles.cardView}>
                     <View style={styles.cardUpperView}>
                         <RNText style={[styles.projectName]}>
@@ -68,7 +71,7 @@ const RCAListCard: React.FC<{
                         </View>
                     </View>
                 </View>
-            </TouchableOpacity>
+            </RNButton>
             <HTMLViewRCA
                 isVisible={rcaPopup}
                 onConfirm={handleRCAPopup}

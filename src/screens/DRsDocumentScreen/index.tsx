@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Linking, SafeAreaView, TouchableOpacity, View } from "react-native";
+import { Linking, SafeAreaView, View } from "react-native";
 import RNText from "../../component/RNText";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
@@ -8,6 +8,7 @@ import RNActivityIndicator from "../../component/Loader";
 import WebView from 'react-native-webview';
 import { color } from "../../utils/constants/color";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import RNButton from "../../component/RNButton";
 
 export type Props = {
     navigation: any;
@@ -91,7 +92,6 @@ const DocumentScreen: React.FC<Props> = ({
             .then((response: any) => {
                 const Document = JSON.parse(response)?.data;
                 setDocument(Document?.userDetails?.userGoalInfo);
-                console.log(Document?.userDetails?.userGoalInfo, "]]]]]]]]]]]]]]]]]]]]]]");
                 setFetching(false);
             })
             .catch((err: any) => {
@@ -103,15 +103,15 @@ const DocumentScreen: React.FC<Props> = ({
     return (
         <SafeAreaView style={styles.parentContainer}>
 
-            <TouchableOpacity
+            <RNButton
                 style={[styles.newTabBtn, { opacity: document ? 1 : 0.5 }]}
-                onPress={() => {
+                handleOnPress={() => {
                     if (document) {
                         console.log(document);
                         Linking.openURL(`${document}`);
                     }
                 }}
-                activeOpacity={0.8}
+                ActiveOpacity={0.8}
             >
                 <RNText style={styles.newTabText}>{stringText.OpenInNewTab}</RNText>
                 <MaterialCommunityIcons
@@ -119,7 +119,7 @@ const DocumentScreen: React.FC<Props> = ({
                             color={color.WHITE}
                             size={24}
                         />
-            </TouchableOpacity>
+            </RNButton>
             <View style={styles.webviewContainer}>
                 {
                     document &&

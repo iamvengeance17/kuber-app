@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { View, TouchableWithoutFeedback, Animated, TouchableOpacity } from 'react-native';
-// import CardView from 'react-native-cardview';
+import { View, Animated } from 'react-native';
 import { Card } from '@rneui/themed';
 import RNImage from './RNImage';
 import RNText from './RNText';
@@ -10,6 +9,7 @@ import FontAwesome5
 import MaterialIcons
     from 'react-native-vector-icons/MaterialIcons';
 import { navigationStringText } from '../utils/constants/navigationStringText';
+import RNButton from './RNButton';
 
 
 
@@ -41,17 +41,11 @@ const GreetingCard = (props: Props) => {
     
 
     return (
-        <TouchableOpacity activeOpacity={0.8} onPress={()=> navigation.navigate(navigationStringText.EmployeeDetails,{empId:item.id})} style={[styles.viewText, { height: cardHeight }]}>
-            {/* <TouchableWithoutFeedback onPress={handleCardPress}>
-                <Animated.View
-                    style={[
-                        styles.cardView,
-                        {
-                            height: cardHeight,
-                            transform: [{ scale: scaleValue }],
-                        },
-                    ]}
-                > */}
+        <RNButton 
+        ActiveOpacity={0.8} 
+        handleOnPress={()=> navigation.navigate(navigationStringText.EmployeeDetails,{empId:item.id})} 
+        style={[styles.viewText, { height: cardHeight }]}
+        >
 
             <Card containerStyle={[styles.cardView, { height: cardHeight,elevation:4,padding:0,borderRadius:4,margin:0 }]}>
                 <View style={styles.greetingCardContainer}>
@@ -68,15 +62,6 @@ const GreetingCard = (props: Props) => {
                                     }
                                 ]}
                             />
-                            // <RNImage
-                            //     source={require('../assets/Images/cakelogo.png')}
-                            //     style={[
-                                //         styles.GrettingCardImage,
-                                //         {
-                                    //             tintColor: birthdayColorFinder(index)
-                                    //         }
-                                    //     ]}
-                                    // />
                                     ) : (
                             <MaterialIcons
                                 name="celebration"
@@ -88,13 +73,6 @@ const GreetingCard = (props: Props) => {
                                 ]}
                             />
 
-                            // <RNImage
-                            //     source={require('../assets/Images/work.png')}
-                            // style={[
-                            //     styles.GrettingCardImage,
-                            //     { tintColor: anniversaryColorFinder(index) }
-                            // ]}
-                            // />
                         )}
                     </View>
                     <RNImage source={{ uri: item?.profile_image }} style={styles.ImgPro}/>
@@ -119,9 +97,7 @@ const GreetingCard = (props: Props) => {
                                       ]
                             }
                         >
-                            {/* <RNText style={styles.cardTopRightText}>
-                                {item?.date?.split(' ')?.[0]?.match(/\d/g)}{'\n'}{item?.date?.split(' ')?.[1]}
-                            </RNText> */}
+                            
                             <RNText style={styles.cardTopRightText}>
                                 {item?.date?.split(' ')?.[0]?.substring(0, 4)}{'\n'}{item?.date?.split(' ')?.[1]?.substring(0, 3)}
                             </RNText>
@@ -138,9 +114,7 @@ const GreetingCard = (props: Props) => {
                 </View>
             </Card>
 
-            {/* </Animated.View>
-            </TouchableWithoutFeedback> */}
-        </TouchableOpacity >
+        </RNButton >
 
     );
 };

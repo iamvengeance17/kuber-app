@@ -4,13 +4,13 @@ import {
     View,
     Modal,
     TouchableWithoutFeedback,
-    useWindowDimensions,
-    TouchableOpacity
+    useWindowDimensions
 } from 'react-native';
 import { color } from '../../utils/constants/color';
 import { ScrollView } from 'react-native-gesture-handler';
 import styles from './styles';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import RNButton from '../../component/RNButton';
 
 interface Props {
     isVisible: boolean;
@@ -29,7 +29,7 @@ const HTMLViewRCA: React.FC<Props> = ({
         onConfirm();
     };
     const { width } = useWindowDimensions();
-    const htmlHeading = `<div><h3>skjbxwjkbxnjkxnkjsjcbdxdfsdwedef</h3></div>`;
+    const htmlHeading = `<div><h3>${subject}</h3></div>`;
     const modifiedHTML = body;
     return (
         <Modal transparent={true} visible={isVisible}>
@@ -61,12 +61,12 @@ const HTMLViewRCA: React.FC<Props> = ({
                                             }}
                                         />
                                     </View>
-                                    <TouchableOpacity
-                                        onPress={toggleModal}
+                                    <RNButton
+                                        handleOnPress={toggleModal}
                                         style={styles.crossBtn}
                                     >
                                         <Ionicons name="close-outline" size={28} color="black" />
-                                    </TouchableOpacity>
+                                    </RNButton>
                                 </View>
                                 <RenderHTML
                                     contentWidth={width}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, FlatList, View, TouchableOpacity } from 'react-native'; // Updated import
+import { SafeAreaView, FlatList, View } from 'react-native'; // Updated import
 import EmpListCard from './EmployeeListCard';
 import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
@@ -12,6 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 import EmployeeDetailsScreen from '../EmployeeDetailsScreen';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import SearchBar from '../../component/SearchBar';
+import RNButton from '../../component/RNButton';
 
 type EmployeeListScreen = {
     navigation: any;
@@ -68,9 +69,9 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
     };
 
     const renderItem = ({ item }: { item: EmployeeListType }) => (
-        <TouchableOpacity
-            activeOpacity={0.8}
-            onPress={() =>
+        <RNButton
+            ActiveOpacity={0.8}
+            handleOnPress={() =>
                 navigation.push(navigationStringText.EmployeeDetails, { empId: item.userId })
             }
         >
@@ -87,7 +88,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
                 manager={item.manager}
                 isActive={item.isActive}
             />
-        </TouchableOpacity>
+        </RNButton>
     );
 
     const keyExtractor = (item: EmployeeListType) => item.userId.toString(); // Assuming userId is unique

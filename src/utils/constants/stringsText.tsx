@@ -169,4 +169,5 @@ export const stringText = {
     ACTUALREPORTING:"ACTUAL REPORTING",
     REPORTINGTIME:"REPORTING TIME",
     NoAttendance:"No Attendance",
+    UpdateAvailable:"Update available!",
 }
