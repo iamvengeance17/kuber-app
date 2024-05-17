@@ -4,6 +4,7 @@ import GetLocation from 'react-native-get-location';
 import moment from 'moment';
 import PlaceOrderView from './PlaceOrderView';
 import { stringText } from '../../utils/constants/stringsText';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type Props = {
     navigation: any;
@@ -48,7 +49,9 @@ const PlaceOrder = (props: Props) => {
     //     }
     // },[error])
 
-    const GoToOrder = () => {
+    const GoToOrder = async () => {
+        const userVersion = await AsyncStorage.getItem("user_version");
+        const playstoreVersion = await AsyncStorage.getItem("playstore_version");
         setLoader(true);
         setFood("");
         GetLocation.getCurrentPosition({
@@ -60,7 +63,9 @@ const PlaceOrder = (props: Props) => {
                     order_type: '2',
                     order_date: `${moment(datetoday).format('YYYY-MM-DD')}`,
                     latitude: `${location?.latitude}`,
-                    longitude: `${location?.longitude}`
+                    longitude: `${location?.longitude}`,
+                    user_version: userVersion?.toString(),
+                    playstore_version: playstoreVersion?.toString()
                 };
                 // dispatch(postFoodOrderData({ url: '/generate_food_qr', data: payload }) as any)
                 httpPost('/generate_food_qr', payload)
