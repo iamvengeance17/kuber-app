@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
     View,
     TextInput,
-    TouchableOpacity,
     ScrollView,
     Platform,
 } from 'react-native';
@@ -37,6 +36,7 @@ import { successToast } from '../../component/SuccessToast';
 import { SRFieldName } from './FieldNames';
 import { PERMISSIONS, request, check, RESULTS } from 'react-native-permissions';
 import { httpGet } from '../../utils/http';
+import imageConstant from '../../utils/constants/imageConstant';
 
 export type Props = {
     isFormValid: () => void;
@@ -159,67 +159,6 @@ const EditServiceRequestsView = (props: Props) => {
             console.log("Error requesting permission:", error);
         });
     };
- 
-
-
-    // const showActionSheet = () => {
-    //     if (Platform.OS === 'ios') {
-    //       Permissions.request(PERMISSIONS.IOS.PHOTO_LIBRARY).then(responsePhoto => {
-    //         if (responsePhoto === 'blocked') {
-    //           setPermissionMessage(
-    //             strings.ALLOW_PHOTO_PERMISSION_POP_UP_MESSAGE,
-    //           );
-    //           setIsCameraPermissionAlertVisible(true);
-    //         }else {
-    //           selectDoc();
-    //         }
-    //       });
-    //     } else {
-    //       if (Platform.Version >= 33) {
-    //         requestMultiple([
-    //           Platform.Version >= 33
-    //             ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES
-    //             : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
-    //         ]).then((statuses) => {
-    //           const mediaStatus =
-    //             statuses[
-    //               Platform.Version >= 33
-    //                 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES
-    //                 : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE
-    //             ];
-    //           if (
-    //             mediaStatus === RESULTS.BLOCKED
-    //           ) {
-    //            setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
-    //            setIsCameraPermissionAlertVisible(true);
-    //           } else if (mediaStatus === RESULTS.DENIED) {
-    //              setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
-    //              setIsCameraPermissionAlertVisible(true);
-    //           }else if (mediaStatus === RESULTS.UNAVAILABLE) {
-    //              setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE)
-    //              setIsCameraPermissionAlertVisible(true);
-    //          }else {
-    //             selectDoc();
-    //           }
-    //         });
-    //       }else{
-    //       PermissionsAndroid.requestMultiple([
-    //         PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
-    //       ]).then(result => {
-    //         if (
-    //           result['android.permission.READ_EXTERNAL_STORAGE'] ===
-    //           'never_ask_again' ||
-    //           result['android.permission.READ_EXTERNAL_STORAGE'] === 'denied'
-    //         ) {
-    //           setPermissionMessage(strings.ALLOW_STORAGE_PERMISSION_POP_UP_MESSAGE);
-    //           setIsCameraPermissionAlertVisible(true);
-    //         } else {
-    //           selectDoc();
-    //         }
-    //       });
-    //     }
-    //   }
-    // };
 
     const selectDoc = async () => {
         try {
@@ -543,13 +482,13 @@ const EditServiceRequestsView = (props: Props) => {
                                     </RNText>
                                 </RNText>
                                 <View style={{ flexDirection: 'column' }}>
-                                    <TouchableOpacity
+                                    <RNButton
                                         style={{
                                             flexDirection: 'row',
                                             alignItems: 'center',
                                             opacity: serviceData.id ? 0.4 : 1
                                         }}
-                                        onPress={() =>
+                                        handleOnPress={() =>
                                             serviceData.id
                                                 ? ''
                                                 : handelChangeStatusToSelf()
@@ -576,9 +515,9 @@ const EditServiceRequestsView = (props: Props) => {
                                                     : 'unchecked'
                                             }
                                         />
-                                    </TouchableOpacity>
-                                    <TouchableOpacity
-                                        onPress={() => {
+                                    </RNButton>
+                                    <RNButton
+                                        handleOnPress={() => {
                                             if (!serviceData.id) {
                                                 SetEmployeeError(false);
                                                 setChecked('drs');
@@ -611,7 +550,7 @@ const EditServiceRequestsView = (props: Props) => {
                                                     : 'unchecked'
                                             }
                                         />
-                                    </TouchableOpacity>
+                                    </RNButton>
                                 </View>
 
                                 {fetching ? (
@@ -698,8 +637,8 @@ const EditServiceRequestsView = (props: Props) => {
                                                 *
                                             </RNText>
                                         </RNText>
-                                        <TouchableOpacity
-                                            onPress={() => {
+                                        <RNButton
+                                            handleOnPress={() => {
                                                 serviceData.id
                                                     ? ''
                                                     : setStartDateOpen(true);
@@ -735,10 +674,10 @@ const EditServiceRequestsView = (props: Props) => {
                                                 ]}
                                             />
                                             <RNImage
-                                                source={require('../../assets/Images/calender.png')}
+                                                source={imageConstant.Calender}
                                                 style={styles.calenderView}
                                             />
-                                        </TouchableOpacity>
+                                        </RNButton>
                                     </View>
                                     <View style={styles.datePickerLableWrapper}>
                                         <RNText style={styles.datePickerLable}>
@@ -749,8 +688,8 @@ const EditServiceRequestsView = (props: Props) => {
                                                 *
                                             </RNText>
                                         </RNText>
-                                        <TouchableOpacity
-                                            onPress={() => {
+                                        <RNButton
+                                            handleOnPress={() => {
                                                 serviceData.id
                                                     ? ''
                                                     : setEndDateOpen(true)
@@ -786,10 +725,10 @@ const EditServiceRequestsView = (props: Props) => {
                                                 ]}
                                             />
                                             <RNImage
-                                                source={require('../../assets/Images/calender.png')}
+                                                source={imageConstant.Calender}
                                                 style={styles.calenderView}
                                             />
-                                        </TouchableOpacity>
+                                        </RNButton>
                                     </View>
                                 </View>
 
@@ -1020,9 +959,9 @@ const EditServiceRequestsView = (props: Props) => {
                                         styles.titleTextInput,
                                         { opacity: serviceData.id ? 0.5 : 1 }
                                     ]}
-                                    placeholder={stringText.Amount}
+                                    placeHolder={stringText.Amount}
                                     keyboardType="numeric"
-                                    onChangeText={(e) => {
+                                    handelOnChange={(e : any) => {
                                         serviceData?.id
                                             ? setServiceData({
                                                 ...serviceData,
@@ -1035,7 +974,7 @@ const EditServiceRequestsView = (props: Props) => {
                                         props.formValidation(SRFieldName.Amount, e)
                                     }}
                                     editable={serviceData.id ? false : true}
-                                    value={
+                                    inputValue={
                                         serviceData.id
                                             ? serviceData.amount
                                             : serviceDataInput.amount
@@ -1124,8 +1063,8 @@ const EditServiceRequestsView = (props: Props) => {
 
                                 }}
                             >
-                                <TouchableOpacity
-                                    onPress={() => {
+                                <RNButton
+                                    handleOnPress={() => {
                                         if (Platform.OS == 'ios') {
                                             askForPermission(PERMISSIONS.IOS.MEDIA_LIBRARY)
                                         } else {
@@ -1148,7 +1087,7 @@ const EditServiceRequestsView = (props: Props) => {
                                     <RNText style={{ color: color.WHITE }}>
                                         {stringText.UploadFile}
                                     </RNText>
-                                </TouchableOpacity>
+                                </RNButton>
                                 {serviceData.id ? (
                                     <RNText style={{ paddingTop: serviceData.id ? 20 : 0 }}>
                                         {
@@ -1176,7 +1115,7 @@ const EditServiceRequestsView = (props: Props) => {
                 {!serviceData.id && (
                     <View style={styles.buttonContainer}>
                         <RNButton
-                            handelOnPress={() => {
+                            handleOnPress={() => {
                                 if (!props.isFormValid(serviceDataInput)) {
                                     return;
                                 }
@@ -1211,7 +1150,7 @@ const EditServiceRequestsView = (props: Props) => {
                 {serviceData.srId && (
                     <View style={styles.buttonContainer}>
                         <RNButton
-                            handelOnPress={() => {
+                            handleOnPress={() => {
                                 setComment('');
                                 setIsAddCommentOpen(true)
                             }

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
     SafeAreaView,
     ScrollView,
-    TouchableOpacity,
     View,
     FlatList
 } from 'react-native';
@@ -12,6 +11,7 @@ import RNText from '../../component/RNText';
 import { styles } from './styles';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
+import RNButton from '../../component/RNButton';
 
 type Props = {
     data: any;
@@ -48,8 +48,8 @@ const BackgroundInfoView: React.FC<Props> = ({
     const renderItem = ({ item, index }: { item: any, index: number }) => {
         return (
             <View key={index} style={{ marginBottom: 15 }}>
-                <TouchableOpacity
-                    onPress={() => handleFieldClick(index)}
+                <RNButton
+                    handleOnPress={() => handleFieldClick(index)}
                     style={[
                         styles.tableTopTitleTextWrapper,
                         {
@@ -57,9 +57,9 @@ const BackgroundInfoView: React.FC<Props> = ({
                             borderBottomLeftRadius: selectedFieldIndex === index ? 0 : 6,
                         }
                     ]}
-                    activeOpacity={0.6}
+                    ActiveOpacity={0.9}
                 >
-                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={styles.viewContainer}>
                         <RNText style={styles.cardTitle}>
                             {
                                 qualificationSet[
@@ -77,11 +77,11 @@ const BackgroundInfoView: React.FC<Props> = ({
                             color={color.BLACK}
                         />
                     </View>
-                </TouchableOpacity>
+                </RNButton>
                 {selectedFieldIndex === index && (
                     <>
                         <View style={styles.seletedCard}>
-                            <View style={{ rowGap: 5 }}>
+                            <View style={styles.rowGap}>
                                 <RNText
                                     style={styles.lebelStyle}
                                 >
@@ -103,7 +103,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                 </RNText>
                             </View>
 
-                            <View style={{ rowGap: 5 }}>
+                            <View style={styles.rowGap}>
                                 <RNText
                                     style={styles.lebelStyle}
                                 >
@@ -116,7 +116,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                 </RNText>
                             </View>
 
-                            <View style={{ rowGap: 5 }}>
+                            <View style={styles.rowGap}>
                                 <RNText
                                     style={styles.lebelStyle}
                                 >
@@ -129,7 +129,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                 </RNText>
                             </View>
 
-                            <View style={{ rowGap: 5 }}>
+                            <View style={styles.rowGap}>
                                 <RNText
                                     style={styles.lebelStyle}
                                 >
@@ -142,7 +142,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                 </RNText>
                             </View>
 
-                            <View style={{ rowGap: 5 }}>
+                            <View style={styles.rowGap}>
                                 <RNText
                                     style={styles.lebelStyle}
                                 >
@@ -155,7 +155,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                 </RNText>
                             </View>
 
-                            <View style={{ rowGap: 5 }}>
+                            <View style={styles.rowGap}>
                                 <RNText
                                     style={styles.lebelStyle}
                                 >

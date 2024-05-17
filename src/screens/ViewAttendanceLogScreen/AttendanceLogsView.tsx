@@ -56,13 +56,13 @@ const AttendanceLogsView = (props: Props) => {
                         </View>
                     )
                 )}
-                <Spinner animating={fetching} />
                 <ErrorHandlerPopup
                     visible={errorHandlerVisibility}
                     errorHandlerMessage={errorHandlerMessage}
                     errorHandlerClicked={errorHandlerClicked}
                 />
             </ScrollView>
+            <Spinner animating={fetching} />
         </SafeAreaView>
     )
 }

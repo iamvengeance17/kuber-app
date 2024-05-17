@@ -1,18 +1,19 @@
 import React from 'react';
-import { View, FlatList, TouchableOpacity } from 'react-native';
+import { View, FlatList } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './styles';
 import RNImage from '../../component/RNImage';
+import RNButton from '../../component/RNButton';
 
 const DRListCard: React.FC<{ empData: any; handelSetId: any }> = ({
     empData,
     handelSetId
 }) => {
     const renderItem = ({ item }: { item: any }) => (
-        <TouchableOpacity
+        <RNButton
             key={item?.userId}
-            activeOpacity={0.6}
-            onPress={() => handelSetId(item?.userId)}
+            ActiveOpacity={0.6}
+            handleOnPress={() => handelSetId(item?.userId)}
             style={{
                 flexDirection: 'row',
                 alignItems: 'center',
@@ -28,7 +29,7 @@ const DRListCard: React.FC<{ empData: any; handelSetId: any }> = ({
                 <RNText style={styles.smallTitle}>{item?.employeeName}</RNText>
                 <RNText style={styles.smallSubTitle}>{item?.designation}</RNText>
             </View>
-        </TouchableOpacity>
+        </RNButton>
     );
 
     const renderSkeleton = () => (

@@ -5,7 +5,6 @@ import {
     ScrollView,
     SafeAreaView,
     TextInput,
-    TouchableOpacity,
     FlatList
 } from 'react-native';
 import RNText from '../../component/RNText';
@@ -122,18 +121,6 @@ const DrsOnLeaveView = (props: Props) => {
                     </View>
                     <ScrollView showsHorizontalScrollIndicator={false}>
                         {leavdata?.length > 0 ? (
-                            // leavdata?.map((item: any) => (
-                            //     <DRsOnLeavesCard
-                            //         navigation={navigation}
-                            //         actionButtonClicked={actionButtonClicked}
-                            //         isVisible={isVisible}
-                            //         postLeaveStatus={postLeaveStatus}
-                            //         setActionPopupVisibility={
-                            //             setActionPopupVisibility
-                            //         }
-                            //         data={item}
-                            //     />
-                            // ))
                             <FlatList
                                 data={leavdata}
                                 renderItem={({ item }) => (

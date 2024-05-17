@@ -7,6 +7,7 @@ import ImageViewer from '../../component/ImageViewer';
 import FontAwesome from "react-native-vector-icons/FontAwesome"
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"
 import { color } from '../../utils/constants/color';
+import { stringText } from '../../utils/constants/stringsText';
 
 const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
 
@@ -99,7 +100,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                         {empData?.id ? (
                             <>
                                 <RNText style={styles.placeHolder}>
-                                    Employee ID
+                                    {stringText.EmployeeID}
                                 </RNText>
                                 <RNText style={styles.PlaceValue}>
                                     {empData?.employee_id}
@@ -118,8 +119,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                         {empData?.officeTime ? (
                             <>
                                 <RNText style={styles.placeHolder}>
-                                    {' '}
-                                    Office Timing{' '}
+                                    {' '} {stringText.OfficeTiming} {' '}
                                 </RNText>
                                 <RNText style={styles.PlaceValue}>
                                     {empData?.officeTime}
@@ -148,7 +148,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                         {empData?.id ? (
                             <>
                                 <RNText style={styles.placeHolder}>
-                                    Office Location
+                                    {stringText.OfficeLocation}
                                 </RNText>
                                 <RNText style={styles.PlaceValue}>
                                     {empData?.companyLocationName === null ? '-' : empData?.companyLocationName}
@@ -175,8 +175,7 @@ const ProfileCard: React.FC<{ empData: any }> = ({ empData }) => {
                         {empData?.id ? (
                             <>
                                 <RNText style={styles.placeHolder}>
-                                    {' '}
-                                    Work Station{' '}
+                                    {' '}{stringText.WorkStation}{' '}
                                 </RNText>
                                 <RNText style={styles.PlaceValue}>
                                     {empData?.workStation === null || empData?.workStation == undefined ? '-' : empData.workStation}

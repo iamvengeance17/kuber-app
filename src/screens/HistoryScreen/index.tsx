@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import moment from 'moment';
 import { httpGet, httpPost } from '../../utils/http';
 import HistoryView from './HistoryView';
@@ -8,6 +8,8 @@ import { stringText } from '../../utils/constants/stringsText';
 import { color } from '../../utils/constants/color';
 import { OrderStatus } from '../../utils/enumConstants';
 import RNImage from '../../component/RNImage';
+import RNButton from '../../component/RNButton';
+import imageConstant from '../../utils/constants/imageConstant';
 
 const History = () => {
 
@@ -109,19 +111,19 @@ const History = () => {
             >
                 <Text style={styles.text}>{id}</Text>
                 {todayDate === date && status !== OrderStatus.CANCELLED && (
-                    <TouchableOpacity
-                        onPress={() => cancelOrderButtonFunction(id)}
+                    <RNButton
+                        handleOnPress={() => cancelOrderButtonFunction(id)}
                         style={{ position: 'absolute', right: 10 }}
                     >
                         <RNImage
-                            source={require('../../assets/Images/CancelIcon.png')}
+                            source={imageConstant.CancelIcon}
                             style={{
                                 height: 15,
                                 width: 15,
                                 resizeMode: 'stretch'
                             }}
                         />
-                    </TouchableOpacity>
+                    </RNButton>
                 )}
             </View>
         );

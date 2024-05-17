@@ -1,11 +1,13 @@
 import React from "react";
-import { TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 import styles from "./styles";
 import RNText from "../../component/RNText";
 import FontAwesome from "react-native-vector-icons/FontAwesome"
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons"
 import { color } from "../../utils/constants/color";
 import RNImage from "../../component/RNImage";
+import { stringText } from "../../utils/constants/stringsText";
+import RNButton from "../../component/RNButton";
 const EmployeeCard: React.FC<{
     userId: string;
     isAdmin?: boolean;
@@ -18,10 +20,9 @@ const EmployeeCard: React.FC<{
     GoToLeavesScreen: (userId: string, name: string) => void;
 }> = ({ isAdmin, name, designation, empId, userId, profile, phone, email, GoToLeavesScreen }) => {
     return (
-        <TouchableOpacity
-            activeOpacity={isAdmin ? 1 : 0.8}
-            // activeOpacity={1}
-            onPress={() => !isAdmin ? GoToLeavesScreen(userId.toString(), name)
+        <RNButton
+            ActiveOpacity={isAdmin ? 1 : 0.8}
+            handleOnPress={() => !isAdmin ? GoToLeavesScreen(userId.toString(), name)
                 : ''}
             style={{ position: 'relative', zIndex: 1 }}
         >
@@ -37,7 +38,7 @@ const EmployeeCard: React.FC<{
                 <View style={{ gap: 6,width:"75%" }}>
                     <RNText style={styles.nameText}>{name}</RNText>
                     <RNText style={styles.designationText}>
-                        Emp ID: {empId}
+                        {stringText.EmpId}: {empId}
                     </RNText>
                     <RNText style={styles.designationText}>
                         {designation}
@@ -69,7 +70,7 @@ const EmployeeCard: React.FC<{
             ) : (
                 !isAdmin && <View style={styles.leftLine}></View>
             )}
-        </TouchableOpacity>
+        </RNButton>
     );
 };
 

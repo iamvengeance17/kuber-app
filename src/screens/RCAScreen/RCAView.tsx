@@ -4,13 +4,13 @@ import {
     View,
     Modal,
     TouchableWithoutFeedback,
-    useWindowDimensions,
-    TouchableOpacity
+    useWindowDimensions
 } from 'react-native';
 import { color } from '../../utils/constants/color';
 import { ScrollView } from 'react-native-gesture-handler';
 import styles from './styles';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import RNButton from '../../component/RNButton';
 
 interface Props {
     isVisible: boolean;
@@ -41,30 +41,32 @@ const HTMLViewRCA: React.FC<Props> = ({
                         <View
                             style={styles.rcaViewInnerContainer}
                         >
-                            <ScrollView>
+                            <ScrollView style={styles.scrollContainer}>
                                 <View>
-                                    <RenderHTML
-                                        contentWidth={width}
-                                        source={{ html: htmlHeading }}
-                                        tagsStyles={{
-                                            h3: {
-                                                color: color.BLACK,
-                                                textAlign: 'center'
-                                            },
-                                            p: { color: color.BLACK },
-                                            ul: { color: color.BLACK },
-                                            body: { padding: 10, width: '96%' },
-                                            td: { color: color.BLACK },
-                                            strong: { color: color.BLACK },
-                                            li: { color: color.BLACK },
-                                        }}
-                                    />
-                                    <TouchableOpacity
-                                        onPress={toggleModal}
+                                    <View style={styles.subjectConatiner}>
+                                        <RenderHTML
+                                            contentWidth={width}
+                                            source={{ html: htmlHeading }}
+                                            tagsStyles={{
+                                                h3: {
+                                                    color: color.BLACK,
+                                                    textAlign: 'center'
+                                                },
+                                                p: { color: color.BLACK },
+                                                ul: { color: color.BLACK },
+                                                body: { padding: 10, width: '96%' },
+                                                td: { color: color.BLACK },
+                                                strong: { color: color.BLACK },
+                                                li: { color: color.BLACK },
+                                            }}
+                                        />
+                                    </View>
+                                    <RNButton
+                                        handleOnPress={toggleModal}
                                         style={styles.crossBtn}
                                     >
                                         <Ionicons name="close-outline" size={28} color="black" />
-                                    </TouchableOpacity>
+                                    </RNButton>
                                 </View>
                                 <RenderHTML
                                     contentWidth={width}

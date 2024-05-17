@@ -5,17 +5,16 @@ import RNText from '../../component/RNText';
 import styles from './styles';
 import { stringText } from '../../utils/constants/stringsText';
 
-
 interface Props {
     lateAttendance: {
-      lateAttendanceDetails: any[];
-      noAttendanceDetails: any[];
-      officeTiming: string;
+        lateAttendanceDetails: any[];
+        noAttendanceDetails: any[];
+        officeTiming: string;
     };
-  }
+}
 
 const LateAttendanceTable: React.FC<Props> = ({ lateAttendance }) => {
-   
+
     const renderLateAttendance = ({ item }: { item: any }) => {
         function extractDateTime(dateTimeString: any) {
             const dateObj = new Date(dateTimeString);
@@ -50,12 +49,12 @@ const LateAttendanceTable: React.FC<Props> = ({ lateAttendance }) => {
         };
 
         return (
-            <DataTable.Row  style={styles.tableValueTextWrapper}>
-                <RNText style={styles.tableValueText}>{extractDateTime(item.expected_scan_time)}</RNText>
-                <RNText style={styles.tableValueText}>{extractDateTime(item.actual_scan_time)}</RNText>
-                <RNText style={styles.tableValueText}>{item.late_by}</RNText>
-                <RNText style={styles.tableValueText}>{getDayOfWeek(item.date)}</RNText>
+            <DataTable.Row style={styles.tableValueTextWrapper}>
                 <RNText style={styles.tableValueText}>{item.date}</RNText>
+                <RNText style={styles.tableValueText}>{item.late_by}</RNText>
+                <RNText style={styles.tableValueText}>{extractDateTime(item.actual_scan_time)}</RNText>
+                <RNText style={styles.tableValueText}>{extractDateTime(item.expected_scan_time)}</RNText>
+                {/* <RNText style={styles.tableValueText}>{getDayOfWeek(item.date)}</RNText> */}
             </DataTable.Row>
         );
     };
@@ -63,27 +62,29 @@ const LateAttendanceTable: React.FC<Props> = ({ lateAttendance }) => {
     return (
 
         <View style={styles.mainContainer}>
+            <RNText style={styles.tableTitle}>{stringText.LateAttendance}</RNText>
             <View style={styles.container}>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-                    <View style={{ marginBottom: 20 }}>
+                {/* <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}> */}
+                    <View style={styles.lateAttandanceMainContainer}>
                         <View style={styles.tableTitleWrapper}>
-                            <RNText style={[styles.tableTitleText]}>REPORTING TIME</RNText>
-                            <RNText style={[styles.tableTitleText,]}>ACTUAL REPORTING</RNText>
-                            <RNText style={[styles.tableTitleText,]}>LATE BY</RNText>
-                            <RNText style={[styles.tableTitleText,]}>DAY</RNText>
-                            <RNText style={[styles.tableTitleText]}>DATE</RNText>
+                            <RNText style={styles.tableTitleText}>{stringText.DATE}</RNText>
+                            <RNText style={styles.tableTitleText}>{stringText.LATEBY}</RNText>
+                            <RNText style={styles.tableTitleText}>{stringText.ACTUALREPORTING}</RNText>
+                            <RNText style={styles.tableTitleText}>{stringText.REPORTINGTIME}</RNText>
+                            {/* <RNText style={[styles.tableTitleText,]}>DAY</RNText> */}
                         </View>
-                       { 
-                       lateAttendance?.lateAttendanceDetails.length != 0 ? 
-                       <FlatList
-                            data={lateAttendance?.lateAttendanceDetails}
-                            renderItem={renderLateAttendance}
-                            keyExtractor={(item, index) => index.toString()}
-                        />
-                        : <RNText style={{paddingLeft:30,paddingTop:10,fontWeight:'bold'}}>{stringText.DataNotAvailable}</RNText>
-                    }
+                        {
+                            lateAttendance?.lateAttendanceDetails.length != 0 ?
+                                <FlatList
+                                    data={lateAttendance?.lateAttendanceDetails}
+                                    renderItem={renderLateAttendance}
+                                    keyExtractor={(item, index) => index.toString()}
+                                />
+                                :
+                                <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
+                        }
                     </View>
-                </ScrollView>
+                {/* </ScrollView> */}
             </View>
         </View>
     );

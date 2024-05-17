@@ -30,7 +30,9 @@ export default StyleSheet.create({
         aspectRatio: 1 / 1,
         borderRadius: 200,
         elevation: 4,
-        backgroundColor: color.BLACK + 10
+        backgroundColor: color.BLACK + 10,
+        // borderWidth:1,
+        // borderColor: color.PRIMARY_ACTIVE
     },
     DRsProfile: {
         width: 70,
@@ -169,5 +171,32 @@ export default StyleSheet.create({
     },
     rowDirection: {
         flexDirection: 'row'
+    },
+    popupParentContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)'
+    },
+    popupConatiner: {
+        backgroundColor: color.WHITE,
+        padding: 20,
+        borderRadius: 6,
+        alignItems: 'center',
+        width: '80%',
+    },
+    popupBtn: {
+        marginTop: 20,
+        padding: 10,
+        paddingHorizontal: 40,
+        backgroundColor: color.DARK_BLUE,
+        borderRadius: 6
+    },
+    popupmsgText:{
+        fontSize:14
+    },
+    popupBtnText: {
+        color: color.WHITE,
+        fontSize:14,
     }
 });

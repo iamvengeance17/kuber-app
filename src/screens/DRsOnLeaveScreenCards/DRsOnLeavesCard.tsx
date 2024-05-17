@@ -1,5 +1,5 @@
 import React, { useState, SetStateAction, Dispatch, useEffect } from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View } from 'react-native';
 import RNText from '../../component/RNText';
 import styles from './style';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -7,6 +7,7 @@ import { color } from '../../utils/constants/color';
 import ActionStatusPopUpView from '../ActionStatusPopUp/ActionStatusPopUpView';
 import { stringText } from '../../utils/constants/stringsText';
 import RNActivityIndicator from '../../component/Loader';
+import RNButton from '../../component/RNButton';
 
 export type Props = {
     navigation: any;
@@ -97,8 +98,8 @@ const DRsOnLeavesCard = (props: Props) => {
                 </View>
                 {data.status == 0 && (
                     <View style={styles.serviceRequestsCardRightContent}>
-                        <TouchableOpacity
-                            onPress={() => (
+                        <RNButton
+                            handleOnPress={() => (
                                 handelStatusChange(data, stringText.AreYouSureWantToReject)
                             )}
                             style={[styles.priorityWrapper]}
@@ -112,9 +113,9 @@ const DRsOnLeavesCard = (props: Props) => {
                                 size={20}
                             />
                             <RNText style={{ color: color.DARK_RED }}>Reject</RNText>
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                            onPress={() => (
+                        </RNButton>
+                        <RNButton
+                            handleOnPress={() => (
                                 handelStatusChange(data, stringText.AreYouSureWantToAccept)
                             )}
                             style={[styles.priorityWrapper]}
@@ -128,12 +129,12 @@ const DRsOnLeavesCard = (props: Props) => {
                                 size={20}
                             />
                             <RNText style={{ color: color.DARK_GREEN }}>Accept</RNText>
-                        </TouchableOpacity>
+                        </RNButton>
                     </View>
                 )}
                 {data.status == 1 && (
-                    <TouchableOpacity
-                        onPress={() => (
+                    <RNButton
+                        handleOnPress={() => (
                             handelStatusChange(data, stringText.AreYouSureWantToReject)
                         )}
                         style={[styles.priorityWrapper]}
@@ -149,13 +150,12 @@ const DRsOnLeavesCard = (props: Props) => {
                         <RNText style={{ color: color.DARK_RED }}>
                             Reject
                         </RNText>
-                    </TouchableOpacity>
+                    </RNButton>
                 )}
                 {data.status !== 1 && data.status !== 0 && (
-                    <TouchableOpacity
-                        onPress={() => (
+                    <RNButton
+                        handleOnPress={() => (
                             handelStatusChange(data, stringText.AreYouSureWantToAccept)
-
                         )}
                         style={[styles.priorityWrapper]}
                     >
@@ -170,7 +170,7 @@ const DRsOnLeavesCard = (props: Props) => {
                         <RNText style={{ color: color.DARK_GREEN }}>
                             Accept
                         </RNText>
-                    </TouchableOpacity>
+                    </RNButton>
                 )}
                 <ActionStatusPopUpView
                     setActionPopupVisibility={setPopupVisibility}

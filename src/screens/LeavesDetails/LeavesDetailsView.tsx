@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SafeAreaView, ScrollView, View, TouchableOpacity, FlatList } from 'react-native';
+import { SafeAreaView, ScrollView, View, FlatList } from 'react-native';
 import { DataTable } from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -74,7 +74,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Employee Id:
+                                        {stringText.EmployeeID}:
                                     </RNText>
                                 </View>
                                 <View
@@ -96,7 +96,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Employee Name:
+                                        {stringText.EmployeeName}:
                                     </RNText>
                                 </View>
                                 <View
@@ -118,7 +118,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Designation:
+                                        {stringText.Designation}:
                                     </RNText>
                                 </View>
                                 <View
@@ -140,7 +140,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Accrual Type:
+                                        {stringText.AccrualType}:
                                     </RNText>
                                 </View>
                                 <View
@@ -162,7 +162,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Total Leaves Allocated:
+                                        {stringText.TotalLeavesAllocated}:
                                     </RNText>
                                 </View>
                                 <View
@@ -184,7 +184,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Leaves Availed:
+                                        {stringText.LeavesAvailed}:
                                     </RNText>
                                 </View>
                                 <View
@@ -206,7 +206,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Leave Balance:
+                                        {stringText.LeaveBalance}:
                                     </RNText>
                                 </View>
                                 <View
@@ -228,7 +228,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Leaves Allocated in previous FY:
+                                        {stringText.LeavesAllocatedinpreviousFY}:
                                     </RNText>
                                 </View>
                                 <View
@@ -250,7 +250,7 @@ const LeavesDetailsView = (props: Props) => {
                                     <RNText
                                         style={[styles.empDetailsTableValueText]}
                                     >
-                                        Previous FY Leave encashment:
+                                        {stringText.PreviousFYLeaveencashment}:
                                     </RNText>
                                 </View>
                                 <View

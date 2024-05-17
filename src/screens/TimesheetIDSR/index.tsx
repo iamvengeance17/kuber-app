@@ -217,6 +217,7 @@ const TimeSheetScreen = (props: Props) => {
                     data={timesheetData}
                     renderItem={renderIDSRItem}
                     keyExtractor={(item) => item.IDSR_date.toString()}
+                    showsVerticalScrollIndicator={false}
                 />
             ) : (
                 !fetching && (

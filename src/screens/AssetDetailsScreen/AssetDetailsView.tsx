@@ -5,6 +5,7 @@ import styles from "./styles";
 import { SafeAreaView, ScrollView } from "react-native";
 import { stringText } from "../../utils/constants/stringsText";
 import RNImage from "../../component/RNImage";
+import imageConstant from "../../utils/constants/imageConstant";
 
 
 
@@ -26,7 +27,7 @@ const AssetDetailsCard: React.FC<{
                 <View style={styles.container}>
                     <View style={styles.laptopContainer}>
                         <RNImage
-                            source={require('../../assets/Images/AssetIcon.png')}
+                            source={imageConstant.AssetIcon}
                             style={styles.laptopIcon}
                             resizeMode={'contain'}
                         />

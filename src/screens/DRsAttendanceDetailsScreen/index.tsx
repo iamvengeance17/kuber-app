@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
-import { SafeAreaView, View } from "react-native";
+import { SafeAreaView, ScrollView, View } from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
 import styles from "./styles";
 import { color } from "../../utils/constants/color";
@@ -146,39 +146,40 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     };
 
     return (
-        <SafeAreaView style={{ flex: 1, margin: 20 }}>
-            <View>
-                <Dropdown
-                    placeholder={selectedMonth ? selectedMonth : convertDateToMonthYear(currentYearData[0]?.start_date)}
-                    style={styles.dropDown}
-                    placeholderStyle={{ color: color.BLACK }}
-                    itemTextStyle={{ color: color.BLACK }}
-                    selectedTextStyle={{ color: color.BLACK }}
-                    data={currentYearData.map(item => ({
-                        label: convertDateToMonthYear(item.start_date),
-                        value: item.id,
-                    }))}
-                    value={selectedMonth}
-                    labelField="label"
-                    valueField="value"
-                    onChange={(item) => {
-                        setSelectedMonth(item.label);
-                        setMonthId(item.value)
-                    }}
-                />
-                <RNText style={styles.reportTimeTitle}>
-                    {/* Reporting time: {formattedTime} */}
-                    Reporting time: {formattedTime ? formattedTime : reportTiming}
-                </RNText>
-            </View>
+        <SafeAreaView style={styles.parentContainer}>
+            <ScrollView showsVerticalScrollIndicator={false} >
+                <View>
+                    <Dropdown
+                        placeholder={selectedMonth ? selectedMonth : convertDateToMonthYear(currentYearData[0]?.start_date)}
+                        style={styles.dropDown}
+                        placeholderStyle={{ color: color.BLACK }}
+                        itemTextStyle={{ color: color.BLACK }}
+                        selectedTextStyle={{ color: color.BLACK }}
+                        data={currentYearData.map(item => ({
+                            label: convertDateToMonthYear(item.start_date),
+                            value: item.id,
+                        }))}
+                        value={selectedMonth}
+                        labelField="label"
+                        valueField="value"
+                        onChange={(item) => {
+                            setSelectedMonth(item.label);
+                            setMonthId(item.value)
+                        }}
+                    />
+                    <RNText style={styles.reportTimeTitle}>
+                        {stringText.Reportingtime}: {formattedTime ? formattedTime : reportTiming}
+                    </RNText>
+                </View>
 
-            <LateAttendanceTable
-                lateAttendance={lateAttendance}
-            />
-            <NoAttendanceDetailsView
-                lateAttendance={lateAttendance}
-            />
-            <RNActivityIndicator animating={fetching} />
+                <LateAttendanceTable
+                    lateAttendance={lateAttendance}
+                />
+                <NoAttendanceDetailsView
+                    lateAttendance={lateAttendance}
+                />
+                <RNActivityIndicator animating={fetching} />
+            </ScrollView>
         </SafeAreaView>
     );
 };

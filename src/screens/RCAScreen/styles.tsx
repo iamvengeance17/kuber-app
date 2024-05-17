@@ -155,7 +155,13 @@ const styles = StyleSheet.create({
         margin: 10,
         position: 'absolute',
         top: 12,
-        right: 15
+        right: 0
+    },
+    scrollContainer:{
+        width:'100%'
+    },
+    subjectConatiner:{
+        width:'88%'
     }
 });
 export default styles;

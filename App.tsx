@@ -19,6 +19,8 @@ import Spinner from './src/component/Loader';
 import RNImage from './src/component/RNImage';
 import VersionCheck from 'react-native-version-check';
 import ForceUpdatePopup from './src/component/ForceUpdatePopup';
+import ImageConstant from './src/utils/constants/imageConstant.tsx';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const App = () => {
     LogBox.ignoreAllLogs();
@@ -70,15 +72,14 @@ const App = () => {
                       });
 
             const currentVersion = VersionCheck.getCurrentVersion();
-
+            AsyncStorage.setItem("user_version",currentVersion);
+            AsyncStorage.setItem("playstore_version",latestVersion);
             if (latestVersion > currentVersion) {
                 setUpdated(true);
             } else {
                 setUpdated(false);
-                // App is up-to-date; proceed with thsee app
             }
         } catch (error) {
-            // Handle error while checking app version
             console.error('Error checking app version:', error);
         }
     };
@@ -105,7 +106,7 @@ const App = () => {
                         }}
                     >
                         <RNImage
-                            source={require('./src/assets/Images/NoInternet.png')}
+                            source={ImageConstant.NoInternet}
                             style={{
                                 backgroundColor: color.BACKGROUND_COLOR,
                                 alignItems: 'center',

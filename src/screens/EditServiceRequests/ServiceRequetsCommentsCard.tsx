@@ -1,6 +1,4 @@
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { View } from 'react-native';
-import { ServiceDataTypes } from '.';
 import styles from './style';
 import RNText from '../../component/RNText';
 

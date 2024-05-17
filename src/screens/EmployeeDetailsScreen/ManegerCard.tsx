@@ -1,9 +1,11 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
 import styles from './styles';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
+import { stringText } from '../../utils/constants/stringsText';
+import RNButton from '../../component/RNButton';
 
 const ManegerCard: React.FC<{
     empData: any;
@@ -13,7 +15,7 @@ const ManegerCard: React.FC<{
     return (
         <View style={styles.cardWrapper}>
             {empData?.managerId ? (
-                <RNText style={styles.cardTitle}>Manager</RNText>
+                <RNText style={styles.cardTitle}>{stringText.Manager}</RNText>
             ) : (
                 <View style={{ width: '100%' }}>
                     <View
@@ -25,9 +27,9 @@ const ManegerCard: React.FC<{
                 </View>
             )}
             {empData?.managerId ? (
-                <TouchableOpacity
-                    activeOpacity={0.6}
-                    onPress={() => handelSetId(empData.managerId)}
+                <RNButton
+                    ActiveOpacity={0.6}
+                    handleOnPress={() => handelSetId(empData.managerId)}
                     style={{
                         flexDirection: 'row',
                         width: '100%',
@@ -48,7 +50,7 @@ const ManegerCard: React.FC<{
                             {empData?.designation}
                         </RNText> */}
                     </View>
-                </TouchableOpacity>
+                </RNButton>
             ) : (
                 <View
                     style={{

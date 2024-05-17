@@ -7,6 +7,7 @@ import { stringText } from '../../utils/constants/stringsText';
 import RNText from '../../component/RNText';
 import RNImage from '../../component/RNImage';
 import { OrderStatus } from '../../utils/enumConstants';
+import imageConstant from '../../utils/constants/imageConstant';
 
 export type Props = {
     orderstatusCompleted: string;
@@ -57,7 +58,7 @@ const PlaceOrderView = (props: Props) => {
                                 <RNImage
                                     source={
                                         isblurQRcode
-                                            ? require('../../assets/Images/blurQRcode.png')
+                                            ? imageConstant.BlurQRCode
                                             : { uri: food }
                                     }
                                     style={styles.ImgView}

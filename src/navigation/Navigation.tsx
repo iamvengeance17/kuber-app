@@ -18,7 +18,6 @@ import Food from '../screens/FoodScreen/index';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
 import {
-    TouchableOpacity,
     View,
     Platform,
     Keyboard,
@@ -56,11 +55,14 @@ import EmployeeDetailsScreen from '../screens/EmployeeDetailsScreen';
 import BankInfoScreen from '../screens/BankInfoScreen';
 import SplashScreenView from '../screens/SplashScreen';
 import HolidayListScreen from '../screens/HolidayListScreen';
-import AttendanceDetailsScreen from '../screens/AttendanceDetails';
+import AttendanceDetailsScreen from '../screens/DRsAttendanceDetailsScreen';
 import DRsDetailsScreen from '../screens/DRsDetailsScreen';
 import { enableSecureView, disableSecureView, forbidAndroidShare, allowAndroidShare } from 'react-native-prevent-screenshot-ios-android';
 import TimeSheetScreen from '../screens/TimesheetIDSR';
 import RCAScreen from '../screens/RCAScreen';
+import DocumentScreen from '../screens/DRsDocumentScreen';
+import RNButton from '../component/RNButton';
+import imageConstant from '../utils/constants/imageConstant';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -145,40 +147,40 @@ const NavigationDrawer = (props: any) => {
         const EmployeePortalList = [
             {
                 title: navigationStringText.EmployeeInfo,
-                icon: require('../assets/Images/EmployeeInfo.png')
+                icon: imageConstant.EmployeeInfo
             },
             {
                 title: navigationStringText.BackgroundInfo,
-                icon: require('../assets/Images/BackgrundInfo.png')
+                icon: imageConstant.BackgroundInfo
             },
             {
                 title: navigationStringText.BankInfo,
-                icon: require('../assets/Images/bankInfo.png')
+                icon: imageConstant.BankInfo
             },
             {
                 title: navigationStringText.LeavesDetails,
-                icon: require('../assets/Images/LeavesIcon.png')
+                icon: imageConstant.LeavesIcon
             },
             {
                 title: navigationStringText.AssetDetails,
-                icon: require('../assets/Images/AssetDetails.png'),
+                icon: imageConstant.AssetDetails
             }
         ];
 
         const DrsList = [
             {
                 title: navigationStringText.EmployeeTreeDetails,
-                icon: require('../assets/Images/DRsIcon.png')
+                icon: imageConstant.DRsIcon
             },
             {
                 title: navigationStringText.DRsOnLeaveCards,
-                icon: require('../assets/Images/DRsLeave.png')
+                icon: imageConstant.DRSLeave
             }
         ];
         return (
             <View style={styles.mainView}>
                 <View style={styles.viewImg}>
-                    <View style={{ alignSelf: 'center' }}>
+                    <View style={styles.centerAlign}>
                         <RNImage source={{ uri: empImg }} style={styles.Img} />
                     </View>
                     <View style={styles.TextView}>
@@ -198,15 +200,15 @@ const NavigationDrawer = (props: any) => {
                 >
                     <DrawerItemList {...props} />
 
-                    <TouchableOpacity
-                        onPress={() => {
+                    <RNButton
+                        handleOnPress={() => {
                             setEmployeePortalOption(!employeePortalOption);
                             setDRsOption(false);
                         }}>
                         <View style={styles.employeePortalMainView}>
                             <View style={styles.employeePortalInnerView}>
                                 <RNDrawer
-                                    source={require('../assets/Images/employeePortal.png')}
+                                    source={imageConstant.EmployeePortal}
                                     style={{
                                         color: employeePortalOption ? color.DARK_BLUE : color.GREY_COLOR,
                                         opacity: employeePortalOption ? 1 : 0.5,
@@ -233,8 +235,8 @@ const NavigationDrawer = (props: any) => {
 
                         {employeePortalOption == true &&
                             (EmployeePortalList.map((subMenu, index) => (
-                                <TouchableOpacity key={index}
-                                    onPress={() => {
+                                <RNButton key={index}
+                                    handleOnPress={() => {
                                         navigation.navigate(subMenu.title);
                                     }}
                                 >
@@ -268,23 +270,23 @@ const NavigationDrawer = (props: any) => {
                                             {subMenu.title}
                                         </RNText>
                                     </View>
-                                </TouchableOpacity>
+                                </RNButton>
                             ))
                             )
                         }
-                    </TouchableOpacity>
+                    </RNButton>
 
                     {DRSCount > 0 && (
                         <>
-                            <TouchableOpacity
-                                onPress={() => {
+                            <RNButton
+                                handleOnPress={() => {
                                     setDRsOption(!DRsOption);
                                     setEmployeePortalOption(false)
                                 }}>
                                 <View style={styles.drsPortalMainView}>
                                     <View style={styles.drsPortalInnerView}>
                                         <RNDrawer
-                                            source={require('../assets/Images/DRsPortal.png')}
+                                            source={imageConstant.DRsPortal}
                                             style={{
                                                 color: DRsOption ? color.DARK_BLUE : color.GREY_COLOR,
                                                 opacity: DRsOption ? 1 : 0.5,
@@ -314,8 +316,8 @@ const NavigationDrawer = (props: any) => {
 
                                 {DRsOption == true &&
                                     (DrsList.map((subMenu, index) => (
-                                        <TouchableOpacity key={index}
-                                            onPress={() => {
+                                        <RNButton key={index}
+                                            handleOnPress={() => {
                                                 navigation.navigate(subMenu.title);
                                             }}>
                                             <View style={styles.drsPortalDropdownView}>
@@ -334,23 +336,23 @@ const NavigationDrawer = (props: any) => {
                                                     color: calculateColor(subMenu.title)
                                                 }}>{subMenu.title}</RNText>
                                             </View>
-                                        </TouchableOpacity>
+                                        </RNButton>
                                     ))
                                     )
                                 }
-                            </TouchableOpacity>
+                            </RNButton>
                         </>
                     )}
 
                     <View style={styles.viewLogOut}>
-                        <TouchableOpacity
+                        <RNButton
                             style={styles.logOut}
-                            onPress={() => {
+                            handleOnPress={() => {
                                 navigation.navigate(navigationStringText.EmployeeList);
                             }}
                         >
                             <RNDrawer
-                                source={require('../assets/Images/EmployeeList.png')}
+                                source={imageConstant.EmployeeList}
                                 style={{
                                     opacity: calculateOpacity(navigationStringText.EmployeeList),
                                     color: calculateColor(navigationStringText.EmployeeList),
@@ -363,18 +365,18 @@ const NavigationDrawer = (props: any) => {
                             }]}>
                                 {navigationStringText.EmployeeList}
                             </RNText>
-                        </TouchableOpacity>
+                        </RNButton>
                     </View>
 
                     <View style={styles.viewLogOut}>
-                        <TouchableOpacity
+                        <RNButton
                             style={styles.logOut}
-                            onPress={() => {
+                            handleOnPress={() => {
                                 navigation.navigate(navigationStringText.HolidayList);
                             }}
                         >
                             <RNDrawer
-                                source={require('../assets/Images/holidayList.png')}
+                                source={imageConstant.HolidayList}
                                 style={{
                                     opacity: calculateOpacity(navigationStringText.HolidayList),
                                     color: calculateColor(navigationStringText.HolidayList),
@@ -387,24 +389,24 @@ const NavigationDrawer = (props: any) => {
                             }]}>
                                 {navigationStringText.HolidayList}
                             </RNText>
-                        </TouchableOpacity>
+                        </RNButton>
                     </View> 
 
                     <View style={styles.viewLogOut}>
-                        <TouchableOpacity
+                        <RNButton
                             style={styles.logOut}
-                            onPress={() =>
+                            handleOnPress={() =>
                                 logoutButtonClicked(logoutPopupVisibility)
                             }
                         >
                             <RNImage
-                                source={require('../assets/Images/LogOutIcon.png')}
+                                source={imageConstant.LogOutIcon}
                                 style={styles.logoutImage}
                             />
                             <RNText style={styles.logOutText}>
                                 {stringText.LogoutText}
                             </RNText>
-                        </TouchableOpacity>
+                        </RNButton>
                     </View>
                 </DrawerContentScrollView>
                 <ErrorHandlerPopup
@@ -516,7 +518,7 @@ const NavigationDrawer = (props: any) => {
                 options={({ navigation }) => ({
                     drawerIcon: () => (
                         <RNDrawer
-                            source={require('../assets/Images/Dashboard.png')}
+                            source={imageConstant.Dashboard}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.Dashboard
@@ -529,8 +531,8 @@ const NavigationDrawer = (props: any) => {
                     },
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
                             style={{
@@ -544,7 +546,7 @@ const NavigationDrawer = (props: any) => {
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     drawerActiveTintColor: color.DARK_BLUE,
@@ -568,7 +570,7 @@ const NavigationDrawer = (props: any) => {
                     unmountOnBlur: true,
                     drawerIcon: ({ }) => (
                         <RNDrawer
-                            source={require('../assets/Images/AttendanceIcon.png')}
+                            source={imageConstant.AttendanceIcon}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.Attendance
@@ -601,7 +603,7 @@ const NavigationDrawer = (props: any) => {
                     unmountOnBlur:true,
                     drawerIcon: ({ }) => (
                         <RNDrawer
-                            source={require('../assets/Images/fork.png')}
+                            source={imageConstant.Fork}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.Food
@@ -632,7 +634,7 @@ const NavigationDrawer = (props: any) => {
                     unmountOnBlur: true,
                     drawerIcon: ({}) => (
                         <RNDrawer
-                            source={require('../assets/Images/SRIcon.png')}
+                            source={imageConstant.SRIcon}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.ServiceRequests
@@ -666,7 +668,7 @@ const NavigationDrawer = (props: any) => {
                         options={{
                             drawerIcon: ({}) => (
                                 <RNDrawer
-                                    source={require('../assets/Images/DRsIcon.png')}
+                                    source={imageConstant.DRsIcon}
                                     style={{
                                         opacity: calculateOpacity(
                                             navigationStringText.EmployeeTreeDetails
@@ -704,7 +706,7 @@ const NavigationDrawer = (props: any) => {
                             unmountOnBlur: true,
                             drawerIcon: ({}) => (
                                 <RNDrawer
-                                    source={require('../assets/Images/DRsLeave.png')}
+                                    source={imageConstant.DRSLeave}
                                     style={{
                                         opacity: calculateOpacity(
                                             navigationStringText.DRsOnLeaveCards
@@ -739,7 +741,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({}) => (
                         <RNDrawer
-                            source={require('../assets/Images/AssetDetails.png')}
+                            source={imageConstant.AssetDetails}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.AssetDetails
@@ -772,7 +774,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({}) => (
                         <RNDrawer
-                            source={require('../assets/Images/LeavesIcon.png')}
+                            source={imageConstant.LeavesIcon}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.LeavesDetails
@@ -805,7 +807,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({}) => (
                         <RNDrawer
-                            source={require('../assets/Images/EmployeeInfo.png')}
+                            source={imageConstant.EmployeeInfo}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.EmployeeInfo
@@ -838,7 +840,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({}) => (
                         <RNDrawer
-                            source={require('../assets/Images/EmployeeList.png')}
+                            source={imageConstant.EmployeeList}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.EmployeeList
@@ -872,7 +874,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({}) => (
                         <RNDrawer
-                            source={require('../assets/Images/BackgrundInfo.png')}
+                            source={imageConstant.BackgroundInfo}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.BackgroundInfo
@@ -905,7 +907,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({}) => (
                         <RNDrawer
-                            source={require('../assets/Images/bankInfo.png')}
+                            source={imageConstant.BankInfo}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.BankInfo
@@ -939,41 +941,7 @@ const NavigationDrawer = (props: any) => {
                 options={{
                     drawerIcon: ({}) => (
                         <RNDrawer
-                            source={require('../assets/Images/holidayList.png')}
-                            style={{
-                                opacity: calculateOpacity(
-                                    navigationStringText.HolidayList
-                                )
-                            }}
-                        />
-                    ),
-                    drawerItemStyle: { display: 'none' },
-                    unmountOnBlur: true,
-                    headerShown: false,
-                    drawerStyle: {
-                        backgroundColor: color.OFF_WHITE
-                    },
-                    drawerActiveTintColor: color.DARK_BLUE,
-                    drawerInactiveTintColor: color.GREY_COLOR,
-                    drawerLabelStyle: [
-                        {
-                            fontSize: 14,
-                            fontFamily: 'Poppins-Regular',
-                            opacity: calculateOpacity(
-                                navigationStringText.HolidayList
-                            )
-                        },
-                        Platform.OS === 'ios' && { fontWeight: '400' }
-                    ]
-                }}
-            />
-            <Drawer.Screen
-                name={navigationStringText.IDSR}
-                component={TimeSheetScreen}
-                options={{
-                    drawerIcon: ({}) => (
-                        <RNDrawer
-                            source={require('../assets/Images/holidayList.png')}
+                            source={imageConstant.HolidayList}
                             style={{
                                 opacity: calculateOpacity(
                                     navigationStringText.HolidayList
@@ -1053,8 +1021,8 @@ const FoodNavigation = (props: any) => {
                 component={Food}
                 options={{
                     headerRight: () => (
-                        <TouchableOpacity
-                            onPress={() =>
+                        <RNButton
+                            handleOnPress={() =>
                                 navigation.navigate(
                                     navigationStringText.History
                                 )
@@ -1065,28 +1033,28 @@ const FoodNavigation = (props: any) => {
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.FoodMenu}
                             </RNText>
@@ -1100,27 +1068,27 @@ const FoodNavigation = (props: any) => {
                 options={{
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() =>
+                        <RNButton
+                            handleOnPress={() =>
                                 navigation.navigate(
                                     navigationStringText.FoodMenu
                                 )
                             }
-                            style={{ marginVertical: 10, marginRight: 20 }}
+                            style={styles.rightVerticalMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.History}
                             </RNText>
@@ -1134,27 +1102,27 @@ const FoodNavigation = (props: any) => {
                 options={{
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() =>
+                        <RNButton
+                            handleOnPress={() =>
                                 navigation.navigate(
                                     navigationStringText.FoodMenu
                                 )
                             }
-                            style={{ marginVertical: 10, marginRight: 20 }}
+                            style={styles.rightVerticalMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.DinnerOrder}
                             </RNText>
@@ -1175,8 +1143,8 @@ const AttendanceNavigation = (props: any) => {
                 component={Attendance}
                 options={{
                     headerRight: () => (
-                        <TouchableOpacity
-                            onPress={() =>
+                        <RNButton
+                            handleOnPress={() =>
                                 navigation.replace(
                                     navigationStringText.AttendanceHistory
                                 )
@@ -1187,27 +1155,27 @@ const AttendanceNavigation = (props: any) => {
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.DailyAttendance}
                             </RNText>
@@ -1220,26 +1188,26 @@ const AttendanceNavigation = (props: any) => {
                 component={AttendanceHistoryScreen}
                 options={{
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() =>
+                        <RNButton
+                            handleOnPress={() =>
                                 navigation.navigate(
                                     navigationStringText.DailyAttendance
                                 )
                             }
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.AttendanceHistory}
                             </RNText>
@@ -1252,26 +1220,26 @@ const AttendanceNavigation = (props: any) => {
                 component={ViewAttendanceLogsScreen}
                 options={{
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() =>
+                        <RNButton
+                            handleOnPress={() =>
                                 navigation.navigate(
                                     navigationStringText.AttendanceHistory
                                 )
                             }
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.AttendanceLogs}
                             </RNText>
@@ -1296,23 +1264,23 @@ const ServiceRequestsNavigationCardsScreen = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.ServiceRequests}
                             </RNText>
@@ -1327,27 +1295,27 @@ const ServiceRequestsNavigationCardsScreen = (props: any) => {
                 options={({ route }) => ({
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() =>
+                        <RNButton
+                            handleOnPress={() =>
                                 navigation.navigate(
                                     navigationStringText.ServiceRequestsScreenCards
                                 )
                             }
-                            style={{ marginVertical: 10, marginRight: 20 }}
+                            style={styles.rightVerticalMargin}  
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
                     headerBackVisible: false,
                     headerTitle: () => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {route.params?.srId
                                     ? navigationStringText.EditServiceRequests
@@ -1375,23 +1343,23 @@ const EmployeeTreeDetails = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.EmployeeTreeDetails}
                             </RNText>
@@ -1406,27 +1374,27 @@ const EmployeeTreeDetails = (props: any) => {
                 options={({ route }) => ({
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() =>
+                        <RNButton
+                            handleOnPress={() =>
                                 navigation.navigate(
                                     navigationStringText.EmployeeTreeDetailsScreen
                                 )
                             }
-                            style={{ marginVertical: 10, marginRight: 20 }}
+                            style={styles.rightVerticalMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
                     headerBackVisible: false,
                     headerTitle: () => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.DRsDeatils}
                             </RNText>
@@ -1441,8 +1409,8 @@ const EmployeeTreeDetails = (props: any) => {
                 options={({ route }) => ({
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.navigate(
                                     navigationStringText.DRsDeatils, {
                                     userId: route?.params?.userId,
@@ -1450,21 +1418,21 @@ const EmployeeTreeDetails = (props: any) => {
                                 }
                                 )
                             }}
-                            style={{ marginVertical: 10, marginRight: 20 }}
+                            style={styles.rightVerticalMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
                     headerBackVisible: false,
                     headerTitle: () => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {stringText.LeaveAccrualReport}
                             </RNText>
@@ -1479,8 +1447,8 @@ const EmployeeTreeDetails = (props: any) => {
                 options={({ route }) => ({
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {{
+                        <RNButton
+                            handleOnPress={() => {{
                                 navigation.navigate(
                                     navigationStringText.DRsDeatils, {
                                     userId: route?.params?.userId,
@@ -1488,21 +1456,21 @@ const EmployeeTreeDetails = (props: any) => {
                                 }
                                 )
                             }}}
-                            style={{ marginVertical: 10, marginRight: 20 }}
+                            style={styles.rightVerticalMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                      ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
                     headerBackVisible: false,
                     headerTitle: () => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.AttendanceDetails}
                             </RNText>
@@ -1517,8 +1485,8 @@ const EmployeeTreeDetails = (props: any) => {
                 options={({ route }) => ({
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {{
+                        <RNButton
+                            handleOnPress={() => {{
                                 navigation.navigate(
                                     navigationStringText.DRsDeatils, {
                                     userId: route?.params?.userId,
@@ -1526,21 +1494,21 @@ const EmployeeTreeDetails = (props: any) => {
                                 }
                                 )
                             }}}
-                            style={{ marginVertical: 10, marginRight: 20 }}
+                            style={styles.rightVerticalMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
                     headerBackVisible: false,
                     headerTitle: () => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.IDSR}
                             </RNText>
@@ -1555,8 +1523,8 @@ const EmployeeTreeDetails = (props: any) => {
                 options={({ route }) => ({
                     headerShown: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {{
+                        <RNButton
+                            handleOnPress={() => {{
                                 navigation.navigate(
                                     navigationStringText.DRsDeatils, {
                                     userId: route?.params?.userId,
@@ -1564,23 +1532,61 @@ const EmployeeTreeDetails = (props: any) => {
                                 }
                                 )
                             }}}
-                            style={{ marginVertical: 10, marginRight: 20 }}
+                            style={styles.rightVerticalMargin}
                         >
                             <Entypo
                                 name="chevron-left"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerTitleAlign: 'left',
                     headerStyle: { backgroundColor: color.WHITE },
                     headerBackVisible: false,
                     headerTitle: () => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.RCA}
+                            </RNText>
+                        </View>
+                    )
+                })}
+            />
+            <Stack.Screen
+                name={navigationStringText.Document}
+                component={DocumentScreen}
+                initialParams={{ userId: '', name: '' }}
+                options={({ route }) => ({
+                    headerShown: true,
+                    headerLeft: () => (
+                        <RNButton
+                            handleOnPress={() => {{
+                                navigation.navigate(
+                                    navigationStringText.DRsDeatils, {
+                                    userId: route?.params?.userId,
+                                    name: route?.params?.name
+                                }
+                                )
+                            }}}
+                            style={styles.rightVerticalMargin}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </RNButton>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerTitleAlign: 'left',
+                    headerStyle: { backgroundColor: color.WHITE },
+                    headerBackVisible: false,
+                    headerTitle: () => (
+                        <View style={styles.directionRow}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.Document}
                             </RNText>
                         </View>
                     )
@@ -1601,23 +1607,23 @@ const DRsOnLeaveCards = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.DRsOnLeaveCards}
                             </RNText>
@@ -1640,23 +1646,23 @@ const EmployeeInfo = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.EmployeeInfo}
                             </RNText>
@@ -1679,23 +1685,23 @@ const EmployeeList = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.EmployeeList}
                             </RNText>
@@ -1718,23 +1724,23 @@ const BankInfo = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.BankInfo}
                             </RNText>
@@ -1757,23 +1763,23 @@ const BackgroundInfo = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.BackgroundInfo}
                             </RNText>
@@ -1796,23 +1802,23 @@ const AssetDetails = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.AssetDetails}
                             </RNText>
@@ -1835,23 +1841,23 @@ const LeaveAccrualReport = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.LeavesDetails}
                             </RNText>
@@ -1874,23 +1880,23 @@ const HolidayList = (props: any) => {
                     headerTitleAlign: 'left',
                     headerShadowVisible: true,
                     headerLeft: () => (
-                        <TouchableOpacity
-                            onPress={() => {
+                        <RNButton
+                            handleOnPress={() => {
                                 navigation.openDrawer(), Keyboard.dismiss();
                             }}
-                            style={{ marginRight: 24 }}
+                            style={styles.rightMargin}
                         >
                             <Entypo
                                 name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />
-                        </TouchableOpacity>
+                        </RNButton>
                     ),
                     headerTitleStyle: styles.headerStyles,
                     headerBackVisible: false,
                     headerTitle: (props) => (
-                        <View style={{ flex: 1, flexDirection: 'row' }}>
+                        <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.HolidayList}
                             </RNText>
