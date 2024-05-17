@@ -107,7 +107,6 @@ const DocumentScreen: React.FC<Props> = ({
                 style={[styles.newTabBtn, { opacity: document ? 1 : 0.5 }]}
                 handleOnPress={() => {
                     if (document) {
-                        console.log(document);
                         Linking.openURL(`${document}`);
                     }
                 }}

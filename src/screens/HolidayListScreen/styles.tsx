@@ -66,6 +66,12 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: color.ACCENT_BLUE,
         fontWeight: '400'
+    },
+    noDataText: {
+        paddingLeft: 30,
+        paddingVertical: 10,
+        fontWeight: 'bold',
+        alignSelf:'center'
     }
 });
 export default styles;
