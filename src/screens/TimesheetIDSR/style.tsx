@@ -162,7 +162,8 @@ const styles = StyleSheet.create({
         right: 0
     },
     scrollContainer:{
-        width:'100%'
+        width:'100%',
+        flexGrow:1
     },
     subjectConatiner:{
         width:'88%'

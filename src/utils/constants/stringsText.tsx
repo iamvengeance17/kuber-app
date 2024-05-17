@@ -86,7 +86,7 @@ export const stringText = {
     HardDisk: "HARD DISK",
     Make: "MAKE",
     AssignedOn: "ASSIGNED ON",
-    AaadharNumber: "Aaadhar Number",
+    AaadharNumber: "Aadhar Number",
     PanNumber: "PAN Number",
     PassportNumber: "Passport Number",
     PfApplicable: "PF Applicable",
