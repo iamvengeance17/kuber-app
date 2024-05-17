@@ -122,8 +122,6 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         httpGet(`/leaves/underlings?status=${status.value}&tID=${month.value}`)
             .then((response: any) => {
                 const data = JSON.parse(response);
-                console.log(data);
-                
                 config.BASE_URL == 'https://dev-kuber-v2-api.tudip.uk' ?
                     setLeaveData(data.data) :
                     setLeaveData(data.data.leaveData);

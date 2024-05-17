@@ -8,6 +8,7 @@ import SearchBar from '../../component/SearchBar';
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './styles';
 import { color } from '../../utils/constants/color';
+import RNText from '../../component/RNText';
 
 export type Props = {
     navigation: any;
@@ -49,7 +50,7 @@ const HolidayListScreen = (props: Props) => {
         setFetching(true);
         httpGet(`/holidays`)
             .then((response: any) => {
-                const holidayList = JSON.parse(response)?.data;                
+                const holidayList = JSON.parse(response)?.data;
                 if (holidayList) {
                     holidayList.sort(
                         (a: any, b: any) =>
@@ -93,7 +94,8 @@ const HolidayListScreen = (props: Props) => {
     };
 
     const filterByTitle = (holiday: HolidayListType) => {
-        return holiday.name.toLowerCase().includes(queryStr.toLowerCase());
+        const data = holiday.name.toLowerCase().includes(queryStr.toLowerCase());
+        return data;
     };
 
     const renderHolidayItem = ({ item }: { item: HolidayListType }) => (
@@ -125,11 +127,14 @@ const HolidayListScreen = (props: Props) => {
                     onChange={(value: any) => handleYearChange(value)}
                 />
             </View>
-            <FlatList
-                data={holidayData.filter(filterByYear).filter(filterByTitle)}
-                renderItem={renderHolidayItem}
-                keyExtractor={(item) => item.id.toString()}
-            />
+            {holidayData.filter(filterByYear).filter(filterByTitle).length>0 ?
+                <FlatList
+                    data={holidayData.filter(filterByYear).filter(filterByTitle)}
+                    renderItem={renderHolidayItem}
+                    keyExtractor={(item) => item.id.toString()}
+                /> :
+                <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
+            }
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );
