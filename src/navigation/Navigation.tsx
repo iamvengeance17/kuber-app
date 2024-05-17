@@ -149,10 +149,10 @@ const NavigationDrawer = (props: any) => {
                 title: navigationStringText.EmployeeInfo,
                 icon: imageConstant.EmployeeInfo
             },
-            {
-                title: navigationStringText.BackgroundInfo,
-                icon: imageConstant.BackgroundInfo
-            },
+            // {
+            //     title: navigationStringText.BackgroundInfo,
+            //     icon: imageConstant.BackgroundInfo
+            // },
             {
                 title: navigationStringText.BankInfo,
                 icon: imageConstant.BankInfo

@@ -554,10 +554,28 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
                                 value={underNotice}
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                    <RadioButton value="1" disabled={true} />
-                                    <RNText style={styles.radioButton}>Yes</RNText>
-                                    <RadioButton value="0" disabled={true} />
-                                    <RNText style={styles.radioButton}>No</RNText>
+                                    <RadioButton.Item
+                                      mode="android"
+                                      label="Yes"
+                                      position="leading"
+                                      style={{
+                                          marginLeft: -15,
+                                          marginBottom: -5
+                                      }}
+                                    
+                                    value="1" disabled={true} />
+                                   
+                                    <RadioButton.Item
+                                      mode="android"
+                                      label="No"
+                                      position="leading"
+                                      style={{
+                                          marginLeft: -15,
+                                          marginBottom: -5
+                                      }}
+                                    
+                                    value="0" disabled={true} />
+                                    
                                 </View>
                             </RadioButton.Group>
                         </View>
