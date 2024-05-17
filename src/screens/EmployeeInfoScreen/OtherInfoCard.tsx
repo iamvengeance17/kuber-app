@@ -1,47 +1,48 @@
-import React, { useEffect, useState } from "react";
-import { SafeAreaView, ScrollView, View } from "react-native";
-import RNText from "../../component/RNText";
-import styles from "../EmployeeInfoScreen/styles";
-import { stringText } from "../../utils/constants/stringsText";
+import React, { useEffect, useState } from 'react';
+import { SafeAreaView, ScrollView, View } from 'react-native';
+import RNText from '../../component/RNText';
+import styles from '../EmployeeInfoScreen/styles';
+import { stringText } from '../../utils/constants/stringsText';
 import { RadioButton } from 'react-native-paper';
-import { Dropdown } from "react-native-element-dropdown";
-import { color } from "../../utils/constants/color";
-import { httpGet } from "../../utils/http";
+import { Dropdown } from 'react-native-element-dropdown';
+import { color } from '../../utils/constants/color';
+import { httpGet } from '../../utils/http';
 import RNActivityIndicator from '../../component/Loader';
 
 type EmployeeInfoScreen = {
-    navigation: any
-}
+    navigation: any;
+};
 
 const getAllTshirtSize = [
-    { label: "Select", value: 0 },
-    { label: "S", value: 1 },
-    { label: "M", value: 2 },
-    { label: "L", value: 3 },
-    { label: "XL", value: 4 },
-    { label: "XXL", value: 5 },
-    { label: "XXXL", value: 6 }
-]
+    { label: 'Select', value: 0 },
+    { label: 'S', value: 1 },
+    { label: 'M', value: 2 },
+    { label: 'L', value: 3 },
+    { label: 'XL', value: 4 },
+    { label: 'XXL', value: 5 },
+    { label: 'XXXL', value: 6 }
+];
 
 const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
-    const [managerDropDown, setManagerDropDown] = useState<[]>([])
-    const [referredBy, setReferredBy] = useState(null)
-    const [referredByName,setReferredByName] =useState('')
-    const [tShirtSize, setTShirtSize] = useState(null)
+    const [managerDropDown, setManagerDropDown] = useState<[]>([]);
+    const [referredBy, setReferredBy] = useState(null);
+    const [referredByName, setReferredByName] = useState('');
+    const [tShirtSize, setTShirtSize] = useState(null);
 
-    const [firstPerfomance, setFirstPerfomance] = useState('')
-    const [idCard, setIdCard] = useState('')
-    const [mediclaim, setMediclaim] = useState('')
-    const [underPerformance, setUnderPerformance] = useState('')
-    const [underMaternity, setUnderMaternity] = useState('')
+    const [firstPerfomance, setFirstPerfomance] = useState('');
+    const [idCard, setIdCard] = useState('');
+    const [mediclaim, setMediclaim] = useState('');
+    const [underPerformance, setUnderPerformance] = useState('');
+    const [underMaternity, setUnderMaternity] = useState('');
 
-    const [isFocusTShirtSize, setIsFocusTShirtSize] = useState(false)
-    const [isFocusReferredBy, setIsFocusReferredBy] = useState(false)
+    const [isFocusTShirtSize, setIsFocusTShirtSize] = useState(false);
+    const [isFocusReferredBy, setIsFocusReferredBy] = useState(false);
 
     const [fetching, setFetching] = useState<boolean>(false);
     const [errorHandlerMessage, setErrorHandlerMessage] = useState<string>('');
-    const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
-    const [employeeInfo, setEmployeeInfo] = useState<any>('')
+    const [errorHandlerVisibility, setErrorHandlerVisibility] =
+        useState<boolean>(false);
+    const [employeeInfo, setEmployeeInfo] = useState<any>('');
 
     const errorHandlerClicked = (
         errorHandlerVisibility: boolean,
@@ -54,7 +55,12 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     const RenderTShirtSize = () => {
         if (tShirtSize != null || isFocusTShirtSize) {
             return (
-                <RNText style={[styles.label, isFocusTShirtSize && { color: color.ACCENT_BLUE }]}>
+                <RNText
+                    style={[
+                        styles.label,
+                        isFocusTShirtSize && { color: color.ACCENT_BLUE }
+                    ]}
+                >
                     T-Shirt Size
                 </RNText>
             );
@@ -65,7 +71,12 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     const RenderReferredBy = () => {
         if (referredBy == null || referredBy || isFocusReferredBy) {
             return (
-                <RNText style={[styles.label, isFocusReferredBy && { color: color.ACCENT_BLUE }]}>
+                <RNText
+                    style={[
+                        styles.label,
+                        isFocusReferredBy && { color: color.ACCENT_BLUE }
+                    ]}
+                >
                     Referred By
                 </RNText>
             );
@@ -75,7 +86,12 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
 
     const RenderMediclaimNumber = () => {
         return (
-            <RNText style={[styles.label, isFocusReferredBy && { color: color.ACCENT_BLUE }]}>
+            <RNText
+                style={[
+                    styles.label,
+                    isFocusReferredBy && { color: color.ACCENT_BLUE }
+                ]}
+            >
                 {stringText.MediclaimNumber}
             </RNText>
         );
@@ -83,21 +99,27 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     };
 
     useEffect(() => {
-        setFetching(true)
+        setFetching(true);
         httpGet(`/users/emp-info`)
             .then((response: any) => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
                     setEmployeeInfo(employeeInfodata);
-                    setFirstPerfomance(employeeInfodata.first_performance_review.toString());
+                    setFirstPerfomance(
+                        employeeInfodata.first_performance_review.toString()
+                    );
                     setIdCard(employeeInfodata.id_card_issued.toString());
                     setMediclaim(employeeInfodata.mediclaim_issued.toString());
-                    setUnderMaternity(employeeInfodata.under_maternity.toString());
-                    setUnderPerformance(employeeInfodata.under_performance_review.toString());
+                    setUnderMaternity(
+                        employeeInfodata.under_maternity.toString()
+                    );
+                    setUnderPerformance(
+                        employeeInfodata.under_performance_review.toString()
+                    );
                     setReferredBy(employeeInfodata.referred_by);
                     setTShirtSize(employeeInfodata.tshirt_size);
                 }
-                setFetching(false)
+                setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
@@ -113,20 +135,20 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-            })
-    }, [])
+            });
+    }, []);
 
     useEffect(() => {
-        setFetching(true)
+        setFetching(true);
         httpGet(`/users/getAllEmployees`)
             .then((response: any) => {
                 const managerData = JSON.parse(response)?.data;
                 if (managerData) {
-                    setManagerDropDown(managerData)
+                    setManagerDropDown(managerData);
                 }
-                setFetching(false)
-            }
-            ).catch((err) => {
+                setFetching(false);
+            })
+            .catch((err) => {
                 setFetching(false);
                 if (
                     err?.response?.data?.message !== undefined &&
@@ -140,20 +162,20 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-            })
+            });
     }, []);
 
-    useEffect(()=>{
+    useEffect(() => {
         httpGet(`/users/user-by-id/${referredBy}`)
             .then((response: any) => {
                 const referredByName = JSON.parse(response)?.data;
-                
+
                 if (referredByName) {
-                    setReferredByName(referredByName.name)                    
+                    setReferredByName(referredByName.name);
                 }
                 setFetching(false);
-            }
-            ).catch((err) => {
+            })
+            .catch((err) => {
                 setFetching(false);
                 if (
                     err?.response?.data?.message !== undefined &&
@@ -167,11 +189,8 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                         `${stringText.SomethingWentwrong}`
                     );
                 }
-            })
-    },[referredBy])
-
-
-
+            });
+    }, [referredBy]);
 
     return (
         <SafeAreaView>
@@ -183,14 +202,39 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 {stringText.FirstPerformanceReview}
                             </RNText>
                             <RadioButton.Group
-                                onValueChange={newValue => setFirstPerfomance(newValue)}
+                                onValueChange={(newValue) =>
+                                    setFirstPerfomance(newValue)
+                                }
                                 value={firstPerfomance}
                             >
-                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                    <RadioButton value="1" disabled={true} />
-                                    <RNText style={styles.radioButton}>Yes</RNText>
-                                    <RadioButton value="0" disabled={true} />
-                                    <RNText style={styles.radioButton}>No</RNText>
+                                <View
+                                    style={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center'
+                                    }}
+                                >
+                                    <RadioButton.Item
+                                        mode="android"
+                                        label="Yes"
+                                        position="leading"
+                                        style={{
+                                            marginLeft: -15,
+                                            marginBottom: -5
+                                        }}
+                                        value="1"
+                                        disabled={true}
+                                    />
+                                    <RadioButton.Item
+                                        mode="android"
+                                        label="No"
+                                        position="leading"
+                                        style={{
+                                            marginLeft: -15,
+                                            marginBottom: -5
+                                        }}
+                                        value="0"
+                                        disabled={true}
+                                    />
                                 </View>
                             </RadioButton.Group>
                         </View>
@@ -199,14 +243,40 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 {stringText.IdCardIssued}
                             </RNText>
                             <RadioButton.Group
-                                onValueChange={newValue => setIdCard(newValue)}
+                                onValueChange={(newValue) =>
+                                    setIdCard(newValue)
+                                }
                                 value={idCard}
                             >
-                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                    <RadioButton value="1" disabled={true} />
-                                    <RNText style={styles.radioButton}>Yes</RNText>
-                                    <RadioButton value="0" disabled={true} />
-                                    <RNText style={styles.radioButton}>No</RNText>
+                                <View
+                                    style={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center'
+                                    }}
+                                >
+                                    <RadioButton.Item
+                                        mode="android"
+                                        label="Yes"
+                                        position="leading"
+                                        style={{
+                                            marginLeft: -15,
+                                            marginBottom: -5
+                                        }}
+                                        value="1"
+                                        disabled={true}
+                                    />
+
+                                    <RadioButton.Item
+                                        mode="android"
+                                        label="No"
+                                        position="leading"
+                                        style={{
+                                            marginLeft: -15,
+                                            marginBottom: -5
+                                        }}
+                                        value="0"
+                                        disabled={true}
+                                    />
                                 </View>
                             </RadioButton.Group>
                         </View>
@@ -215,14 +285,40 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 {stringText.MediclaimIssued}
                             </RNText>
                             <RadioButton.Group
-                                onValueChange={newValue => setMediclaim(newValue)}
+                                onValueChange={(newValue) =>
+                                    setMediclaim(newValue)
+                                }
                                 value={mediclaim}
                             >
-                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                    <RadioButton value="1" disabled={true} />
-                                    <RNText style={styles.radioButton}>Yes</RNText>
-                                    <RadioButton value="0" disabled={true} />
-                                    <RNText style={styles.radioButton}>No</RNText>
+                                <View
+                                    style={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center'
+                                    }}
+                                >
+                                    <RadioButton.Item
+                                        mode="android"
+                                        label="Yes"
+                                        position="leading"
+                                        style={{
+                                            marginLeft: -15,
+                                            marginBottom: -5
+                                        }}
+                                        value="1"
+                                        disabled={true}
+                                    />
+
+                                    <RadioButton.Item
+                                        mode="android"
+                                        label="No"
+                                        position="leading"
+                                        style={{
+                                            marginLeft: -15,
+                                            marginBottom: -5
+                                        }}
+                                        value="0"
+                                        disabled={true}
+                                    />
                                 </View>
                             </RadioButton.Group>
                         </View>
@@ -231,14 +327,37 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 {stringText.underPIP}
                             </RNText>
                             <RadioButton.Group
-                                onValueChange={newValue => setUnderPerformance(newValue)}
+                                onValueChange={(newValue) =>
+                                    setUnderPerformance(newValue)
+                                }
                                 value={underPerformance}
                             >
-                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                    <RadioButton value="1" disabled={true} />
-                                    <RNText style={styles.radioButton}>Yes</RNText>
-                                    <RadioButton value="0" disabled={true} />
-                                    <RNText style={styles.radioButton}>No</RNText>
+                                <View
+                                    style={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center'
+                                    }}
+                                >
+                                    <RadioButton.Item
+                                      mode="android"
+                                      label="Yes"
+                                      position="leading"
+                                      style={{
+                                          marginLeft: -15,
+                                          marginBottom: -5
+                                      }}
+                                    value="1" disabled={true} />
+                                    
+                                    <RadioButton.Item
+                                      mode="android"
+                                      label="No"
+                                      position="leading"
+                                      style={{
+                                          marginLeft: -15,
+                                          marginBottom: -5
+                                      }}
+                                    value="0" disabled={true} />
+                                    
                                 </View>
                             </RadioButton.Group>
                         </View>
@@ -247,14 +366,38 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 {stringText.UnderMetrnity}
                             </RNText>
                             <RadioButton.Group
-                                onValueChange={newValue => setUnderMaternity(newValue)}
+                                onValueChange={(newValue) =>
+                                    setUnderMaternity(newValue)
+                                }
                                 value={underMaternity}
                             >
-                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                    <RadioButton value="1" disabled={true} />
-                                    <RNText style={styles.radioButton}>Yes</RNText>
-                                    <RadioButton value="0" disabled={true} />
-                                    <RNText style={styles.radioButton}>No</RNText>
+                                <View
+                                    style={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center'
+                                    }}
+                                >
+                                    <RadioButton.Item
+                                    
+                                    mode="android"
+                                    label="Yes"
+                                    position="leading"
+                                    style={{
+                                        marginLeft: -15,
+                                        marginBottom: -5
+                                    }}
+                                    value="1" disabled={true} />
+                                   
+                                    <RadioButton.Item
+                                      mode="android"
+                                      label="No"
+                                      position="leading"
+                                      style={{
+                                          marginLeft: -15,
+                                          marginBottom: -5
+                                      }}
+                                    value="0" disabled={true} />
+                                   
                                 </View>
                             </RadioButton.Group>
                         </View>
@@ -263,13 +406,22 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 {stringText.MediclaimNumber}
                             </RNText>
                             <RNText style={styles.infoField}>
-                                {employeeInfo.mediclaim_no ? employeeInfo.mediclaim_no : "NA"}
+                                {employeeInfo.mediclaim_no
+                                    ? employeeInfo.mediclaim_no
+                                    : 'NA'}
                             </RNText>
                         </View>
-                        <View style={{ position: 'relative', marginBottom: 10 }}>
+                        <View
+                            style={{ position: 'relative', marginBottom: 10 }}
+                        >
                             <RenderTShirtSize />
                             <Dropdown
-                                style={[styles.dropdown, isFocusTShirtSize && { borderColor: color.DARK_BLUE }]}
+                                style={[
+                                    styles.dropdown,
+                                    isFocusTShirtSize && {
+                                        borderColor: color.DARK_BLUE
+                                    }
+                                ]}
                                 placeholderStyle={styles.placeholderStyle}
                                 selectedTextStyle={styles.selectedTextStyle}
                                 iconStyle={styles.iconStyle}
@@ -278,7 +430,9 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 maxHeight={300}
                                 labelField="label"
                                 valueField="value"
-                                placeholder={!isFocusTShirtSize ? 'T-Shirt Size' : '...'}
+                                placeholder={
+                                    !isFocusTShirtSize ? 'T-Shirt Size' : '...'
+                                }
                                 value={tShirtSize}
                                 onFocus={() => setIsFocusTShirtSize(true)}
                                 onBlur={() => setIsFocusTShirtSize(false)}
@@ -316,7 +470,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
                                 {stringText.ReferredBy}
                             </RNText>
                             <RNText style={styles.infoField}>
-                                {referredByName ? referredByName : "NA"}
+                                {referredByName ? referredByName : 'NA'}
                             </RNText>
                         </View>
                     </View>
@@ -324,7 +478,6 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
             </ScrollView>
             <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
-    )
-}
+    );
+};
 export default EmployeeInfoViewTab3;
-
