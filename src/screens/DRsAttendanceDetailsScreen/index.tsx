@@ -178,8 +178,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 <NoAttendanceDetailsView
                     lateAttendance={lateAttendance}
                 />
-                <RNActivityIndicator animating={fetching} />
             </ScrollView>
+            <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );
 };
