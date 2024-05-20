@@ -9,11 +9,11 @@ const styles = StyleSheet.create({
     ImageBackTop: {
         height: 120,
         width: '100%',
-        borderRadius: 8,
-        marginTop: 12,
+        // borderRadius: 8,
+        // marginTop: 12,
         justifyContent: 'center',
         alignItems: 'center',
-        alignSelf: 'center'
+        // alignSelf: 'center'
     },
     SecondImageBackTop: {
         height: 120,

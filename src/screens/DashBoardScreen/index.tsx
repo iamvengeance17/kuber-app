@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native';
 
 const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
+    const [dataHoliday, setDataHoliday] = useState<Array<any>>([]);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
     const [fetching, setFetching] = useState<boolean>(false);
     const [startmonthdata, setStartonthdata] = useState(new Date());
@@ -24,6 +25,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     useEffect(() => {
         getAnniversary();
         getBirthDate();
+        getHolidays();
     }, []);
 
     const getBirthDate = () => {
@@ -44,7 +46,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 errorHandlerClicked(
                     true,
                     err?.response?.data?.message ||
-                        stringText.SomethingWentwrong
+                    stringText.SomethingWentwrong
                 );
             });
     };
@@ -67,10 +69,37 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 errorHandlerClicked(
                     true,
                     err?.response?.data?.message ||
-                        stringText.SomethingWentwrong
+                    stringText.SomethingWentwrong
                 );
             });
     };
+
+    const getHolidays = () => {
+        setFetching(true);
+        httpGet(`/holidays`)
+            .then((response: any) => {
+                const holidayList = JSON.parse(response)?.data;
+                if (holidayList) {
+                    holidayList.sort(
+                        (a: any, b: any) =>
+                            new Date(a.date).getTime() -
+                            new Date(b.date).getTime()
+                    );
+
+                    const currentDate = new Date();
+                    const upcommingholiday = holidayList.filter((holiday: any) => new Date(holiday.date) > currentDate);
+                    setDataHoliday(upcommingholiday[0]);
+                    console.log(upcommingholiday[0]);
+                    
+                }
+                setFetching(false);
+            })
+            .catch((err) => {
+                console.error('Fetch error:', err);
+                setFetching(false);
+                errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
+            });
+    }
 
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -131,6 +160,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 anniversaryColorFinder={anniversaryColorFinder}
                 birthdayColorFinder={birthdayColorFinder}
                 navigation={navigation}
+                dataHoliday={dataHoliday}
             />
         </SafeAreaView>
     );

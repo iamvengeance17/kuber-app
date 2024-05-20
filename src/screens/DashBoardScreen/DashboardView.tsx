@@ -9,10 +9,11 @@ import RNText from '../../component/RNText';
 import imageConstant from '../../utils/constants/imageConstant';
 
 export type Props = {
-    navigation:any;
+    navigation: any;
     refreshing: boolean;
     datamonth: Array<any>;
     datamonthbirth: Array<any>;
+    dataHoliday: any;
     fetching: boolean;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
@@ -29,9 +30,9 @@ export type Props = {
 const DashBoardView = (props: Props) => {
     let ListviewRef;
 
-    const { navigation,refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
+    const { navigation, refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
         errorHandlerMessage, errorHandlerClicked, onRefresh, anniversaryColorFinder,
-        birthdayColorFinder } = props;
+        birthdayColorFinder, dataHoliday } = props;
 
     return (
         <>
@@ -117,7 +118,25 @@ const DashBoardView = (props: Props) => {
                             />
                         </>
                     )}
-                    
+
+                    {dataHoliday && 
+                        <>
+                            <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
+                                Upcoming Holiday!
+                            </RNText>
+                            <View style={{ backgroundColor: 'white', margin: 10, marginBottom: 80, alignItems: 'center' }}>
+                                <ImageBackground
+                                    resizeMode="stretch"
+                                    source={imageConstant.TopBackground}
+                                    style={styles.ImageBackTop}
+                                >
+
+                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}>  {new Date(dataHoliday.date).toLocaleDateString('en-GB')}   </RNText>
+                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}>  {dataHoliday?.name}   </RNText>
+                                </ImageBackground>
+                            </View>
+                        </>
+                    }
                 </ScrollView>
             </SafeAreaView>
             <Spinner animating={fetching} />
