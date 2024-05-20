@@ -40,10 +40,21 @@ const RCAScreen: React.FC<Props> = ({
     };
 
     useEffect(() => {
-        if (userId) {
+        if (!(route?.params?.userId)) {
+            console.log("from if of fetch user id of RCA");
+            fetchUserId();
+        }
+        else if (userId) {
+            console.log("from if of fetch RCA id of RCA");
             fetchRca();
         }
     }, []);
+
+    useEffect(() => {
+        if (userId) {
+            fetchRca();
+        }
+    }, [userId]);
 
     const fetchUserId = () => {
         setFetching(true);

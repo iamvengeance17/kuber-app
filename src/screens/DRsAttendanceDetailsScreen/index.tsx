@@ -20,7 +20,7 @@ export type Props = {
 
 const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
-    const [userId, setUserId] = useState<any>(route.params.userId);
+    const [userId, setUserId] = useState<any>(route?.params?.userId);
     const [selectedMonth, setSelectedMonth] = useState<string>();
     const [monthTimesheet, setMonthTimesheet] = useState<any[]>([]);
     const [monthID, setMonthId] = useState<any>();
@@ -84,10 +84,22 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
         const date = new Date(dateString);
         return date.toLocaleString('default', { month: 'long', year: 'numeric' });
     };
+    useEffect(() => {
+        if (!(route?.params?.userId)) {
+            console.log("from if of fetch user id of Attendance screen.");
+            fetchUserId();
+        }
+        if (userId) {
+            console.log("from if of fetch month id of Attendance screen.");
+            fetchMonth();
+        }
+    }, []);
 
     useEffect(() => {
-        fetchMonth();
-    }, []);
+        if (userId) {
+            fetchMonth();
+        }
+    }, [userId]);
 
     useEffect(() => {
         fetchLateAttendance();
@@ -99,8 +111,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
             .then((response: any) => {
                 const UserId = JSON.parse(response)?.data;
                 if (UserId) {
-                    // setUserId(UserId?.id);
-                    // fetchMonth(UserId?.id);
+                    setUserId(UserId?.id);
+                    fetchMonth();
                 }
                 setFetching(false);
             })
@@ -178,8 +190,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 <NoAttendanceDetailsView
                     lateAttendance={lateAttendance}
                 />
-                <RNActivityIndicator animating={fetching} />
             </ScrollView>
+            <RNActivityIndicator animating={fetching} />
         </SafeAreaView>
     );
 };

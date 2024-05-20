@@ -48,15 +48,22 @@ const TimeSheetScreen = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    // useEffect(() => {
-    //     fetchUserId();
-    // }, []);
+    useEffect(() => {
+        if (!(props?.route?.params?.userId)) {
+            console.log("from if of fetch user id of Timesheet");
+            fetchUserId();
+        }
+        else if (userId) {
+            console.log("from if of fetch month id of Timesheet");
+            fetchMonth();
+        }
+    }, []);
 
     useEffect(() => {
         if (userId) {
             fetchMonth();
         }
-    }, []);
+    }, [userId]);
 
     useEffect(() => {
         if (monthID) {
