@@ -48,7 +48,7 @@ const HTMLViewIDSR: React.FC<Props> = ({
                         <View
                             style={styles.timesheetInnerView}
                         >
-                            <ScrollView  contentContainerStyle={{ flexGrow: 1 }} >
+                            <ScrollView  contentContainerStyle={{ flexGrow: 1, paddingBottom:10 }} >
                                 <View >
                                     <View style={styles.subjectConatiner}>
                                         <RenderHTML
