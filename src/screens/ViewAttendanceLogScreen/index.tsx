@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { stringText } from '../../utils/constants/stringsText';
 import { httpGet } from '../../utils/http';
 import AttendanceLogsView from './AttendanceLogsView';
+import { BackHandler } from 'react-native';
+import { navigationStringText } from '../../utils/constants/navigationStringText';
 
 const ViewAttendanceLogsScreen = (props: any) => {
 
     const { route } = props;
+    const { navigation } = props;
 
     const { userId } = route.params
     const [id, setId] = useState(route?.params && route?.params?.userId ? route?.params?.userId : null)
@@ -19,6 +22,19 @@ const ViewAttendanceLogsScreen = (props: any) => {
         getLogs()
     }, []);
 
+    useEffect(() => {
+        const backAction = () => {
+            navigation.navigate(navigationStringText.AttendanceHistory);
+            return true; // Prevent default behavior (exit the app)
+        };
+
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction
+        );
+
+        return () => backHandler.remove();
+    }, [navigation]);
     const getLogs = () => {
         setFetching(true);
         httpGet(`/attendance_history_logs?attendance_id=${id}`)
