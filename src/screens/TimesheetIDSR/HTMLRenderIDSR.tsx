@@ -40,11 +40,11 @@ const HTMLViewIDSR: React.FC<Props> = ({
             transparent={true}
             visible={isVisible}
         >
-            <TouchableWithoutFeedback onPress={toggleModal}>
+            
                 <View
                     style={styles.timesheetParentView}
                 >
-                    <TouchableWithoutFeedback onPress={() => { }}>
+                  
                         <View
                             style={styles.timesheetInnerView}
                         >
@@ -93,9 +93,9 @@ const HTMLViewIDSR: React.FC<Props> = ({
                                 />
                             </ScrollView>
                         </View>
-                    </TouchableWithoutFeedback>
+                 
                 </View>
-            </TouchableWithoutFeedback>
+           
         </Modal>
     );
 };

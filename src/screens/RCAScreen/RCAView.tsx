@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import RenderHTML from 'react-native-render-html';
 import {
     View,
     Modal,
-    TouchableWithoutFeedback,
-    useWindowDimensions
+    useWindowDimensions,
+    ScrollView
 } from 'react-native';
 import { color } from '../../utils/constants/color';
-import { ScrollView } from 'react-native-gesture-handler';
 import styles from './styles';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import RNButton from '../../component/RNButton';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 interface Props {
     isVisible: boolean;
@@ -33,44 +33,14 @@ const HTMLViewRCA: React.FC<Props> = ({
     const modifiedHTML = body;
     return (
         <Modal transparent={true} visible={isVisible}>
-            <TouchableWithoutFeedback onPress={toggleModal}>
-                <View
-                    style={styles.rcaViewMainContainer}
-                >
-                    <TouchableWithoutFeedback onPress={() => { }}>
-                        <View
-                            style={styles.rcaViewInnerContainer}
-                        >
-                            <ScrollView style={styles.scrollContainer}>
-                                <View>
-                                    <View style={styles.subjectConatiner}>
-                                        <RenderHTML
-                                            contentWidth={width}
-                                            source={{ html: htmlHeading }}
-                                            tagsStyles={{
-                                                h3: {
-                                                    color: color.BLACK,
-                                                    textAlign: 'center'
-                                                },
-                                                p: { color: color.BLACK },
-                                                ul: { color: color.BLACK },
-                                                body: { padding: 10, width: '96%' },
-                                                td: { color: color.BLACK },
-                                                strong: { color: color.BLACK },
-                                                li: { color: color.BLACK },
-                                            }}
-                                        />
-                                    </View>
-                                    <RNButton
-                                        handleOnPress={toggleModal}
-                                        style={styles.crossBtn}
-                                    >
-                                        <Ionicons name="close-outline" size={28} color="black" />
-                                    </RNButton>
-                                </View>
+            <View style={styles.rcaViewMainContainer}>
+                <View style={styles.rcaViewInnerContainer}>
+                    <KeyboardAwareScrollView style={styles.scrollContainer} contentContainerStyle={{ flexGrow: 1 }}>
+                        <View>
+                            <View style={styles.subjectConatiner}>
                                 <RenderHTML
                                     contentWidth={width}
-                                    source={{ html: modifiedHTML }}
+                                    source={{ html: htmlHeading }}
                                     tagsStyles={{
                                         h3: {
                                             color: color.BLACK,
@@ -84,12 +54,35 @@ const HTMLViewRCA: React.FC<Props> = ({
                                         li: { color: color.BLACK },
                                     }}
                                 />
-                            </ScrollView>
+                            </View>
+                            <RNButton
+                                handleOnPress={toggleModal}
+                                style={styles.crossBtn}
+                            >
+                                <Ionicons name="close-outline" size={28} color="black" />
+                            </RNButton>
                         </View>
-                    </TouchableWithoutFeedback>
+                        <RenderHTML
+                            contentWidth={width}
+                            source={{ html: modifiedHTML }}
+                            tagsStyles={{
+                                h3: {
+                                    color: color.BLACK,
+                                    textAlign: 'center'
+                                },
+                                p: { color: color.BLACK },
+                                ul: { color: color.BLACK },
+                                body: { padding: 10, width: '96%' },
+                                td: { color: color.BLACK },
+                                strong: { color: color.BLACK },
+                                li: { color: color.BLACK },
+                            }}
+                        />
+                    </KeyboardAwareScrollView>
                 </View>
-            </TouchableWithoutFeedback>
+            </View>
         </Modal>
     );
 };
+
 export default HTMLViewRCA;
