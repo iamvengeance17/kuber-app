@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { color } from "../../utils/constants/color";
 
 const styles = StyleSheet.create({
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     tableTitleText: {
         color: color.WHITE,
         fontSize: 14,
-        fontWeight: '900',
+        fontWeight: Platform.OS=='ios'?'700': '900',
         fontFamily: 'Poppins-Regular',
         width: '25%',
         alignSelf: 'center',
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     tableValueText: {
         color: color.GREY_COLOR,
         fontSize: 14,
-        fontWeight: '900',
+        fontWeight: Platform.OS=='ios'?'600': '800',
         fontFamily: 'Poppins-Regular',
         width: "25%",
         alignSelf: 'center',
