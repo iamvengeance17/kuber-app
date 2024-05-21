@@ -76,6 +76,7 @@ const AttendanceHistoryView = (props: Props) => {
                         <RNImage
                             source={imageConstant.Calender}
                             style={styles.calenderView}
+                            resizeMode='contain'
                         />
                     </RNButton>
 
@@ -92,6 +93,7 @@ const AttendanceHistoryView = (props: Props) => {
                         <RNImage
                             source={imageConstant.Calender}
                             style={styles.calenderView}
+                            resizeMode='contain'
                         />
                     </RNButton>
                 </View>

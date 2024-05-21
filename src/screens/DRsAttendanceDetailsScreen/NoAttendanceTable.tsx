@@ -51,9 +51,9 @@ const NoAttendanceDetailsView: React.FC<Props> = ({ lateAttendance }) => {
 
     return (
       <DataTable.Row style={[styles.tableValueTextWrapper]}>
+        <RNText style={[styles.tableValueText,{width:'50%'}]}>{item.date}</RNText>
         <RNText style={[styles.tableValueText,{width:'50%'}]}>{extractDateTime(item.expected_scan_time)} </RNText>
         {/* <RNText style={styles.tableValueText}>{getDayOfWeek(item.date)}</RNText> */}
-        <RNText style={[styles.tableValueText,{width:'50%'}]}>{item.date}</RNText>
       </DataTable.Row>
     );
   };
@@ -65,9 +65,9 @@ const NoAttendanceDetailsView: React.FC<Props> = ({ lateAttendance }) => {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <View>
             <View style={styles.tableTitleWrapper}>
+              <RNText style={[styles.tableTitleText,{width:'50%'}]}>{stringText.DATE}</RNText>
               <RNText style={[styles.tableTitleText,{width:'50%'}]}>{stringText.REPORTINGTIME}</RNText>
               {/* <RNText style={[styles.tableTitleText,]}>DAY</RNText> */}
-              <RNText style={[styles.tableTitleText,{width:'50%'}]}>{stringText.DATE}</RNText>
             </View>
             {
               lateAttendance?.noAttendanceDetails.length != 0 ?

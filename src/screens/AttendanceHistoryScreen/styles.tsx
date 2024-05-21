@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         justifyContent: 'center',
         padding: 10,
-        height: 18,
+        height: 20,
         width: 20,
         resizeMode: 'contain',
     },

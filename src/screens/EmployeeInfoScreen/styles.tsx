@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { color } from '../../utils/constants/color'
 
 
@@ -23,11 +23,11 @@ const styles = StyleSheet.create({
   infoField: {
     borderWidth: 0.5,
     borderColor: color.GREAYSCALE,
-    padding: 10,
+    padding: Platform.OS=='ios'? 16:10,
     borderRadius: 8,
     color:color.BLACK,
     height:55,
-    verticalAlign:'middle'
+    verticalAlign:'middle',
   },
   dropdown: {
     height:50,
