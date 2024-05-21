@@ -59,7 +59,7 @@ const App = () => {
             const latestVersion =
                 Platform.OS === 'ios'
                     ? await fetch(
-                          `https://itunes.apple.com/in/lookup?bundleId=com.tudip.kuberproject`
+                          `https://itunes.apple.com/in/lookup?bundleId=com.tudip.kuberproject&date=${Date.now()}`
                       )
                           .then((r) => r.json())
                           .then((res) => {
@@ -72,6 +72,7 @@ const App = () => {
                       });
 
             const currentVersion = VersionCheck.getCurrentVersion();
+            console.log("currentVersion",currentVersion);
             AsyncStorage.setItem("user_version",currentVersion);
             AsyncStorage.setItem("playstore_version",latestVersion);
             if (latestVersion > currentVersion) {
