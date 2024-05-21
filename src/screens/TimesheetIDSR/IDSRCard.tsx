@@ -67,7 +67,9 @@ const IDSRListCard: React.FC<{
         projectName
     );
     useEffect(() => {
-        if (otherProjectName !== null) {
+        if (otherProjectName) {
+            console.log(otherProjectName, "empty");
+            
             setProjectName(otherProjectName);
         }
     }, [projectName]);

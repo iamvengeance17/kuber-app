@@ -109,6 +109,7 @@ const RCAScreen: React.FC<Props> = ({
                         keyExtractor={(item, index) => index.toString()}
                         refreshing={fetching}
                         onRefresh={fetchRca}
+                        contentContainerStyle={{ paddingTop: 5, paddingBottom: 30 }}
                         showsVerticalScrollIndicator={false}
                     /> :
                     (!fetching &&

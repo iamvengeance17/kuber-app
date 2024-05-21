@@ -104,7 +104,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
                 />
             </View>
             {listData.filter((item) =>
-                item.name.toLowerCase().includes(searchQuery.toLowerCase())
+                item.name.toLowerCase().includes(searchQuery.toLowerCase().trim())
             ).length === 0 ? (
 
                 !fetching &&
@@ -116,9 +116,10 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
             ) : (
                 <FlatList
                     data={listData.filter((item) =>
-                        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+                        item.name.toLowerCase().includes(searchQuery.toLowerCase().trim())
                     )}
                     renderItem={renderItem}
+                    contentContainerStyle={{ paddingBottom: 30 }}
                     keyExtractor={keyExtractor}
                 />
             )}

@@ -44,6 +44,8 @@ import SRIcon from '../../assets/Images/SRIcon.png';
 import TopBackground from '../../assets/Images/topBackground.png';
 import TopSecondBackground from '../../assets/Images/topSecondBackground.png';
 import Work from '../../assets/Images/work.png';
+import ATTENDANCE from '../../assets/Images/Attendance.png';
+import IDSR from '../../assets/Images/IDSR.png';
 
 export default {
     AssetDetails,
@@ -91,5 +93,7 @@ export default {
     SRIcon,
     TopBackground,
     TopSecondBackground,
-    Work
+    Work,
+    ATTENDANCE,
+    IDSR
 };

@@ -20,12 +20,13 @@ const styles = StyleSheet.create({
         backgroundColor: color.WHITE
     },
     parentCard: {
-        margin: 10,
+        margin: 5,
         // backgroundColor: 'red',
         alignSelf: 'center',
         flexDirection: 'row',
         borderRadius: 10,
-        elevation: 5
+        elevation: 5,
+        
     },
     dateBlock: {
         width: '20%',
@@ -66,6 +67,11 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: color.ACCENT_BLUE,
         fontWeight: '400'
+    },
+    noDataView : {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center'
     },
     noDataText: {
         paddingLeft: 30,

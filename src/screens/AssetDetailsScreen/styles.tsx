@@ -5,7 +5,8 @@ import { color } from '../../utils/constants/color'
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding: 8,
+        marginHorizontal:14,
+        margin:5,
         flexDirection:'row'
     },
     laptopContainer: {

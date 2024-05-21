@@ -184,7 +184,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
     const filteredListData = leaveData && leaveData.length > 0 && leaveData.filter((item) =>
-        item.name.toLowerCase().includes(searchText.toLowerCase())
+        item.name.toLowerCase().includes(searchText.toLowerCase().trim())
     );
 
     return (

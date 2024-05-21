@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { FlatList, SafeAreaView, View } from "react-native"; 
+import { FlatList, SafeAreaView, View } from "react-native";
 import AssetDetailsView from "./AssetDetailsView";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
@@ -80,6 +80,7 @@ const AssetDetailsScreen = (props: Props) => {
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <FlatList
+                contentContainerStyle={{ paddingTop: 10, paddingBottom: 30 }}
                 data={assetDetails}
                 renderItem={renderItem}
                 keyExtractor={(item, index) => index.toString()}

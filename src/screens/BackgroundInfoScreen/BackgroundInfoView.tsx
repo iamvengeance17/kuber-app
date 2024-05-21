@@ -178,6 +178,7 @@ const BackgroundInfoView: React.FC<Props> = ({
             <ScrollView>
                 <View style={styles.mainContainer}>
                     <FlatList
+                        contentContainerStyle={{ paddingTop: 10, paddingBottom: 30 }}
                         data={data?.educationalInfo}
                         renderItem={renderItem}
                         keyExtractor={(item, index) => index.toString()}

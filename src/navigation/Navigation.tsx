@@ -171,11 +171,11 @@ const NavigationDrawer = (props: any) => {
             },
             {
                 title: navigationStringText.IDSR,
-                icon: imageConstant.AssetDetails
+                icon: imageConstant.IDSR
             },
             {
                 title: navigationStringText.AttendanceDetails,
-                icon: imageConstant.AssetDetails
+                icon: imageConstant.ATTENDANCE
             },
         ];
 

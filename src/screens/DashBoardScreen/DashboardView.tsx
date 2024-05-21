@@ -119,7 +119,7 @@ const DashBoardView = (props: Props) => {
                         </>
                     )}
 
-                    {dataHoliday && 
+                    {dataHoliday && !fetching &&
                         <>
                             <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
                                 Upcoming Holiday!
