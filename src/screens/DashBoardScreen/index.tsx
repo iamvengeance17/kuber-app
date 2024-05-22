@@ -6,10 +6,11 @@ import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import ForceUpdatePopup from '../../component/ForceUpdatePopup';
 import { SafeAreaView } from 'react-native';
+import apiConstant from '../../utils/constants/apiConstant';
 
 const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
-    const [dataHoliday, setDataHoliday] = useState<Array<any>>([]);
+    const [otherData, setOtherData] = useState<any>(null);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
     const [fetching, setFetching] = useState<boolean>(false);
     const [startmonthdata, setStartonthdata] = useState(new Date());
@@ -25,13 +26,13 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     useEffect(() => {
         getAnniversary();
         getBirthDate();
-        getHolidays();
+        getHomePage();
     }, []);
 
     const getBirthDate = () => {
         setFetching(true);
         httpGet(
-            `/users/birthday_anniversary?fetch_type=birthday&from_date=${moment(
+            `${apiConstant.TUDIP_BIRTHDAY_ANNIVERSARY}?fetch_type=birthday&from_date=${moment(
                 startmonthdata
             ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
                 'YYYY-MM-' + moment().daysInMonth()
@@ -54,7 +55,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const getAnniversary = () => {
         setFetching(true);
         httpGet(
-            `/users/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
+            `${apiConstant.TUDIP_BIRTHDAY_ANNIVERSARY}?fetch_type=anniversary&from_date=${moment(
                 startmonthdata
             ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
                 'YYYY-MM-' + moment().daysInMonth()
@@ -74,32 +75,22 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             });
     };
 
-    const getHolidays = () => {
+    const getHomePage = () => {
         setFetching(true);
-        httpGet(`/holidays`)
+        httpGet(`users/home-page`)
             .then((response: any) => {
-                const holidayList = JSON.parse(response)?.data;
-                if (holidayList) {
-                    holidayList.sort(
-                        (a: any, b: any) =>
-                            new Date(a.date).getTime() -
-                            new Date(b.date).getTime()
-                    );
-
-                    const currentDate = new Date();
-                    const upcommingholiday = holidayList.filter((holiday: any) => new Date(holiday.date) > currentDate);
-                    setDataHoliday(upcommingholiday[0]);
-                    console.log(upcommingholiday[0]);
-                    
-                }
+                setOtherData(JSON.parse(response)?.data);
                 setFetching(false);
             })
             .catch((err) => {
-                console.error('Fetch error:', err);
                 setFetching(false);
-                errorHandlerClicked(true, `${stringText.SomethingWentwrong}`);
+                errorHandlerClicked(
+                    true,
+                    err?.response?.data?.message ||
+                    stringText.SomethingWentwrong
+                );
             });
-    }
+    };
 
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -160,7 +151,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 anniversaryColorFinder={anniversaryColorFinder}
                 birthdayColorFinder={birthdayColorFinder}
                 navigation={navigation}
-                dataHoliday={dataHoliday}
+                otherData={otherData}
             />
         </SafeAreaView>
     );

@@ -22,12 +22,16 @@ export const styles = StyleSheet.create({
         borderRadius: 6,
         borderTopLeftRadius: 6,
         borderTopRightRadius: 6,
-        elevation: 5
     },
     mainContainer: {
         flex: 1,
         padding: 14,
         rowGap: 15
+    },
+    horizontalLine: {
+        // height:1,
+        backgroundColor: color.BLACK,
+        marginVertical: 8,
     },
     seletedCard: {
         backgroundColor: color.WHITE,
@@ -37,7 +41,7 @@ export const styles = StyleSheet.create({
         borderBottomRightRadius: 5,
         borderBottomLeftRadius: 5,
         rowGap: 15,
-        elevation: 5,
+        // elevation: 5,
         paddingVertical: 20
     },
     cardTitle: {

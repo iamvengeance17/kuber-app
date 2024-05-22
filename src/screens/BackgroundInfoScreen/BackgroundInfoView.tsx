@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
     SafeAreaView,
     ScrollView,
     View,
-    FlatList
+    FlatList,
+    StyleSheet
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import ErrorHandlerPopup from '../../component/ErrorHandlerPopup';
@@ -12,6 +13,18 @@ import { styles } from './styles';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import RNButton from '../../component/RNButton';
+
+type EducationalInfo = {
+    course_of_study: string;
+    degree: string;
+    graduated: string;
+    id: number;
+    id_qualification_set: number;
+    id_user: number;
+    percentage: string;
+    skill_name: number;
+    year: string;
+};
 
 type Props = {
     data: any;
@@ -45,6 +58,18 @@ const BackgroundInfoView: React.FC<Props> = ({
         }
     };
 
+    // Preprocess the data to group by id_qualification_set
+    const groupedData = useMemo(() => {
+        const groups: { [key: number]: EducationalInfo[] }  = {};
+        data?.educationalInfo?.forEach((item:any) => {
+            if (!groups[item.id_qualification_set]) {
+                groups[item.id_qualification_set] = [];
+            }
+            groups[item.id_qualification_set].push(item);
+        });
+        return Object.values(groups);
+    }, [data]);
+
     const renderItem = ({ item, index }: { item: any, index: number }) => {
         return (
             <View key={index} style={{ marginBottom: 15 }}>
@@ -66,7 +91,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                                     qualificationSet.findIndex(
                                         (set: any) =>
                                             set.id ===
-                                            item.id_qualification_set
+                                            item[0].id_qualification_set
                                     )
                                 ]?.qualification
                             }
@@ -80,93 +105,97 @@ const BackgroundInfoView: React.FC<Props> = ({
                 </RNButton>
                 {selectedFieldIndex === index && (
                     <>
-                        <View style={styles.seletedCard}>
-                            <View style={styles.rowGap}>
-                                <RNText
-                                    style={styles.lebelStyle}
-                                >
-                                    {stringText.QualificationOrSkillset}
-                                </RNText>
-                                <RNText
-                                    style={styles.infoField}
-                                >
-                                    {
-                                        qualificationSkill[
-                                            qualificationSkill?.findIndex(
-                                                (set: any) =>
-                                                    set.id ===
-                                                    item.skill_name
-                                            )
-                                        ]
-                                            ?.qualification_skill_name
-                                    }
-                                </RNText>
-                            </View>
+                        {item.map((subItem:any, subIndex:number) => (
+                            <View key={subIndex}>
+                                {subIndex > 0 && <View style={styles.horizontalLine} />}
+                                <View style={styles.seletedCard}>
+                                    <View style={styles.rowGap}>
+                                        <RNText
+                                            style={styles.lebelStyle}
+                                        >
+                                            {stringText.QualificationOrSkillset}
+                                        </RNText>
+                                        <RNText
+                                            style={styles.infoField}
+                                        >
+                                            {
+                                                qualificationSkill[
+                                                    qualificationSkill?.findIndex(
+                                                        (set: any) =>
+                                                            set.id ===
+                                                            subItem.skill_name
+                                                    )
+                                                ]?.qualification_skill_name
+                                            }
+                                        </RNText>
+                                    </View>
 
-                            <View style={styles.rowGap}>
-                                <RNText
-                                    style={styles.lebelStyle}
-                                >
-                                    {stringText.Graduated}
-                                </RNText>
-                                <RNText
-                                    style={styles.infoField}
-                                >
-                                    {item.graduated}
-                                </RNText>
-                            </View>
+                                    <View style={styles.rowGap}>
+                                        <RNText
+                                            style={styles.lebelStyle}
+                                        >
+                                            {stringText.Graduated}
+                                        </RNText>
+                                        <RNText
+                                            style={styles.infoField}
+                                        >
+                                            {subItem.graduated}
+                                        </RNText>
+                                    </View>
 
-                            <View style={styles.rowGap}>
-                                <RNText
-                                    style={styles.lebelStyle}
-                                >
-                                    {stringText.PassingYear}
-                                </RNText>
-                                <RNText
-                                    style={styles.infoField}
-                                >
-                                    {item.year}
-                                </RNText>
-                            </View>
+                                    <View style={styles.rowGap}>
+                                        <RNText
+                                            style={styles.lebelStyle}
+                                        >
+                                            {stringText.PassingYear}
+                                        </RNText>
+                                        <RNText
+                                            style={styles.infoField}
+                                        >
+                                            {subItem.year}
+                                        </RNText>
+                                    </View>
 
-                            <View style={styles.rowGap}>
-                                <RNText
-                                    style={styles.lebelStyle}
-                                >
-                                    {stringText.CollegeUniversity}
-                                </RNText>
-                                <RNText
-                                    style={styles.infoField}
-                                >
-                                    {item.degree}
-                                </RNText>
-                            </View>
+                                    <View style={styles.rowGap}>
+                                        <RNText
+                                            style={styles.lebelStyle}
+                                        >
+                                            {stringText.CollegeUniversity}
+                                        </RNText>
+                                        <RNText
+                                            style={styles.infoField}
+                                        >
+                                            {subItem.degree}
+                                        </RNText>
+                                    </View>
 
-                            <View style={styles.rowGap}>
-                                <RNText
-                                    style={styles.lebelStyle}
-                                >
-                                    {stringText.BranchSubject}
-                                </RNText>
-                                <RNText
-                                    style={styles.infoField}
-                                >
-                                    {item.course_of_study}
-                                </RNText>
-                            </View>
+                                    <View style={styles.rowGap}>
+                                        <RNText
+                                            style={styles.lebelStyle}
+                                        >
+                                            {stringText.BranchSubject}
+                                        </RNText>
+                                        <RNText
+                                            style={styles.infoField}
+                                        >
+                                            {subItem.course_of_study}
+                                        </RNText>
+                                    </View>
 
-                            <View style={styles.rowGap}>
-                                <RNText
-                                    style={styles.lebelStyle}
-                                >
-                                    {stringText.PercentageCgpa}
-                                </RNText>
-                                <RNText
-                                    style={[styles.infoField, { paddingLeft: 0 }]}
-                                >   {item.percentage}
-                                </RNText>
+                                    <View style={styles.rowGap}>
+                                        <RNText
+                                            style={styles.lebelStyle}
+                                        >
+                                            {stringText.PercentageCgpa}
+                                        </RNText>
+                                        <RNText
+                                            style={[styles.infoField, { paddingLeft: 0 }]}
+                                        >   {subItem.percentage}
+                                        </RNText>
+                                    </View>
+                                </View>
                             </View>
-                        </View>
+                        ))}
                     </>
                 )}
             </View>
@@ -178,8 +207,7 @@ const BackgroundInfoView: React.FC<Props> = ({
             <ScrollView>
                 <View style={styles.mainContainer}>
                     <FlatList
-                        contentContainerStyle={{ paddingTop: 10, paddingBottom: 30 }}
-                        data={data?.educationalInfo}
+                        data={groupedData}
                         renderItem={renderItem}
                         keyExtractor={(item, index) => index.toString()}
                     />
@@ -191,7 +219,7 @@ const BackgroundInfoView: React.FC<Props> = ({
                 </View>
             </ScrollView>
         </SafeAreaView>
-    );
+    ); 
 };
 
 export default BackgroundInfoView;

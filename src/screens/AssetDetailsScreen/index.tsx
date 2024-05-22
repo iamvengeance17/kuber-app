@@ -4,6 +4,7 @@ import AssetDetailsView from "./AssetDetailsView";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
 import RNActivityIndicator from "../../component/Loader";
+import apiConstant from "../../utils/constants/apiConstant";
 
 export type Props = {
     navigation: any;
@@ -34,7 +35,7 @@ const AssetDetailsScreen = (props: Props) => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`/assets`)
+        httpGet(apiConstant.ASSET)
             .then((response: any) => {
                 const assetData = JSON.parse(response)?.data;
                 if (assetData) {

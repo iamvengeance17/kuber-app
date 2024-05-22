@@ -25,24 +25,29 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         flexDirection: 'row',
         borderRadius: 10,
-        elevation: 5,
+        // elevation: 5,
         
     },
     dateBlock: {
         width: '20%',
-        backgroundColor: color.ACCENT_BLUE,
+        backgroundColor: color.WHITE,
         alignItems: 'center',
         justifyContent: 'center',
         rowGap: -5,
         borderTopLeftRadius: 10,
         borderBottomLeftRadius: 10
     },
+    verticalLine: {
+        width: 0.5,
+        backgroundColor: 'black',
+        marginVertical: 8,
+    },
     titleBlock: {
         width: '75%',
         padding: 10,
         backgroundColor: color.WHITE,
         justifyContent: 'center',
-        paddingLeft: 10,
+        paddingLeft: 20,
         borderTopRightRadius: 10,
         borderBottomRightRadius: 10
         // borderWidth:2,
@@ -50,22 +55,22 @@ const styles = StyleSheet.create({
     },
     dayText: {
         fontSize: 22,
-        color: color.WHITE,
+        color: color.ACCENT_BLUE,
         fontWeight: '500'
     },
     monthText: {
         fontSize: 18,
-        color: color.WHITE,
+        color: color.ACCENT_BLUE,
         fontWeight: '500'
     },
     titleText: {
-        fontSize: 20,
-        color: color.ACCENT_BLUE,
-        fontWeight: '800'
+        fontSize: 18,
+        color: color.BLACK,
+        fontWeight: '500'
     },
     weekDayText: {
         fontSize: 16,
-        color: color.ACCENT_BLUE,
+        color: color.BLACK,
         fontWeight: '400'
     },
     noDataView : {

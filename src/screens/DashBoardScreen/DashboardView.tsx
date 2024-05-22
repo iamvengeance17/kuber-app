@@ -13,7 +13,7 @@ export type Props = {
     refreshing: boolean;
     datamonth: Array<any>;
     datamonthbirth: Array<any>;
-    dataHoliday: any;
+    otherData: any;
     fetching: boolean;
     errorHandlerVisibility: boolean;
     errorHandlerMessage: string;
@@ -32,7 +32,7 @@ const DashBoardView = (props: Props) => {
 
     const { navigation, refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
         errorHandlerMessage, errorHandlerClicked, onRefresh, anniversaryColorFinder,
-        birthdayColorFinder, dataHoliday } = props;
+        birthdayColorFinder, otherData } = props;
 
     return (
         <>
@@ -119,24 +119,24 @@ const DashBoardView = (props: Props) => {
                         </>
                     )}
 
-                    {dataHoliday && !fetching &&
+                    {/* {otherData && !fetching && (
                         <>
                             <RNText style={[styles.styleText, Platform.OS === 'ios' && { fontWeight: '500' }]}>
-                                Upcoming Holiday!
+                                Upcoming Holiday and Project details!
                             </RNText>
-                            <View style={{ backgroundColor: 'white', margin: 10, marginBottom: 80, alignItems: 'center' }}>
-                                <ImageBackground
-                                    resizeMode="stretch"
-                                    source={imageConstant.TopBackground}
-                                    style={styles.ImageBackTop}
-                                >
-
-                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}>  {new Date(dataHoliday.date).toLocaleDateString('en-GB')}   </RNText>
-                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}>  {dataHoliday?.name}   </RNText>
-                                </ImageBackground>
-                            </View>
+                            <View style={{ flexDirection:'row', width:'100%', backgroundColor:'red', justifyContent:'space-evenly', paddingBottom:30 }}>
+                                <View style={{ backgroundColor: 'white', alignItems: 'center', width: '96%', padding: 20, alignSelf:'center' }}>
+                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}> {`Holidays`} </RNText>
+                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}> {`Total Holidays: ${otherData?.holidayList?.totalHolidays}`} </RNText>
+                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}> {`Upcoming Holiday: ${otherData?.holidayList?.upcomingHoliday}`} </RNText>
+                                </View> 
+                                 <View style={{ backgroundColor: 'white', alignItems: 'center', width: '46%', padding: 20 }}>
+                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}> {`Status: ${otherData?.projectDetails?.resourseStatus}`} </RNText>
+                                    <RNText style={{ fontSize: 20, fontWeight: '800' }}> {`Upcoming Holiday: ${otherData?.holidayList?.upcomingHoliday}`} </RNText>
+                                </View>
+                             </View> 
                         </>
-                    }
+                    )} */}
                 </ScrollView>
             </SafeAreaView>
             <Spinner animating={fetching} />

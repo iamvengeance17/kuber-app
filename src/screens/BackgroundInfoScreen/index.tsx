@@ -29,11 +29,9 @@ const BackgroundInfoScreen: React.FC<BackgroundInfoScreen> = () => {
         setFetching(true);
         httpGet(apiConstant.BACKGROUNDINFOGET)
             .then((response: any) => {
-                console.log(JSON.parse(response).data);
-                
                 setData(JSON.parse(response).data);
                 setFetching(false);
-            })
+            }) 
             .catch((err) => {
                 setFetching(false);
                 errorHandlerClicked(

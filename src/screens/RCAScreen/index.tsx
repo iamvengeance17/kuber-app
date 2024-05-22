@@ -6,6 +6,7 @@ import { stringText } from "../../utils/constants/stringsText";
 import RCAListCard from "./RcaCard";
 import styles from "./styles";
 import RNActivityIndicator from "../../component/Loader";
+import apiConstant from "../../utils/constants/apiConstant";
 
 export type Props = {
     navigation: any;
@@ -41,11 +42,9 @@ const RCAScreen: React.FC<Props> = ({
 
     useEffect(() => {
         if (!(route?.params?.userId)) {
-            console.log("from if of fetch user id of RCA");
             fetchUserId();
         }
         else if (userId) {
-            console.log("from if of fetch RCA id of RCA");
             fetchRca();
         }
     }, []);
@@ -58,7 +57,7 @@ const RCAScreen: React.FC<Props> = ({
 
     const fetchUserId = () => {
         setFetching(true);
-        httpGet(`/users/user-info`)
+        httpGet(apiConstant.USER_INFO)
             .then((response: any) => {
                 const user = JSON.parse(response)?.data;
                 if (user) {
@@ -74,7 +73,7 @@ const RCAScreen: React.FC<Props> = ({
 
     const fetchRca = () => {
         setFetching(true);
-        httpGet(`/rca?userId=${userId}`)
+        httpGet(`${apiConstant.RCA}?userId=${userId}`)
             .then((response: any) => {
                 const Rca = JSON.parse(response)?.data;
                 if (Rca) {

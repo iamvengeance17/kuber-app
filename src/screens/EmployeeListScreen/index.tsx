@@ -13,6 +13,7 @@ import EmployeeDetailsScreen from '../EmployeeDetailsScreen';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import SearchBar from '../../component/SearchBar';
 import RNButton from '../../component/RNButton';
+import apiConstant from '../../utils/constants/apiConstant';
 
 type EmployeeListScreen = {
     navigation: any;
@@ -49,7 +50,7 @@ const EmployeeListScreen: React.FC<EmployeeListScreen> = ({ navigation }) => {
     useEffect(() => {
         setFetching(true);
         const startIndex = (currentPage - 1) * 10;
-        httpGet(`/users?start=${startIndex}&limit=${10}`)
+        httpGet(`${apiConstant.ALL_USER}?start=${startIndex}&limit=${10}`)
             .then((response: any) => {
                 const empList = JSON.parse(response)?.data?.data;
                 if (empList) {

@@ -9,6 +9,7 @@ import { color } from '../../utils/constants/color';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { httpGet } from '../../utils/http';
 import RNActivityIndicator from '../../component/Loader';
+import apiConstant from '../../utils/constants/apiConstant';
 
 // type EmployeeInfoScreen = {
 //     navigation: any
@@ -37,7 +38,7 @@ const EmployeeInfoView: React.FC = () => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`/users/emp-info`)
+        httpGet(apiConstant.EMP_INFO)
             .then((response: any) => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {

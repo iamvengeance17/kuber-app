@@ -11,6 +11,7 @@ import styles from './styles';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Popup from './noDocumentPopup';
 import RNButton from '../../component/RNButton';
+import apiConstant from '../../utils/constants/apiConstant';
 
 type DRsDetailsScreenProps = {
     navigation: any;
@@ -40,7 +41,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`users/basic-info?userId=${empId}&isGlobal=true`)
+        httpGet(`${apiConstant.BASIC_INFO}?userId=${empId}&isGlobal=true`)
             .then((response: any) => {
                 const data = JSON.parse(response)?.data;
                 if (data) {
@@ -67,7 +68,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
     }, [monthID]);
     const fetchMonth = () => {
         setFetching(true);
-        httpGet(`/attendance-timesheets?userId=${empId}`)
+        httpGet(`${apiConstant.ATTENDANCE_TIMESHEET}?userId=${empId}`)
             .then((response: any) => {
                 const timeSheet = JSON.parse(response)?.data;
                 if (timeSheet) {
@@ -93,7 +94,7 @@ const DRsDetailsScreen: React.FC<DRsDetailsScreenProps> = ({
     };
     const fetchDocument = () => {
         setFetching(true);
-        httpGet(`/api1/Managerview?userId=${empId}&tID=${monthID}`)
+        httpGet(`${apiConstant.MANAGER_VIEW}?userId=${empId}&tID=${monthID}`)
             .then((response: any) => {
                 const Document = JSON.parse(response)?.data;
                 setDocument(Document?.userDetails?.userGoalInfo);

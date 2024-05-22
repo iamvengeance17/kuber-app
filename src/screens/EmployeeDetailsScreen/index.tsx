@@ -15,6 +15,7 @@ import { stringText } from '../../utils/constants/stringsText';
 import { log } from 'react-native-reanimated';
 import { successToast } from '../../component/SuccessToast';
 import RNButton from '../../component/RNButton';
+import apiConstant from '../../utils/constants/apiConstant';
 
 type EmployeeDetailsScreenProps = {
     navigation: any;
@@ -42,7 +43,7 @@ const EmployeeDetailsScreen: React.FC<EmployeeDetailsScreenProps> = ({
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`users/basic-info?userId=${empId}&isGlobal=true`)
+        httpGet(`${apiConstant.BASIC_INFO}?userId=${empId}&isGlobal=true`)
             .then((response: any) => {
                 const data = JSON.parse(response)?.data;
                 if (data) {

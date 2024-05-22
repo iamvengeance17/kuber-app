@@ -5,6 +5,7 @@ import { httpPost } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
 import { successToast } from "../../component/SuccessToast";
 import config from "../../utils/config";
+import apiConstant from "../../utils/constants/apiConstant";
 
 export type Props = {
     navigation: any;
@@ -75,7 +76,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
 
     const fetchMonth = () => {
         setFetching(true);
-        httpGet('/leaves/leaveTimesheets')
+        httpGet(apiConstant.LEAVE_TIMESHEET)
             .then((response: any) => {
                 const data = JSON.parse(response)?.data
 
@@ -119,7 +120,7 @@ const DRsOnLeaveScreenCards = (props: Props) => {
 
     const fetchData = () => {
         setFetching(true);
-        httpGet(`/leaves/underlings?status=${status.value}&tID=${month.value}`)
+        httpGet(`${apiConstant.LEAVE_UNDERLINGS}?status=${status.value}&tID=${month.value}`)
             .then((response: any) => {
                 const data = JSON.parse(response);
                 config.BASE_URL == 'https://dev-kuber-v2-api.tudip.uk' ?

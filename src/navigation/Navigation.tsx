@@ -63,6 +63,7 @@ import RCAScreen from '../screens/RCAScreen';
 import DocumentScreen from '../screens/DRsDocumentScreen';
 import RNButton from '../component/RNButton';
 import imageConstant from '../utils/constants/imageConstant';
+import apiConstant from '../utils/constants/apiConstant';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -98,7 +99,7 @@ const NavigationDrawer = (props: any) => {
     };
 
     useEffect(() => {
-        httpGet('/users/user')
+        httpGet(apiConstant.USERs)
             .then(async (response: any) => {
                 if (response !== null) {
                     setNamedisplay(JSON.parse(response).data.first_name);

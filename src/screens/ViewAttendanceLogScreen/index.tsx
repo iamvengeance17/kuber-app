@@ -4,6 +4,7 @@ import { httpGet } from '../../utils/http';
 import AttendanceLogsView from './AttendanceLogsView';
 import { BackHandler } from 'react-native';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
+import apiConstant from '../../utils/constants/apiConstant';
 
 const ViewAttendanceLogsScreen = (props: any) => {
 
@@ -37,7 +38,7 @@ const ViewAttendanceLogsScreen = (props: any) => {
     }, [navigation]);
     const getLogs = () => {
         setFetching(true);
-        httpGet(`/attendance_history_logs?attendance_id=${id}`)
+        httpGet(`${apiConstant.ATTENDANCE_LOGS}?attendance_id=${id}`)
             .then((res: any) => {
                 const tableColumn: Array<any> = [];
                 JSON.parse(res)?.data?.map(

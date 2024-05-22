@@ -9,6 +9,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import styles from './styles';
 import { color } from '../../utils/constants/color';
 import RNText from '../../component/RNText';
+import apiConstant from '../../utils/constants/apiConstant';
 
 export type Props = {
     navigation: any;
@@ -48,7 +49,7 @@ const HolidayListScreen = (props: Props) => {
     };
     useEffect(() => {
         setFetching(true);
-        httpGet(`/holidays`)
+        httpGet(apiConstant.HOLIDAY)
             .then((response: any) => {
                 const holidayList = JSON.parse(response)?.data;
                 if (holidayList) {

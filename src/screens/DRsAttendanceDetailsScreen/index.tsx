@@ -10,6 +10,7 @@ import LateAttendanceTable from "./LateAttendanceTable";
 import RNText from "../../component/RNText";
 import moment from "moment";
 import RNActivityIndicator from "../../component/Loader";
+import apiConstant from "../../utils/constants/apiConstant";
 
 
 export type Props = {
@@ -86,11 +87,9 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     };
     useEffect(() => {
         if (!(route?.params?.userId)) {
-            console.log("from if of fetch user id of Attendance screen.");
             fetchUserId();
         }
         if (userId) {
-            console.log("from if of fetch month id of Attendance screen.");
             fetchMonth();
         }
     }, []);
@@ -107,7 +106,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
     const fetchUserId = () => {
         setFetching(true);
-        httpGet(`/users/user-info`)
+        httpGet(apiConstant.USER_INFO)
             .then((response: any) => {
                 const UserId = JSON.parse(response)?.data;
                 if (UserId) {
@@ -124,7 +123,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
     const fetchMonth = () => {
         setFetching(true);
-        httpGet(`/attendance-timesheets?userId=${userId}`)
+        httpGet(`${apiConstant.ATTENDANCE_TIMESHEET}?userId=${userId}`)
             .then((response: any) => {
                 const timeSheet = JSON.parse(response)?.data;
                 if (timeSheet) {
@@ -142,7 +141,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
     const fetchLateAttendance = () => {
         setFetching(true);
-        httpGet(`/attendance?userId=${userId}&tID=${monthID}`)
+        httpGet(`${apiConstant.ATTENDANCE}?userId=${userId}&tID=${monthID}`)
             .then((response: any) => {
                 const attendance = JSON.parse(response)?.data;
                 if (attendance) {

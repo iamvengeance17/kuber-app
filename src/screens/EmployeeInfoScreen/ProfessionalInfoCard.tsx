@@ -9,6 +9,7 @@ import { color } from "../../utils/constants/color";
 import AntDesign from "react-native-vector-icons/AntDesign"
 import RNActivityIndicator from '../../component/Loader';
 import { httpGet } from "../../utils/http";
+import apiConstant from "../../utils/constants/apiConstant";
 
 type EmployeeInfoScreen = {
     navigation: any
@@ -240,7 +241,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
 
     useEffect(() => {
         setFetching(true)
-        httpGet(`/users/designation`)
+        httpGet(apiConstant.DESIGNATION)
             .then((response: any) => {
                 const designationData = JSON.parse(response)?.data;
                 if (designationData) {
@@ -267,7 +268,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
 
     useEffect(() => {
         setFetching(true)
-        httpGet(`/users/designation-band`)
+        httpGet(apiConstant.DESIGNATION_BAND)
             .then((response: any) => {
                 const designationBandData = JSON.parse(response)?.data;
                 if (designationBandData) {
@@ -294,7 +295,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
 
     useEffect(() => {
         setFetching(true)
-        httpGet(`users/service-agreement`)
+        httpGet(apiConstant.SERVICE_AGREEMENT)
             .then((response: any) => {
                 const agreementData = JSON.parse(response)?.data;
                 if (agreementData) {
@@ -321,7 +322,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
 
     useEffect(() => {
         setFetching(true)
-        httpGet(`/users/emp-info`)
+        httpGet(apiConstant.EMP_INFO)
             .then((response: any) => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
@@ -357,7 +358,7 @@ const EmployeeInfoViewTab2: React.FC<EmployeeInfoScreen> = () => {
     }, [])
 
     useEffect(()=>{
-        httpGet(`/users/user-by-id/${manager}`)
+        httpGet(`${apiConstant.USER_ID}/${manager}`)
             .then((response: any) => {
                 const managerName = JSON.parse(response)?.data;
                 if (managerName) {
