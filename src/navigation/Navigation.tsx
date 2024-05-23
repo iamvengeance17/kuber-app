@@ -13,7 +13,6 @@ import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
 
 import Login from '../screens/loginscreen/index';
-import DashBoard from '../screens/DashBoardScreen/index';
 import Food from '../screens/FoodScreen/index';
 import History from '../screens/HistoryScreen/index';
 import PlaceOrder from '../screens/PlaceOrderScreen/index';
@@ -64,6 +63,8 @@ import DocumentScreen from '../screens/DRsDocumentScreen';
 import RNButton from '../component/RNButton';
 import imageConstant from '../utils/constants/imageConstant';
 import apiConstant from '../utils/constants/apiConstant';
+import DashBoardCardScreen from '../screens/DashBoard';
+import HighLightScreen from '../screens/HighLightScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -530,7 +531,7 @@ const NavigationDrawer = (props: any) => {
         >
             <Drawer.Screen
                 name={navigationStringText.Dashboard}
-                component={DashBoard}
+                component={DashBoardCardScreen}
                 options={({ navigation }) => ({
                     drawerIcon: () => (
                         <RNDrawer
@@ -1078,6 +1079,39 @@ const NavigationDrawer = (props: any) => {
                             fontFamily: 'Poppins-Regular',
                             opacity: calculateOpacity(
                                 navigationStringText.AttendanceDetails
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
+            <Drawer.Screen
+                name={navigationStringText.HIGHLIGHT}
+                component={HighlightScreen}
+                options={{
+                    drawerIcon: ({}) => (
+                        <RNDrawer
+                            source={imageConstant.Dashboard}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.HIGHLIGHT
+                                )
+                            }}
+                        />
+                    ),
+                    drawerItemStyle: { display: 'none' },
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.GREY_COLOR,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.HIGHLIGHT
                             )
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
@@ -2131,6 +2165,46 @@ const HolidayList = (props: any) => {
                         <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.HolidayList}
+                            </RNText>
+                        </View>
+                    )
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
+const HighlightScreen = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name={navigationStringText.HIGHLIGHT}
+                component={HighLightScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <RNButton
+                            handleOnPress={() => {
+                                // navigation.openDrawer(), Keyboard.dismiss();
+                                navigation.goBack();
+                            }}
+                            style={styles.rightMargin}
+                        >
+                            <Entypo
+                                name="chevron-left"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </RNButton>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: (props) => (
+                        <View style={styles.directionRow}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.HIGHLIGHT}
                             </RNText>
                         </View>
                     )

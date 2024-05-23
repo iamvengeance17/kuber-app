@@ -1,16 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { httpGet } from '../../utils/http';
 import moment from 'moment';
-import DashBoardView from './DashboardView';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import ForceUpdatePopup from '../../component/ForceUpdatePopup';
 import { SafeAreaView } from 'react-native';
 import apiConstant from '../../utils/constants/apiConstant';
+import HighLightView from './HighLightView';
 
-const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+const HighLightScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
-    const [otherData, setOtherData] = useState<any>(null);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
     const [fetching, setFetching] = useState<boolean>(false);
     const [startmonthdata, setStartonthdata] = useState(new Date());
@@ -26,7 +25,6 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     useEffect(() => {
         getAnniversary();
         getBirthDate();
-        getHomePage();
     }, []);
 
     const getBirthDate = () => {
@@ -75,22 +73,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             });
     };
 
-    const getHomePage = () => {
-        setFetching(true);
-        httpGet(`users/home-page`)
-            .then((response: any) => {
-                setOtherData(JSON.parse(response)?.data);
-                setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                errorHandlerClicked(
-                    true,
-                    err?.response?.data?.message ||
-                    stringText.SomethingWentwrong
-                );
-            });
-    };
+
 
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -139,7 +122,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            <DashBoardView
+            <HighLightView
                 refreshing={refreshing}
                 datamonth={datamonth}
                 datamonthbirth={datamonthbirth}
@@ -151,10 +134,9 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 anniversaryColorFinder={anniversaryColorFinder}
                 birthdayColorFinder={birthdayColorFinder}
                 navigation={navigation}
-                otherData={otherData}
             />
         </SafeAreaView>
     );
 };
 
-export default DashBoardScreen;
+export default HighLightScreen;
