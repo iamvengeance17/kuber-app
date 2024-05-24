@@ -48,5 +48,6 @@ export const navigationStringText = {
     USERRCA:"RCA ",
     USERAttendanceDetails:"Attendance Details ",
     USERIDSR:"Timesheet ",
-    HIGHLIGHT:"Todays HighLight"
+    HIGHLIGHT:"Today's HighLights",
+    YourInfo:"Your Info"
 };

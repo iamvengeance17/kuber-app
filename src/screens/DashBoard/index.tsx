@@ -44,12 +44,17 @@ const DashBoardCardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
     const getHomePage = () => {
         setFetching(true);
-        httpGet(`users/home-page`)
+        console.log(" get Home Page");
+        
+        httpGet(`/users/home-page`)
             .then((response: any) => {
                 setOtherData(JSON.parse(response)?.data);
                 setFetching(false);
+                console.log("=============================", JSON.parse(response)?.data);
+
             })
             .catch((err) => {
+                console.log("-----------------------------------", err?.response?.data?.message);
                 setFetching(false);
                 errorHandlerClicked(
                     true,

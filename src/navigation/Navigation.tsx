@@ -65,6 +65,7 @@ import imageConstant from '../utils/constants/imageConstant';
 import apiConstant from '../utils/constants/apiConstant';
 import DashBoardCardScreen from '../screens/DashBoard';
 import HighLightScreen from '../screens/HighLightScreen';
+import YourInfoScreen from '../screens/YourInfoScreen';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -1180,6 +1181,42 @@ const NavigationDrawer = (props: any) => {
                     ]
                 }}
             />
+            <Drawer.Screen
+                name={navigationStringText.YourInfo}
+                component={YourInfo}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={imageConstant.EmployeeInfo}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.YourInfo
+                                )
+                            }}
+                        />
+                    ),
+                    drawerItemStyle: {
+                        backgroundColor: calculateBackGroundColor(navigationStringText.YourInfo),
+                        display: 'none'
+                    },
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.Navigation_Text_Color,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.YourInfo
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
         </Drawer.Navigator>
     );
 };
@@ -1892,6 +1929,45 @@ const EmployeeInfo = (props: any) => {
         </Stack.Navigator>
     );
 };
+const YourInfo = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name={navigationStringText.YourInfo}
+                component={YourInfoScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <RNButton
+                            handleOnPress={() => {
+                                navigation.openDrawer(), Keyboard.dismiss();
+                            }}
+                            style={styles.rightMargin}
+                        >
+                            <Entypo
+                                name="menu"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </RNButton>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: (props) => (
+                        <View style={styles.directionRow}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.YourInfo}
+                            </RNText>
+                        </View>
+                    )
+                }}
+            />
+        </Stack.Navigator>
+    );
+}
 const EmployeeList = (props: any) => {
     const { navigation } = props;
 

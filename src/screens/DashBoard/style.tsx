@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     cardView: {
         backgroundColor: color.WHITE,
         padding: 16,
-        marginTop: 10,
+        marginBottom: 10,
         width: '100%',
         borderRadius: 8
     },
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
         backgroundColor: color.WHITE,
         paddingHorizontal: 16,
         width: '100%',
-        maxHeight:'35%',
+        maxHeight:250,
         borderBottomRightRadius:8,
         borderBottomLeftRadius:8,
     },

@@ -46,18 +46,14 @@ const DashBoardCardView = (props: Props) => {
     } = props;
 
     const [queryStr, setQueryStr] = useState<string>('');
-
     const filteredEmployees = employeeList.filter((employee: any) =>
         employee.name.toLowerCase().includes(queryStr.toLowerCase())
     );
-
     const formatDate = (isoDate: string) => {
         const date = new Date(isoDate);
-
         const day = date.getDate().toString().padStart(2, '0');
         const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Months are 0-based
         const year = date.getFullYear();
-
         return `${day}/${month}/${year}`;
     };
 
@@ -78,12 +74,14 @@ const DashBoardCardView = (props: Props) => {
                             setQueryStr(searchStr);
                         }}
                         value={queryStr}
-                        placeHolder="Search Employee..."
+                        placeHolder="Search Employee"
                     />
                     {queryStr.trim().length > 0 ? (
                         <View style={styles.employeeListView}>
                             <FlatList
                                 data={filteredEmployees}
+                                persistentScrollbar={true}
+                                showsVerticalScrollIndicator={true}
                                 keyExtractor={(item) => item.userId.toString()}
                                 renderItem={({ item }) => (
                                     <View style={styles.employeeCard}>
@@ -120,7 +118,7 @@ const DashBoardCardView = (props: Props) => {
                                             color={color.DARK_BLUE}
                                             size={24}
                                         />
-                                        <RNText style={styles.cardHeading}>Today's Highights</RNText>
+                                        <RNText style={styles.cardHeading}>Today's HighLights</RNText>
                                     </View>
                                     <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.HIGHLIGHT) }}>
                                         <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
@@ -282,7 +280,7 @@ const DashBoardCardView = (props: Props) => {
                                         />
                                         <RNText style={styles.cardHeading}>Your Info</RNText>
                                     </View>
-                                    <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.EmployeeInfo) }}>
+                                    <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.YourInfo) }}>
                                         <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
                                     </RNButton>
                                 </View>
