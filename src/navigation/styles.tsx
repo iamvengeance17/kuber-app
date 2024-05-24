@@ -29,6 +29,21 @@ const styles = StyleSheet.create({
     drawerImg: {
         marginHorizontal: -15
     },
+    List: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    viewList: {
+        justifyContent: 'flex-start',
+        flexDirection: 'row',
+        // marginBottom: 68,
+        marginHorizontal: 10,
+        paddingVertical: 14,
+        paddingHorizontal:8,
+        marginVertical:4,
+        borderRadius:4
+    },
     logOut: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -88,7 +103,10 @@ const styles = StyleSheet.create({
     employeePortalMainView: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'center'
+        alignItems: 'center',
+        marginHorizontal:10,
+        marginVertical:2,
+        borderRadius:4
     },
     employeePortalInnerView: {
         flexDirection: 'row',
@@ -103,12 +121,18 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         marginLeft: 30,
+        marginTop:2,
+        marginRight:10,
+        borderRadius:4,
         gap: 15
     },
     drsPortalMainView: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'center'
+        alignItems: 'center',
+        marginHorizontal:10,
+        marginVertical:2,
+        borderRadius:4
     },
     drsPortalInnerView: {
         flexDirection: 'row',
@@ -118,6 +142,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         marginLeft: 30,
+        marginRight:10,
+        marginTop:2,
+        borderRadius:4,
         gap: 15
     },
     logoutImage: {
