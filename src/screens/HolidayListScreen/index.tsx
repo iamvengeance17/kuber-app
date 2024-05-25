@@ -134,13 +134,15 @@ const HolidayListScreen = (props: Props) => {
                     renderItem={renderHolidayItem}
                     contentContainerStyle={{ paddingBottom: 30 }}
                     keyExtractor={(item) => item.id.toString()}
-                /> :
-                <View style={styles.noDataView}>
-                    <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
-                </View>
+                /> : (
+                    !fetching &&
+                    < View style={styles.noDataView}>
+                        <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
+                    </View>
+                )
             }
             <RNActivityIndicator animating={fetching} />
-        </SafeAreaView>
+        </SafeAreaView >
     );
 };
 

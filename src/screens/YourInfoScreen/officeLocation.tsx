@@ -33,7 +33,6 @@ const OfficeInfoScreen: React.FC<OfficeInfoScreen> = () => {
         getUserInfo();
         if (userId != null) {
             basicInfo();
-            getAllEmployees();
         }
     }, [userId]);
 
@@ -68,7 +67,7 @@ const OfficeInfoScreen: React.FC<OfficeInfoScreen> = () => {
             .then((response: any) => {
                 const yourInfodata = JSON.parse(response)?.data;
                 if (yourInfodata) {
-                    console.log(yourInfodata?.companyLocationHistory);
+                    // console.log("yourInfodata?.companyLocationHistory", yourInfodata?.companyLocationHistory);
                     setYourLocationInfo(yourInfodata?.companyLocationHistory);
                 }
                 setFetching(false);
@@ -90,81 +89,23 @@ const OfficeInfoScreen: React.FC<OfficeInfoScreen> = () => {
             });
     }
 
-    const getAllEmployees = () => {
-        setFetching(true);
-        httpGet(apiConstant.GET_ALL_EMP)
-            .then((response: any) => {
-                const managerData = JSON.parse(response)?.data;
-                if (managerData) {
-                    // setManagerDropDown(managerData);
-                }
-                setFetching(false);
-            })
-            .catch((err) => {
-                setFetching(false);
-                if (
-                    err?.response?.data?.message !== undefined &&
-                    err?.response?.data?.message !== null &&
-                    err?.response?.data?.message !== ''
-                ) {
-                    errorHandlerClicked(true, err?.response?.data?.message);
-                } else {
-                    errorHandlerClicked(
-                        true,
-                        `${stringText.SomethingWentwrong}`
-                    );
-                }
-            });
-    };
-
     const renderNoAttendance = ({ item }: { item: any }) => {
-        function extractDateTime(dateTimeString: any) {
-          const dateObj = new Date(dateTimeString);
-          dateObj.setHours(dateObj.getHours() - 5);
-          dateObj.setMinutes(dateObj.getMinutes() - 30);
-          let hours = dateObj.getHours();
-          const minutes = String(dateObj.getMinutes()).padStart(2, "0");
-          const timeOfDay = hours >= 12 ? "PM" : "AM";
-          hours = hours % 12 || 12;
-          const formattedHours = String(hours).padStart(2, "0");
-          const time = `${formattedHours}:${minutes} ${timeOfDay}`;
-          return time;
-        }
-    
-        const getDayOfWeek = (dateString: any) => {
-          const parts = dateString.split("-");
-          const day = parseInt(parts[0], 10);
-          const month = parseInt(parts[1], 10) - 1;
-          const year = parseInt(parts[2], 10);
-          const daysOfWeek = [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-          ];
-          const dateObj = new Date(year, month, day);
-          const dayOfWeek = daysOfWeek[dateObj.getDay()];
-          return dayOfWeek;
-        };
-    
         return (
-          <DataTable.Row style={[styles.tableValueTextWrapper]}>
-            <RNText style={styles.tableValueText}>{item.locationName}</RNText>
-            <RNText style={styles.tableValueText}>{new Date(item.start_date).toLocaleDateString('en-GB')} </RNText>
-            <RNText style={styles.tableValueText}>{ item.end_date ? new Date(item.end_date).toLocaleDateString('en-GB') : "N/A"}</RNText>
-          </DataTable.Row>
+            <DataTable.Row style={[styles.tableValueTextWrapper]}>
+                <RNText style={styles.tableValueText}>{item.locationName}</RNText>
+                <RNText style={styles.tableValueText}>{new Date(item.start_date).toLocaleDateString('en-GB')} </RNText>
+                <RNText style={styles.tableValueText}>{item.end_date ? new Date(item.end_date).toLocaleDateString('en-GB') : "N/A"}</RNText>
+            </DataTable.Row>
         );
-      };
+    };
 
     return (
         <SafeAreaView>
             <ScrollView>
                 <View style={styles.container}>
 
-                    <View>
+                    <View style={styles.officeLocationInfo}>
+                        <RNText style={styles.AddressTitle}>Office Location</RNText>
                         <View style={styles.tableTitleWrapper}>
                             <RNText style={styles.tableTitleText}>Location</RNText>
                             <RNText style={styles.tableTitleText}>Start Date</RNText>

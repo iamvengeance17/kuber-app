@@ -43,14 +43,19 @@ const AddressInfoScreen: React.FC<AddressInfoScreen> = () => {
     useEffect(() => {
         getUserInfo();
         getCountryStateData();
+        // console.log("use effect without condition");
+
     }, [])
     useEffect(() => {
+        // console.log("use effect  condition");
+
         if (userId != null) {
             basicInfo();
         }
     }, [userId]);
 
     const getUserInfo = () => {
+        // console.log("getUserInfo getUserInfo  getUserInfo");
         setFetching(true);
         httpGet(apiConstant.USER_INFO)
             .then((response: any) => {
@@ -76,18 +81,19 @@ const AddressInfoScreen: React.FC<AddressInfoScreen> = () => {
     }
 
     const basicInfo = () => {
+        // console.log("basicInfo basicInfo  basicInfo");
         setFetching(true);
         httpGet(`/users/basic-info?userId=${userId}&isGlobal=false`)
             .then((response: any) => {
                 const yourAddressInfodata = JSON.parse(response)?.data;
                 if (yourAddressInfodata) {
                     // console.log(yourAddressInfodata?.userAddress, "==========================================");
+                    // console.log("yourAddressInfo.id_country", yourAddressInfodata?.userAddress.id_country, yourAddressInfodata?.userAddress.present_state);
                     setYourAddressInfo(yourAddressInfodata?.userAddress);
-                    console.log("yourAddressInfo.id_country", yourAddressInfo.id_country);
-                    setCountries(yourAddressInfo?.id_country);
-                    setStates(yourAddressInfo?.present_state);
-                    setPermanentCountries(yourAddressInfo?.id_country_permanent);
-                    setPermanentStates(yourAddressInfo?.permanent_state);
+                    setCountries(yourAddressInfodata?.userAddress?.id_country);
+                    setStates(yourAddressInfodata?.userAddress?.present_state);
+                    setPermanentCountries(yourAddressInfodata?.userAddress?.id_country_permanent);
+                    setPermanentStates(yourAddressInfodata?.userAddress?.permanent_state);
                 }
                 setFetching(false);
             })
@@ -109,13 +115,14 @@ const AddressInfoScreen: React.FC<AddressInfoScreen> = () => {
     }
 
     const getCountryStateData = () => {
+        // console.log("getCountryStateData getCountryStateData  getCountryStateData");
         setFetching(true);
         httpGet(apiConstant.BANK_INFO_COUNTRIES)
             .then((response: any) => {
                 const countries = JSON.parse(response)?.data;
-                if (countries) {
-                    setCountryDropDown(countries);
-                }
+                // if (countries) {
+                setCountryDropDown(countries);
+                // }
                 setFetching(false);
             })
             .catch((err) => {
@@ -136,10 +143,11 @@ const AddressInfoScreen: React.FC<AddressInfoScreen> = () => {
 
         httpGet(apiConstant.BANK_INFO_STATE)
             .then((response: any) => {
+                // console.log("BANK_INFO_STATE BANK_INFO_STATE  BANK_INFO_STATE");
                 const states = JSON.parse(response)?.data;
-                if (states) {
-                    setStateDropDown(states);
-                }
+                // if (states) {
+                setStateDropDown(states);
+                // }
                 setFetching(false);
             })
             .catch((err) => {
