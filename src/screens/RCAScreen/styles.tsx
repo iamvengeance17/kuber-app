@@ -151,17 +151,18 @@ const styles = StyleSheet.create({
         // paddingHorizontal: 6,
         paddingBottom: 8
     },
-    crossBtn:{
-        margin: 10,
+    crossBtn: {
+        // margin: 10,
         position: 'absolute',
-        top: 12,
-        right: 0
+        top: 4,
+        right: 16
     },
     scrollContainer:{
         width:'100%'
     },
     subjectConatiner:{
-        width:'88%'
+        width:'88%',
+        marginBottom:-15
     }
 });
 export default styles;

@@ -31,7 +31,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     const [errorHandlerVisibility, setErrorHandlerVisibility] = useState<boolean>(false);
     const [reportTiming, setReportTiming] = useState<any>();
 
-    const formattedTime = moment(lateAttendance?.officeTiming, 'HH:mm:ss').format('h:mm A');
+    let formattedTime = moment(lateAttendance?.officeTiming, 'HH:mm:ss').format('h:mm A');
 
     function convertTime(timeString: string) {
         if (!timeString) {
@@ -112,8 +112,9 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                 if (UserId) {
                     setUserId(UserId?.id);
                     fetchMonth();
+                } else {
+                    setFetching(false);
                 }
-                setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
@@ -122,7 +123,6 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     };
 
     const fetchMonth = () => {
-        setFetching(true);
         httpGet(`${apiConstant.ATTENDANCE_TIMESHEET}?userId=${userId}`)
             .then((response: any) => {
                 const timeSheet = JSON.parse(response)?.data;
@@ -130,8 +130,9 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                     setMonthTimesheet(timeSheet);
                     setMonthId(timeSheet[0].id);
                     fetchLateAttendance();
+                } else {
+                    setFetching(false);
                 }
-                setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
@@ -140,15 +141,16 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     };
 
     const fetchLateAttendance = () => {
-        setFetching(true);
         httpGet(`${apiConstant.ATTENDANCE}?userId=${userId}&tID=${monthID}`)
             .then((response: any) => {
                 const attendance = JSON.parse(response)?.data;
                 if (attendance) {
                     setLateAttendance(attendance);
                     setReportTiming(convertTime(lateAttendance.officeTime));
+                    setFetching(false);
+                } else {
+                    setFetching(false);
                 }
-                setFetching(false);
             })
             .catch((err) => {
                 setFetching(false);
@@ -161,7 +163,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
             <ScrollView showsVerticalScrollIndicator={false} >
                 <View>
                     <Dropdown
-                        placeholder={selectedMonth ? selectedMonth : convertDateToMonthYear(currentYearData[0]?.start_date)}
+                        placeholder={
+                            currentYearData.length<=0 ? "-": selectedMonth ? selectedMonth : convertDateToMonthYear(currentYearData[0]?.start_date)}
                         style={styles.dropDown}
                         placeholderStyle={{ color: color.BLACK }}
                         itemTextStyle={{ color: color.BLACK }}
@@ -179,7 +182,8 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                         }}
                     />
                     <RNText style={styles.reportTimeTitle}>
-                        {stringText.Reportingtime}: {formattedTime ? formattedTime : reportTiming}
+                        {stringText.Reportingtime}: {(fetching || formattedTime.toString() ===
+                            'Invalid date' || formattedTime.trim()=='') ? "--" : formattedTime ? formattedTime : "--"}
                     </RNText>
                 </View>
 

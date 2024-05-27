@@ -104,15 +104,18 @@ const styles = StyleSheet.create({
         color: color.WHITE,
         fontSize: 17,
         fontWeight: '500',
-        width: '50%',
+        width: '60%',
+        paddingBottom:4,
         textAlign: 'left'
     },
     dateField: {
         color: color.WHITE,
         fontSize: 16,
         fontWeight: '500',
-        width: '50%',
-        textAlign: 'right'
+        width: '40%',
+        textAlign: 'right',
+        paddingBottom:4,
+        // backgroundColor:'red'
     },
     cardLowerView: {
         flexDirection: 'row',
@@ -156,17 +159,18 @@ const styles = StyleSheet.create({
         paddingBottom: 8
     },
     crossBtn: {
-        margin: 10,
+        // margin: 10,
         position: 'absolute',
-        top: 10,
-        right: 0
+        top: 4,
+        right: 16
     },
     scrollContainer:{
         width:'100%',
         flexGrow:1
     },
     subjectConatiner:{
-        width:'88%'
+        width:'88%',
+        marginBottom:-15
     }
 });
 export default styles;

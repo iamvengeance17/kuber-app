@@ -49,7 +49,6 @@ const HTMLViewIDSR: React.FC<Props> = ({
                             style={styles.timesheetInnerView}
                         >
                             <ScrollView  contentContainerStyle={{ flexGrow: 1, paddingBottom:10 }} >
-                                <View >
                                     <View style={styles.subjectConatiner}>
                                         <RenderHTML
                                             contentWidth={width}
@@ -74,7 +73,6 @@ const HTMLViewIDSR: React.FC<Props> = ({
                                     >
                                         <Ionicons name="close-outline" size={28} color="black" />
                                     </RNButton>
-                                </View>
                                 <RenderHTML
                                     contentWidth={width}
                                     source={{ html: modifiedHTML }}
