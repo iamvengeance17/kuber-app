@@ -388,9 +388,9 @@ const NavigationDrawer = (props: any) => {
                         </RNButton>
                     </View>
 
-                    <View style={[styles.viewList, { backgroundColor: calculateBackGroundColor(navigationStringText.EmployeeList) }]}>
+                    <View style={[styles.viewList, { backgroundColor: calculateBackGroundColor(navigationStringText.HolidayList) }]}>
                         <RNButton
-                            style={[styles.List, { backgroundColor: calculateBackGroundColor(navigationStringText.EmployeeList) }]}
+                            style={[styles.List, { backgroundColor: calculateBackGroundColor(navigationStringText.HolidayList) }]}
                             handleOnPress={() => {
                                 navigation.navigate(navigationStringText.HolidayList);
                             }}
