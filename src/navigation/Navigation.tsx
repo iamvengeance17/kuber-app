@@ -170,7 +170,7 @@ const NavigationDrawer = (props: any) => {
             },
             {
                 title: navigationStringText.RCA,
-                icon: imageConstant.AssetDetails
+                icon: imageConstant.RCA
             },
             {
                 title: navigationStringText.IDSR,

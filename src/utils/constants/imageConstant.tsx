@@ -49,6 +49,7 @@ import IDSR from '../../assets/Images/IDSR.png';
 import OpenCard from '../../assets/Images/OpenCard.png';
 import DRsCard from '../../assets/Images/DRsCard.png';
 import Color_Holiday from '../../assets/Images/Color_Holiday.png';
+import RCA from '../../assets/Images/PersonAlert.png';
 
 export default {
     AssetDetails,
@@ -101,5 +102,6 @@ export default {
     IDSR,
     OpenCard,
     DRsCard,
-    Color_Holiday
+    Color_Holiday,
+    RCA
 };
