@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         paddingVertical: 8,
-        paddingHorizontal:10
+        paddingHorizontal: 10
     },
     cardView: {
         width: '100%',
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     },
     cardLowerView: {
         flexDirection: 'row',
-        width:'100%',
+        width: '100%',
         justifyContent: 'space-between',
         paddingHorizontal: 15,
         paddingVertical: 6
@@ -117,9 +117,9 @@ const styles = StyleSheet.create({
         color: color.BLACK,
         fontSize: 15,
         fontWeight: '500',
-        width:"100%",
+        width: "100%",
     },
-    noDataView : {
+    noDataView: {
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center'
@@ -153,16 +153,19 @@ const styles = StyleSheet.create({
     },
     crossBtn: {
         // margin: 10,
-        position: 'absolute',
-        top: 4,
-        right: 16
+        // position: 'absolute',
+        // top: 4,
+        // right: 16
+        justifyContent: 'flex-end',
+        alignSelf: 'flex-end'
     },
-    scrollContainer:{
-        width:'100%'
+    scrollContainer: {
+        flexGrow:1,
+        width: '100%'
     },
-    subjectConatiner:{
-        width:'88%',
-        marginBottom:-15
+    subjectConatiner: {
+        width: '100%',
+        marginBottom: -15
     }
 });
 export default styles;

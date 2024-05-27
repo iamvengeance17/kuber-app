@@ -40,61 +40,64 @@ const HTMLViewIDSR: React.FC<Props> = ({
             transparent={true}
             visible={isVisible}
         >
-            
+
+            <View
+                style={styles.timesheetParentView}
+            >
+
                 <View
-                    style={styles.timesheetParentView}
+                    style={styles.timesheetInnerView}
                 >
-                  
-                        <View
-                            style={styles.timesheetInnerView}
+                    <ScrollView
+                        // contentContainerStyle={{ flexGrow: 1, paddingBottom: 10 }}
+                        style={styles.scrollContainer}
+                    >
+                        <RNButton
+                            handleOnPress={toggleModal}
+                            style={styles.crossBtn}
                         >
-                            <ScrollView  contentContainerStyle={{ flexGrow: 1, paddingBottom:10 }} >
-                                    <View style={styles.subjectConatiner}>
-                                    <RNButton
-                                        handleOnPress={toggleModal}
-                                        style={styles.crossBtn}
-                                    >
-                                        <Ionicons name="close-outline" size={28} color="black" />
-                                    </RNButton>
-                                        <RenderHTML
-                                            contentWidth={width}
-                                            source={{ html: htmlHeading }}
-                                            tagsStyles={{
-                                                h3: {
-                                                    color: color.BLACK,
-                                                    textAlign: 'center'
-                                                },
-                                                p: { color: color.BLACK },
-                                                ul: { color: color.BLACK },
-                                                body: { padding: 10, width: '96%' },
-                                                td: { color: color.BLACK },
-                                                strong: { color: color.BLACK },
-                                                li: { color: color.BLACK }
-                                            }}
-                                        />
-                                    </View>
-                                
-                                <RenderHTML
-                                    contentWidth={width}
-                                    source={{ html: modifiedHTML }}
-                                    tagsStyles={{
-                                        h3: {
-                                            color: color.BLACK,
-                                            textAlign: 'center'
-                                        },
-                                        p: { color: color.BLACK },
-                                        ul: { color: color.BLACK },
-                                        body: { padding: 10, width: '96%' },
-                                        td: { color: color.BLACK },
-                                        strong: { color: color.BLACK },
-                                        li: { color: color.BLACK }
-                                    }}
-                                />
-                            </ScrollView>
+                            <Ionicons name="close-outline" size={28} color="black" />
+                        </RNButton>
+                        <View style={styles.subjectConatiner}>
+                            <RenderHTML
+                                contentWidth={width}
+                                source={{ html: htmlHeading }}
+                                tagsStyles={{
+                                    h3: {
+                                        color: color.BLACK,
+                                        textAlign: 'center'
+                                    },
+                                    p: { color: color.BLACK },
+                                    ul: { color: color.BLACK },
+                                    body: { padding: 10, width: '96%' },
+                                    td: { color: color.BLACK },
+                                    strong: { color: color.BLACK },
+                                    li: { color: color.BLACK }
+                                }}
+                            />
                         </View>
-                 
+
+                        <RenderHTML
+                            contentWidth={width}
+                            source={{ html: modifiedHTML }}
+                            tagsStyles={{
+                                h3: {
+                                    color: color.BLACK,
+                                    textAlign: 'center'
+                                },
+                                p: { color: color.BLACK },
+                                ul: { color: color.BLACK },
+                                body: { padding: 10, width: '96%' },
+                                td: { color: color.BLACK },
+                                strong: { color: color.BLACK },
+                                li: { color: color.BLACK }
+                            }}
+                        />
+                    </ScrollView>
                 </View>
-           
+
+            </View>
+
         </Modal>
     );
 };
