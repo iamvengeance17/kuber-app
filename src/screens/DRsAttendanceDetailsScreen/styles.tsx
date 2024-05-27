@@ -90,7 +90,6 @@ const styles = StyleSheet.create({
         color: color.DARK_BLUE
     },
     noDataText: {
-        paddingLeft: 30,
         paddingVertical: 10,
         fontWeight: 'bold',
         alignSelf: 'center'

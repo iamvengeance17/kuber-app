@@ -36,7 +36,7 @@ const HTMLViewRCA: React.FC<Props> = ({
             <View style={styles.rcaViewMainContainer}>
                 <View style={styles.rcaViewInnerContainer}>
                     <KeyboardAwareScrollView style={styles.scrollContainer} contentContainerStyle={{ flexGrow: 1 }}>
-                        <View>
+                        {/* <View> */}
                             <View style={styles.subjectConatiner}>
                                 <RenderHTML
                                     contentWidth={width}
@@ -61,7 +61,7 @@ const HTMLViewRCA: React.FC<Props> = ({
                             >
                                 <Ionicons name="close-outline" size={28} color="black" />
                             </RNButton>
-                        </View>
+                        {/* </View> */}
                         <RenderHTML
                             contentWidth={width}
                             source={{ html: modifiedHTML }}
