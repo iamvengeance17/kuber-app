@@ -35,33 +35,32 @@ const HTMLViewRCA: React.FC<Props> = ({
         <Modal transparent={true} visible={isVisible}>
             <View style={styles.rcaViewMainContainer}>
                 <View style={styles.rcaViewInnerContainer}>
-                    <KeyboardAwareScrollView style={styles.scrollContainer} contentContainerStyle={{ flexGrow: 1 }}>
-                        {/* <View> */}
-                            <View style={styles.subjectConatiner}>
-                                <RenderHTML
-                                    contentWidth={width}
-                                    source={{ html: htmlHeading }}
-                                    tagsStyles={{
-                                        h3: {
-                                            color: color.BLACK,
-                                            textAlign: 'center'
-                                        },
-                                        p: { color: color.BLACK },
-                                        ul: { color: color.BLACK },
-                                        body: { padding: 10, width: '96%' },
-                                        td: { color: color.BLACK },
-                                        strong: { color: color.BLACK },
-                                        li: { color: color.BLACK },
-                                    }}
-                                />
-                            </View>
-                            <RNButton
-                                handleOnPress={toggleModal}
-                                style={styles.crossBtn}
-                            >
-                                <Ionicons name="close-outline" size={28} color="black" />
-                            </RNButton>
-                        {/* </View> */}
+                    <ScrollView style={styles.scrollContainer}>
+                        <RNButton
+                            handleOnPress={toggleModal}
+                            style={styles.crossBtn}
+                        >
+                            <Ionicons name="close-outline" size={28} color="black" />
+                        </RNButton>
+                        <View style={styles.subjectConatiner}>
+                            <RenderHTML
+                                contentWidth={width}
+                                source={{ html: htmlHeading }}
+                                tagsStyles={{
+                                    h3: {
+                                        color: color.BLACK,
+                                        textAlign: 'center'
+                                    },
+                                    p: { color: color.BLACK },
+                                    ul: { color: color.BLACK },
+                                    body: { padding: 10, width: '96%' },
+                                    td: { color: color.BLACK },
+                                    strong: { color: color.BLACK },
+                                    li: { color: color.BLACK },
+                                }}
+                            />
+                        </View>
+
                         <RenderHTML
                             contentWidth={width}
                             source={{ html: modifiedHTML }}
@@ -78,7 +77,7 @@ const HTMLViewRCA: React.FC<Props> = ({
                                 li: { color: color.BLACK },
                             }}
                         />
-                    </KeyboardAwareScrollView>
+                    </ScrollView>
                 </View>
             </View>
         </Modal>

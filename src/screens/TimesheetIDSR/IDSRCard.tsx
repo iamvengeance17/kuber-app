@@ -95,8 +95,10 @@ const IDSRListCard: React.FC<{
                                 { subject ? subject : "---" }
                             </RNText>
                         </View>
-                        <View style={styles.lowerRightView}>
-                            <RNText style={styles.subTimeHeading}>
+                        <View 
+                        // style={styles.lowerRightView}
+                        >
+                            <RNText style={[styles.subTimeHeading, {textAlign:'right'}]}>
                                 {stringText.TIMESPENTMINS}
                             </RNText>
                             <RNText style={styles.idsrSubject}>

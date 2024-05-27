@@ -171,8 +171,9 @@ const styles = StyleSheet.create({
         flexGrow:1
     },
     subjectConatiner:{
-        width:'95%',
-        marginBottom:-15
+        width:'100%',
+        marginBottom:-25,
+        paddingVertical:-10
     }
 });
 export default styles;
