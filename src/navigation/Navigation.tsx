@@ -2333,13 +2333,12 @@ const HighlightScreen = (props: any) => {
                     headerLeft: () => (
                         <RNButton
                             handleOnPress={() => {
-                                // navigation.openDrawer(), Keyboard.dismiss();
-                                navigation.goBack();
+                                navigation.openDrawer(), Keyboard.dismiss();
                             }}
                             style={styles.rightMargin}
                         >
                             <Entypo
-                                name="chevron-left"
+                                name="menu"
                                 color={color.DARK_BLUE}
                                 size={24}
                             />

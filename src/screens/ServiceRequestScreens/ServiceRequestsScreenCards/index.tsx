@@ -186,11 +186,13 @@ const ServiceRequestsScreenCards = (props: Props) => {
 
     const handelOnChange = (searchStr: string) => {
         setQueryStr(searchStr);
-        searchByQuery(
+        if(searchStr.trim().length>0){
+            searchByQuery(
             searchStr.trim(),
             Number(statusCode.value),
-            Number(priorityCode.value)
+            Number(priorityCode.value)     
         );
+    }
     };
 
     const handelOnChangeStatus = (label: string, value: number) => {

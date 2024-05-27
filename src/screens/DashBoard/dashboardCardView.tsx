@@ -47,7 +47,7 @@ const DashBoardCardView = (props: Props) => {
 
     const [queryStr, setQueryStr] = useState<string>('');
     const filteredEmployees = employeeList.filter((employee: any) =>
-        employee.name.toLowerCase().includes(queryStr.toLowerCase())
+        employee.name.toLowerCase().includes(queryStr.toLowerCase().trim())
     );
     const formatDate = (isoDate: string) => {
         const date = new Date(isoDate);
