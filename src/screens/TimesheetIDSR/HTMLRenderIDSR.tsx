@@ -50,6 +50,12 @@ const HTMLViewIDSR: React.FC<Props> = ({
                         >
                             <ScrollView  contentContainerStyle={{ flexGrow: 1, paddingBottom:10 }} >
                                     <View style={styles.subjectConatiner}>
+                                    <RNButton
+                                        handleOnPress={toggleModal}
+                                        style={styles.crossBtn}
+                                    >
+                                        <Ionicons name="close-outline" size={28} color="black" />
+                                    </RNButton>
                                         <RenderHTML
                                             contentWidth={width}
                                             source={{ html: htmlHeading }}
@@ -67,12 +73,7 @@ const HTMLViewIDSR: React.FC<Props> = ({
                                             }}
                                         />
                                     </View>
-                                    <RNButton
-                                        handleOnPress={toggleModal}
-                                        style={styles.crossBtn}
-                                    >
-                                        <Ionicons name="close-outline" size={28} color="black" />
-                                    </RNButton>
+                                
                                 <RenderHTML
                                     contentWidth={width}
                                     source={{ html: modifiedHTML }}

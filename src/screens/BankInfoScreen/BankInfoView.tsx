@@ -69,7 +69,7 @@ const BankInfoView: React.FC<BankInfoProps> = ({
   };
 
   const RenderAccountTypeLabel = () => {
-    if (accountType || isFocusAccountType) {
+    if (accountType || isFocusAccountType || true) {
       return (
         <RNText style={[styles.label, isFocusAccountType && { color: 'blue' }]}>
           {stringText.AccountType}
