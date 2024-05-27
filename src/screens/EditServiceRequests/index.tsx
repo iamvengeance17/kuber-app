@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import EditServiceRequestsView from './EditServiceRequestsView';
-import ServiceData from '../../utils/constants/ServiceRequestsData.json';
 import { httpGet, httpPost } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
@@ -10,6 +9,7 @@ import config from '../../utils/config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { successToast } from '../../component/SuccessToast';
 import { SRFieldName } from './FieldNames';
+import apiConstant from '../../utils/constants/apiConstant';
 
 export type Props = {
     navigation: any;
@@ -245,7 +245,7 @@ const EditServiceRequests = (props: Props) => {
         setFetching(true);
         if (srId) {
             getSrDataById(srId);
-            httpGet(`/department`)
+            httpGet(apiConstant.DEPARTMENT)
                 .then((response: any) => {
                     const departments = JSON.parse(response)?.data;
                     setDepartmentData(departments);
@@ -271,7 +271,7 @@ const EditServiceRequests = (props: Props) => {
                     }
                 });
         } else {
-            httpGet(`/department`)
+            httpGet(apiConstant.DEPARTMENT)
                 .then((response: any) => {
                     const departments = JSON.parse(response)?.data;
                     setDepartmentData(departments);
@@ -302,7 +302,7 @@ const EditServiceRequests = (props: Props) => {
 
     const getDepartmentById = (departmentId: string | number) => {
         setFetching(true);
-        httpGet(`/type?dept_id=${departmentId}`)
+        httpGet(`${apiConstant.REQUEST_TYPE}?dept_id=${departmentId}`)
             .then((response: any) => {
                 const requestTypeByID = JSON.parse(response)?.data;
                 setRequestTypeData(requestTypeByID);
@@ -801,7 +801,7 @@ const EditServiceRequests = (props: Props) => {
     };
     const getSrDataById = (srId: string) => {
         setFetching(true);
-        httpGet(`service-request?id=${srId}`)
+        httpGet(`${apiConstant.SERVICE_REQUEST}?id=${srId}`)
             .then((response: any) => {
                 const srData = JSON.parse(response)?.data;
                 setServiceData(srData);

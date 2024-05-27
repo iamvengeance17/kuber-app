@@ -37,6 +37,7 @@ import { SRFieldName } from './FieldNames';
 import { PERMISSIONS, request, check, RESULTS } from 'react-native-permissions';
 import { httpGet } from '../../utils/http';
 import imageConstant from '../../utils/constants/imageConstant';
+import apiConstant from '../../utils/constants/apiConstant';
 
 export type Props = {
     isFormValid: () => void;
@@ -235,7 +236,7 @@ const EditServiceRequestsView = (props: Props) => {
     
     const [test, setTest ] = useState<boolean>(false);
     useEffect(()=>{
-        httpGet(`users/drs-list`)
+        httpGet(apiConstant.DRs_LIST)
             .then((response: any) => {
                 const drData = JSON.parse(response)?.data;                
                 if (serviceData.id !== null) {
@@ -280,7 +281,7 @@ const EditServiceRequestsView = (props: Props) => {
     const [employeeError, SetEmployeeError] = useState<boolean>(false);
     const [projecGroupError, setProjectGroupError] = useState<boolean>(false);
     useEffect(() => {
-        httpGet(`users/drs-list`)
+        httpGet(apiConstant.DRs_LIST)
             .then((response: any) => {
                 const drsEmployeeData = JSON.parse(response)?.data;
 

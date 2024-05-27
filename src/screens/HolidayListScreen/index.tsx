@@ -9,6 +9,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import styles from './styles';
 import { color } from '../../utils/constants/color';
 import RNText from '../../component/RNText';
+import apiConstant from '../../utils/constants/apiConstant';
 
 export type Props = {
     navigation: any;
@@ -48,7 +49,7 @@ const HolidayListScreen = (props: Props) => {
     };
     useEffect(() => {
         setFetching(true);
-        httpGet(`/holidays`)
+        httpGet(apiConstant.HOLIDAY)
             .then((response: any) => {
                 const holidayList = JSON.parse(response)?.data;
                 if (holidayList) {
@@ -94,7 +95,7 @@ const HolidayListScreen = (props: Props) => {
     };
 
     const filterByTitle = (holiday: HolidayListType) => {
-        const data = holiday.name.toLowerCase().includes(queryStr.toLowerCase());
+        const data = holiday.name.toLowerCase().includes(queryStr.toLowerCase().trim());
         return data;
     };
 
@@ -127,16 +128,21 @@ const HolidayListScreen = (props: Props) => {
                     onChange={(value: any) => handleYearChange(value)}
                 />
             </View>
-            {holidayData.filter(filterByYear).filter(filterByTitle).length>0 ?
+            {holidayData.filter(filterByYear).filter(filterByTitle).length > 0 ?
                 <FlatList
                     data={holidayData.filter(filterByYear).filter(filterByTitle)}
                     renderItem={renderHolidayItem}
+                    contentContainerStyle={{ paddingBottom: 30 }}
                     keyExtractor={(item) => item.id.toString()}
-                /> :
-                <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
+                /> : (
+                    !fetching &&
+                    < View style={styles.noDataView}>
+                        <RNText style={styles.noDataText}>{stringText.DataNotAvailable}</RNText>
+                    </View>
+                )
             }
             <RNActivityIndicator animating={fetching} />
-        </SafeAreaView>
+        </SafeAreaView >
     );
 };
 

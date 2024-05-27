@@ -28,7 +28,7 @@ const RCAListCard: React.FC<{
         return formattedDate;
     };
     useEffect(() => {
-        if (other_project_name !== null) {
+        if (other_project_name) {
             setProjectName(other_project_name);
         }
     }, [project_name]);

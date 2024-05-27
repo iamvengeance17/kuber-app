@@ -13,5 +13,7 @@ export const color = {
     PRIMARY_ACTIVE: "#AF2C1B",
     DARK_GREEN: "#008E2E",
     BACKGROUND_COLOR: "#ececec",
-    BLACK: "#000000"
+    BLACK: "#000000",
+    Navigation_Text_Color: "#000000",
+    Navigation_Background_Color:'#abcaf5',
 }

@@ -213,7 +213,7 @@ const DRsDetailsCard: React.FC<{ DRsData: any, navigation: any }> = ({ DRsData, 
                     style={styles.drsCardView}
                 >
                     <RNText style={styles.placeHolder}>
-                        {`${DRsData?.first_name}'s DR's`}
+                        {`${DRsData?.first_name}'s DRs`}
                     </RNText>
                     <FlatList
                         data={DRsData?.DRS}

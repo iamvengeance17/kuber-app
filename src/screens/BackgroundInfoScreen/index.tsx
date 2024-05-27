@@ -31,7 +31,7 @@ const BackgroundInfoScreen: React.FC<BackgroundInfoScreen> = () => {
             .then((response: any) => {
                 setData(JSON.parse(response).data);
                 setFetching(false);
-            })
+            }) 
             .catch((err) => {
                 setFetching(false);
                 errorHandlerClicked(

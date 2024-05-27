@@ -5,6 +5,7 @@ import RNActivityIndicator from '../../component/Loader';
 import { stringText } from '../../utils/constants/stringsText';
 import BankInfoView from './BankInfoView';
 import RNText from '../../component/RNText';
+import apiConstant from '../../utils/constants/apiConstant';
 
 export type Props = {
     navigation: any;
@@ -46,7 +47,7 @@ const BankInfoScreen = (props: Props) => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`/bank-info`)
+        httpGet(apiConstant.BANK_INFO)
             .then((response: any) => {
                 const employeeBankInfoData = JSON.parse(response)?.data;                
                 if (employeeBankInfoData) {
@@ -69,7 +70,7 @@ const BankInfoScreen = (props: Props) => {
                     );
                 }
             });
-        httpGet(`/users/countries`)
+        httpGet(apiConstant.BANK_INFO_COUNTRIES)
             .then((response: any) => {
                 const countries = JSON.parse(response)?.data;
                 if (countries) {
@@ -93,7 +94,7 @@ const BankInfoScreen = (props: Props) => {
                 }
             });
 
-        httpGet(`/users/states`)
+        httpGet(apiConstant.BANK_INFO_STATE)
             .then((response: any) => {
                 const states = JSON.parse(response)?.data;
                 if (states) {
@@ -117,7 +118,7 @@ const BankInfoScreen = (props: Props) => {
                 }
             });
 
-        httpGet(`/bank-info/account-type`)
+        httpGet(apiConstant.BANK_INFO_ACCOUNT_TYPE)
             .then((response: any) => {
                 const accountType = JSON.parse(response)?.data;
                 if (accountType) {

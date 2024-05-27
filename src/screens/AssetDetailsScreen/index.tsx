@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { FlatList, SafeAreaView, View } from "react-native"; 
+import { FlatList, SafeAreaView, View } from "react-native";
 import AssetDetailsView from "./AssetDetailsView";
 import { httpGet } from "../../utils/http";
 import { stringText } from "../../utils/constants/stringsText";
 import RNActivityIndicator from "../../component/Loader";
+import apiConstant from "../../utils/constants/apiConstant";
 
 export type Props = {
     navigation: any;
@@ -34,7 +35,7 @@ const AssetDetailsScreen = (props: Props) => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`/assets`)
+        httpGet(apiConstant.ASSET)
             .then((response: any) => {
                 const assetData = JSON.parse(response)?.data;
                 if (assetData) {
@@ -80,6 +81,7 @@ const AssetDetailsScreen = (props: Props) => {
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <FlatList
+                contentContainerStyle={{ paddingTop: 10, paddingBottom: 30 }}
                 data={assetDetails}
                 renderItem={renderItem}
                 keyExtractor={(item, index) => index.toString()}

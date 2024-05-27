@@ -9,7 +9,7 @@ import RNText from '../../component/RNText';
 import imageConstant from '../../utils/constants/imageConstant';
 
 export type Props = {
-    navigation:any;
+    navigation: any;
     refreshing: boolean;
     datamonth: Array<any>;
     datamonthbirth: Array<any>;
@@ -26,10 +26,10 @@ export type Props = {
 
 };
 
-const DashBoardView = (props: Props) => {
+const HighLightView = (props: Props) => {
     let ListviewRef;
 
-    const { navigation,refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
+    const { navigation, refreshing, datamonth, datamonthbirth, fetching, errorHandlerVisibility,
         errorHandlerMessage, errorHandlerClicked, onRefresh, anniversaryColorFinder,
         birthdayColorFinder } = props;
 
@@ -117,7 +117,7 @@ const DashBoardView = (props: Props) => {
                             />
                         </>
                     )}
-                    
+
                 </ScrollView>
             </SafeAreaView>
             <Spinner animating={fetching} />
@@ -130,4 +130,4 @@ const DashBoardView = (props: Props) => {
     );
 };
 
-export default DashBoardView;
+export default HighLightView;

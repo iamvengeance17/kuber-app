@@ -5,6 +5,7 @@ import { httpGet } from '../../../utils/http';
 import { stringText } from '../../../utils/constants/stringsText';
 import { ServiceDataTypes } from '../../EditServiceRequests';
 import { useIsFocused } from '@react-navigation/native';
+import apiConstant from '../../../utils/constants/apiConstant';
 
 export type Props = {
     navigation: any;
@@ -44,7 +45,7 @@ const ServiceRequestsScreenCards = (props: Props) => {
     const fetchData = (refresh = false) => {
         !refresh && setFetching(true);
 
-        const url = `/service-requests?page=${0}&pageSize=30`;
+        const url = `${apiConstant.SERVICEREQUESTCARD}?page=${0}&pageSize=30`;
         httpGet(url)
             .then((response: any) => {
                 const srData = JSON.parse(response)?.data?.data;
@@ -94,7 +95,7 @@ const ServiceRequestsScreenCards = (props: Props) => {
     const searchByQuery = (query: string, status: number, priority: number) => {
         setFetching(true);
         httpGet(
-            `/service-requests?page=0&pageSize=30&searchString=${query}&status=${
+            `${apiConstant.SERVICEREQUESTCARD}?page=0&pageSize=30&searchString=${query}&status=${
                 status !== -1 ? status : ''
             }&priority=${priority !== -1 ? priority : ''}`
         )
@@ -160,7 +161,7 @@ const ServiceRequestsScreenCards = (props: Props) => {
         ) {
             setFetchingLoadMore(true);
             const nextPage = page + 1;
-            const url = `/service-requests?page=${nextPage}&pageSize=30`;
+            const url = `${apiConstant.SERVICEREQUESTCARD}?page=${nextPage}&pageSize=30`;
 
             httpGet(url)
                 .then((response: any) => {
@@ -186,7 +187,7 @@ const ServiceRequestsScreenCards = (props: Props) => {
     const handelOnChange = (searchStr: string) => {
         setQueryStr(searchStr);
         searchByQuery(
-            searchStr,
+            searchStr.trim(),
             Number(statusCode.value),
             Number(priorityCode.value)
         );

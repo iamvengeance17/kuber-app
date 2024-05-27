@@ -10,6 +10,7 @@ import { OrderStatus } from '../../utils/enumConstants';
 import RNImage from '../../component/RNImage';
 import RNButton from '../../component/RNButton';
 import imageConstant from '../../utils/constants/imageConstant';
+import apiConstant from '../../utils/constants/apiConstant';
 
 const History = () => {
 
@@ -40,7 +41,7 @@ const History = () => {
         } else {
             setFetching(true);
             httpGet(
-                `/food_order_history?order_type=2&from_date=${moment(
+                `${apiConstant.FOOD_HISTORY}?order_type=2&from_date=${moment(
                     datesearch
                 ).format('YYYY-MM-DD')}&to_date=${moment(datelast).format(
                     'YYYY-MM-DD'

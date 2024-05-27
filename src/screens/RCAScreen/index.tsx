@@ -6,6 +6,7 @@ import { stringText } from "../../utils/constants/stringsText";
 import RCAListCard from "./RcaCard";
 import styles from "./styles";
 import RNActivityIndicator from "../../component/Loader";
+import apiConstant from "../../utils/constants/apiConstant";
 
 export type Props = {
     navigation: any;
@@ -40,14 +41,23 @@ const RCAScreen: React.FC<Props> = ({
     };
 
     useEffect(() => {
-        if (userId) {
+        if (!(route?.params?.userId)) {
+            fetchUserId();
+        }
+        else if (userId) {
             fetchRca();
         }
     }, []);
 
+    useEffect(() => {
+        if (userId) {
+            fetchRca();
+        }
+    }, [userId]);
+
     const fetchUserId = () => {
         setFetching(true);
-        httpGet(`/users/user-info`)
+        httpGet(apiConstant.USER_INFO)
             .then((response: any) => {
                 const user = JSON.parse(response)?.data;
                 if (user) {
@@ -63,7 +73,7 @@ const RCAScreen: React.FC<Props> = ({
 
     const fetchRca = () => {
         setFetching(true);
-        httpGet(`/rca?userId=${userId}`)
+        httpGet(`${apiConstant.RCA}?userId=${userId}`)
             .then((response: any) => {
                 const Rca = JSON.parse(response)?.data;
                 if (Rca) {
@@ -98,6 +108,7 @@ const RCAScreen: React.FC<Props> = ({
                         keyExtractor={(item, index) => index.toString()}
                         refreshing={fetching}
                         onRefresh={fetchRca}
+                        contentContainerStyle={{ paddingTop: 5, paddingBottom: 30 }}
                         showsVerticalScrollIndicator={false}
                     /> :
                     (!fetching &&

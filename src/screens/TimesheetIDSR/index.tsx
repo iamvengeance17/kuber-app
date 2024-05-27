@@ -8,6 +8,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
 import { color } from '../../utils/constants/color';
 import RNText from '../../component/RNText';
+import apiConstant from '../../utils/constants/apiConstant';
 
 export type Props = {
     navigation: any;
@@ -48,15 +49,20 @@ const TimeSheetScreen = (props: Props) => {
         setErrorHandlerMessage(errorHandlerMessage);
     };
 
-    // useEffect(() => {
-    //     fetchUserId();
-    // }, []);
+    useEffect(() => {
+        if (!(props?.route?.params?.userId)) {
+            fetchUserId();
+        }
+        else if (userId) {
+            fetchMonth();
+        }
+    }, []);
 
     useEffect(() => {
         if (userId) {
             fetchMonth();
         }
-    }, []);
+    }, [userId]);
 
     useEffect(() => {
         if (monthID) {
@@ -66,7 +72,7 @@ const TimeSheetScreen = (props: Props) => {
 
     const fetchUserId = () => {
         setFetching(true);
-        httpGet(`/users/user-info`)
+        httpGet(apiConstant.USER_INFO)
             .then((response: any) => {
                 const UserId = JSON.parse(response)?.data;
                 if (UserId) {
@@ -93,7 +99,7 @@ const TimeSheetScreen = (props: Props) => {
 
     const fetchMonth = () => {
         setFetching(true);
-        httpGet(`/attendance-timesheets?userId=${userId}`)
+        httpGet(`${apiConstant.ATTENDANCE_TIMESHEET}?userId=${userId}`)
             .then((response: any) => {
                 const timeSheet = JSON.parse(response)?.data;
                 if (timeSheet) {
@@ -121,7 +127,7 @@ const TimeSheetScreen = (props: Props) => {
 
     const fetchIDSRs = () => {
         setFetching(true);
-        httpGet(`/idsr?userId=${userId}&tId=${monthID}`)
+        httpGet(`${apiConstant.IDSR}?userId=${userId}&tId=${monthID}`)
             .then((response: any) => {
                 const IdsrData = JSON.parse(response)?.data;
                 if (IdsrData) {
@@ -131,7 +137,6 @@ const TimeSheetScreen = (props: Props) => {
             })
             .catch((err) => {
                 setFetching(false);
-                console.log(err, 'error');
                 if (
                     err?.response?.data?.message !== undefined &&
                     err?.response?.data?.message !== null &&
@@ -217,6 +222,7 @@ const TimeSheetScreen = (props: Props) => {
                     data={timesheetData}
                     renderItem={renderIDSRItem}
                     keyExtractor={(item) => item.IDSR_date.toString()}
+                    contentContainerStyle={{ paddingBottom: 30 }}
                     showsVerticalScrollIndicator={false}
                 />
             ) : (

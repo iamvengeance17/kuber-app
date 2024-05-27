@@ -3,6 +3,7 @@ import EmployeeTreeView from './EmployeeTreeView';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import { httpGet } from '../../utils/http';
 import { stringText } from '../../utils/constants/stringsText';
+import apiConstant from '../../utils/constants/apiConstant';
 
 export type Props = {
     navigation: any
@@ -100,9 +101,7 @@ const EmplyeeTreeScreen = (props: Props) => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(
-            `/users/drs-list`
-        )
+        httpGet(apiConstant.DRs_LIST)
             .then((response: any) => {
                 const drsData =
                     JSON.parse(response)?.data

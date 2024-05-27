@@ -44,6 +44,11 @@ import SRIcon from '../../assets/Images/SRIcon.png';
 import TopBackground from '../../assets/Images/topBackground.png';
 import TopSecondBackground from '../../assets/Images/topSecondBackground.png';
 import Work from '../../assets/Images/work.png';
+import ATTENDANCE from '../../assets/Images/Attendance.png';
+import IDSR from '../../assets/Images/IDSR.png';
+import OpenCard from '../../assets/Images/OpenCard.png';
+import DRsCard from '../../assets/Images/DRsCard.png';
+import Color_Holiday from '../../assets/Images/Color_Holiday.png';
 
 export default {
     AssetDetails,
@@ -91,5 +96,10 @@ export default {
     SRIcon,
     TopBackground,
     TopSecondBackground,
-    Work
+    Work,
+    ATTENDANCE,
+    IDSR,
+    OpenCard,
+    DRsCard,
+    Color_Holiday
 };

@@ -8,6 +8,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import { color } from '../../utils/constants/color';
 import { httpGet } from '../../utils/http';
 import RNActivityIndicator from '../../component/Loader';
+import apiConstant from '../../utils/constants/apiConstant';
 
 type EmployeeInfoScreen = {
     navigation: any;
@@ -100,7 +101,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`/users/emp-info`)
+        httpGet(apiConstant.EMP_INFO)
             .then((response: any) => {
                 const employeeInfodata = JSON.parse(response)?.data;
                 if (employeeInfodata) {
@@ -140,7 +141,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(`/users/getAllEmployees`)
+        httpGet(apiConstant.GET_ALL_EMP)
             .then((response: any) => {
                 const managerData = JSON.parse(response)?.data;
                 if (managerData) {
@@ -166,7 +167,7 @@ const EmployeeInfoViewTab3: React.FC<EmployeeInfoScreen> = () => {
     }, []);
 
     useEffect(() => {
-        httpGet(`/users/user-by-id/${referredBy}`)
+        httpGet(`${apiConstant.USER_ID}/${referredBy}`)
             .then((response: any) => {
                 const referredByName = JSON.parse(response)?.data;
 

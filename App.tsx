@@ -137,7 +137,7 @@ const App = () => {
                                         borderRadius: 10,
                                         marginTop: 10
                                     }}
-                                    handelOnPress={() => handelRefrech()}
+                                    handleOnPress={() => handelRefrech()}
                                 >
                                     <RNText
                                         style={{

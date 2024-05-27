@@ -9,6 +9,7 @@ import WebView from 'react-native-webview';
 import { color } from "../../utils/constants/color";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import RNButton from "../../component/RNButton";
+import apiConstant from "../../utils/constants/apiConstant";
 
 export type Props = {
     navigation: any;
@@ -62,7 +63,7 @@ const DocumentScreen: React.FC<Props> = ({
 
     const fetchMonth = () => {
         setFetching(true);
-        httpGet(`/attendance-timesheets?userId=${userId}`)
+        httpGet(`${apiConstant.ATTENDANCE_TIMESHEET}?userId=${userId}`)
             .then((response: any) => {
                 const timeSheet = JSON.parse(response)?.data;
                 if (timeSheet) {
@@ -88,7 +89,7 @@ const DocumentScreen: React.FC<Props> = ({
     };
     const fetchDocument = () => {
         setFetching(true);
-        httpGet(`/api1/Managerview?userId=${userId}&tID=${monthID}`)
+        httpGet(`${apiConstant.MANAGER_VIEW}?userId=${userId}&tID=${monthID}`)
             .then((response: any) => {
                 const Document = JSON.parse(response)?.data;
                 setDocument(Document?.userDetails?.userGoalInfo);

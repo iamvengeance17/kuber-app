@@ -40,9 +40,14 @@ export const navigationStringText = {
     HolidayList: "Holiday List",
     DRs: "DR's Portal",
     AttendanceDetails:"Attendance Details",
-    DRsDeatils: "DRs Details",
+    DRsDeatils: "DR Details",
     DRsLeaveDeatils: "DRs Leave Details",
     RCA:"RCA",
     IDSR: "Timesheet",
-    Document: "One-To-One Document"
+    Document: "One-To-One Document",
+    USERRCA:"RCA ",
+    USERAttendanceDetails:"Attendance Details ",
+    USERIDSR:"Timesheet ",
+    HIGHLIGHT:"Today's Highlights",
+    YourInfo:"Your Info"
 };

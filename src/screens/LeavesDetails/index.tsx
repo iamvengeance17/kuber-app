@@ -4,6 +4,7 @@ import LeavesDetailsView from './LeavesDetailsView';
 import { navigationStringText } from '../../utils/constants/navigationStringText';
 import { stringText } from '../../utils/constants/stringsText';
 import { httpGet } from '../../utils/http';
+import apiConstant from '../../utils/constants/apiConstant';
 
 export type Props = {
     route: any;
@@ -92,9 +93,7 @@ const LeavesDetailsScreen = (props: Props) => {
 
     useEffect(() => {
         setFetching(true);
-        httpGet(
-            `/users/drs-list`
-        )
+        httpGet(apiConstant.DRs_LIST)
             .then((response: any) => {
                 const drsData =
                     JSON.parse(response)?.data
@@ -121,7 +120,7 @@ const LeavesDetailsScreen = (props: Props) => {
     useEffect(() => {
         setFetching(true);
             if(drsData) {
-                httpGet(`/leaves?userId=${props?.route?.params?.userId ? props?.route?.params?.userId : drsData?.userDetails.userId}`
+                httpGet(`${apiConstant.LEAVES}?userId=${props?.route?.params?.userId ? props?.route?.params?.userId : drsData?.userDetails.userId}`
             )
                 .then((response: any) => {
                     const data =

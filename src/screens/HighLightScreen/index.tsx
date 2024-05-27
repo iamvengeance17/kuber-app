@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { httpGet } from '../../utils/http';
 import moment from 'moment';
-import DashBoardView from './DashboardView';
 import { color } from '../../utils/constants/color';
 import { stringText } from '../../utils/constants/stringsText';
 import ForceUpdatePopup from '../../component/ForceUpdatePopup';
 import { SafeAreaView } from 'react-native';
+import apiConstant from '../../utils/constants/apiConstant';
+import HighLightView from './HighLightView';
 
-const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+const HighLightScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const [datamonth, setDatamonth] = useState<Array<any>>([]);
     const [datamonthbirth, setDatamonthbirth] = useState<Array<any>>([]);
     const [fetching, setFetching] = useState<boolean>(false);
@@ -29,7 +30,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const getBirthDate = () => {
         setFetching(true);
         httpGet(
-            `/users/birthday_anniversary?fetch_type=birthday&from_date=${moment(
+            `${apiConstant.TUDIP_BIRTHDAY_ANNIVERSARY}?fetch_type=birthday&from_date=${moment(
                 startmonthdata
             ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
                 'YYYY-MM-' + moment().daysInMonth()
@@ -44,7 +45,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 errorHandlerClicked(
                     true,
                     err?.response?.data?.message ||
-                        stringText.SomethingWentwrong
+                    stringText.SomethingWentwrong
                 );
             });
     };
@@ -52,7 +53,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     const getAnniversary = () => {
         setFetching(true);
         httpGet(
-            `/users/birthday_anniversary?fetch_type=anniversary&from_date=${moment(
+            `${apiConstant.TUDIP_BIRTHDAY_ANNIVERSARY}?fetch_type=anniversary&from_date=${moment(
                 startmonthdata
             ).format('YYYY-MM-01')}&to_date=${moment(lastmonthdata).format(
                 'YYYY-MM-' + moment().daysInMonth()
@@ -67,10 +68,12 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 errorHandlerClicked(
                     true,
                     err?.response?.data?.message ||
-                        stringText.SomethingWentwrong
+                    stringText.SomethingWentwrong
                 );
             });
     };
+
+
 
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -119,7 +122,7 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
     return (
         <SafeAreaView style={{ flex: 1 }}>
-            <DashBoardView
+            <HighLightView
                 refreshing={refreshing}
                 datamonth={datamonth}
                 datamonthbirth={datamonthbirth}
@@ -136,4 +139,4 @@ const DashBoardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     );
 };
 
-export default DashBoardScreen;
+export default HighLightScreen;
