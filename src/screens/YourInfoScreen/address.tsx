@@ -358,8 +358,8 @@ const AddressInfoScreen: React.FC<AddressInfoScreen> = () => {
                                 {`City`}
                             </RNText>
                             <RNText style={styles.infoField}>
-                                {yourAddressInfo.present_city
-                                    ? yourAddressInfo.present_city
+                                {yourAddressInfo.permanent_city
+                                    ? yourAddressInfo.permanent_city
                                     : 'NA'}
                             </RNText>
                         </View>
@@ -368,8 +368,8 @@ const AddressInfoScreen: React.FC<AddressInfoScreen> = () => {
                                 {`Pincode`}
                             </RNText>
                             <RNText style={styles.infoField}>
-                                {yourAddressInfo.present_postal_code
-                                    ? yourAddressInfo.present_postal_code
+                                {yourAddressInfo.permanent_postal_code
+                                    ? yourAddressInfo.permanent_postal_code
                                     : 'NA'}
                             </RNText>
                         </View>

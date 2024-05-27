@@ -105,7 +105,7 @@ const OfficeInfoScreen: React.FC<OfficeInfoScreen> = () => {
                 <View style={styles.container}>
 
                     <View style={styles.officeLocationInfo}>
-                        <RNText style={styles.AddressTitle}>Office Location</RNText>
+                        <RNText style={styles.AddressTitle}>{`Office Location(s)`}</RNText>
                         <View style={styles.tableTitleWrapper}>
                             <RNText style={styles.tableTitleText}>Location</RNText>
                             <RNText style={styles.tableTitleText}>Start Date</RNText>

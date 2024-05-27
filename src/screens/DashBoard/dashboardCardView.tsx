@@ -105,7 +105,10 @@ const DashBoardCardView = (props: Props) => {
                             refreshControl={
                                 <RefreshControl
                                     refreshing={refreshing}
-                                    onRefresh={onRefresh}
+                                    onRefresh={()=>{ 
+                                        onRefresh();
+                                        setQueryStr('');
+                                    }}
                                 />
                             }
                             showsVerticalScrollIndicator={false}
@@ -118,16 +121,16 @@ const DashBoardCardView = (props: Props) => {
                                             color={color.DARK_BLUE}
                                             size={24}
                                         />
-                                        <RNText style={styles.cardHeading}>Today's HighLights</RNText>
+                                        <RNText style={styles.cardHeading}>{stringText.TodayHighlights}</RNText>
                                     </View>
                                     <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.HIGHLIGHT) }}>
                                         <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
                                     </RNButton>
                                 </View>
                                 <View style={styles.valueView}>
-                                    <RNText style={styles.text}>{`Birthday Count: ${otherData?.todaysHighlights?.todaysBirthDayCount}`} </RNText>
-                                    <RNText style={styles.text}>{`Lunch: ${otherData?.todaysHighlights?.lunch}`} </RNText>
-                                    <RNText style={styles.text}>{`Dinner: ${otherData?.todaysHighlights?.dinner}`} </RNText>
+                                    <RNText style={styles.text}>{`${stringText.BirthdayCount}: ${otherData?.todaysHighlights?.todaysBirthDayCount}`} </RNText>
+                                    <RNText style={styles.text}>{`${stringText.LunchTittle}: ${otherData?.todaysHighlights?.lunch}`} </RNText>
+                                    <RNText style={styles.text}>{`${stringText.DinnerTittle}: ${otherData?.todaysHighlights?.dinner}`} </RNText>
                                 </View>
                             </View>
 
@@ -138,7 +141,7 @@ const DashBoardCardView = (props: Props) => {
                                         color={color.DARK_BLUE}
                                         size={20}
                                     />
-                                    <RNText style={styles.cardHeading}>Projects</RNText>
+                                    <RNText style={styles.cardHeading}>{stringText.Project}</RNText>
                                 </View>
                                 <View style={styles.valueView}>
                                     <FlatList
@@ -147,7 +150,7 @@ const DashBoardCardView = (props: Props) => {
                                             <RNText style={styles.text}> {`${item}`} </RNText>
                                         )}
                                     />
-                                    <RNText style={styles.text}>{`Status: ${otherData?.projectDetails?.resourseStatus}`} </RNText>
+                                    <RNText style={styles.text}>{`${stringText.Status}: ${otherData?.projectDetails?.resourseStatus}`} </RNText>
                                 </View>
                             </View>
 
@@ -160,7 +163,7 @@ const DashBoardCardView = (props: Props) => {
                                                 color={color.DARK_BLUE}
                                                 size={24}
                                             />
-                                            <RNText style={styles.cardHeading}>DRs</RNText>
+                                            <RNText style={styles.cardHeading}>{stringText.DRs}</RNText>
                                         </View>
                                         <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.EmployeeTreeDetails) }}>
                                             <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
@@ -168,15 +171,15 @@ const DashBoardCardView = (props: Props) => {
                                     </View>
                                     <View style={styles.valueView}>
                                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '70%' }}>
-                                            <RNText style={[styles.text, styles.redText]}>{`Free: ${otherData?.DRS?.free}`}</RNText>
-                                            <RNText style={[styles.text, styles.redText]}>{`Additional: ${otherData?.DRS?.additional}`}</RNText>
+                                            <RNText style={[styles.text, styles.redText]}>{`${stringText.Free}: ${otherData?.DRS?.free}`}</RNText>
+                                            <RNText style={[styles.text, styles.redText]}>{`${stringText.Additional}: ${otherData?.DRS?.additional}`}</RNText>
                                         </View>
                                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '70%' }}>
-                                            <RNText style={styles.text}>{`Billable: ${otherData?.DRS?.billable}`}</RNText>
-                                            <RNText style={styles.text}>{`Unbillable: ${otherData?.DRS?.nonBillable}`}</RNText>
+                                            <RNText style={styles.text}>{`${stringText.Billable}: ${otherData?.DRS?.billable}`}</RNText>
+                                            <RNText style={styles.text}>{`${stringText.Unbillable}: ${otherData?.DRS?.nonBillable}`}</RNText>
                                         </View>
                                         <RNText style={styles.text}>{`Total: ${otherData?.DRS?.count}`}</RNText>
-                                        <RNText style={styles.touchableText} onPress={() => { navigation.navigate(navigationStringText.DRsOnLeave) }} >{`DRs Leave Details`}</RNText>
+                                        <RNText style={styles.touchableText} onPress={() => { navigation.navigate(navigationStringText.DRsOnLeave) }} >{stringText.DRsLeaveDetails}</RNText>
                                     </View>
                                 </View>
                             }
@@ -189,7 +192,7 @@ const DashBoardCardView = (props: Props) => {
                                             color={color.DARK_BLUE}
                                             size={26}
                                         />
-                                        <RNText style={styles.cardHeading}>Service Requests</RNText>
+                                        <RNText style={styles.cardHeading}>{stringText.ServiceRequests}</RNText>
                                     </View>
                                     <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.ServiceRequests) }}>
                                         <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
@@ -197,16 +200,16 @@ const DashBoardCardView = (props: Props) => {
                                 </View>
                                 <View style={styles.valueView}>
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '70%' }}>
-                                        <RNText style={styles.text}>{`Open: ${otherData?.serviceRequest?.pendingRequest}`}</RNText>
-                                        <RNText style={styles.text}>{`Closed: ${otherData?.serviceRequest?.closedRequest}`}</RNText>
+                                        <RNText style={styles.text}>{`${stringText.Open}: ${otherData?.serviceRequest?.pendingRequest}`}</RNText>
+                                        <RNText style={styles.text}>{`${stringText.Closed}: ${otherData?.serviceRequest?.closedRequest}`}</RNText>
                                     </View>
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '70%' }}>
-                                        <RNText style={styles.text}>{`In Progress: ${otherData?.serviceRequest?.inProgressRequest}`}</RNText>
-                                        <RNText style={styles.text}>{`Reopen: ${otherData?.serviceRequest?.reOpenRequest}`}</RNText>
+                                        <RNText style={styles.text}>{`${stringText.InProgress}: ${otherData?.serviceRequest?.inProgressRequest}`}</RNText>
+                                        <RNText style={styles.text}>{`${stringText.Reopen}: ${otherData?.serviceRequest?.reOpenRequest}`}</RNText>
                                     </View>
                                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '70%' }}>
-                                        <RNText style={styles.text}>{`Won't Fixed: ${otherData?.serviceRequest?.wontFixedRequest}`}</RNText>
-                                        <RNText style={styles.text}>{`Total: ${otherData?.serviceRequest?.totalRequest}`}</RNText>
+                                        <RNText style={styles.text}>{`${stringText.notFixed}: ${otherData?.serviceRequest?.wontFixedRequest}`}</RNText>
+                                        <RNText style={styles.text}>{`${stringText.Total}: ${otherData?.serviceRequest?.totalRequest}`}</RNText>
                                     </View>
                                 </View>
                             </View>
@@ -219,16 +222,16 @@ const DashBoardCardView = (props: Props) => {
                                             color={color.DARK_BLUE}
                                             size={22}
                                         />
-                                        <RNText style={styles.cardHeading}>Assets</RNText>
+                                        <RNText style={styles.cardHeading}>{stringText.Assets}</RNText>
                                     </View>
                                     <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.AssetDetails) }}>
                                         <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
                                     </RNButton>
                                 </View>
                                 <View style={styles.valueView}>
-                                    <RNText style={styles.text}>{`Asset Id: ${otherData?.laptopDetails?.laptopId}`}</RNText>
-                                    <RNText style={styles.text}>{`Brand: ${otherData?.laptopDetails?.Brand}`}</RNText>
-                                    <RNText style={styles.text}>{`Assigned On: ${formatDate(otherData?.laptopDetails?.AssignedOn)}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.AssetId}: ${otherData?.laptopDetails?.laptopId}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.Brand}: ${otherData?.laptopDetails?.Brand}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.AssignedDate}: ${formatDate(otherData?.laptopDetails?.AssignedOn)}`}</RNText>
                                 </View>
                             </View>
 
@@ -240,16 +243,16 @@ const DashBoardCardView = (props: Props) => {
                                             color={color.DARK_BLUE}
                                             size={26}
                                         />
-                                        <RNText style={styles.cardHeading}>Leave Details</RNText>
+                                        <RNText style={styles.cardHeading}>{stringText.LeaveDetails}</RNText>
                                     </View>
                                     <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.LeavesDetails) }}>
                                         <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
                                     </RNButton>
                                 </View>
                                 <View style={styles.valueView}>
-                                    <RNText style={styles.text}>{`Total Leaves Allocated: ${otherData?.leaveDetails?.totalLeaveAllocated}`}</RNText>
-                                    <RNText style={styles.text}>{`Leaves Availed: ${otherData?.leaveDetails?.leavesAvailed}`}</RNText>
-                                    <RNText style={styles.text}>{`Leave Balance: ${otherData?.leaveDetails?.leaveBalance}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.TotalLeavesAllocated}: ${otherData?.leaveDetails?.totalLeaveAllocated}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.LeavesAvailed}: ${otherData?.leaveDetails?.leavesAvailed}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.LeaveBalance}: ${otherData?.leaveDetails?.leaveBalance}`}</RNText>
                                 </View>
                             </View>
 
@@ -258,15 +261,15 @@ const DashBoardCardView = (props: Props) => {
 
                                     <View style={styles.rowDirection}>
                                         <RNImage source={imageConstant.Color_Holiday} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
-                                        <RNText style={styles.cardHeading}>Holiday</RNText>
+                                        <RNText style={styles.cardHeading}>{stringText.Holiday}</RNText>
                                     </View>
                                     <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.HolidayList) }}>
                                         <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
                                     </RNButton>
                                 </View>
                                 <View style={styles.valueView}>
-                                    <RNText style={styles.text}>{`Upcoming Holidays: ${otherData?.holidayList?.upcomingHoliday}`}</RNText>
-                                    <RNText style={styles.text}>{`Total Holidays: ${otherData?.holidayList?.totalHolidays}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.UpcomingHolidays}: ${otherData?.holidayList?.upcomingHoliday}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.TotalHolidays}: ${otherData?.holidayList?.totalHolidays}`}</RNText>
                                 </View>
                             </View>
 
@@ -278,17 +281,17 @@ const DashBoardCardView = (props: Props) => {
                                             color={color.DARK_BLUE}
                                             size={24}
                                         />
-                                        <RNText style={styles.cardHeading}>Your Info</RNText>
+                                        <RNText style={styles.cardHeading}>{stringText.YourInfo}</RNText>
                                     </View>
                                     <RNButton ActiveOpacity={0.8} handleOnPress={() => { navigation.navigate(navigationStringText.YourInfo) }}>
                                         <RNImage source={imageConstant.OpenCard} style={{ height: 24, width: 24 }} resizeMode={'contain'} />
                                     </RNButton>
                                 </View>
                                 <View style={styles.valueView}>
-                                    <RNText style={styles.text}>{`Name: ${otherData?.basicInfo?.name}`}</RNText>
-                                    <RNText style={styles.text}>{`Designation: ${otherData?.basicInfo?.designation}`}</RNText>
-                                    <RNText style={styles.text}>{`Employee Id: ${otherData?.basicInfo?.employeeId}`}</RNText>
-                                    <RNText style={styles.text}>{`Manager: ${otherData?.basicInfo?.managerName}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.Name}: ${otherData?.basicInfo?.name}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.Designation}: ${otherData?.basicInfo?.designation}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.IdText}: ${otherData?.basicInfo?.employeeId}`}</RNText>
+                                    <RNText style={styles.text}>{`${stringText.Manager}: ${otherData?.basicInfo?.managerName}`}</RNText>
                                 </View>
                             </View>
                         </ScrollView>

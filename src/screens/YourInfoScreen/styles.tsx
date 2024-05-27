@@ -18,7 +18,6 @@ const styles = StyleSheet.create({
   officeLocationInfo: {
     backgroundColor: color.WHITE,
     borderRadius: 5,
-    rowGap: 20,
     paddingVertical: 20
   },
   label: {
@@ -68,7 +67,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     margin: 1,
     fontWeight: 'bold',
-    paddingVertical: 0,
+    paddingBottom: 15,
     fontSize: 16,
     color: color.DARK_BLUE
   },
@@ -77,8 +76,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     padding: 10
-    // borderTopRightRadius:6,
-    // borderTopLeftRadius:6
   },
   tableTitleText: {
     color: color.WHITE,
@@ -101,7 +98,7 @@ const styles = StyleSheet.create({
   tableValueText: {
     color: color.GREY_COLOR,
     fontSize: 14,
-    fontWeight: Platform.OS == 'ios' ? '500' : '800',
+    // fontWeight: Platform.OS == 'ios' ? '500' : '500',
     fontFamily: 'Poppins-Regular',
     width: '33%',
     alignSelf: 'center',
@@ -112,7 +109,8 @@ const styles = StyleSheet.create({
     height: 190,
     width: 190,
     borderRadius: 100,
-    alignSelf: 'center'
+    alignSelf: 'center',
+    backgroundColor: color.BLACK + 10,
   },
   noDataText: {
     paddingLeft: 30,
