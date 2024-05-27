@@ -160,16 +160,18 @@ const styles = StyleSheet.create({
     },
     crossBtn: {
         // margin: 10,
-        position: 'absolute',
-        top: 4,
-        right: 16
+        // position: 'absolute',
+        // top: 4,
+        // right: 16
+        justifyContent:'flex-end',
+        alignSelf: 'flex-end'
     },
     scrollContainer:{
         width:'100%',
         flexGrow:1
     },
     subjectConatiner:{
-        width:'88%',
+        width:'95%',
         marginBottom:-15
     }
 });

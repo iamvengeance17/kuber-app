@@ -2350,7 +2350,7 @@ const HighlightScreen = (props: any) => {
                     headerTitle: (props) => (
                         <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
-                                {navigationStringText.HIGHLIGHT}
+                                {new Date().toLocaleString('default', { month: 'short' })} {navigationStringText.HIGHLIGHT}
                             </RNText>
                         </View>
                     )
