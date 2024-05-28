@@ -72,10 +72,9 @@ const App = () => {
                       });
 
             const currentVersion = VersionCheck.getCurrentVersion();
-            console.log("currentVersion",currentVersion);
             AsyncStorage.setItem("user_version",currentVersion);
             AsyncStorage.setItem("playstore_version",latestVersion);
-            if (latestVersion > currentVersion) {
+            if (latestVersion != currentVersion) {
                 setUpdated(true);
             } else {
                 setUpdated(false);
