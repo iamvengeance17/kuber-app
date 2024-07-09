@@ -343,42 +343,12 @@ const EditServiceRequests = (props: Props) => {
         setServiceData({ ...serviceData, [name]: value });
     };
 
-    function timeAgo(date: Date): string {
-        const currentDate = new Date();
-        const millisecondsDiff = currentDate.getTime() - date.getTime();
-        const secondsDiff = millisecondsDiff / 1000;
-        const minutesDiff = secondsDiff / 60;
-        const hoursDiff = minutesDiff / 60;
-        const daysDiff = hoursDiff / 24;
-        const weeksDiff = daysDiff / 7;
-        const monthsDiff =
-            currentDate.getMonth() -
-            date.getMonth() +
-            12 * (currentDate.getFullYear() - date.getFullYear());
-        const yearsDiff = currentDate.getFullYear() - date.getFullYear();
-
-        if (yearsDiff > 1) {
-            return `${yearsDiff} years ago`;
-        } else if (monthsDiff >= 12) {
-            return '1 year ago';
-        } else if (monthsDiff >= 1) {
-            return `${monthsDiff} ${monthsDiff === 1 ? 'month' : 'months'} ago`;
-        } else if (weeksDiff >= 1) {
-            return `${Math.floor(weeksDiff)} ${Math.floor(weeksDiff) === 1 ? 'week' : 'weeks'
-                } ago`;
-        } else if (daysDiff >= 1) {
-            return `${Math.floor(daysDiff)} ${Math.floor(daysDiff) === 1 ? 'day' : 'days'
-                } ago`;
-        } else if (hoursDiff >= 1) {
-            return `${Math.floor(hoursDiff)} ${Math.floor(hoursDiff) === 1 ? 'hour' : 'hours'
-                } ago`;
-        } else if (minutesDiff >= 1) {
-            return `${Math.floor(minutesDiff)} ${Math.floor(minutesDiff) === 1 ? 'minute' : 'minutes'
-                } ago`;
-        } else {
-            return 'Just now';
-        }
-    }
+    const timeAgo = (date: string) => {
+        let momentOne = moment(new Date(date))
+        let momentTwo = moment(new Date())
+        let result = moment.duration(momentOne.diff(momentTwo))
+        return result.humanize()
+      } 
     const formValidation = (type: any, data?: any) => {   
         let isValid = true;
         const newErrors: any = errors;

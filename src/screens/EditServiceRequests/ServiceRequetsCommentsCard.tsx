@@ -25,7 +25,7 @@ const ServiceRequetsCommentsCard: React.FC<{
     return (
         <View style={styles.serviceRequestCommentCard}>
            <RNText style={styles.commentDayAndCommenterName}>
-            {commentData.created_by} @ {timeAgo(new Date(commentData.created_at))}
+            {commentData.created_by} @{timeAgo(new Date(commentData.created_at))} ago
            </RNText>
            <RNText style={styles.commentText}>
             {commentData.comment}
