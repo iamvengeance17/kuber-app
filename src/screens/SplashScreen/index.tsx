@@ -31,11 +31,7 @@ const SplashScreenView = (props: any) => {
             const currentVersion = VersionCheck.getCurrentVersion();
             AsyncStorage.setItem("user_version", currentVersion);
             AsyncStorage.setItem("playstore_version", latestVersion);
-            console.log(latestVersion, "   latestVersion");
-            console.log(currentVersion, "   currentVersion");
-
             if (latestVersion != currentVersion) {
-                console.log("inside iff in version check");
                 setUpdated(true);
             } else {
                 setUpdated(false);
@@ -50,12 +46,9 @@ const SplashScreenView = (props: any) => {
         checkAppVersion();
     }, []);
 
-    // useEffect(() => {
     const checkAuthToken = async () => {
-        console.log("use effect checkAuthToken");
         const usertoken = await AsyncStorage.getItem('AuthToken');
         if (!updated) {
-            console.log("inside iff in useeffect");
             if (usertoken !== null) {
                 navigation.dispatch(
                     StackActions.replace(navigationStringText.NavigationDrawer)
@@ -68,9 +61,6 @@ const SplashScreenView = (props: any) => {
         }
         SplashScreen.hide();
     };
-
-    //     checkAuthToken();
-    // }, [navigation]);
 
     return updated ? <ForceUpdatePopup /> : null;
 };
