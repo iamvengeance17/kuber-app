@@ -17,10 +17,7 @@ import RNButton from './src/component/RNButton';
 import RNText from './src/component/RNText';
 import Spinner from './src/component/Loader';
 import RNImage from './src/component/RNImage';
-import VersionCheck from 'react-native-version-check';
-import ForceUpdatePopup from './src/component/ForceUpdatePopup';
 import ImageConstant from './src/utils/constants/imageConstant.tsx';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const App = () => {
     LogBox.ignoreAllLogs();
@@ -36,7 +33,6 @@ const App = () => {
     useEffect(() => {
         const unsubscribe = addEventListener((state) => {
             setIsConnectedState(state.isConnected && state.isInternetReachable);
-            checkAppVersion();
         });
         return () => {
             unsubscribe();
@@ -53,47 +49,12 @@ const App = () => {
             setIsConnectedState(state.isConnected);
         });
     };
-    const [updated, setUpdated] = useState<boolean>(false);
-    const checkAppVersion = async () => {
-        try {
-            const latestVersion =
-                Platform.OS === 'ios'
-                    ? await fetch(
-                          `https://itunes.apple.com/in/lookup?bundleId=com.tudip.kuberproject&date=${Date.now()}`
-                      )
-                          .then((r) => r.json())
-                          .then((res) => {
-                              return res?.results[0]?.version;
-                          })
-                    : await VersionCheck.getLatestVersion({
-                          provider: 'playStore',
-                          packageName: 'com.kuberproject',
-                          ignoreErrors: true
-                      });
-
-            const currentVersion = VersionCheck.getCurrentVersion();
-            AsyncStorage.setItem("user_version",currentVersion);
-            AsyncStorage.setItem("playstore_version",latestVersion);
-            if (latestVersion != currentVersion) {
-                setUpdated(true);
-            } else {
-                setUpdated(false);
-            }
-        } catch (error) {
-            console.error('Error checking app version:', error);
-        }
-    };
-    useEffect(() => {
-        checkAppVersion();
-    }, []);
 
     return (
         <SafeAreaView style={styles.mainView}>
             <StatusBar backgroundColor={color.WHITE} barStyle="dark-content" />
 
-            {updated ? (
-                <ForceUpdatePopup />
-            ) : isConnectedState ? (
+            {isConnectedState ? (
                 <Navigation />
             ) : (
                 <>
