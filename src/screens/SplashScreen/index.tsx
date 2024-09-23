@@ -31,7 +31,7 @@ const SplashScreenView = (props: any) => {
             const currentVersion = VersionCheck.getCurrentVersion();
             AsyncStorage.setItem("user_version", currentVersion);
             AsyncStorage.setItem("playstore_version", latestVersion);
-            if (latestVersion != currentVersion) {
+            if (latestVersion != currentVersion && latestVersion!=null && currentVersion!=null) {
                 setUpdated(true);
             } else {
                 setUpdated(false);

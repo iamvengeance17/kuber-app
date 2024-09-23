@@ -37,12 +37,13 @@ const Login = (props: any) => {
 
     const handleGoogleSignIn = async () => {
         try {
+            setLoader(true);
+            await GoogleSignin.signOut();
             const userInfo = await GoogleSignin.signIn();
             const googleCredential = await GoogleSignin.getTokens();
-            setLoader(true);
             if (userInfo && googleCredential) {
                 const tudipEmailRegex = /@tudip\.com$/;
-                const email = userInfo.user.email;
+                const email = userInfo.data?.user.email ?? '';
 
                 if (tudipEmailRegex.test(email)) {
                     UserTokenAPI(googleCredential.accessToken);
