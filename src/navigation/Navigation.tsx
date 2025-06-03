@@ -175,7 +175,7 @@ const NavigationDrawer = (props: any) => {
             },
             {
                 title: navigationStringText.PlanForTheDay,
-                icon: imageConstant.IDSR
+                icon: imageConstant.PlanForTheDay
             },
             {
                 title: navigationStringText.IDSR,

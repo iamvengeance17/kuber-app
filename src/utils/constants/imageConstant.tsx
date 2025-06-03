@@ -50,6 +50,7 @@ import OpenCard from '../../assets/Images/OpenCard.png';
 import DRsCard from '../../assets/Images/DRsCard.png';
 import Color_Holiday from '../../assets/Images/Color_Holiday.png';
 import RCA from '../../assets/Images/PersonAlert.png';
+import PlanForTheDay from '../../assets/Images/PlanForTheDay.png';
 
 export default {
     AssetDetails,
@@ -103,5 +104,6 @@ export default {
     OpenCard,
     DRsCard,
     Color_Holiday,
-    RCA
+    RCA,
+    PlanForTheDay,
 };
