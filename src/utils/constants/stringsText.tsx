@@ -157,6 +157,8 @@ export const stringText = {
     Subject: "Subject",
     SUBJECT: "SUBJECT",
     TIMESPENTMINS: "TIME SPENT(MINS)",
+    TOTALTIMESPENT: "Total time spent: ",
+    MINS: " mins",
     LeavesAllocatedinpreviousFY: "Leaves Allocated in previous FY",
     PreviousFYLeaveencashment: "Previous FY Leave encashment",
     LeavesDetailsfortheFinancialYear: "Leaves Details for the Financial Year",

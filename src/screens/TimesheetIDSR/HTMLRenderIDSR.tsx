@@ -11,8 +11,11 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import styles from './style';
 import RNButton from '../../component/RNButton';
+import RNText from '../../component/RNText';
+import { stringText } from '../../utils/constants/stringsText';
 
 interface Props {
+    timeSpent: string;
     isVisible: boolean;
     onConfirm: () => void;
     body: string;
@@ -20,6 +23,7 @@ interface Props {
 }
 
 const HTMLViewIDSR: React.FC<Props> = ({
+    timeSpent,
     body,
     isVisible,
     subject,
@@ -28,9 +32,23 @@ const HTMLViewIDSR: React.FC<Props> = ({
     const toggleModal = () => {
         onConfirm();
     };
-    const { width } = useWindowDimensions();
-    const htmlHeading = `<div><h3>${subject}</h3></div>`;
-    const modifiedHTML = body;
+    const modifiedHTML = updateColumnWidths(body);
+
+    function updateColumnWidths(html: string): string {
+        return html.replace(/<tr>([\s\S]*?)<\/tr>/g, (rowMatch) => {
+            let colIndex = 0;
+
+            return rowMatch.replace(/<(td|th)([^>]*)>/g, (match, tag, attrs) => {
+                colIndex += 1;
+                const width = colIndex === 3 ? 350 : 120;
+                if (/style=/.test(attrs)) {
+                    return `<${tag}${attrs.replace(/style="(.*?)"/, `style="width: ${width}px; $1"`)}>`;
+                } else {
+                    return `<${tag} style="width: ${width}px;"${attrs}>`;
+                }
+            });
+        });
+    }
 
     return (
         <Modal
@@ -49,7 +67,6 @@ const HTMLViewIDSR: React.FC<Props> = ({
                     style={styles.timesheetInnerView}
                 >
                     <ScrollView
-                        // contentContainerStyle={{ flexGrow: 1, paddingBottom: 10 }}
                         style={styles.scrollContainer}
                     >
                         <RNButton
@@ -59,45 +76,56 @@ const HTMLViewIDSR: React.FC<Props> = ({
                             <Ionicons name="close-outline" size={28} color="black" />
                         </RNButton>
                         <View style={styles.subjectConatiner}>
+                            <RNText style={[styles.subjectTitle, { textAlign: 'center' }]}>
+                                {subject}
+                            </RNText>
+                            <RNText style={[styles.subTimeHeading, { textAlign: 'center' }]}>
+                                {stringText.TOTALTIMESPENT}{timeSpent}{stringText.MINS}
+                            </RNText>
+                        </View>
+                        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                             <RenderHTML
-                                contentWidth={width}
-                                source={{ html: htmlHeading }}
+                                contentWidth={1000}
+                                source={{ html: modifiedHTML }}
                                 tagsStyles={{
-                                    h3: {
-                                        color: color.BLACK,
-                                        textAlign: 'center'
+                                    table: {
+                                        width: '100%',
+                                        borderWidth: 1,
+                                        borderColor: '#dddddd',
                                     },
-                                    p: { color: color.BLACK },
+                                    thead: {
+                                        width: '100%',
+                                        backgroundColor: '#f2f2f2'
+                                    },
+                                    tr: {
+                                        flexDirection: 'row',
+                                        width: '100%',
+                                    },
+                                    th: {
+                                        borderWidth: 1,
+                                        borderColor: '#dddddd',
+                                        padding: 8,
+                                        backgroundColor: '#f2f2f2',
+                                        width: 150,
+                                        color: color.BLACK,
+                                    },
+                                    td: {
+                                        borderWidth: 1,
+                                        borderColor: '#dddddd',
+                                        padding: 8,
+                                        width: 290,
+                                        color: color.BLACK,
+                                    },
                                     ul: { color: color.BLACK },
-                                    body: { padding: 10, width: '96%' },
-                                    td: { color: color.BLACK },
+                                    li: { color: color.BLACK },
+                                    p: { color: color.BLACK },
                                     strong: { color: color.BLACK },
-                                    li: { color: color.BLACK }
                                 }}
                             />
-                        </View>
-
-                        <RenderHTML
-                            contentWidth={width}
-                            source={{ html: modifiedHTML }}
-                            tagsStyles={{
-                                h3: {
-                                    color: color.BLACK,
-                                    textAlign: 'center'
-                                },
-                                p: { color: color.BLACK },
-                                ul: { color: color.BLACK },
-                                body: { padding: 10, width: '96%' },
-                                td: { color: color.BLACK },
-                                strong: { color: color.BLACK },
-                                li: { color: color.BLACK }
-                            }}
-                        />
+                        </ScrollView>
                     </ScrollView>
                 </View>
-
             </View>
-
         </Modal>
     );
 };

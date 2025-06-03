@@ -144,10 +144,11 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0, 0, 0, 0.6)'
     },
     timesheetInnerView : {
-        height: '90%',
-        width: '85%',
+        maxHeight: "90%",
+        width: '96%',
         alignSelf: 'center',
         marginVertical: '5%',
+        paddingVertical: 20,
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: color.WHITE,
@@ -156,7 +157,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         paddingTop: 4,
         paddingHorizontal: 6,
-        paddingBottom: 8
+        paddingBottom: 20
     },
     crossBtn: {
         // margin: 10,
@@ -172,8 +173,12 @@ const styles = StyleSheet.create({
     },
     subjectConatiner:{
         width:'100%',
-        marginBottom:-25,
-        paddingVertical:-10
-    }
+        marginBottom: 6
+    },
+    subjectTitle: {
+        fontSize: 16,
+        fontWeight: 'bold',
+        color: color.BLACK
+    },
 });
 export default styles;

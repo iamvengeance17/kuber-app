@@ -45,7 +45,7 @@ const IDSRListCard: React.FC<{
     const dayOfWeek = daysOfWeek[dayIndex];
     const formatDate = (dateString: string): string => {
         const date = new Date(dateString);
-        const options:Intl.DateTimeFormatOptions = {
+        const options: Intl.DateTimeFormatOptions = {
             month: '2-digit',
             day: '2-digit',
             year: 'numeric',
@@ -73,9 +73,9 @@ const IDSRListCard: React.FC<{
     }, [projectName]);
     return (
         <SafeAreaView style={styles.container}>
-            <RNButton 
-            ActiveOpacity={0.6} 
-            handleOnPress={handleIDSRPopup}
+            <RNButton
+                ActiveOpacity={0.6}
+                handleOnPress={handleIDSRPopup}
             >
                 <View style={styles.cardView}>
                     <View style={styles.cardUpperView}>
@@ -92,23 +92,24 @@ const IDSRListCard: React.FC<{
                                 {stringText.SUBJECT}
                             </RNText>
                             <RNText style={styles.idsrSubject}>
-                                { subject ? subject : "---" }
+                                {subject ? subject : "---"}
                             </RNText>
                         </View>
-                        <View 
+                        <View
                         // style={styles.lowerRightView}
                         >
-                            <RNText style={[styles.subTimeHeading, {textAlign:'right'}]}>
+                            <RNText style={[styles.subTimeHeading, { textAlign: 'right' }]}>
                                 {stringText.TIMESPENTMINS}
                             </RNText>
                             <RNText style={styles.idsrSubject}>
-                                { timeSpent ? timeSpent : "---" }
+                                {timeSpent ? timeSpent : "---"}
                             </RNText>
                         </View>
                     </View>
                 </View>
             </RNButton>
             <HTMLViewIDSR
+                timeSpent={timeSpent ? timeSpent : "---"}
                 isVisible={idsrPopup}
                 onConfirm={handleIDSRPopup}
                 body={body}

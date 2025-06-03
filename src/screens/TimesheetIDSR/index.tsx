@@ -196,6 +196,7 @@ const TimeSheetScreen = (props: Props) => {
         ];
         return `${months[monthIndex]} ${year}`;
     };
+    console.log("timesheetData",timesheetData);
     return (
         <SafeAreaView
             style={styles.mainContainer}
