@@ -7,7 +7,6 @@ const styles = StyleSheet.create({
         margin: 10
     },
     mainContainer: {
-        maxHeight: 340,
         backgroundColor: color.WHITE,
         marginVertical: 10,
         borderRadius: 6

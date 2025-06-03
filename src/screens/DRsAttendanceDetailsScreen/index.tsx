@@ -160,7 +160,6 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
     return (
         <SafeAreaView style={styles.parentContainer}>
-            <ScrollView showsVerticalScrollIndicator={false} >
                 <View>
                     <Dropdown
                         placeholder={
@@ -186,6 +185,7 @@ const AttendanceDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
                             'Invalid date' || formattedTime.trim()=='') ? "--" : formattedTime ? formattedTime : "--"}
                     </RNText>
                 </View>
+            <ScrollView showsVerticalScrollIndicator={false} >
 
                 <LateAttendanceTable
                     lateAttendance={lateAttendance}
