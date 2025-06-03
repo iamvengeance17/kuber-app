@@ -37,5 +37,6 @@ export default {
     ATTENDANCE_LOGS:`/attendance_history_logs`,
     RCA:`/rca`,
     IDSR:`/idsr`,
+    PlanForTheDay:`/planforday`,
 
 }

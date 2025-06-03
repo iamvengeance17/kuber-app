@@ -49,5 +49,8 @@ export const navigationStringText = {
     USERAttendanceDetails:"Attendance Details ",
     USERIDSR:"Timesheet ",
     HIGHLIGHT:"Highlights",
-    YourInfo:"Your Info"
+    YourInfo:"Your Info",
+    PlanForTheDay:"Plan For The Day",
+    UserPlanForTheDay:"Plan For The Day",
+
 };

@@ -66,6 +66,7 @@ import apiConstant from '../utils/constants/apiConstant';
 import DashBoardCardScreen from '../screens/DashBoard';
 import HighLightScreen from '../screens/HighLightScreen';
 import YourInfoScreen from '../screens/YourInfoScreen';
+import PlanForTheDayScreen from '../screens/PlanForTheDay';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -171,6 +172,10 @@ const NavigationDrawer = (props: any) => {
             {
                 title: navigationStringText.RCA,
                 icon: imageConstant.RCA
+            },
+            {
+                title: navigationStringText.PlanForTheDay,
+                icon: imageConstant.IDSR
             },
             {
                 title: navigationStringText.IDSR,
@@ -488,6 +493,7 @@ const NavigationDrawer = (props: any) => {
                 activeRouteName === navigationStringText.LeavesDetails ||
                 activeRouteName === navigationStringText.AssetDetails ||
                 activeRouteName === navigationStringText.IDSR ||
+                activeRouteName === navigationStringText.PlanForTheDay ||
                 activeRouteName === navigationStringText.AttendanceDetails ||
                 activeRouteName === navigationStringText.RCA
             )
@@ -1103,6 +1109,42 @@ const NavigationDrawer = (props: any) => {
                             fontFamily: 'Poppins-Regular',
                             opacity: calculateOpacity(
                                 navigationStringText.IDSR
+                            )
+                        },
+                        Platform.OS === 'ios' && { fontWeight: '400' }
+                    ]
+                }}
+            />
+            <Drawer.Screen
+                name={navigationStringText.PlanForTheDay}
+                component={PlanForTheDay}
+                options={{
+                    drawerIcon: ({ }) => (
+                        <RNDrawer
+                            source={imageConstant.LeavesIcon}
+                            style={{
+                                opacity: calculateOpacity(
+                                    navigationStringText.PlanForTheDay
+                                )
+                            }}
+                        />
+                    ),
+                    drawerItemStyle: {
+                        backgroundColor: calculateBackGroundColor(navigationStringText.PlanForTheDay),
+                        display: 'none'
+                    },
+                    headerShown: false,
+                    drawerStyle: {
+                        backgroundColor: color.OFF_WHITE
+                    },
+                    drawerActiveTintColor: color.DARK_BLUE,
+                    drawerInactiveTintColor: color.Navigation_Text_Color,
+                    drawerLabelStyle: [
+                        {
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            opacity: calculateOpacity(
+                                navigationStringText.PlanForTheDay
                             )
                         },
                         Platform.OS === 'ios' && { fontWeight: '400' }
@@ -2194,6 +2236,45 @@ const IDSR = (props: any) => {
                         <View style={styles.directionRow}>
                             <RNText style={styles.headerStyles}>
                                 {navigationStringText.USERIDSR}
+                            </RNText>
+                        </View>
+                    )
+                }}
+            />
+        </Stack.Navigator>
+    );
+};
+const PlanForTheDay = (props: any) => {
+    const { navigation } = props;
+
+    return (
+        <Stack.Navigator>
+            <Stack.Screen
+                name={navigationStringText.UserPlanForTheDay}
+                component={PlanForTheDayScreen}
+                options={{
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: true,
+                    headerLeft: () => (
+                        <RNButton
+                            handleOnPress={() => {
+                                navigation.openDrawer(), Keyboard.dismiss();
+                            }}
+                            style={styles.rightMargin}
+                        >
+                            <Entypo
+                                name="menu"
+                                color={color.DARK_BLUE}
+                                size={24}
+                            />
+                        </RNButton>
+                    ),
+                    headerTitleStyle: styles.headerStyles,
+                    headerBackVisible: false,
+                    headerTitle: (props) => (
+                        <View style={styles.directionRow}>
+                            <RNText style={styles.headerStyles}>
+                                {navigationStringText.UserPlanForTheDay}
                             </RNText>
                         </View>
                     )
