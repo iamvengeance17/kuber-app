@@ -153,13 +153,13 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: color.ACCENT_BLUE,
         borderRadius: 10,
-        paddingTop: 4,
-        paddingHorizontal: 6,
+        paddingTop: 12,
+        paddingHorizontal: 10,
         paddingBottom: 20,
     },
     crossBtn: {
-        justifyContent:'flex-end',
-        alignSelf: 'flex-end'
+        // justifyContent:'flex-end',
+        // alignSelf: 'flex-end'
     },
     scrollContainer:{
         width:'100%',
@@ -167,7 +167,9 @@ const styles = StyleSheet.create({
     },
     subjectConatiner:{
         width:'100%',
-        marginBottom: 6
+        marginBottom: 6,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
     },
     subjectTitle: {
         fontSize: 16,

@@ -69,19 +69,21 @@ const HTMLViewIDSR: React.FC<Props> = ({
                     <ScrollView
                         style={styles.scrollContainer}
                     >
-                        <RNButton
-                            handleOnPress={toggleModal}
-                            style={styles.crossBtn}
-                        >
-                            <Ionicons name="close-outline" size={28} color="black" />
-                        </RNButton>
                         <View style={styles.subjectConatiner}>
-                            <RNText style={[styles.subjectTitle, { textAlign: 'center' }]}>
-                                {subject}
-                            </RNText>
-                            <RNText style={[styles.subTimeHeading, { textAlign: 'center' }]}>
-                                {stringText.TOTALTIMESPENT}{timeSpent}{stringText.MINS}
-                            </RNText>
+                            <View>
+                                <RNText style={styles.subjectTitle}>
+                                    {subject}
+                                </RNText>
+                                <RNText style={styles.subTimeHeading}>
+                                    {stringText.TOTALTIMESPENT}{timeSpent}{stringText.MINS}
+                                </RNText>
+                            </View>
+                            <RNButton
+                                handleOnPress={toggleModal}
+                                style={styles.crossBtn}
+                            >
+                                <Ionicons name="close-outline" size={28} color="black" />
+                            </RNButton>
                         </View>
                         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                             <RenderHTML

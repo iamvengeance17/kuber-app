@@ -67,16 +67,16 @@ const HTMLViewPlanForTheDay: React.FC<Props> = ({
                     <ScrollView
                         style={styles.scrollContainer}
                     >
-                        <RNButton
-                            handleOnPress={toggleModal}
-                            style={styles.crossBtn}
-                        >
-                            <Ionicons name="close-outline" size={28} color="black" />
-                        </RNButton>
                         <View style={styles.subjectConatiner}>
                             <RNText style={[styles.subjectTitle, { textAlign: 'center' }]}>
                                 {subject}
                             </RNText>
+                            <RNButton
+                                handleOnPress={toggleModal}
+                                style={styles.crossBtn}
+                            >
+                                <Ionicons name="close-outline" size={28} color="black" />
+                            </RNButton>
                         </View>
                         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                             <RenderHTML
