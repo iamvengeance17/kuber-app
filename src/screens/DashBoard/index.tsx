@@ -32,7 +32,7 @@ const DashBoardCardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
     useEffect(() => {
         getHomePage();
-        getAllEmployee();
+        
     }, []);
 
     const onRefresh = useCallback(() => {
@@ -44,17 +44,13 @@ const DashBoardCardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
     const getHomePage = () => {
         setFetching(true);
-        // console.log(" get Home Page");
-        
         httpGet(`/users/home-page`)
             .then((response: any) => {
                 setOtherData(JSON.parse(response)?.data);
                 setFetching(false);
-                // console.log("=============================", JSON.parse(response)?.data);
-
+                getAllEmployee();
             })
             .catch((err) => {
-                // console.log("-----------------------------------", err?.response?.data?.message);
                 setFetching(false);
                 errorHandlerClicked(
                     true,
@@ -64,7 +60,7 @@ const DashBoardCardScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             });
     };
     const getAllEmployee = () => {
-        setFetching(true);
+        // setFetching(true);
         const startIndex = (currentPage - 1) * 10;
         httpGet(`${apiConstant.ALL_USER}?start=${startIndex}&limit=${10}`)
             .then((response: any) => {
