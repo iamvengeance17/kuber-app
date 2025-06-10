@@ -37,7 +37,7 @@ const AssetDetailsScreen = (props: Props) => {
         setFetching(true);
         httpGet(apiConstant.ASSET)
             .then((response: any) => {
-                const assetData = JSON.parse(response)?.data;
+                const assetData = JSON.parse(response)?.data.laptopDetails;
                 if (assetData) {
                     setAssetDetails(assetData.map((asset: AssetDetailsType) => ({
                         ...asset,
