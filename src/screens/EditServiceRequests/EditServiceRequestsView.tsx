@@ -889,8 +889,9 @@ const EditServiceRequestsView = (props: Props) => {
                             </View>
                         </>
                     )}
-                    {requestType?.value?.id == '80' &&
-                        department?.value?.id == '3' ? (
+                    {department?.value?.id == '3'  && (requestType?.value?.id == '80' || requestType?.value?.id == '92' || requestType?.value?.id == '94' )? (
+                    // {requestType?.value?.id == '80' &&
+                    //     department?.value?.id == '3' ? (
                         <>
                             <View>
                                 <RNText style={styles.projectText}>
