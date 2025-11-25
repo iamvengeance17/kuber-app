@@ -516,7 +516,8 @@ const EditServiceRequests = (props: Props) => {
             { field: 'description', label: 'Description' },
             { field: 'leaveDates', label: 'leaveDates' }
         ];
-        if (requestType?.value?.id == '80' && department?.value?.id == '3') {
+        // if (requestType?.value?.id == '80' && department?.value?.id == '3') {
+        if (department?.value?.id == '3' && (requestType?.value?.id == '80' || requestType?.value?.id == '92' || requestType?.value?.id == '94')){
             requiredFields.push({
                 field: 'project_group',
                 label: 'Project Group'

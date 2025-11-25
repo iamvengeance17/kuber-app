@@ -53,7 +53,8 @@ const AddCommentModel: FC<Props> = (props) => {
                             minHeight: 40,
                             maxHeight: 200,
                             paddingTop: 10,
-                            borderWidth:1
+                            borderWidth:1,
+                            color:"#000"
                         }}
                         handelOnChange={setComment}
                         inputValue={comment}
